@@ -48,18 +48,18 @@
     "ensaio": true,
     "servidor": true,
     "rodada": 0,
-    "carregou": 0.11579387297388166
+    "carregou": 0.11601742799393833
    },
    "erros": [],
    "filhos": [
     [
-     "Camera",
-     "Camera",
+     "Terrain",
+     "Terrain",
      0
     ],
     [
-     "Terrain",
-     "Terrain",
+     "Camera",
+     "Camera",
      0
     ],
     [
