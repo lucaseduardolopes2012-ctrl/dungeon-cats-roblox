@@ -23,6 +23,11 @@ def J(b):
 def sha(p):return hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]
 def grava(ids):json.dump(ids,open(R+'ids.json','w'),indent=1,sort_keys=True)
 def sobe(nome,arq,tipo,ct,uid):
+    for v in range(3 if tipo=='Model' else 1):
+        r=sobe1(nome,arq,tipo,ct,uid)
+        if r:return r
+        time.sleep(5)
+def sobe1(nome,arq,tipo,ct,uid):
     lim=uuid.uuid4().hex;req=json.dumps(dict(assetType=tipo,displayName=('DC '+nome)[:50],description='Dungeon Cats',creationContext=dict(creator=dict(userId=str(uid)))))
     c=b''.join([b'--',lim.encode(),b'\r\nContent-Disposition: form-data; name="request"\r\n\r\n',req.encode(),b'\r\n--',lim.encode(),b'\r\nContent-Disposition: form-data; name="fileContent"; filename="',os.path.basename(arq).encode(),b'"\r\nContent-Type: ',ct.encode(),b'\r\n\r\n',open(arq,'rb').read(),b'\r\n--',lim.encode(),b'--\r\n'])
     s,b=http('POST',API+'/assets/v1/assets',c,{'Content-Type':'multipart/form-data; boundary='+lim},t=300)
@@ -85,7 +90,8 @@ def main():
             a=sobe(n,R+pasta+'/'+f,tipo,cts[e],uid)
             if a:ids[gr][n]=a;ids['sha'][pasta+'/'+f]=h;grava(ids)
             elif gr!='sons':falta+=1
-    if falta:diz('faltaram',falta,'arquivos');
+    if falta:diz('faltaram',falta,'arquivos')
+    if 'livro3d' not in ids['modelos']:diz('SEM O LIVRO: nao publiquei, fica a versao anterior');return 0
     if not ids.get('universo'):
         s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
         if not o.get('universeId'):fotos(ids);diz('FALTA PERMISSAO na chave para criar o jogo');return 1

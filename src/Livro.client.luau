@@ -15,8 +15,12 @@ local quadro3=novo("ViewportFrame",{BackgroundTransparency=1,Size=UDim2.fromScal
 local cv=novo("Camera",{FieldOfView=28},quadro3);quadro3.CurrentCamera=cv
 local mesa=novo("Frame",{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=4},esc)
 local borra=novo("BlurEffect",{Size=0,Name="LivroBorra"},LI)
-local mo=RS:WaitForChild("Modelos"):WaitForChild("livro3d",60);if mo then local n,t0=0,os.clock();for _ in D.mapa.livro3d do n+=1 end;while #mo:GetChildren()<n and os.clock()-t0<30 do task.wait(.1) end end;local P={} -- peça -> {parte, centro}
-for _,o in mo and mo:GetChildren() or {} do local c=o:Clone();c.Parent=quadro3;P[o.Name]={p=c,c=C.vec(D.mapa.livro3d[o.Name].c)*S} end
+local P={} -- peça -> {parte, centro}
+for i,nm in {"livro3d","livrofolha"} do
+	local mo=RS:WaitForChild("Modelos"):WaitForChild(nm,i==1 and 40 or 8);if mo then local n,t0=0,os.clock();for _ in D.mapa[nm] do n+=1 end;while #mo:GetChildren()<n and os.clock()-t0<20 do task.wait(.1) end end
+	for _,o in mo and mo:GetChildren() or {} do local g=D.mapa[nm][o.Name];if g then local c=o:Clone();c.Parent=quadro3;P[o.Name]={p=c,c=C.vec(g.c)*S} end end
+end
+if P.lombada then local o=P.lombada.p;o.Size=o.Size*Vector3.new(1,1,.993) end -- um tico menor, para nao piscar contra as capas
 local LE={} -- folha gigante da troca de sala
 for i=0,L.nf-1 do for _,k in {"ff","fv"} do local n=string.format("%s%02d",k,i);local o=P[n];if o then local c=o.p:Clone();c.Parent=quadro3;c.Transparency=1;pcall(function() c.TextureID=im("pg_folha") end);LE[n]={p=c,c=o.c} end end end
 local function sm(a,b,x) x=math.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x) end
@@ -117,7 +121,7 @@ RUN.RenderStepped:Connect(function(d)
 	LIV=CFrame.new(V3(-1.02*(1-a)-.16*a,-3.2*(1-e),1.2*(1-e))*S)*CFrame.fromEulerAnglesYXZ(.35*(1-e)+.012*math.sin(t*.9),.02*math.sin(t*.6)-.5*(1-e),.010*math.sin(t*.75)-.12*(1-e))
 	local esq=LIV*CFrame.new(V3(-.02*(1-a),.30*(1-a),0)*S)*CFrame.Angles(0,0,-math.pi*(1-a));local la=sm(.1,.9,a)
 	for _,n in {"capaE","frente","mioloE","pagE"} do poe(n,esq) end;for _,n in {"capaD","mioloD","pagD"} do poe(n,LIV) end
-	poe("lombada",LIV*CFrame.new(V3(-.13*(1-la),.115+(-.036-.115)*la,0)*S)*CFrame.Angles(0,0,math.pi*.5*(1-la)))
+	poe("lombada",LIV*CFrame.new(V3(-.13*(1-la),.115+(-.042-.115)*la,0)*S)*CFrame.Angles(0,0,math.pi*.5*(1-la)))
 	for i=1,6 do local s=tab and sm(.75,1,a) or 0;local o=P["aba"..(i-1)];if o then o.p.Transparency=s>.01 and 0 or 1;ax[i]+=((W-.35+.72*s+(ABA[i]==tela and .10 or 0))-ax[i])*math.min(1,d*10);poe("aba"..(i-1),LIV*CFrame.new(V3(ax[i],.03,-.80+(i-1)*.298)*S)) end end
 	for n,o in P do if string.sub(n,1,3)~="aba" then local fo=string.sub(n,1,2)=="ff" or string.sub(n,1,2)=="fv";o.p.Transparency=(not on or (fo and not vira)) and 1 or 0 elseif not on then o.p.Transparency=1 end end
 	if vira then folha(P,function(p,q2) local x=(q2-p).Unit;local cf=CFrame.fromMatrix((p+q2)/2,x,V3(-x.Y,x.X,0),V3(0,0,1));return LIV*cf,2*S end,th,function(x,y) return V3(x,y,0)*S end) end

@@ -4,11 +4,17 @@ import glb,glob,os;from glb import *
 glb.AS='/tmp/rb3/';IM='/home/claude/gatos/roblox/imagens/';W=1.936;NF=20;f=lambda u:.155*(1-np.exp(-u*13.))*(1-.55*u)
 def foto(n):a=cv2.imread('/tmp/rb3/'+n+'.png',-1);return estica(a)
 def pag(n,l):a=cv2.flip(cv2.imread('/tmp/rb3/pg_%s_%s.png'%(n,l),-1),0);return estica(a)
-P=[];M={}
+P=[];M={};G=4
 def malha(L): # L: (4 cantos em volta, uv dos cantos, normal)
-    V=[];N=[];U=[];I=[]
+    # cada face vira uma grade de G x G: o Roblox recusou pecas de 2 triangulos
+    V=[];N=[];U=[];I=[];q=np.linspace(0,1,G+1)
     for c,u,n in L:
-        o=len(V);c=np.array(c,float);V+=c.tolist();U+=list(u);N+=[n]*4;t=[[0,1,2],[0,2,3]];g=np.cross(c[1]-c[0],c[2]-c[0]);t=t if np.dot(g,n)>0 else [[0,2,1],[0,3,2]];I+=[[o+a for a in x] for x in t]
+        c=np.array(c,float);u=np.array(u,float);o=len(V);r=np.dot(np.cross(c[1]-c[0],c[2]-c[0]),n)>0
+        for t in q:
+            for w in q:V.append(((c[0]*(1-w)+c[1]*w)*(1-t)+(c[3]*(1-w)+c[2]*w)*t).tolist());U.append(((u[0]*(1-w)+u[1]*w)*(1-t)+(u[3]*(1-w)+u[2]*w)*t).tolist());N.append(n)
+        for i in range(G):
+            for j in range(G):
+                e=o+i*(G+1)+j;h=e+G+1;I+=[[e,e+1,h+1],[e,h+1,h]] if r else [[e,h+1,e+1],[e,h,h+1]]
     return dict(V=np.array(V,float),N=np.array(N,float),U=np.array(U,float),I=np.array(I),K=np.ones((len(V),3)))
 def caixa(x0,x1,y0,y1,z0,z1,uc,ub): # uc/ub: funcao (x,z)->uv da face de cima e da de baixo, dentro da textura
     Q=[];c=[(x0,z0),(x1,z0),(x1,z1),(x0,z1)];Q.append(([(x,y1,z) for x,z in c],[uc(x,z) for x,z in c],[0,1,0]));Q.append(([(x,y0,z) for x,z in c],[ub(x,z) for x,z in c],[0,-1,0]))
@@ -26,10 +32,11 @@ poe('capaD',caixa(.045,2.065,-.071,-.001,-1.08,1.08,lambda x,z:D((x-.045)/2.02,v
 poe('lombada',caixa(-.18,.18,-.035,.035,-1.08,1.08,lambda x,z:D((x+.18)/.36,v(z)),lambda x,z:E((-x+.18)/.36,v(z))),par(foto('lombada'),foto('lombada_d'),512))
 rs=np.random.RandomState(2);ls=np.repeat(rs.rand(64),4);st=(np.array([.62,.50,.33])[None]+(np.array([.93,.85,.68])-np.array([.62,.50,.33]))[None]*ls[:,None])*(.62+.25*rs.rand(256))[:,None];tx=np.repeat(st[:,None],64,1);tx=(np.clip(tx,0,1)[...,::-1]*255).astype(np.uint8)
 for l,n in ((-1,'mioloE'),(1,'mioloD')):
-    Q=[];uu=np.linspace(0,1,17)**1.6
+    Q=[];G=1;uu=np.linspace(0,1,17)**1.6;uu[0]=.0004
     for z in (-1.,1.):
         for a,b in zip(uu[:-1],uu[1:]):Q.append(([(l*a*W,0,z),(l*b*W,0,z),(l*b*W,f(b),z),(l*a*W,f(a),z)],[(a,.99),(b,.99),(b,.99-f(b)*6),(a,.99-f(a)*6)],[0,0,z]))
     Q.append(([(l*W,0,-1),(l*W,0,1),(l*W,f(1),1),(l*W,f(1),-1)],[(0,.99),(1,.99),(1,.99-f(1)*6),(0,.99-f(1)*6)],[l,0,0]));poe(n,malha(Q),tx)
+G=4
 nada=[cv2.resize(pag('nada',l),(1024,1024)) for l in 'ed']
 for l,n,c in ((-1,'pagE',nada[0]),(1,'pagD',nada[1])):
     N_=26;V=[];U=[];No=[];I=[]
@@ -45,7 +52,10 @@ for i in range(NF):
     a,b=i/NF,(i+1)/NF;h=W/NF/2;c=[(-h,0,-1.),(h,0,-1.),(h,0,1.),(-h,0,1.)];uv=[(k(a),k(0)),(k(b),k(0)),(k(b),k(1)),(k(a),k(1))]
     P.append(('ff%02d'%i,malha([(c,uv,[0,1,0])]),'folhaF'));P.append(('fv%02d'%i,malha([(c,uv,[0,-1,0])]),'folhaV'))
 M['folhaF']=dict(cor=cv2.resize(nada[1],(256,256),interpolation=cv2.INTER_AREA));M['folhaV']=dict(cor=cv2.resize(nada[0],(256,256),interpolation=cv2.INTER_AREA))
-m=salva('livro3d',P,M);print(len(P),'pecas',os.path.getsize(O+'livro3d.glb')//1024,'KB');mp=json.load(open(O+'mapa.json'));mp['livro3d']=m;json.dump(mp,open(O+'mapa.json','w'))
+mp=json.load(open(O+'mapa.json'))
+for n,q in (('livro3d',lambda x:x[:2] not in('ff','fv')),('livrofolha',lambda x:x[:2] in('ff','fv'))):
+    p=[x for x in P if q(x[0])];u={x[2] for x in p};mp[n]=salva(n,p,{k:v for k,v in M.items() if k in u});print(n,len(p),'pecas',os.path.getsize(O+n+'.glb')//1024,'KB')
+json.dump(mp,open(O+'mapa.json','w'))
 # paginas: viram imagens que o codigo troca
 for g in glob.glob(IM+'l_*.png')+glob.glob(IM+'pg_*'):
     if '/l_g_' not in g:os.remove(g)
