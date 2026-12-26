@@ -22,6 +22,6 @@ jobs:
         if: always()
         run: |
           git config user.name "dungeon-cats"; git config user.email "actions@users.noreply.github.com"
-          git add ids.json saida || true
+          git add saida; [ -f ids.json ] && git add ids.json
           git commit -m "relatorio da publicacao" || exit 0
           git pull --rebase && git push
