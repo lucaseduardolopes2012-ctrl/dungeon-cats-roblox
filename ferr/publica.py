@@ -72,7 +72,7 @@ def main():
     if SECO:
         ids['modelos']={k:1 for k in json.load(open(R+'modelos/mapa.json'))};print(len(monta(ids)),'bytes');return 0
     if not K:diz('FALTA A CHAVE: crie o segredo ROBLOX_KEY neste repositorio.');return 1
-    s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '','permissoes',[ (x.get('name'),x.get('operations')) for x in k.get('scopes',[])])
+    s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'nome='+str(k.get('name')),'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '','permissoes',[ (x.get('name'),x.get('operations')) for x in k.get('scopes',[])])
     if not uid:diz('A chave nao foi aceita',b[:200]);return 1
     falta=0
     for pasta,gr,tipo,cts in (('modelos','modelos','Model',{'.glb':'model/gltf-binary'}),('imagens','imagens','Image',{'.png':'image/png','.jpg':'image/jpeg'}),('sons','sons','Audio',{'.ogg':'audio/ogg'})):
