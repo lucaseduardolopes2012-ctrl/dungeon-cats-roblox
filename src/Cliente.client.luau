@@ -37,6 +37,7 @@ local N=NumberSequence.new;local K=NumberSequenceKeypoint.new
 local ar=parte(V3(2*X*S,3*S,2*Z*S),CFrame.new(0,1.8*S,0));ar.Transparency=1 -- vagalumes e poeira de luz
 emissor(ar,{Texture=im("brilho"),Rate=9,Lifetime=NumberRange.new(5,8),Speed=NumberRange.new(.2,.8),SpreadAngle=Vector2.new(180,180),Size=N({K(0,0),K(.3,.32),K(.7,.26),K(1,0)}),Transparency=N({K(0,1),K(.2,.1),K(.5,.6),K(.7,.1),K(1,1)}),Color=ColorSequence.new(hx("#ffe9a0"),hx("#a0fff0")),LightEmission=1,LightInfluence=0,Brightness=3,Acceleration=V3(.1,.05,0)})
 local cc=LI:FindFirstChildOfClass("ColorCorrectionEffect");local at=LI:FindFirstChildOfClass("Atmosphere")
+local cirL=nil -- camada acesa do círculo
 local function tom(r)
 	local t=C.TONS[(math.max(1,r)-1)%#C.TONS+1];local ti=TweenInfo.new(1.2)
 	TW:Create(LI,ti,{Ambient=hx(t.amb),OutdoorAmbient=hx(t.amb),FogColor=hx(t.nev)}):Play();if at then TW:Create(at,ti,{Color=hx(t.nev),Decay=hx(t.nev)}):Play() end
@@ -218,7 +219,7 @@ local an1=txt({AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.27),S
 local aviso=txt({AnchorPoint=Vector2.new(.5,1),Position=UDim2.new(.5,0,1,-24),Size=UDim2.fromOffset(900,40),TextSize=24,Text="",TextTransparency=.05})
 local na=0
 anuncio=function(a,b) na+=1;local i=na;an1.Text=a;an2.Text=b;for _,l in {an1,an2} do l.TextTransparency=1;l.TextStrokeTransparency=1;TW:Create(l,TweenInfo.new(.35),{TextTransparency=0,TextStrokeTransparency=.1}):Play() end;task.delay(2.2,function() if i==na then for _,l in {an1,an2} do TW:Create(l,TweenInfo.new(.6),{TextTransparency=1,TextStrokeTransparency=1}):Play() end end end) end
-H.muda=function() TW:Create(pre,TweenInfo.new(.35),{BackgroundTransparency=0}):Play();som("dash",.5,.7);task.delay(.7,function() TW:Create(pre,TweenInfo.new(.5),{BackgroundTransparency=1}):Play() end);pluz.Brightness=.7 end
+H.muda=function() eu:SetAttribute("folha",(eu:GetAttribute("folha") or 0)+1);pluz.Brightness=.7 end
 -- fita vermelha: abre o livro
 local fi=novoGui("ImageButton",{BackgroundColor3=hx("#e0284e"),BorderSizePixel=0,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-34,0,0),Size=UDim2.fromOffset(50,84),AutoButtonColor=true,Image=""})
 for i=0,1 do novoGui("Frame",{BackgroundColor3=hx("#fff2dc"),BorderSizePixel=0,Position=UDim2.fromOffset(13+i*15,40),Size=UDim2.fromOffset(9,28)},fi) end
@@ -258,7 +259,7 @@ RUN.RenderStepped:Connect(function(d)
 	for _,x in mon do quadroMon(x,d);if p and x.nasc<=0 and not x.salto and not alto and (x.p-p).Magnitude<x.r+.22 then ferido() end end
 	for i=#tiros,1,-1 do local t=tiros[i];t.t-=d;t.p+=t.v*d;local f=t.t<=0 or math.abs(t.p.X)>X+.3 or math.abs(t.p.Y)>Z+.9;for _,o in C.OBST do if math.abs(t.p.X-o.x)<o.hx and math.abs(t.p.Y-o.z)<o.hz then f=true end end;if p and not f and not alto and (t.p-p).Magnitude<.48 then ferido();f=true end;t.m.CFrame=CFrame.new(C.v(t.p,.6));if f then puf(t.p,.6,hx("#8adcff"),7,2,.35,.8);t.m:Destroy();table.remove(tiros,i) end end
 	for _,i in itens do i.t+=d;i.m.CFrame=CFrame.new(C.v(i.p,.55+.10*math.sin(i.t*2.6)))*CFrame.Angles(0,i.t*1.8,0) end
-	e1.Rotation=(tt*38)%360;e2.Rotation=(-tt*62)%360;runa.ImageTransparency=1
+	e1.Rotation=(tt*38)%360;e2.Rotation=(-tt*62)%360;runa.ImageTransparency=1;if not cirL then cirL=cena:FindFirstChild("circulo_luz") end;if cirL then cirL.Transparency=.48+.36*math.sin(tt*1.5) end
 	local n=eu:GetAttribute("vidas") or 0;for i,q in patas do q.ImageTransparency=i<=n and 0 or .75;local z=(i==n and n<=2) and 38+4*math.sin(tt*8) or 38;q.Size=UDim2.fromOffset(z,z) end
 	moT.Text=tostring(eu:GetAttribute("moedas") or 0)
 	if eu:GetAttribute("caido") then local r=eu:GetAttribute("rev") or 0;aviso.Text=r>0 and ("Levantando... "..math.floor(r*100).."%") or "Você caiu! Vá até um amigo para ele te levantar.";aviso.TextColor3=hx("#a8e4ff") elseif workspace:GetAttribute("fase")=="portal" then aviso.Text="Pegue os corações e entre no portal";aviso.TextColor3=hx("#ffe08a") else aviso.Text="" end

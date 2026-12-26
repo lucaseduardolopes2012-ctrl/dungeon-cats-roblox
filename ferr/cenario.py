@@ -140,6 +140,18 @@ def chao2():
     for a in (0,1):
         for b in (0,1):placa('piso%d%d'%(a,b),-12.+12*a,-7.15+6.75*b,12.,6.75)
     placa('piso_fora',-23.,-17.,46.,30.,-.02)
+    # o circulo, fotografado sozinho e de perto: um disco calmo e outro aceso por cima, que pulsa
+    def disco(n,c,y):
+        V=[[0,y,0]];U=[[.5,.5]];I=[];R=2.9
+        for a in range(5):
+            for q in range(72):t=2*np.pi*q/72;r=R*(a+1)/5;V.append([np.cos(t)*r,y,np.sin(t)*r]);U.append([(np.cos(t)*r+3)/6,(np.sin(t)*r+3)/6])
+        for q in range(72):
+            p=(q+1)%72;I.append([0,1+p,1+q])
+            for a in range(4):o=1+a*72;I+=[[o+q,o+p,o+72+q],[o+p,o+72+p,o+72+q]]
+        P.append((n,dict(V=np.array(V,float),N=np.tile([0.,1.,0.],(len(V),1)),U=np.array(U),I=np.array(I),K=np.ones((len(V),3))),n));M[n]=dict(cor=c,q=96)
+    ca,cb=[cozido('circulo_'+k).astype(np.float32)/255 for k in 'ab'];yy,xx=np.mgrid[0:1024,0:1024];dentro=sm(2.88,2.74,np.hypot(xx-512,yy-512)/1024*6)[...,None];fora=clareia(cozido('circulo_a')).astype(np.float32)/255
+    calma=cb*dentro+fora*(1-dentro);acesa=np.clip(cb*1.13,0,1)*dentro+fora*(1-dentro) # a do meio, sem mexer; a acesa e so 13% mais clara
+    disco('circulo',(calma*255).astype(np.uint8),.012);disco('circulo_luz',(acesa*255).astype(np.uint8),.022);cv2.imwrite('/tmp/circ.jpg',np.hstack([(x*255).astype(np.uint8) for x in (calma,acesa)]))
     # grama: os 13 mil fios da versao de celular, cada um com a cor que o shader deu
     J=json.load(open(AS+'grama.json'));T=np.array(J['L'],np.float64);g=J['g'];im=cv2.flip(cv2.imread(AS+'grama.png',-1),0);W=im.shape[0]/g;n_=len(T);cx=np.arange(n_)%g;cy=np.arange(n_)//g;R_=8;tx=np.zeros((g*R_,g*R_,3),np.uint8)
     for r in range(R_):
