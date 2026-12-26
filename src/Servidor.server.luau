@@ -44,7 +44,7 @@ local function carrega(nome,id)
 	pasta.Parent=MODELOS
 end
 local prontos=0;local total=0
-for nome,id in D.ids.modelos do total+=1;task.spawn(function() carrega(nome,id);prontos+=1 end) end
+for nome,id in D.ids.modelos do if not C.USA[nome] then continue end;total+=1;task.spawn(function() carrega(nome,id);prontos+=1 end) end
 local t0=os.clock();while prontos<total and os.clock()-t0<60 do task.wait(.1) end
 -- ---------- sala
 local function parede(cx,cz,x,z,h) local p=Instance.new("Part");p.Anchored=true;p.Transparency=1;p.CanQuery=false;p.Size=Vector3.new(x*S,(h or 6)*S,z*S);p.CFrame=CFrame.new(cx*S,(h or 6)*S*.5,cz*S);p.Name="Parede";p.Parent=cena;return p end

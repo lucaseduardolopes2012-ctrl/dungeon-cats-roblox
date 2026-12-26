@@ -1,8 +1,12 @@
 import sys;sys.path.insert(0,'/home/claude/gatos/roblox/ferr')
 from glb import *
-OLHO=dict(caramelo=['#d8a83c','#6f8a34'],mistica=['#8ecbf4','#2f62b8'],pelado=['#b8f0e0','#4ab0b8'],nuvem=['#9ad8ff','#3a7ad0'])
-PALP=dict(caramelo='#e69954',mistica='#8a7462',pelado='#cfa8a0',nuvem='#e8e6ea')
-ARMA=dict(caramelo='espada',mistica='cajado',pelado='garfo',nuvem='megafone')
+# BIGODE e todos os outros: cores e armas saem direto do codigo do jogo
+import re,glb
+FG=open('/home/claude/gatos/jogo/felino.gd').read()
+OLHO={k:[a,b] for k,a,b in re.findall(r'(\w+)=\["(#\w+)","(#\w+)"\]',re.search(r'const O:=\{(.*?)\}',FG,re.S).group(1))}
+PALP=dict(re.findall(r'(\w+)="(#\w+)"',re.search(r'const PALP:=\{(.*?)\}',FG,re.S).group(1)))
+ARMA=dict(re.findall(r'(\w+)="(\w+)"',re.search(r'const ARMA:=\{(.*?)\}',FG,re.S).group(1)))
+glb.AS='/tmp/rbt/'
 hx=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)])/255.
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def lin(t):return np.tile(np.arange(t),(t,1))
@@ -68,8 +72,8 @@ def gato(k,nt=13500):
     for l,n in ((1,'E'),(-1,'D')):
         o=np.array([l*.158,.990,.655])+of;S.append(('olho'+n,esfera(o,.129,l,28,12,np.pi*.62),'olho'));p=esfera(o,.1345,l,22,9,np.pi*.52);S.append(('palp'+n,p,'palp'))
     S.append(('bigode',fitas(),'fio'));cor=np.hstack([cv2.resize(cozido('g_%s_%s'%(k,q_)),(512,1024),interpolation=cv2.INTER_AREA) for q_ in ('base','ponta')]);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
-    for n,q in (('capa','capa_'+k),('arma',ARMA[k]))+((('cinto','cinto'),) if k!='nuvem' else ()):
-        b=le(q);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
+    for n,q in (('capa','capa_'+k),)+((('arma',ARMA[k]),) if k in ARMA else ())+((('cinto','cinto'),) if k!='nuvem' else ()):
+        b=le(q);b['V']=b['V']*(1.25 if k=='bolota' and n=='arma' else 1.);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
         mt=raster({**b},512,lambda p:np.ones(len(p),np.float32)) if False else None
         M[n]=dict(cor=cozido('r_%s_%s'%(k,q),256 if n=='cinto' else 1024),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
         if n=='capa': # dois lados: o Roblox so desenha a frente
@@ -77,14 +81,14 @@ def gato(k,nt=13500):
         S.append((n,x,n))
     def bola(p,z,n):
         b=esfera([0,0,0],1.,0,18,10);b['V']=b['V']*z+p;b['N']=b['N']/np.array(z);S.append((n,b,'ouro'))
-    M['ouro']=dict(cor=np.full((8,8,3),(58,197,255),np.uint8),rug=.25,metal=.9)
+    M['ouro']=dict(cor=np.full((8,8,3),(70,190,245),np.uint8))
     bola(np.array([0,.770,.232]),np.array([.036,.036,.022]),'broche')
-    if k!='nuvem':bola(np.array([0,.475,.290]),np.array([.052,.046,.014]),'fivela')
+    if k!='nuvem':bola(np.array([0,.475,.290 if k!='bolota' else .325]),np.array([.052,.046,.014]),'fivela')
     r=salva('g_'+k,S,M);E1=np.maximum(-u[:,1],0);J={}
     for n,(a_,b_) in dict(rabo1=(.005,.05),rabo2=(.36,.42),rabo3=(.69,.75)).items():J[n]=[round(float(x),4) for x in m['V'][(E1>a_)&(E1<b_)].mean(0)]
     r['_juntas']=J;print(J);return r
 if __name__=='__main__':
     try:man=json.load(open(O+'mapa.json'))
     except Exception:man={}
-    for k in sys.argv[1:] or ['caramelo','mistica','pelado','nuvem']:man['g_'+k]=gato(k);print(sum(x['tri'] for a,x in man['g_'+k].items() if a[0]!='_'))
+    for k in sys.argv[1:] or list(PALP):man['g_'+k]=gato(k);print(sum(x['tri'] for a,x in man['g_'+k].items() if a[0]!='_'))
     json.dump(man,open(O+'mapa.json','w'))

@@ -40,7 +40,7 @@ def monta(ids): # arquivo do jogo em xml
     st=lambda k,v:'<string name="%s">%s</string>'%(k,html.escape(v));bo=lambda k,v:'<bool name="%s">%s</bool>'%(k,'true' if v else 'false');fl=lambda k,v:'<float name="%s">%s</float>'%(k,v);tk=lambda k,v:'<token name="%s">%d</token>'%(k,v)
     def co(k,h):r=[int(h[i:i+2],16)/255 for i in (1,3,5)];return '<Color3 name="%s"><R>%f</R><G>%f</G><B>%f</B></Color3>'%(k,*r)
     src=lambda f:'<ProtectedString name="Source"><![CDATA[%s]]></ProtectedString>'%open(R+'src/'+f).read().replace(']]>',']] >')
-    mapa=json.load(open(R+'modelos/mapa.json'));sala=json.load(open(R+'fonte/sala.json'));sala.pop('miudo',None);livro=json.load(open(R+'fonte/livro.json'))
+    mapa=json.load(open(R+'modelos/mapa.json'));USA=set(re.findall(r'(\w+)=1',re.search(r'M\.USA=\{(.*?)\}',open(R+'src/Comum.luau').read()).group(1)));cheio=mapa;mapa={k:v for k,v in mapa.items() if k in USA};sala=json.load(open(R+'fonte/sala.json'));sala.pop('miudo',None);livro=json.load(open(R+'fonte/livro.json'))
     dj=json.dumps(dict(mapa=mapa,sala=sala,livro=livro,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']==]' not in dj
     dados='<ProtectedString name="Source"><![CDATA[return [==[%s]==]]]></ProtectedString>'%dj
     L=it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',0)+fl('Contrast',0)+fl('Brightness',0))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.45)+fl('Size',30)+fl('Threshold',.92))+it('DepthOfFieldEffect',st('Name','Foco')+fl('FarIntensity',.22)+fl('FocusDistance',42)+fl('InFocusRadius',26)+fl('NearIntensity',0))

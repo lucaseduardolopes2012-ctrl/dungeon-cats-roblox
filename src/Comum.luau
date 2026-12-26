@@ -37,6 +37,7 @@ function M.prende(p,r)
 	end
 	return Vector2.new(x,z)
 end
+M.USA={chao=1,pecas=1,objetos=1,bichos=1,g_caramelo=1,g_mistica=1,g_pelado=1,g_nuvem=1} -- o que esta sala carrega; o resto espera na conta
 M.OBST={}
 for i,o in M.D.sala.obst do
 	local n=(string.gsub(o[1],"^s_",""));local q=M.D.mapa.pecas[string.format("b%02d",i-1)]

@@ -258,7 +258,7 @@ RUN.RenderStepped:Connect(function(d)
 	for _,x in mon do quadroMon(x,d);if p and x.nasc<=0 and not x.salto and not alto and (x.p-p).Magnitude<x.r+.22 then ferido() end end
 	for i=#tiros,1,-1 do local t=tiros[i];t.t-=d;t.p+=t.v*d;local f=t.t<=0 or math.abs(t.p.X)>X+.3 or math.abs(t.p.Y)>Z+.9;for _,o in C.OBST do if math.abs(t.p.X-o.x)<o.hx and math.abs(t.p.Y-o.z)<o.hz then f=true end end;if p and not f and not alto and (t.p-p).Magnitude<.48 then ferido();f=true end;t.m.CFrame=CFrame.new(C.v(t.p,.6));if f then puf(t.p,.6,hx("#8adcff"),7,2,.35,.8);t.m:Destroy();table.remove(tiros,i) end end
 	for _,i in itens do i.t+=d;i.m.CFrame=CFrame.new(C.v(i.p,.55+.10*math.sin(i.t*2.6)))*CFrame.Angles(0,i.t*1.8,0) end
-	e1.Rotation=(tt*38)%360;e2.Rotation=(-tt*62)%360;runa.ImageTransparency=.10+.10*math.sin(tt*1.4)
+	e1.Rotation=(tt*38)%360;e2.Rotation=(-tt*62)%360;runa.ImageTransparency=1
 	local n=eu:GetAttribute("vidas") or 0;for i,q in patas do q.ImageTransparency=i<=n and 0 or .75;local z=(i==n and n<=2) and 38+4*math.sin(tt*8) or 38;q.Size=UDim2.fromOffset(z,z) end
 	moT.Text=tostring(eu:GetAttribute("moedas") or 0)
 	if eu:GetAttribute("caido") then local r=eu:GetAttribute("rev") or 0;aviso.Text=r>0 and ("Levantando... "..math.floor(r*100).."%") or "Você caiu! Vá até um amigo para ele te levantar.";aviso.TextColor3=hx("#a8e4ff") elseif workspace:GetAttribute("fase")=="portal" then aviso.Text="Pegue os corações e entre no portal";aviso.TextColor3=hx("#ffe08a") else aviso.Text="" end
