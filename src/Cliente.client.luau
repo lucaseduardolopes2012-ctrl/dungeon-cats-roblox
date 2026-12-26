@@ -19,8 +19,8 @@ local function tela(t,cf,img,cor,br) -- imagem acesa, que não depende da luz
 end
 local runa=tela(Vector2.new(1,1)*D.sala.rr*2.12*S,CFrame.new(0,.12,0)*CFrame.Angles(-math.pi/2,0,0),im("runa"),hx("#4afdff"),1)
 local pz=-Z-.75
-local e1,_,eg=tela(Vector2.new(2.1,2.5)*S,CFrame.new(0,1.12*S,(pz-.05)*S),im("espiral1"),hx("#7a4aff"),2.4);local e2=tela(Vector2.new(2.0,2.4)*S,CFrame.new(0,1.12*S,(pz-.02)*S),im("espiral2"),hx("#c8a0ff"),2.4)
-local fundoP=parte(V3(1.7*S,2.3*S,.1),CFrame.new(0,1.1*S,(pz-.12)*S),hx("#140a30"),Enum.Material.SmoothPlastic)
+local e1,_,eg=tela(Vector2.new(2.1,2.5)*S,CFrame.new(0,1.12*S,(pz-.05)*S),im("espiral1"),hx("#7a4aff"),.75);local e2=tela(Vector2.new(2.0,2.4)*S,CFrame.new(0,1.12*S,(pz-.02)*S),im("espiral2"),hx("#c8a0ff"),.35)
+local fundoP=parte(V3(1.7*S,2.3*S,.1),CFrame.new(0,1.1*S,(pz-.12)*S),hx("#0c0826"),Enum.Material.SmoothPlastic)
 local pluz=Instance.new("PointLight");pluz.Color=hx("#7a4aff");pluz.Range=2.4*S;pluz.Brightness=.7;pluz.Parent=parte(V3(.2,.2,.2),CFrame.new(0,1.1*S,(pz+.8)*S));pluz.Parent.Transparency=1
 -- névoa de verdade não existe aqui: são faixas acesas, uma atrás da outra, e o céu é uma parede no fundo
 local ancora=parte(V3(1,1,1),CFrame.new(0,0,0));ancora.Transparency=1

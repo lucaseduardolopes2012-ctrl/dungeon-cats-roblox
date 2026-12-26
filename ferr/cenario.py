@@ -10,19 +10,23 @@ def pbr(n,t=512):
     if g.max()>.5:d['emi']=(c*np.clip(g*1.3,0,1)).astype(np.uint8)
     return d
 def velho(n,t=512):return limpa(le(n)),pbr(n,t)
+RIN=.62
 def objetos():
     P=[];M={}
     m=le('s_arvore');c=tex('r_s_arvore.png',1024)
     def janela(p):
         ar=np.where(p[:,1]>2.3,np.hypot(p[:,0],(p[:,1]-2.3)*.9),np.abs(p[:,0]));return (sm(.58,.50,ar)*sm(.98,.70,p[:,2])*sm(-.2,-.05,p[:,2])*sm(.50,.60,p[:,1])).astype(np.float32)
-    e=raster(m,1024,janela);e=(c*np.array([.40,.80,1.])*e[...,None]*.85).astype(np.uint8);P.append(('arvore',limpa(m),'arvore'));jn=raster(m,1024,janela)[...,None];cb=assa(c,m,AMB,LZ*.5,BOR,.62,f=lambda p,n:(.35+.65*sm(3.6,.4,p[...,1:2]))*(1+.0*p[...,:1])+np.array([1.,.55,.22])*np.exp(-((p[...,:1]/.9)**2+((p[...,1:2]-1.6)/1.5)**2))*sm(.2,1.1,p[...,2:3])*1.4)
-    ql=lin(c[...,::-1]/255.)*np.array([1.9,1.05,.50])+np.array([.22,.075,.008]);cq=(enc(ql/NIV)[...,::-1]*255);cb=(cb*(1-jn)+cq*jn).astype(np.uint8);e=(np.clip(ql,0,1)[...,::-1]*jn*255).astype(np.uint8);M['arvore']=dict(cor=cb,emi=e,rug=.95)
+    e=raster(m,1024,janela);e=(c*np.array([.40,.80,1.])*e[...,None]*.85).astype(np.uint8);P.append(('arvore',limpa(m),'arvore'));jn=raster(m,1024,janela)[...,None];cb=assa(c,m,AMB*1.15,LZ*.6,BOR*1.6,1.,f=lambda p,n:(.45+.55*sm(3.8,.6,p[...,1:2]))+np.array([3.4,1.55,.45])*np.exp(-((p[...,:1]/1.15)**2+((p[...,1:2]-1.3)/1.5)**2))*sm(.1,1.0,p[...,2:3])*1.5+np.array([2.4,1.1,.35])*sm(.75,.05,p[...,1:2])*sm(.2,1.3,p[...,2:3])*1.3)
+    ql=lin(c[...,::-1]/255.)*np.array([1.75,1.12,.42])+np.array([.50,.185,.018]);cq=(enc(ql/NIV)[...,::-1]*255);cb=(cb*(1-jn)+cq*jn).astype(np.uint8);e=(np.clip(ql,0,1)[...,::-1]*jn*255).astype(np.uint8);M['arvore']=dict(cor=cb,emi=e,rug=.95)
     for n in ('cogu','flor','fonte','tronco'):
         m=le('s_'+n);c=tex('r_s_%s.png'%n,512);d=dict(cor=assa(c,m,AMB*1.2,LZ,BOR,1.5 if n=='cogu' else 1.1),rug=.9)
         if n=='cogu':d['emi']=(c*np.array([1.,.62,.36])*(c[...,1:2]/255.)*.8).astype(np.uint8)
         P.append((n,limpa(m),n));M[n]=d
     for n in ('portal','arbusto','caixote','velaf'):
         m,d=velho('o_'+n,512);d['cor']=assa(d['cor'],m,AMB*(1.6 if n=='portal' else 1.15),LZ*(1.5 if n=='portal' else 1.),BOR,1.15);P.append((n,m,n));M[n]=d
+    # portal: DOURA a borda de dentro e deixa o topo rosado, como no jogo
+    m,d=velho('o_portal',512);n_,p_=atrib(m,512);rI=np.where(p_[...,1]>1.3,np.hypot(p_[...,0],p_[...,1]-1.3),np.abs(p_[...,0]))[...,None];b_=sm(RIN+.13,RIN+.01,rI)*sm(-.6,.05,p_[...,2:3]);c_=lin(d['cor'][...,::-1]/255.)
+    up=np.clip(n_[...,1:2]*.6+n_[...,2:3]*.55+.25,0,1.3);cp=c_*(AMB*1.5+np.array([1.05,.62,.62])*up*1.15+np.array([.35,.30,.75])*.35)+np.array([.10,.045,.05])*up;cp=cp*(1-b_*.85)+np.array([1.,.52,.10])*b_;M['portal']=dict(cor=(enc(cp/NIV)[...,::-1]*255).astype(np.uint8),emi=(np.array([.10,.52,1.])*b_*255).astype(np.uint8),rug=.9)
     for n in ('moeda','coracao'):m,d=velho(n,256);P.append((n,m,n));M[n]=d
     def anel(r0,r1,a0,a1,N,ponta):
         V=[];I=[]
@@ -71,7 +75,7 @@ def chao():
     V=np.stack([x2+o[:,:1],y,z2+o[:,1:]],-1);cl=rs.randint(0,NC-3,n_);fl=rs.rand(n_)<.02;cl[fl]=rs.randint(NC-3,NC,fl.sum());
     ix=np.clip((o[:,0]/24+.5)*2048,0,2047).astype(int);iy=np.clip(((o[:,1]+.4)/13.5+.5)*1152,0,1151).astype(int);bb=cv2.GaussianBlur(CH,(0,0),6)[iy,ix][:,::-1];idg=rs.rand(n_)
     def corg(h_):
-        q=(lin(gA)*(1-h_)+lin(gB)*h_)[None]*(.7+.65*idg[:,None]);q=q+(lin(gB)*np.array([1.7,1.05,.7])-q)*(idg[:,None]>.86)*h_*.6;Lg=np.clip(bb*np.array([3.4,2.4,2.8])+.03,0,1.7);k_=q*(Lg*(.35+1.5*h_)*1.35)*(1.05+.95*h_);fz=(sm(-3.5,-9.5,o[:,1:2])*.95);k_=k_*(1-fz)+FOG*fz
+        q=(lin(gA)*(1-h_)+lin(gB)*h_)[None]*(.7+.65*idg[:,None]);q=q+(lin(gB)*np.array([1.7,1.05,.7])-q)*(idg[:,None]>.86)*h_*.6;Lg=np.clip(bb*np.array([3.4,2.4,2.8])+.03,0,1.7);k_=q*(Lg*(.35+1.5*h_)*1.35)*np.array([1.15,1.32,1.22])*(1.0+1.15*h_);fz=(sm(-3.5,-9.5,o[:,1:2])*.95);k_=k_*(1-fz)+FOG*fz
         if h_>.5:fc=np.array([[.35,.85,1.],[1.,.42,.75],[1.,.82,.35]]);qf=fl;k_[qf]=lin(fc[cl[qf]-(NC-3)])*.8
         return k_
     F5=np.concatenate([corg(0.),corg(.5),corg(1.)],1).astype(np.float32);NP=900;cv2.setRNGSeed(3);_,lb,ce=cv2.kmeans(np.sqrt(F5),NP,None,(3,12,1e-4),1,cv2.KMEANS_PP_CENTERS);ce=ce**2;lb=lb.ravel();G=np.zeros((30,60,3,3));
@@ -93,7 +97,7 @@ def chao():
             def luz_de(x):
                 co=lin([int(x[12][i:i+2],16)/255. for i in (0,2,4)])
                 if pend:return np.array([.55,.95,.45])*(.25+.5*rs.rand())
-                ix=int(np.clip((x[0]/24+.5)*2048,0,2047));iy=int(np.clip(((x[2]+.4)/13.5+.5)*1152,0,1151));fl_=cv2.blur(CH[max(0,iy-12):iy+13,max(0,ix-12):ix+13],(25,25)).mean((0,1))[::-1];return (fl_*2.6+AMB*2*.55)*co*2.0+co*{'d_cogu':.38,'d_flor':.42,'d_folha':.12,'d_pedra':.10}.get(nm_,0.)
+                ix=int(np.clip((x[0]/24+.5)*2048,0,2047));iy=int(np.clip(((x[2]+.4)/13.5+.5)*1152,0,1151));fl_=cv2.blur(CH[max(0,iy-12):iy+13,max(0,ix-12):ix+13],(25,25)).mean((0,1))[::-1];return (fl_*2.6+AMB*2*.55)*co*2.0+co*{'d_cogu':.62,'d_flor':.55,'d_folha':.30,'d_pedra':.16}.get(nm_,0.)
             TT=np.array([luz_de(x) for x in L],np.float32);K_=min(16,len(L));_,lt,ct=cv2.kmeans(TT,K_,None,(3,20,1e-4),3,cv2.KMEANS_PP_CENTERS);TOM=lt.ravel();c0=lin(tex('r_%s.png'%nm_,128)[...,::-1]/255.)
             c2=np.vstack([np.hstack([(enc(np.clip(c0*ct[min(y*4+x,K_-1)]/NIV,0,1))[...,::-1]*255).astype(np.uint8) for x in range(4)]) for y in range(4)])
             M[mt]=dict(cor=c2,rug=.75)
