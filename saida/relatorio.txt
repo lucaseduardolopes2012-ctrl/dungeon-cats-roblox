@@ -1,7 +1,11 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-criar jogo: 200 
-jogo novo 10795268996 100604764349692
-nome: 200
-publicar: 200 b'{"versionNumber":2}'
+  ok bichos 80341229708847 Approved
+  ok chao 114348668761221 Approved
+  ok g_caramelo 111113592520387 Approved
+  ok g_mistica 80527539485257 Approved
+  ok g_nuvem 112994974627122 Approved
+  ok g_pelado 85896113347890 Approved
+  ok objetos 124741351479580 Approved
+publicar: 200 b'{"versionNumber":3}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
