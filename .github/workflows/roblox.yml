@@ -16,7 +16,7 @@ jobs:
       - name: Publicar
         id: p
         env:
-          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY }}
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
         run: python3 ferr/publica.py
       - name: Guardar relatorio
         if: always()
