@@ -1,30 +1,60 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok cap1 94528708117699 Approved
-  ok cap2 81741258073514 Approved
-  ok cap3 89343170963751 Approved
-  ok cap4 130981438788999 Approved
-  ok cap5 110058580404796 Approved
-  ok cap6 139121768767028 Approved
-  ok cap7 138588413748603 Approved
-  ok cap8 83683147917734 Approved
-  ok chao 85613291325254 Approved
-  ok g_barao 72912376619320 Approved
-  ok g_bigode 74189959193888 Approved
-  ok g_bolota 96211040888338 Approved
-  ok g_brisa 125615530273878 Approved
-  ok g_caramelo 136749197707685 Approved
-  ok g_cosmo 118480994003348 Approved
-  ok g_faisca 125652052230555 Approved
-  ok g_fraque 98062224682069 Approved
-  ok g_mistica 101957043027763 Approved
-  ok g_nuvem 76297159380524 Approved
-  ok g_pelado 134950551942067 Approved
-  ok g_pintado 136261672572092 Approved
-  ok g_sombra 120700910958095 Approved
-  ok itens 71827643524078 Approved
-  ok monstros 80965502081686 Approved
-  ok roupas 108975307797893 Approved
+  ok chao 112198179975443 Approved
+  ERRO processar livro3d {"path": "operations/42798856-b7b8-45f0-968c-72b4827b4ea2", "operationId": "42798856-b7b8-45f0-968c-72b4827b4ea2", "done": true, "error": {"code": "Unknown", "message": "Unknown Error", "details": []}}
+  ok pg_ajuda_d 90681897663875 Reviewing
+  ok pg_ajuda_e 82814131719419 Reviewing
+  ok pg_album_borrifador_d 82324517862186 Reviewing
+  ok pg_album_borrifador_e 76830797056555 Reviewing
+  ok pg_album_cone_d 89335595780691 Reviewing
+  ok pg_album_cone_e 82789330056265 Reviewing
+  ok pg_album_pepino_d 112745331578015 Reviewing
+  ok pg_album_pepino_e 110733963468284 Reviewing
+  ok pg_amigos_d 101982235777342 Reviewing
+  ok pg_amigos_e 102852037075650 Reviewing
+  ok pg_aventura_caramelo_d 123610833111734 Reviewing
+  ok pg_aventura_caramelo_d00 84951583456130 Reviewing
+  ok pg_aventura_caramelo_d01 98210348716570 Reviewing
+  ok pg_aventura_caramelo_d10 132148158984041 Reviewing
+  ok pg_aventura_caramelo_e 85162169098265 Reviewing
+  ok pg_aventura_mistica_d 78825699022823 Reviewing
+  ok pg_aventura_mistica_d00 139076549805868 Reviewing
+  ok pg_aventura_mistica_d01 97955886840366 Reviewing
+  ok pg_aventura_mistica_d10 127938517637932 Reviewing
+  ok pg_aventura_mistica_e 123493305891152 Reviewing
+  ok pg_aventura_nuvem_d 79259581952147 Reviewing
+  ok pg_aventura_nuvem_d00 133153145866330 Reviewing
+  ok pg_aventura_nuvem_d01 76442810409951 Reviewing
+  ok pg_aventura_nuvem_d10 130205417738901 Reviewing
+  ok pg_aventura_nuvem_e 93293778862026 Reviewing
+  ok pg_aventura_pelado_d 111154862803935 Reviewing
+  ok pg_aventura_pelado_d00 108346178755094 Reviewing
+  ok pg_aventura_pelado_d01 77657153528578 Reviewing
+  ok pg_aventura_pelado_d10 115882710040082 Reviewing
+  ok pg_aventura_pelado_e 93183456325925 Reviewing
+  ok pg_folha 74875311781641 Reviewing
+  ok pg_gatos_barao_d 139399321086100 Reviewing
+  ok pg_gatos_barao_e 130242372612833 Reviewing
+  ok pg_gatos_bolota_e 112029821199310 Reviewing
+  ok pg_gatos_brisa_e 96622562650625 Reviewing
+  ok pg_gatos_caramelo_d 94655804718955 Reviewing
+  ok pg_gatos_caramelo_e 117673440742567 Reviewing
+  ok pg_gatos_cosmo_e 126947655898480 Reviewing
+  ok pg_gatos_faisca_e 85678314816106 Reviewing
+  ok pg_gatos_fraque_e 79224127285717 Reviewing
+  ok pg_gatos_mistica_d 122584021738535 Reviewing
+  ok pg_gatos_mistica_e 122251717196249 Reviewing
+  ok pg_gatos_nuvem_d 79111586651081 Reviewing
+  ok pg_gatos_nuvem_e 128302104896395 Reviewing
+  ok pg_gatos_pelado_d 124009723976570 Reviewing
+  ok pg_gatos_pelado_e 111464246597041 Reviewing
+  ok pg_gatos_pintado_e 138312039734968 Reviewing
+  ok pg_gatos_sombra_e 133146287665620 Reviewing
+  ok pg_nada_d 79588545250873 Reviewing
+  ok pg_nada_e 95359750000680 Reviewing
+  ok pg_roupas_d 130902342014321 Reviewing
+  ok pg_roupas_e 99106102092319 Reviewing
+faltaram 1 arquivos
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":8}'
+publicar: 200 b'{"versionNumber":9}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
