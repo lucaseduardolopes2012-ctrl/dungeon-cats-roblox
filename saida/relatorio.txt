@@ -1,34 +1,3 @@
 chave: 200 ativa  permissoes [('asset', ['read', 'write'])]
-  ok bichos 75020133490047 Approved
-  ok chao 105684230324172 Approved
-  ok g_caramelo 125242946656478 Approved
-  ok g_mistica 136327302422344 Approved
-  ok g_nuvem 137702779325056 Approved
-  ok g_pelado 92504696542551 Approved
-  ok objetos 76684034415149 Approved
-  ok brilho 98400224278515 Approved
-  ok carimbo 95160176124516 Reviewing
-  ok espiral1 109605936964476 Reviewing
-  ok espiral2 84796891242120 Reviewing
-  ok estrela 109899597734411 Reviewing
-  ok fita 92727143565121 Reviewing
-  ok fundo 81389496645786 Reviewing
-  ok patinha 76632762513591 Reviewing
-  ok runa 104465684753403 Reviewing
-  ok s_g_caramelo 121985707849866 Reviewing
-  ok s_g_mistica 82293674111144 Reviewing
-  ok s_g_nuvem 87818440684673 Reviewing
-  ok s_g_pelado 119740430561876 Reviewing
-  ok s_moeda 137531889020146 Reviewing
-  ok s_mola 104976549742393 Reviewing
-  ok s_unhas 127923952585838 Reviewing
-  ok sombra 91332792094737 Approved
-  ok acerto 91928436979357 Reviewing
-  ok combo 115000622398660 Reviewing
-  ok dano 109186949985859 Reviewing
-  ok m1 130314281907069 Reviewing
-  ok moeda 96677065901043 Reviewing
-  ok morre 137842918069251 Reviewing
-  ok solta 73060000133774 Reviewing
 criar jogo: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
 FALTA PERMISSAO na chave para criar o jogo
