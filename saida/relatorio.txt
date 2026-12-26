@@ -1,1 +1,2 @@
-FALTA A CHAVE: crie o segredo ROBLOX_KEY neste repositorio.
+chave: 200 ativa  permissoes [('asset', ['read', 'write'])]
+criar jogo: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
