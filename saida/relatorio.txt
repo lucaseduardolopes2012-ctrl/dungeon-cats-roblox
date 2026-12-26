@@ -1,3 +1,7 @@
-chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.place.luau-execution-session', ['read', 'write'])]
-criar jogo: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-FALTA PERMISSAO na chave para criar o jogo
+chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
+criar jogo: 200 
+jogo novo 10795268996 100604764349692
+nome: 200
+publicar: 200 b'{"versionNumber":2}'
+  teste teste COMPLETE 
+LINK https://www.roblox.com/games/100604764349692
