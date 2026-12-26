@@ -18,11 +18,11 @@ M.MON={
 }
 M.VIDAS=6
 M.ALT=2.8 -- do chão ao meio do corpo invisível
-M.TONS={ -- cor da noite de cada rodada
-	{amb="#4c7f8c",nev="#17707c",luz="#cfe6ff",runa="#4afdff",por="#7a4aff"},
-	{amb="#6a5a94",nev="#5a2f8a",luz="#f0dcff",runa="#ff7ae8",por="#ff5ab8"},
-	{amb="#8a6a54",nev="#8a4a2a",luz="#ffe4c0",runa="#ffb04a",por="#ff7a3a"},
-	{amb="#4a8a64",nev="#1a7a4a",luz="#dcffe0",runa="#7aff9a",por="#3affa0"},
+M.TONS={ -- cor da noite de cada rodada; a luz do Quintal já vem pintada nas texturas
+	{amb="#cbcbcb",nev="#15666c",ceu="#0a2a48",luz="#ffffff",runa="#4afdff",por="#7a4aff"},
+	{amb="#d8b4ea",nev="#4a2a7c",ceu="#1c1048",luz="#fff4ff",runa="#ff7ae8",por="#ff5ab8"},
+	{amb="#ecc090",nev="#7a4428",ceu="#2c1430",luz="#fff6e8",runa="#ffb04a",por="#ff7a3a"},
+	{amb="#aee6b8",nev="#1a6a44",ceu="#082c34",luz="#f4fff4",runa="#7aff9a",por="#3affa0"},
 }
 function M.v(p,y) return Vector3.new(p.X*S,(y or 0)*S,p.Y*S) end
 function M.P(v) return Vector2.new(v.X/S,v.Z/S) end

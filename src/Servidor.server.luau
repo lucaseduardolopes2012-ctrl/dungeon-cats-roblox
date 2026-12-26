@@ -65,12 +65,8 @@ for _,o in C.OBST do poe(o.n,CFrame.new(o.x*S,0,o.z*S),.9) end
 if MODELOS:FindFirstChild("chao") then
 	for _,o in MODELOS.chao:GetChildren() do local p=o:Clone();p.CastShadow=false;p.Parent=cena end
 end
-for i,b in D.sala.brilhos do
-	local p=Instance.new("Part");p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.Transparency=1;p.Size=Vector3.one*.2;p.Position=Vector3.new(b[1],b[2],b[3]+.25)*S;p.Name="Luz";p.Parent=cena
-	local l=Instance.new("PointLight");l.Color=Color3.fromHex(b[4]);l.Brightness=b[5]*.42;l.Range=(2.1+b[5]*.5)*S;l.Shadows=false;l.Parent=p
-end
 for i,b in D.sala.bulbos do
-	local p=Instance.new("Part");p.Shape=Enum.PartType.Ball;p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.CastShadow=false;p.Material=Enum.Material.Neon;p.Size=Vector3.one*.62;p.Color=Color3.fromHex(b[4]);p.Position=Vector3.new(b[1],b[2],b[3])*S;p.Name="Bulbo";p.Parent=cena
+	local p=Instance.new("Part");p.Shape=Enum.PartType.Ball;p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.CastShadow=false;p.Material=Enum.Material.Neon;p.Size=Vector3.one*.44;p.Color=Color3.fromHex(b[4]);p.Position=Vector3.new(b[1],b[2],b[3])*S;p.Name="Bulbo";p.Parent=cena
 end
 cena:SetAttribute("pronta",true);workspace:SetAttribute("carregou",os.clock()-t0)
 -- ---------- jogadores
@@ -88,11 +84,11 @@ local function nasce(j)
 	local i=j.vaga;m:PivotTo(CFrame.new(((i-1)%4-1.5)*1.2*S,C.ALT+.3,(Z-.6)*S));m.Parent=gatos;j.p.Character=m;j.char=m;j.raiz=m.PrimaryPart;j.hum=h
 	pcall(function() j.raiz:SetNetworkOwner(j.p) end)
 end
-local function entra(p)
+local function entra(p,g)
 	if J[p] then return end
 	local u={};for _,j in J do u[j.vaga]=true end
 	local v=1;while u[v] do v+=1 end
-	local j={p=p,vaga=v,k=C.ORDEM[(v-1)%#C.ORDEM+1],vidas=C.VIDAS,inv=0,cd=0,rev=0,caido=false,pronto=true,moedas=0};J[p]=j;poeVidas(j,C.VIDAS);p:SetAttribute("moedas",0);p:SetAttribute("gato",j.k);nasce(j)
+	local j={p=p,vaga=v,k=C.GATOS[g] and g or C.ORDEM[(v-1)%#C.ORDEM+1],vidas=C.VIDAS,inv=0,cd=0,rev=0,caido=false,pronto=true,moedas=0};J[p]=j;poeVidas(j,C.VIDAS);p:SetAttribute("moedas",0);p:SetAttribute("gato",j.k);nasce(j)
 end
 PL.PlayerRemoving:Connect(function(p) local j=J[p];J[p]=nil;if j and j.char then j.char:Destroy() end end)
 -- ---------- monstros
@@ -165,7 +161,8 @@ local function machuca(j)
 end
 ev.OnServerEvent:Connect(function(p,n,a,b)
 	if n=="pronto" then
-		entra(p)
+		if J[p] then return end
+		entra(p,typeof(a)=="string" and a or nil)
 		for _,x in mon do ev:FireClient(p,"nasce",x.id,x.k,x.p.X,x.p.Y,x.mx) end
 		for _,i in itens do ev:FireClient(p,"item",i.id,i.k,i.p.X,i.p.Y) end
 		if fase=="espera" then fase="ja";task.delay(1.5,comeca) end

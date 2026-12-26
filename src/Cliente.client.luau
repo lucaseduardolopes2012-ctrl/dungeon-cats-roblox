@@ -7,7 +7,7 @@ local IMG=D.ids.imagens or {};local SOM=D.ids.sons or {}
 local function im(n) return IMG[n] and ("rbxassetid://"..IMG[n]) or "" end
 local toque=UI.TouchEnabled and not UI.MouseEnabled
 -- ---------- sons
-local function som(n,v,p) local id=SOM[n];if not id then return end;local s=Instance.new("Sound");s.SoundId="rbxassetid://"..id;s.Volume=v or .5;s.PlaybackSpeed=p or 1;s.Parent=SS;s:Play();s.Ended:Once(function() s:Destroy() end);task.delay(6,function() if s.Parent then s:Destroy() end end) end
+local function som(n,v,p) local id=SOM[n];if not id or eu:GetAttribute("som")==false then return end;local s=Instance.new("Sound");s.SoundId="rbxassetid://"..id;s.Volume=v or .5;s.PlaybackSpeed=p or 1;s.Parent=SS;s:Play();s.Ended:Once(function() s:Destroy() end);task.delay(6,function() if s.Parent then s:Destroy() end end) end
 if SOM.m1 then local s=Instance.new("Sound");s.Name="Musica";s.SoundId="rbxassetid://"..SOM.m1;s.Volume=.32;s.Looped=true;s.Parent=SS;s:Play() end
 -- ---------- clima
 local fx=Instance.new("Folder");fx.Name="Efeitos";fx.Parent=workspace
@@ -17,12 +17,21 @@ local function tela(t,cf,img,cor,br) -- imagem acesa, que não depende da luz
 	local g=Instance.new("SurfaceGui");g.Face=Enum.NormalId.Back;g.LightInfluence=0;g.Brightness=br or 1;g.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud;g.PixelsPerStud=math.clamp(900/math.max(t.X,t.Y),8,120);g.Parent=p
 	local i=Instance.new("ImageLabel");i.BackgroundTransparency=1;i.Size=UDim2.fromScale(1,1);i.AnchorPoint=Vector2.new(.5,.5);i.Position=UDim2.fromScale(.5,.5);i.Image=img;i.ImageColor3=cor or Color3.new(1,1,1);i.Parent=g;return i,p,g
 end
-local runa=tela(Vector2.new(1,1)*D.sala.rr*2.12*S,CFrame.new(0,.12,0)*CFrame.Angles(-math.pi/2,0,0),im("runa"),hx("#4afdff"),2.2)
+local runa=tela(Vector2.new(1,1)*D.sala.rr*2.12*S,CFrame.new(0,.12,0)*CFrame.Angles(-math.pi/2,0,0),im("runa"),hx("#4afdff"),1)
 local pz=-Z-.75
 local e1,_,eg=tela(Vector2.new(2.1,2.5)*S,CFrame.new(0,1.12*S,(pz-.05)*S),im("espiral1"),hx("#7a4aff"),2.4);local e2=tela(Vector2.new(2.0,2.4)*S,CFrame.new(0,1.12*S,(pz-.02)*S),im("espiral2"),hx("#c8a0ff"),2.4)
 local fundoP=parte(V3(1.7*S,2.3*S,.1),CFrame.new(0,1.1*S,(pz-.12)*S),hx("#140a30"),Enum.Material.SmoothPlastic)
-local pluz=Instance.new("PointLight");pluz.Color=hx("#7a4aff");pluz.Range=3.4*S;pluz.Brightness=2.5;pluz.Parent=parte(V3(.2,.2,.2),CFrame.new(0,1.1*S,(pz+.8)*S));pluz.Parent.Transparency=1
-local bg=tela(Vector2.new(40,22)*S,CFrame.new(-.6*S,6.5*S,(-Z-10.5)*S)*CFrame.Angles(-.2,0,0),im("fundo"),hx("#8ac8d0"),.8)
+local pluz=Instance.new("PointLight");pluz.Color=hx("#7a4aff");pluz.Range=2.4*S;pluz.Brightness=.7;pluz.Parent=parte(V3(.2,.2,.2),CFrame.new(0,1.1*S,(pz+.8)*S));pluz.Parent.Transparency=1
+-- névoa de verdade não existe aqui: são faixas acesas, uma atrás da outra, e o céu é uma parede no fundo
+local ancora=parte(V3(1,1,1),CFrame.new(0,0,0));ancora.Transparency=1
+local function faixa(a,b,l,img,cor,tr,em) local p0=Instance.new("Attachment");p0.Position=a*S;p0.Parent=ancora;local p1=Instance.new("Attachment");p1.Position=b*S;p1.Parent=ancora;local f=(b-a).Unit;local n=V3(0,0,1);if math.abs(f:Dot(n))>.9 then n=V3(0,1,0) end;p0.CFrame=CFrame.fromMatrix(a*S,f,n:Cross(f),n);p1.CFrame=CFrame.fromMatrix(b*S,f,n:Cross(f),n)
+	local q=Instance.new("Beam");q.Attachment0=p0;q.Attachment1=p1;q.CurveSize0=0;q.CurveSize1=0;q.Width0=l*S;q.Width1=l*S;q.Segments=1;q.Texture=img;q.TextureMode=Enum.TextureMode.Stretch;q.TextureSpeed=0;q.Color=ColorSequence.new(cor);q.Transparency=NumberSequence.new(tr);q.LightInfluence=0;q.LightEmission=em or 0;q.Brightness=1;q.FaceCamera=true;q.Parent=ancora;return q end
+local ceu_=parte(V3(60*S,30*S,1),CFrame.new(0,4*S,-13.5*S),hx("#0a2a48"),Enum.Material.Neon)
+local nevoas={};for _,q in {{-10.6,16,.0},{-9.2,13,.12},{-7.7,9,.52},{-6.2,6,.74}} do table.insert(nevoas,faixa(V3(-26,.2,q[1]),V3(26,.2,q[1]),q[2],im("nevoa"),hx("#15666c"),q[3],0)) end
+local raios={};for _,q in {{-3.4,-1.6,1.9},{.7,1.7,1.5},{3.6,4.0,2.2}} do table.insert(raios,faixa(V3(q[1],6.4,-Z-.8),V3(q[2],.1,-Z+2.2),q[3],im("raio"),hx("#bff4ff"),.86,1)) end
+local function halo(p,t,cor,tr) local h=parte(V3(.2,.2,.2),CFrame.new(p*S));h.Transparency=1;local e=Instance.new("ParticleEmitter");e.Texture=im("brilho");e.Rate=1.5;e.Lifetime=NumberRange.new(2);e.Speed=NumberRange.new(0);e.Size=NumberSequence.new(t*S);e.Color=ColorSequence.new(cor);e.LightEmission=1;e.LightInfluence=0;e.LockedToPart=true;e.Brightness=1.4;e.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.5,tr),NumberSequenceKeypoint.new(1,1)});e.Parent=h;e:Emit(1);return h end
+for _,q in D.sala.pecas do local n=string.sub(q[1],3);if n=="velaf" then halo(V3(q[2],q[3]+.45,q[4]+.1),1.3,hx("#ffb050"),.45) elseif n=="arvore" then local f=V3(q[11],q[12],q[13]).Unit;local e=V3(q[8],q[9],q[10]).Magnitude;halo(V3(q[2],q[3]+1.5*e,q[4])+f*1.5*e,3.6*e,hx("#ff9a3a"),.78) elseif n=="cogu" then halo(V3(q[2],q[3]+.7,q[4]+.3),2.2,hx("#5a9aff"),.70) end end
+halo(V3(0,1.15,pz/1+.35),2.6,hx("#8a5aff"),.72)
 local function emissor(p,t) local e=Instance.new("ParticleEmitter");for k,v in t do e[k]=v end;e.Parent=p;return e end
 local N=NumberSequence.new;local K=NumberSequenceKeypoint.new
 local ar=parte(V3(2*X*S,3*S,2*Z*S),CFrame.new(0,1.8*S,0));ar.Transparency=1 -- vagalumes e poeira de luz
@@ -31,7 +40,7 @@ local cc=LI:FindFirstChildOfClass("ColorCorrectionEffect");local at=LI:FindFirst
 local function tom(r)
 	local t=C.TONS[(math.max(1,r)-1)%#C.TONS+1];local ti=TweenInfo.new(1.2)
 	TW:Create(LI,ti,{Ambient=hx(t.amb),OutdoorAmbient=hx(t.amb),FogColor=hx(t.nev)}):Play();if at then TW:Create(at,ti,{Color=hx(t.nev),Decay=hx(t.nev)}):Play() end
-	TW:Create(runa,ti,{ImageColor3=hx(t.runa)}):Play();TW:Create(e1,ti,{ImageColor3=hx(t.por)}):Play();TW:Create(pluz,ti,{Color=hx(t.por)}):Play();if cc then TW:Create(cc,ti,{TintColor=hx(t.luz):Lerp(Color3.new(1,1,1),.55)}):Play() end
+	TW:Create(runa,ti,{ImageColor3=hx(t.runa)}):Play();TW:Create(ceu_,ti,{Color=hx(t.ceu)}):Play();for _,q in nevoas do q.Color=ColorSequence.new(hx(t.nev)) end;TW:Create(e1,ti,{ImageColor3=hx(t.por)}):Play();TW:Create(pluz,ti,{Color=hx(t.por)}):Play();if cc then TW:Create(cc,ti,{TintColor=hx(t.luz):Lerp(Color3.new(1,1,1),.55)}):Play() end
 end
 tom(1)
 -- ---------- efeitos
@@ -179,11 +188,11 @@ H.pula=function(id,ax,az,bx,bz,T) local q=mon[id];if q then q.salto={a=q.p:Lerp(
 H.pousa=function(id,x,z,r) local p=Vector2.new(x,z);puf(p,.15,hx("#bfe8c0"),16,3.4,.45,1.1);anel(p,r,hx("#ff8a7a"),.3);treme_=math.max(treme_,.2);som("pousa",.4);local g=meu();if g and (C.P(g.r.Position)-p).Magnitude<r+.28 and g.r.Position.Y<C.ALT+2.2 then ferido() end end
 H.tiro=function(id,x,z,dx,dz,n)
 	local q=mon[id];local p=q and q.p or Vector2.new(x,z);local a=math.atan2(dz,dx);if q then q.sq=1.3 end;som("tiro",.35)
-	for i=1,n do local b=a+(i-(n+1)/2)*.24;local m=parte(V3(.34,.34,.34)*S,CFrame.new(C.v(p,.6)),hx("#7ad8ff"),Enum.Material.Neon);m.Shape=Enum.PartType.Ball;local l=Instance.new("PointLight");l.Color=m.Color;l.Range=7;l.Brightness=1.5;l.Parent=m;table.insert(tiros,{m=m,p=p+Vector2.new(math.cos(b),math.sin(b))*.4,v=Vector2.new(math.cos(b),math.sin(b))*4.3,t=3.2}) end
+	for i=1,n do local b=a+(i-(n+1)/2)*.24;local m=parte(V3(.34,.34,.34)*S,CFrame.new(C.v(p,.6)),hx("#7ad8ff"),Enum.Material.Neon);m.Shape=Enum.PartType.Ball;local l=Instance.new("PointLight");l.Color=m.Color;l.Range=5;l.Brightness=.5;l.Parent=m;table.insert(tiros,{m=m,p=p+Vector2.new(math.cos(b),math.sin(b))*.4,v=Vector2.new(math.cos(b),math.sin(b))*4.3,t=3.2}) end
 end
 H.ai=function(uid) for _,g in G do if g.pl and g.pl.UserId==uid then g.dor=1;puf(C.P(g.r.Position),.8,hx("#ff6a7a"),16,3.6,.5,1.2);if uid==eu.UserId then treme_=.5;som("dano",.6);local f=eu.PlayerGui:FindFirstChild("Tela");if f then f.Dor.BackgroundTransparency=.45;TW:Create(f.Dor,TweenInfo.new(.5),{BackgroundTransparency=1}):Play() end end end end end
 H.levanta=function(uid) for _,g in G do if g.pl and g.pl.UserId==uid then local p=C.P(g.r.Position);puf(p,.7,hx("#fff0b0"),30,3.6,.8,1.4,true);anel(p,1.8,hx("#fff0b0"),.5);numero(p,1.8,"LEVANTOU!",hx("#ffe08a"),30);som("cura",.5) end end end
-H.item=function(id,k,x,z) if itens[id] then return end;local o=molde(k);if not o then return end;local m=o:Clone();local q=D.mapa.objetos[k];local e=k=="moeda" and 1.5 or 1.35;m.Size=C.vec(q.s)*S*e;m.Parent=fx;local l=Instance.new("PointLight");l.Color=k=="moeda" and hx("#ffd04a") or hx("#ff6a8a");l.Range=8;l.Brightness=1.6;l.Parent=m;itens[id]={m=m,p=Vector2.new(x,z),t=rng:NextNumber(0,6)};puf(Vector2.new(x,z),.5,l.Color,10,2,.5,1,true) end
+H.item=function(id,k,x,z) if itens[id] then return end;local o=molde(k);if not o then return end;local m=o:Clone();local q=D.mapa.objetos[k];local e=k=="moeda" and 1.5 or 1.35;m.Size=C.vec(q.s)*S*e;m.Parent=fx;local l=Instance.new("PointLight");l.Color=k=="moeda" and hx("#ffd04a") or hx("#ff6a8a");l.Range=5;l.Brightness=.5;l.Parent=m;itens[id]={m=m,p=Vector2.new(x,z),t=rng:NextNumber(0,6)};puf(Vector2.new(x,z),.5,l.Color,10,2,.5,1,true) end
 H.pega=function(id,uid) local i=itens[id];if not i then return end;puf(i.p,.6,hx("#fff0a0"),14,3,.5,1.2,true);som("moeda",.5);i.m:Destroy();itens[id]=nil end
 H.rodada=function(r) tom(r);anuncio("Quintal","Rodada "..r);e2.ImageTransparency=.75;e1.ImageTransparency=.55 end
 H.limpou=function() e1.ImageTransparency=0;e2.ImageTransparency=0;pluz.Brightness=6;anuncio("Sala limpa!","Entre no portal");som("combo",.5);puf(Vector2.new(0,-Z-.2),1.2,hx("#d8b0ff"),40,4,.9,1.6,true) end
@@ -203,23 +212,27 @@ end
 topo();pcall(function() GS:GetPropertyChangedSignal("TopbarInset"):Connect(topo) end);cam:GetPropertyChangedSignal("ViewportSize"):Connect(function() task.defer(topo) end)
 for i=1,C.VIDAS do patas[i]=novoGui("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(38,38),Image=im("patinha")},vidas) end
 local moe=novoGui("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(22,98),Size=UDim2.fromOffset(140,34)});novoGui("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),Image=im("s_moeda")},moe)
-local function txt(t,pai) t.BackgroundTransparency=1;t.Font=t.Font or Enum.Font.FredokaOne;t.TextColor3=t.TextColor3 or hx("#fff2dc");t.TextStrokeColor3=hx("#1a1030");t.TextStrokeTransparency=t.TextStrokeTransparency or 0;return novoGui("TextLabel",t,pai) end
+local function txt(t,pai) t.BackgroundTransparency=1;t.Font=t.Font or Enum.Font.Fondamento;t.TextColor3=t.TextColor3 or hx("#fff2dc");t.TextStrokeColor3=hx("#1a1030");t.TextStrokeTransparency=t.TextStrokeTransparency or 0;return novoGui("TextLabel",t,pai) end
 local moT=txt({Position=UDim2.fromOffset(40,0),Size=UDim2.fromOffset(90,32),TextSize=26,Text="0",TextXAlignment=Enum.TextXAlignment.Left},moe)
 local an1=txt({AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.27),Size=UDim2.fromOffset(900,70),TextSize=58,Text="",TextTransparency=1,TextStrokeTransparency=1});local an2=txt({AnchorPoint=Vector2.new(.5,.5),Position=UDim2.new(.5,0,.27,48),Size=UDim2.fromOffset(900,40),TextSize=27,Text="",TextTransparency=1,TextStrokeTransparency=1,TextColor3=hx("#ffd98a")})
 local aviso=txt({AnchorPoint=Vector2.new(.5,1),Position=UDim2.new(.5,0,1,-24),Size=UDim2.fromOffset(900,40),TextSize=24,Text="",TextTransparency=.05})
 local na=0
 anuncio=function(a,b) na+=1;local i=na;an1.Text=a;an2.Text=b;for _,l in {an1,an2} do l.TextTransparency=1;l.TextStrokeTransparency=1;TW:Create(l,TweenInfo.new(.35),{TextTransparency=0,TextStrokeTransparency=.1}):Play() end;task.delay(2.2,function() if i==na then for _,l in {an1,an2} do TW:Create(l,TweenInfo.new(.6),{TextTransparency=1,TextStrokeTransparency=1}):Play() end end end) end
-H.muda=function() TW:Create(pre,TweenInfo.new(.35),{BackgroundTransparency=0}):Play();som("dash",.5,.7);task.delay(.7,function() TW:Create(pre,TweenInfo.new(.5),{BackgroundTransparency=1}):Play() end);pluz.Brightness=2.5 end
--- escolher gato
-local esco=novoGui("Frame",{BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-20,0,54),Size=UDim2.fromOffset(4*62,58)});novoGui("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,4),HorizontalAlignment=Enum.HorizontalAlignment.Right},esco)
-for _,k in C.ORDEM do local b=novoGui("ImageButton",{BackgroundColor3=hx("#2a1c48"),BackgroundTransparency=.35,Size=UDim2.fromOffset(58,58),Image=im("s_g_"..k),AutoButtonColor=true},esco);novoGui("UICorner",{CornerRadius=UDim.new(1,0)},b);local st=novoGui("UIStroke",{Thickness=3,Color=C.GATOS[k].cor,Transparency=.6},b);b.Activated:Connect(function() ev:FireServer("gato",k);som("miau",.5) end);local function v() st.Transparency=eu:GetAttribute("gato")==k and 0 or .75 end;v();eu:GetAttributeChangedSignal("gato"):Connect(v) end
+H.muda=function() TW:Create(pre,TweenInfo.new(.35),{BackgroundTransparency=0}):Play();som("dash",.5,.7);task.delay(.7,function() TW:Create(pre,TweenInfo.new(.5),{BackgroundTransparency=1}):Play() end);pluz.Brightness=.7 end
+-- fita vermelha: abre o livro
+local fi=novoGui("ImageButton",{BackgroundColor3=hx("#e0284e"),BorderSizePixel=0,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-34,0,0),Size=UDim2.fromOffset(50,84),AutoButtonColor=true,Image=""})
+for i=0,1 do novoGui("Frame",{BackgroundColor3=hx("#fff2dc"),BorderSizePixel=0,Position=UDim2.fromOffset(13+i*15,40),Size=UDim2.fromOffset(9,28)},fi) end
+novoGui("Frame",{BackgroundColor3=hx("#a81838"),BorderSizePixel=0,Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,7)},fi)
+fi.Activated:Connect(function() eu:SetAttribute("livro",true) end)
+local function tampa() gui.Enabled=not eu:GetAttribute("livro");if eu:GetAttribute("livro") then segura=false end end
+eu:GetAttributeChangedSignal("livro"):Connect(tampa)
 -- botões do celular
 local function redondo(t,pos,cor,img,rot)
 	local b=novoGui("ImageButton",{AnchorPoint=Vector2.new(.5,.5),Position=pos,Size=UDim2.fromOffset(t,t),BackgroundColor3=cor,BackgroundTransparency=.28,Image="",AutoButtonColor=false,Visible=UI.TouchEnabled});novoGui("UICorner",{CornerRadius=UDim.new(1,0)},b);novoGui("UIStroke",{Thickness=4,Color=hx("#fff2dc"),Transparency=.15},b)
 	if img~="" then novoGui("ImageLabel",{BackgroundTransparency=1,AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.fromScale(.68,.68),Image=img},b) else txt({Size=UDim2.fromScale(1,1),TextSize=21,Text=rot},b) end
 	return b
 end
-local bA=redondo(136,UDim2.new(1,-104,1,-104),hx("#d0702a"),im("s_unhas"),"bater");local bP=redondo(86,UDim2.new(1,-222,1,-70),hx("#1f6a5a"),"","pular")
+local bA=redondo(136,UDim2.new(1,-104,1,-104),hx("#d0702a"),im("s_unhas"),"bater");local bP=redondo(86,UDim2.new(1,-222,1,-70),hx("#1f4a6a"),im("s_mola"),"pular")
 bA.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then segura=true;miraP=nil;TW:Create(bA,TweenInfo.new(.06),{Size=UDim2.fromOffset(122,122)}):Play() end end)
 bA.InputEnded:Connect(function() segura=false;TW:Create(bA,TweenInfo.new(.1),{Size=UDim2.fromOffset(136,136)}):Play() end)
 local function pula() local g=meu();local h=g and g.m:FindFirstChildOfClass("Humanoid");if h and not eu:GetAttribute("caido") then h.Jump=true end end
@@ -254,7 +267,7 @@ end)
 if not game:IsLoaded() then game.Loaded:Wait() end
 local t0=os.clock();while not cena:GetAttribute("pronta") and os.clock()-t0<70 do task.wait(.1) end
 pcall(function() local L={};for _,m in MODELOS:GetDescendants() do if m:IsA("MeshPart") then table.insert(L,m) end end;for _,id in IMG do table.insert(L,"rbxassetid://"..id) end;local f=false;task.spawn(function() game:GetService("ContentProvider"):PreloadAsync(L);f=true end);local t1=os.clock();while not f and os.clock()-t1<14 do task.wait(.1) end end)
-eu:SetAttribute("carregou",true);ev:FireServer("pronto")
+eu:SetAttribute("livro",true);eu:SetAttribute("carregou",true)
 -- ---------- conta para o servidor como este aparelho está indo
 do
 	local n=0;game:GetService("LogService").MessageOut:Connect(function(m,t) if t==Enum.MessageType.MessageError and n<15 then n+=1;ev:FireServer("diario",m) end end)

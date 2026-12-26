@@ -33,6 +33,26 @@ def raster(m,t,f): # pinta uma imagem no espaco da textura: f(posicao)->valor 0.
         if not k.any():continue
         p=w0[k][:,None]*m['V'][a]+w1[k][:,None]*m['V'][b]+w2[k][:,None]*m['V'][c];s=out[y0:y1+1,x0:x1+1];s[k]=np.maximum(s[k],f(p))
     return out
+NIV=.60 # quanta luz lisa a sala do Roblox da: a cor pintada e dividida por isto
+def lin(c):c=np.asarray(c,np.float32);return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
+def enc(c):c=np.clip(c,0,1);return np.where(c<.0031308,c*12.92,1.055*c**(1/2.4)-.055)
+def atrib(m,t): # normal e posicao de cada ponto da textura, com margem
+    out=np.zeros((t,t,6),np.float32);kk=np.zeros((t,t),np.uint8);uv=np.mod(m['U'],1.0001)*t;D=np.concatenate([m['N'],m['V']],1).astype(np.float32)
+    for a,b,c in m['I']:
+        A,B,C=uv[a],uv[b],uv[c];x0,y0=np.floor(np.minimum(np.minimum(A,B),C)).astype(int);x1,y1=np.ceil(np.maximum(np.maximum(A,B),C)).astype(int);x0=max(x0-1,0);y0=max(y0-1,0);x1=min(x1+1,t-1);y1=min(y1+1,t-1)
+        if x1<=x0 or y1<=y0:continue
+        d=(B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1])
+        if abs(d)<1e-9:continue
+        X,Y=np.meshgrid(np.arange(x0,x1+1)+.5,np.arange(y0,y1+1)+.5);w1=((X-A[0])*(C[1]-A[1])-(C[0]-A[0])*(Y-A[1]))/d;w2=((B[0]-A[0])*(Y-A[1])-(X-A[0])*(B[1]-A[1]))/d;w0=1-w1-w2;k=(w0>=-.2)&(w1>=-.2)&(w2>=-.2)
+        if not k.any():continue
+        out[y0:y1+1,x0:x1+1][k]=w0[k][:,None]*D[a]+w1[k][:,None]*D[b]+w2[k][:,None]*D[c];kk[y0:y1+1,x0:x1+1][k]=1
+    v=(kk==0).astype(np.uint8);_,lb=cv2.distanceTransformWithLabels(v,cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.where(kk>0);q=np.zeros(lb.max()+1,int);q[lb[ys,xs]]=np.arange(len(ys));out=out[ys[q[lb]],xs[q[lb]]];n=out[...,:3];n/=np.maximum(np.linalg.norm(n,axis=-1,keepdims=True),1e-6);return n,out[...,3:]
+def assa(c,m,amb,lz,bor,ganho=1.,L0=(-.35,.80,.50),f=None,t=None): # pinta a luz do jogo na textura: ambiente, luz principal e contorno
+    t=t or max(c.shape[:2]);c=cv2.resize(c,(t,t),interpolation=cv2.INTER_AREA) if c.shape[:2]!=(t,t) else c;n,p=atrib(m,t);L=np.array(L0)/np.linalg.norm(L0);d=np.clip((n@L)*.5+.5,0,1)[...,None]**1.5;up=(n[...,1:2]*.5+.5);b=np.clip(n@(np.array([.55,.35,-.75])/1.),0,1)[...,None]**2
+    lu=np.array(amb)*(.55+.55*up)+np.array(lz)*d*1.0+np.array(bor)*b*.6
+    if f is not None:lu=lu*f(p,n)
+    o=lin(c[...,::-1]/255.)*lu*ganho/NIV;mx=o.max(-1,keepdims=True);o=np.where(mx>1,o/np.maximum(mx,1e-6)*(1.)+(mx-1).clip(0,.6)*.25,o);return (enc(o)[...,::-1]*255).astype(np.uint8)
+MRF=np.zeros((16,16,3),np.uint8);MRF[...,1]=225
 def salva(nome,partes,mats):
     # partes: [(nome,malha,material)], mats: {id:{cor,normal,mr,emi,ec,metal,rug,dupla}}
     bin_=bytearray();bv=[];ac=[];im=[];tx=[];MT=[];mi={}
@@ -44,6 +64,7 @@ def salva(nome,partes,mats):
     def img(i,q=None):
         d,t=png(i,q);im.append(dict(bufferView=view(d),mimeType=t));tx.append(dict(source=len(im)-1,sampler=0));return dict(index=len(tx)-1)
     for k,m in mats.items():
+        if m.get('mr') is None:m['mr']=MRF.copy();m['mr'][...,1]=int(255*m.get('rug',.85))
         g=dict(name=k,doubleSided=bool(m.get('dupla',False)),pbrMetallicRoughness=dict(baseColorFactor=m.get('fator',[1,1,1,1]),metallicFactor=m.get('metal',0.),roughnessFactor=m.get('rug',.85)))
         if m.get('cor') is not None:g['pbrMetallicRoughness']['baseColorTexture']=img(m['cor'],m.get('q'))
         if m.get('mr') is not None:g['pbrMetallicRoughness'].update(metallicRoughnessTexture=img(m['mr'],92),metallicFactor=1.,roughnessFactor=1.)

@@ -65,11 +65,11 @@ def gato(k,nt=13500):
     of=np.array([0,.075,-.415])
     for l,n in ((1,'E'),(-1,'D')):
         o=np.array([l*.158,.990,.655])+of;S.append(('olho'+n,esfera(o,.129,l,28,12,np.pi*.62),'olho'));p=esfera(o,.1345,l,22,9,np.pi*.52);S.append(('palp'+n,p,'palp'))
-    S.append(('bigode',fitas(),'fio'));cor=tex('r_%s.png'%k,1024);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
+    S.append(('bigode',fitas(),'fio'));cor=assa(tex('r_%s.png'%k,1024),m,[.40,.42,.50],[.62,.58,.50],[.28,.36,.44],1.);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
     for n,q in (('capa','capa_'+k),('arma',ARMA[k]))+((('cinto','cinto'),) if k!='nuvem' else ()):
         b=le(q);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
         mt=raster({**b},512,lambda p:np.ones(len(p),np.float32)) if False else None
-        M[n]=dict(cor=tex('r_%s.png'%q,1024 if n!='cinto' else 256),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
+        M[n]=dict(cor=assa(tex('r_%s.png'%q,1024 if n!='cinto' else 256),b,[.40,.42,.50],[.62,.58,.50],[.28,.36,.44],1.),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
         if n=='capa': # dois lados: o Roblox so desenha a frente
             y={z:v.copy() for z,v in x.items()};y['I']=y['I'][:,::-1];y['N']=-y['N'];y['V']=y['V']-x['N']*.002;x=junta([x,y])
         S.append((n,x,n))
