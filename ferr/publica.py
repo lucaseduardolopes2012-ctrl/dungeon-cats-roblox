@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# Roda no GitHub: sobe modelos/imagens/sons que mudaram, monta o jogo, publica no Roblox e testa no servidor deles.
+# A chave vem do segredo ROBLOX_KEY e nunca é impressa.
+import os,sys,json,hashlib,time,urllib.request,urllib.error,uuid,html,re
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';K=os.environ.get('ROBLOX_KEY','').strip();SECO='--seco' in sys.argv;API='https://apis.roblox.com';os.makedirs(R+'saida',exist_ok=True);REL=[]
+def diz(*a):s=' '.join(str(x) for x in a);s=s.replace(K,'***') if K else s;print(s,flush=True);REL.append(s)
+def http(m,u,dados=None,cab=None,chave=True,t=180,vezes=5):
+    for i in range(vezes):
+        h=dict(cab or {});
+        if chave:h['x-api-key']=K
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,data=dados,headers=h,method=m),timeout=t) as r:return r.status,r.read()
+        except urllib.error.HTTPError as e:
+            b=e.read()
+            if e.code in (429,500,502,503,504) and i<vezes-1:time.sleep(4*(i+1));continue
+            return e.code,b
+        except Exception as e:
+            if i==vezes-1:return 0,str(e).encode()
+            time.sleep(4*(i+1))
+def J(b):
+    try:return json.loads(b)
+    except Exception:return {}
+def sha(p):return hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]
+def grava(ids):json.dump(ids,open(R+'ids.json','w'),indent=1,sort_keys=True)
+def sobe(nome,arq,tipo,ct,uid):
+    lim=uuid.uuid4().hex;req=json.dumps(dict(assetType=tipo,displayName=('DC '+nome)[:50],description='Dungeon Cats',creationContext=dict(creator=dict(userId=str(uid)))))
+    c=b''.join([b'--',lim.encode(),b'\r\nContent-Disposition: form-data; name="request"\r\n\r\n',req.encode(),b'\r\n--',lim.encode(),b'\r\nContent-Disposition: form-data; name="fileContent"; filename="',os.path.basename(arq).encode(),b'"\r\nContent-Type: ',ct.encode(),b'\r\n\r\n',open(arq,'rb').read(),b'\r\n--',lim.encode(),b'--\r\n'])
+    s,b=http('POST',API+'/assets/v1/assets',c,{'Content-Type':'multipart/form-data; boundary='+lim},t=300)
+    if s!=200:diz('  ERRO subir',nome,s,b[:300]);return None
+    op=J(b);p=op.get('path','')
+    for i in range(90):
+        if op.get('done'):break
+        time.sleep(2 if i<20 else 4);s,b=http('GET',API+'/assets/v1/'+p);op=J(b)
+    r=op.get('response') or {}
+    if not r.get('assetId'):diz('  ERRO processar',nome,json.dumps(op)[:400]);return None
+    diz('  ok',nome,r['assetId'],(r.get('moderationResult') or {}).get('moderationState',''));return int(r['assetId'])
+def monta(ids): # arquivo do jogo em xml
+    n=[0]
+    def it(cl,props,f=''):n[0]+=1;return '<Item class="%s" referent="R%d"><Properties>%s</Properties>%s</Item>'%(cl,n[0],props,f)
+    st=lambda k,v:'<string name="%s">%s</string>'%(k,html.escape(v));bo=lambda k,v:'<bool name="%s">%s</bool>'%(k,'true' if v else 'false');fl=lambda k,v:'<float name="%s">%s</float>'%(k,v);tk=lambda k,v:'<token name="%s">%d</token>'%(k,v)
+    def co(k,h):r=[int(h[i:i+2],16)/255 for i in (1,3,5)];return '<Color3 name="%s"><R>%f</R><G>%f</G><B>%f</B></Color3>'%(k,*r)
+    src=lambda f:'<ProtectedString name="Source"><![CDATA[%s]]></ProtectedString>'%open(R+'src/'+f).read().replace(']]>',']] >')
+    mapa=json.load(open(R+'modelos/mapa.json'));sala=json.load(open(R+'fonte/sala.json'));sala.pop('miudo',None)
+    dj=json.dumps(dict(mapa=mapa,sala=sala,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']==]' not in dj
+    dados='<ProtectedString name="Source"><![CDATA[return [==[%s]==]]]></ProtectedString>'%dj
+    L=it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',.16)+fl('Contrast',.10)+fl('Brightness',.02))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.55)+fl('Size',30)+fl('Threshold',1.05))+it('Atmosphere',st('Name','Ar')+fl('Density',.30)+fl('Offset',0)+fl('Haze',1.2)+fl('Glare',0)+co('Color','#17707c')+co('Decay','#17707c'))+it('DepthOfFieldEffect',st('Name','Foco')+fl('FarIntensity',.22)+fl('FocusDistance',42)+fl('InFocusRadius',26)+fl('NearIntensity',0))
+    x='<roblox version="4">'+it('Workspace',st('Name','Workspace')+bo('StreamingEnabled',False)+fl('Gravity',196.2))+it('Lighting',st('Name','Lighting')+tk('Technology',4)+tk('LightingStyle',0)+bo('PrioritizeLightingQuality',True)+bo('GlobalShadows',True)+fl('Brightness',2.4)+fl('ExposureCompensation',.25)+fl('EnvironmentDiffuseScale',.35)+fl('EnvironmentSpecularScale',.6)+fl('GeographicLatitude',18)+st('TimeOfDay','23:10:00')+co('Ambient','#4c7f8c')+co('OutdoorAmbient','#4c7f8c')+co('ColorShift_Top','#cfe6ff'),L)
+    x+=it('Players',st('Name','Players')+bo('CharacterAutoLoads',False)+'<int name="MaxPlayers">4</int>')+it('ReplicatedStorage',st('Name','ReplicatedStorage'),it('ModuleScript',st('Name','Dados')+dados)+it('ModuleScript',st('Name','Comum')+src('Comum.luau')))
+    x+=it('ServerScriptService',st('Name','ServerScriptService'),it('Script',st('Name','Servidor')+src('Servidor.server.luau')))+it('ReplicatedFirst',st('Name','ReplicatedFirst'),it('LocalScript',st('Name','Abertura')+src('Abertura.client.luau')))
+    x+=it('StarterPlayer',st('Name','StarterPlayer')+bo('EnableMouseLockOption',False),it('StarterPlayerScripts',st('Name','StarterPlayerScripts'),it('LocalScript',st('Name','Cliente')+src('Cliente.client.luau'))))+'</roblox>'
+    open(R+'saida/jogo.rbxlx','w').write(x);return x.encode()
+def luau(ids,cod,rot,t=280):
+    u='%s/cloud/v2/universes/%s/places/%s/luau-execution-session-tasks'%(API,ids['universo'],ids['lugar']);s,b=http('POST',u,json.dumps(dict(script=cod,timeout='%ds'%t)).encode(),{'Content-Type':'application/json'});o=J(b)
+    if s!=200:diz('  teste',rot,'nao abriu',s,b[:300]);return None
+    p=o['path']
+    for i in range(100):
+        time.sleep(3);s,b=http('GET',API+'/cloud/v2/'+p);o=J(b)
+        if o.get('state') in ('COMPLETE','FAILED','CANCELLED'):break
+    s,b=http('GET',API+'/cloud/v2/'+p+'/logs?maxPageSize=200');lg=[]
+    for l in J(b).get('luauExecutionSessionTaskLogs',[]):lg+=l.get('messages',[])
+    r=(o.get('output') or {}).get('results');open(R+'saida/%s.json'%rot,'w').write(json.dumps(dict(estado=o.get('state'),erro=o.get('error'),saida=r,log=lg),indent=1,ensure_ascii=False));diz('  teste',rot,o.get('state'),json.dumps(o.get('error'))[:300] if o.get('error') else '');return r
+def main():
+    try:ids=json.load(open(R+'ids.json'))
+    except Exception:ids={}
+    for k in ('modelos','imagens','sons','sha'):ids.setdefault(k,{})
+    if SECO:
+        ids['modelos']={k:1 for k in json.load(open(R+'modelos/mapa.json'))};print(len(monta(ids)),'bytes');return 0
+    if not K:diz('FALTA A CHAVE: crie o segredo ROBLOX_KEY neste repositorio.');return 1
+    s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '','permissoes',[ (x.get('name'),x.get('operations')) for x in k.get('scopes',[])])
+    if not uid:diz('A chave nao foi aceita',b[:200]);return 1
+    if not ids.get('universo'):
+        s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
+        if not o.get('universeId'):return 1
+        ids['universo'],ids['lugar']=o['universeId'],o['rootPlaceId'];grava(ids);diz('jogo novo',ids['universo'],ids['lugar'])
+        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Dungeon Cats',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
+    falta=0
+    for pasta,gr,tipo,cts in (('modelos','modelos','Model',{'.glb':'model/gltf-binary'}),('imagens','imagens','Image',{'.png':'image/png','.jpg':'image/jpeg'}),('sons','sons','Audio',{'.ogg':'audio/ogg'})):
+        if not os.path.isdir(R+pasta):continue
+        for f in sorted(os.listdir(R+pasta)):
+            n,e=os.path.splitext(f)
+            if e not in cts:continue
+            h=sha(R+pasta+'/'+f)
+            if ids['sha'].get(pasta+'/'+f)==h and n in ids[gr]:continue
+            a=sobe(n,R+pasta+'/'+f,tipo,cts[e],uid)
+            if a:ids[gr][n]=a;ids['sha'][pasta+'/'+f]=h;grava(ids)
+            elif gr!='sons':falta+=1
+    if falta:diz('faltaram',falta,'arquivos');
+    x=monta(ids);s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),x,{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300]);pub=s==200
+    if pub and '--rapido' not in sys.argv:luau(ids,open(R+'ferr/teste.luau').read(),'teste')
+    for n,i in ids['modelos'].items(): # fotinho que o proprio Roblox tira de cada modelo
+        s,b=http('GET','https://thumbnails.roblox.com/v1/assets?assetIds=%s&returnPolicy=PlaceHolder&size=420x420&format=Png'%i,chave=False);u=(J(b).get('data') or [{}])[0]
+        if u.get('imageUrl'):
+            s,c=http('GET',u['imageUrl'],chave=False)
+            if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
+    s,b=http('GET','%s/asset-delivery-api/v1/assetId/%s'%(API,ids['modelos'].get('g_caramelo',0)));u=J(b).get('location')
+    if u:
+        s,c=http('GET',u,chave=False)
+        if s==200:open(R+'saida/g_caramelo.rbxm','wb').write(c)
+    diz('LINK https://www.roblox.com/games/%s'%ids['lugar']);return 0 if pub else 1
+r=1
+try:r=main()
+finally:
+    if not SECO:open(R+'saida/relatorio.txt','w').write('\n'.join(REL)+'\n')
+sys.exit(r)
