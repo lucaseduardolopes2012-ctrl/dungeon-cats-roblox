@@ -4,7 +4,7 @@ for nome,id in C.D.ids.modelos do
 	local ok,m=pcall(IS.LoadAsset,IS,id);local q={ok=ok,pecas={}};r.modelos[nome]=q
 	if not ok then q.erro=tostring(m);continue end
 	for _,p in m:GetDescendants() do
-		if p:IsA("MeshPart") and not C.USA[nome] then q.n=(q.n or 0)+1;q.semtex=(q.semtex or 0)+((p.TextureID=="" and not p:FindFirstChildOfClass("SurfaceAppearance")) and 1 or 0);continue end
+		if p:IsA("MeshPart") and (not C.USA[nome] or string.match(nome,"^cap") or string.match(nome,"^g_") or string.match(nome,"^chao%d")) then q.n=(q.n or 0)+1;q.semtex=(q.semtex or 0)+((p.TextureID=="" and not p:FindFirstChildOfClass("SurfaceAppearance")) and 1 or 0);continue end
 		if p:IsA("MeshPart") then
 			local n=(string.gsub(p.Name,"_Node.*$",""));local mp=C.D.mapa[nome] or {};local e=mp[n] or mp[(string.gsub(p.Parent.Name,"_Node.*$",""))];local sa=p:FindFirstChildOfClass("SurfaceAppearance");local x,y,z=p.CFrame:ToOrientation()
 			table.insert(q.pecas,{n=p.Name,pai=p.Parent.Name,t={p.Size.X,p.Size.Y,p.Size.Z},esp=e and e.s or false,c={p.Position.X,p.Position.Y,p.Position.Z},cesp=e and e.c or false,rot={x,y,z},sa=sa and {tostring(sa.AlphaMode),sa.ColorMapContent.Uri or "",sa.EmissiveMaskContent.Uri or "",sa.EmissiveStrength} or false,tex=p.TextureID,dupla=p.DoubleSided})
@@ -17,7 +17,7 @@ pcall(function() r.diario=game:GetService("DataStoreService"):GetDataStore("diar
 local LS=game:GetService("LogService");local msgs={};LS.MessageOut:Connect(function(m,t) if #msgs<60 then table.insert(msgs,t.Name..": "..string.sub(m,1,300)) end end)
 workspace:SetAttribute("ensaio",true)
 local co=task.spawn(function() local ok,e=xpcall(require(game:GetService("ServerStorage").Ensaio),function(e) return tostring(e).."\n"..debug.traceback() end);r.ensaio={ok=ok,erro=tostring(e)} end)
-task.wait(35)
+task.wait(60)
 r.atributos=workspace:GetAttributes();r.mensagens=msgs;r.filhos={}
 for _,f in workspace:GetChildren() do table.insert(r.filhos,{f.Name,f.ClassName,#f:GetDescendants()}) end
 r.monta={}

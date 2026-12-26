@@ -6,7 +6,7 @@ FG=open('/home/claude/gatos/jogo/felino.gd').read()
 OLHO={k:[a,b] for k,a,b in re.findall(r'(\w+)=\["(#\w+)","(#\w+)"\]',re.search(r'const O:=\{(.*?)\}',FG,re.S).group(1))}
 PALP=dict(re.findall(r'(\w+)="(#\w+)"',re.search(r'const PALP:=\{(.*?)\}',FG,re.S).group(1)))
 ARMA=dict(re.findall(r'(\w+)="(\w+)"',re.search(r'const ARMA:=\{(.*?)\}',FG,re.S).group(1)))
-glb.AS='/tmp/rbt/'
+glb.AS='/tmp/rbt/';glb.SOM=np.array([.115,.10,.13]);glb.LUZ=np.array([.98,.95,.92])
 hx=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)])/255.
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def lin(t):return np.tile(np.arange(t),(t,1))

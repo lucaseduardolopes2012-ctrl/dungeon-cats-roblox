@@ -1,48 +1,11 @@
--- medidas e montagem que o servidor e o celular usam igual
+-- medidas do jogo e o esqueleto do gato (as juntas são as do felino.gd)
 local M={}
 local H=game:GetService("HttpService")
 M.D=H:JSONDecode(require(script.Parent:WaitForChild("Dados")))
 M.S=4 -- 1 metro do jogo = 4 studs
 local S=M.S
-M.X=M.D.sala.X;M.Z=M.D.sala.Z
-M.GATOS={
-	caramelo={n="Caramelo",cor=Color3.fromHex("#ff9a3a"),dano=13,cd=.40,al=1.95},
-	mistica={n="Mística",cor=Color3.fromHex("#8a8aff"),dano=12,cd=.38,al=1.95},
-	pelado={n="Pelado",cor=Color3.fromHex("#ff8ac8"),dano=15,cd=.46,al=2.0},
-	nuvem={n="Nuvem",cor=Color3.fromHex("#8adcff"),dano=11,cd=.35,al=1.9},
-}
-M.ORDEM={"caramelo","mistica","pelado","nuvem"}
-M.MON={
-	pepino={n="Pepino Furioso",hp=42,r=.52,e=.62,vel=1.5},
-	borrifador={n="Borrifador",hp=30,r=.48,e=.98,vel=1.7},
-}
-M.VIDAS=6
-M.ALT=2.8 -- do chão ao meio do corpo invisível
-M.TONS={ -- cor da noite de cada rodada; a luz do Quintal já vem pintada nas texturas
-	{amb="#ffffff",nev="#15666c",ceu="#15606a",luz="#ffffff",runa="#4afdff",por="#7a4aff"},
-	{amb="#ecccff",nev="#4a2a7c",ceu="#4a3a8a",luz="#fff4ff",runa="#ff7ae8",por="#ff5ab8"},
-	{amb="#ffdcb0",nev="#7a4428",ceu="#6a5a4a",luz="#fff6e8",runa="#ffb04a",por="#ff7a3a"},
-	{amb="#ccffd4",nev="#1a6a44",ceu="#1a7a58",luz="#f4fff4",runa="#7aff9a",por="#3affa0"},
-}
-function M.v(p,y) return Vector3.new(p.X*S,(y or 0)*S,p.Y*S) end
-function M.P(v) return Vector2.new(v.X/S,v.Z/S) end
-function M.prende(p,r)
-	local x=math.clamp(p.X,-M.X+r,M.X-r);local z=math.clamp(p.Y,-M.Z+r,M.Z+.9-r)
-	for _,o in M.OBST do
-		local dx,dz=x-o.x,z-o.z
-		if math.abs(dx)<o.hx+r and math.abs(dz)<o.hz+r then
-			local px=o.hx+r-math.abs(dx);local pz=o.hz+r-math.abs(dz)
-			if px<pz then x+=(dx>=0 and px or -px) else z+=(dz>=0 and pz or -pz) end
-		end
-	end
-	return Vector2.new(x,z)
-end
-M.USA={livro3d=1,livrofolha=1,chao=1,pecas=1,objetos=1,bichos=1,g_caramelo=1,g_mistica=1,g_pelado=1,g_nuvem=1} -- o que esta sala carrega; o resto espera na conta
-M.OBST={}
-for i,o in M.D.sala.obst do
-	local n=(string.gsub(o[1],"^s_",""));local q=M.D.mapa.pecas[string.format("b%02d",i-1)]
-	table.insert(M.OBST,{n=n,x=o[2],z=o[3],hx=q.s[1]*.5,hz=q.s[3]*.5,h=q.s[2]})
-end
+M.ALT=0
+M.USA={livro3d=1,livrofolha=1,chao=1,chao2=1,chao3=1,chao4=1,chao5=1,chao6=1,chao7=1,chao8=1,objetos=1,itens=1,monstros=1,roupas=1,cap1=1,cap2=1,cap3=1,cap4=1,cap5=1,cap6=1,cap7=1,cap8=1,g_caramelo=1,g_mistica=1,g_pelado=1,g_nuvem=1,g_bolota=1,g_faisca=1,g_sombra=1,g_fraque=1,g_pintado=1,g_barao=1,g_brisa=1,g_cosmo=1,g_bigode=1}
 -- juntas do gato: nome={peça mãe, ponto que gira}
 M.JUNTAS={
 	torso={"raiz",{0,.34,0}},cabeca={"torso",{0,.86,-.01}},capa={"torso",{0,.80,-.13}},
