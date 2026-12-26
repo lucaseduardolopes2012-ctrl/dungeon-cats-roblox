@@ -3,7 +3,7 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 0.359820598969236\nobjetos pecas=13 cogu 0.840204119682312, 0.9798070192337036, 0.8405605554580688\nbichos pecas=2 pepino 2.026782274246216, 2.0143308639526367, 1.2687222957611084\ng_pelado pecas=21 bracoE 0.2187175452709198, 0.28060609102249146, 0.1709212064743042\ng_mistica pecas=21 bracoE 0.24837079644203186, 0.30776163935661316, 0.186822310090065\ng_nuvem pecas=19 bracoE 0.29727891087532043, 0.4128234386444092, 0.2712365984916687\ng_caramelo pecas=21 bracoE 0.2417808473110199, 0.34413468837738037, 0.20506128668785095\nchao pecas=21 d_flor_0 14.371419906616211, 0.38931116461753845, 8.355461120605469\nC Failed to load Workspace.Efeitos.pepino.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Efeitos.borrifador.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://109186949985859: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://137842918069251: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC fps=18 tela=732x360 toque=true rodada=1\nC fps=44 tela=732x360 toque=true rodada=1\nC fps=29 tela=732x360 toque=true rodada=2\nC fps=46 tela=732x360 toque=true rodada=3\nC fps=20 tela=732x360 toque=true rodada=1\nC fps=0 tela=732x360 toque=true rodada=1\nC fps=0 tela=732x360 toque=true rodada=1",
+   "diario": "carga 0.659081122954376\nbichos pecas=2 pepino 2.026782274246216, 2.0143308639526367, 1.2687222957611084\ng_caramelo pecas=21 bracoE 0.2417808473110199, 0.34413468837738037, 0.20506128668785095\ng_mistica pecas=21 bracoE 0.24837079644203186, 0.30776163935661316, 0.186822310090065\nobjetos pecas=13 cogu 0.840204119682312, 0.9798070192337036, 0.8405605554580688\ng_nuvem pecas=19 bracoE 0.29727891087532043, 0.4128234386444092, 0.2712365984916687\nchao pecas=21 d_flor_0 14.371419906616211, 0.38931116461753845, 8.355461120605469\ng_pelado pecas=21 bracoE 0.2187175452709198, 0.28060609102249146, 0.1709212064743042\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load Workspace.Gatos.RASDFGNN.bracoE.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Gatos.RASDFGNN.olhoE.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load sound rbxassetid://96677065901043: Requester does not have permission for Asset.\nC Failed to load Workspace.Gatos.RASDFGNN.fivela.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Gatos.RASDFGNN.capa.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Efeitos.pepino.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Efeitos.borrifador.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC fps=40 tela=732x360 toque=true rodada=1\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://109186949985859: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC fps=43 tela=732x360 toque=true rodada=1\nC fps=2 tela=732x360 toque=true rodada=1\nC fps=0 tela=732x360 toque=true rodada=1",
    "ensaio": {
     "erro": "nil",
     "ok": true
@@ -16,7 +16,7 @@
       7.413046360015869,
       4.129401206970215
      ],
-     "n": 64
+     "n": 43
     },
     "caramelo": {
      "t": [
@@ -24,7 +24,7 @@
       6.500287055969238,
       4.193114757537842
      ],
-     "n": 64
+     "n": 43
     },
     "pelado": {
      "t": [
@@ -32,7 +32,7 @@
       7.210813045501709,
       3.9162654876708984
      ],
-     "n": 64
+     "n": 43
     },
     "nuvem": {
      "t": [
@@ -40,7 +40,7 @@
       6.139554023742676,
       4.54139518737793
      ],
-     "n": 58
+     "n": 39
     }
    },
    "atributos": {
@@ -48,24 +48,24 @@
     "ensaio": true,
     "servidor": true,
     "rodada": 0,
-    "carregou": 0.11583331087604165
+    "carregou": 0.11510767100844532
    },
    "erros": [],
    "filhos": [
     [
-     "Terrain",
-     "Terrain",
+     "Camera",
+     "Camera",
      0
     ],
     [
-     "Camera",
-     "Camera",
+     "Terrain",
+     "Terrain",
      0
     ],
     [
      "Cena",
      "Folder",
-     118
+     71
     ],
     [
      "Gatos",
@@ -95,13 +95,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.7793285250663757,
         0.9210143089294434,
@@ -132,13 +127,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.9491881728172302,
         0.8647648096084595,
@@ -169,13 +159,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.29467445611953735,
         0.3398667573928833,
@@ -206,13 +191,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.3246256709098816,
         0.43680426478385925,
@@ -243,13 +223,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.27330636978149414,
         0.39327672123908997,
@@ -280,13 +255,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.2417808473110199,
         0.34413468837738037,
@@ -317,13 +287,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.2562987804412842,
         0.27389267086982727,
@@ -354,13 +319,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.24508176743984222,
         0.32678622007369995,
@@ -391,13 +351,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.26702529191970825,
         0.2749016284942627,
@@ -428,13 +383,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.27098348736763,
         0.29817867279052734,
@@ -465,13 +415,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://75255819798997",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://100551026265914",
        "t": [
         0.25528961420059204,
         0.29792332649230957,
@@ -502,13 +447,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://120737987777204",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://120737987777204",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -539,13 +479,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://102606613167590",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://102606613167590",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -576,13 +511,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://120737987777204",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://120737987777204",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -613,13 +543,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://102606613167590",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://102606613167590",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -650,13 +575,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://105745667323196",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://105745667323196",
        "t": [
         0.9153615236282349,
         0.4458000659942627,
@@ -687,13 +607,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://112213767204283",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://80518623782248",
        "t": [
         0.8809657096862793,
         0.6075525283813477,
@@ -724,13 +639,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://82127796224674",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://78900595105307",
        "t": [
         0.21883201599121094,
         0.9057843685150146,
@@ -761,13 +671,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://77268226988593",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://110180637894444",
        "t": [
         0.5753667950630188,
         0.05199998617172241,
@@ -798,13 +703,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.07199999690055847,
         0.07089197635650635,
@@ -835,13 +735,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.10400000214576721,
         0.09058421850204468,
@@ -851,6 +746,75 @@
         2.60770320892334e-08,
         0.4749999940395355,
         0.28999999165534973
+       ]
+      }
+     ],
+     "ok": true
+    },
+    "bichos": {
+     "pecas": [
+      {
+       "n": "pepino",
+       "esp": [
+        2.02678,
+        2.01433,
+        1.26872
+       ],
+       "pai": "pepino_Node",
+       "dupla": false,
+       "cesp": [
+        -0.03967,
+        0.97717,
+        0.01431
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://117268088457105",
+       "t": [
+        2.026782274246216,
+        2.0143308639526367,
+        1.2687222957611084
+       ],
+       "c": [
+        -0.03966641426086426,
+        0.9771654605865479,
+        0.01430562138557434
+       ]
+      },
+      {
+       "n": "borrifador",
+       "esp": [
+        0.6,
+        1.24311,
+        1.0346
+       ],
+       "pai": "borrifador_Node",
+       "dupla": false,
+       "cesp": [
+        0,
+        0.60666,
+        0.2173
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://79170041802782",
+       "t": [
+        0.6000000238418579,
+        1.243107557296753,
+        1.0346040725708008
+       ],
+       "c": [
+        0,
+        0.606661319732666,
+        0.21730202436447144
        ]
       }
      ],
@@ -877,13 +841,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.8910818099975586,
         1.024221420288086,
@@ -914,13 +873,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         1.097956895828247,
         0.8770309686660767,
@@ -951,13 +905,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.410358190536499,
         0.4811903238296509,
@@ -988,13 +937,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.42795372009277344,
         0.5560380220413208,
@@ -1025,13 +969,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.34846925735473633,
         0.4689614474773407,
@@ -1062,13 +1001,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.29727891087532043,
         0.4128234386444092,
@@ -1099,13 +1033,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.26173967123031616,
         0.2980581820011139,
@@ -1136,13 +1065,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.3027831017971039,
         0.4467023015022278,
@@ -1173,13 +1097,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.27390971779823303,
         0.29008132219314575,
@@ -1210,13 +1129,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.3170875310897827,
         0.3006020784378052,
@@ -1247,13 +1161,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72319984023918",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://130444971622789",
        "t": [
         0.3172697126865387,
         0.30946314334869385,
@@ -1284,13 +1193,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138126175046461",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138126175046461",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -1321,13 +1225,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://112978224021388",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://112978224021388",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -1358,13 +1257,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138126175046461",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138126175046461",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -1395,13 +1289,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://112978224021388",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://112978224021388",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -1432,13 +1321,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://105745667323196",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://105745667323196",
        "t": [
         0.9153615236282349,
         0.4458000659942627,
@@ -1469,13 +1353,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://92453065391054",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://96204645218415",
        "t": [
         0.8809657096862793,
         0.6075525283813477,
@@ -1506,13 +1385,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104432136246254",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90175197208275",
        "t": [
         0.3300591707229614,
         0.4597522020339966,
@@ -1543,13 +1417,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.07199999690055847,
         0.07089197635650635,
@@ -1585,13 +1454,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.7776157855987549,
         0.8914816975593567,
@@ -1622,13 +1486,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.8847015500068665,
         0.8901059031486511,
@@ -1659,13 +1518,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.27829644083976746,
         0.2919488549232483,
@@ -1696,13 +1550,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.3040129840373993,
         0.432804673910141,
@@ -1733,13 +1582,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.23537525534629822,
         0.38828906416893005,
@@ -1770,13 +1614,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.24837079644203186,
         0.30776163935661316,
@@ -1807,13 +1646,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.2586783766746521,
         0.2697685658931732,
@@ -1844,13 +1678,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.2464125156402588,
         0.3149568438529968,
@@ -1881,13 +1710,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.25327885150909424,
         0.2708434462547302,
@@ -1918,13 +1742,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.2560156583786011,
         0.29481321573257446,
@@ -1955,13 +1774,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://70518252634181",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90154926856514",
        "t": [
         0.2539357542991638,
         0.2951522469520569,
@@ -1992,13 +1806,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://118782926456740",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://118782926456740",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -2029,13 +1838,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://85741698090413",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://85741698090413",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -2066,13 +1870,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://118782926456740",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://118782926456740",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -2103,13 +1902,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://85741698090413",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://85741698090413",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -2140,13 +1934,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://105745667323196",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://105745667323196",
        "t": [
         0.9153615236282349,
         0.4458000659942627,
@@ -2177,13 +1966,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://88739492208042",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://73747210700493",
        "t": [
         0.8809657096862793,
         0.6075525283813477,
@@ -2214,13 +1998,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://114226591027186",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://118889308690561",
        "t": [
         0.30529171228408813,
         1.1807184219360352,
@@ -2251,13 +2030,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://77268226988593",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://110180637894444",
        "t": [
         0.5753667950630188,
         0.05199998617172241,
@@ -2288,13 +2062,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.07199999690055847,
         0.07089197635650635,
@@ -2325,13 +2094,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.10400000214576721,
         0.09058421850204468,
@@ -2346,341 +2110,717 @@
      ],
      "ok": true
     },
-    "objetos": {
+    "pecas": {
      "pecas": [
       {
-       "n": "arvore",
+       "n": "q00",
        "esp": [
-        4.07791,
-        5.94,
-        3.64515
+        4.9908,
+        7.05256,
+        4.55526
        ],
-       "pai": "arvore_Node",
+       "pai": "q00_Node",
        "dupla": false,
        "cesp": [
-        0.05102,
-        2.92,
-        -0.18851
+        -8.27099,
+        3.46692,
+        -8.58427
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://117991007150095",
-        "rbxassetid://5",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://70513324457914",
        "t": [
-        4.077910423278809,
-        5.939999580383301,
-        3.6451492309570312
+        4.990799427032471,
+        7.0525617599487305,
+        4.5552568435668945
        ],
        "c": [
-        0.051020681858062744,
-        2.9200000762939453,
-        -0.1885121464729309
+        -8.270988464355469,
+        3.4669156074523926,
+        -8.584268569946289
        ]
       },
       {
-       "n": "cogu",
+       "n": "q01",
        "esp": [
-        0.8402,
-        0.97981,
-        0.84056
+        4.52399,
+        6.5833,
+        4.07488
        ],
-       "pai": "cogu_Node",
+       "pai": "q01_Node",
        "dupla": false,
        "cesp": [
-        0.00027,
-        0.4699,
-        7e-05
+        -2.88516,
+        3.23624,
+        -8.7327
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://135313285844271",
-        "rbxassetid://11",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://92905166953782",
        "t": [
-        0.840204119682312,
-        0.9798070192337036,
-        0.8405605554580688
+        4.523986339569092,
+        6.583301544189453,
+        4.074877738952637
        ],
        "c": [
-        0.000269472599029541,
-        0.46990352869033813,
-        7.37905502319336e-05
+        -2.885159730911255,
+        3.236236095428467,
+        -8.73270034790039
        ]
       },
       {
-       "n": "flor",
+       "n": "q02",
        "esp": [
-        0.86983,
-        1.31954,
-        1.04522
+        4.35304,
+        6.33204,
+        3.96123
        ],
-       "pai": "flor_Node",
+       "pai": "q02_Node",
        "dupla": false,
        "cesp": [
-        0.02112,
-        0.63977,
-        0.08636
+        2.61012,
+        3.11272,
+        -8.37027
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://114462637453783",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://75863606779755",
        "t": [
-        0.8698312044143677,
-        1.3195441961288452,
-        1.0452165603637695
+        4.353041648864746,
+        6.332039833068848,
+        3.961228847503662
        ],
        "c": [
-        0.021124660968780518,
-        0.6397721171379089,
-        0.08635997772216797
+        2.610121726989746,
+        3.112720012664795,
+        -8.37026596069336
        ]
       },
       {
-       "n": "fonte",
+       "n": "q03",
        "esp": [
-        1.90032,
-        1.789,
-        1.90014
+        4.29945,
+        6.30828,
+        3.7556
        ],
-       "pai": "fonte_Node",
+       "pai": "q03_Node",
        "dupla": false,
        "cesp": [
-        0.0001,
-        0.8945,
-        0
+        8.31655,
+        3.10104,
+        -8.84403
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://101637439030222",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://107866039928526",
        "t": [
-        1.9003233909606934,
-        1.788995623588562,
-        1.9001421928405762
+        4.2994537353515625,
+        6.308279991149902,
+        3.7555952072143555
        ],
        "c": [
-        0.00010085105895996094,
-        0.894497811794281,
-        3.635883331298828e-06
+        8.316553115844727,
+        3.1010398864746094,
+        -8.844030380249023
        ]
       },
       {
-       "n": "tronco",
+       "n": "q04",
        "esp": [
-        2.14052,
-        1.23976,
-        1.24337
+        4.29953,
+        6.45619,
+        3.89119
        ],
-       "pai": "tronco_Node",
+       "pai": "q04_Node",
        "dupla": false,
        "cesp": [
-        0.00014,
-        0.57933,
-        0.1667
+        -6.85055,
+        3.17375,
+        -5.33356
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://98192793667961",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://118024963664379",
        "t": [
-        2.140524387359619,
-        1.239764928817749,
-        1.2433695793151855
+        4.299530982971191,
+        6.456186294555664,
+        3.8911945819854736
        ],
        "c": [
-        0.00013959407806396484,
-        0.579332709312439,
-        0.16669537127017975
+        -6.850554943084717,
+        3.173748016357422,
+        -5.333555698394775
        ]
       },
       {
-       "n": "portal",
+       "n": "q05",
        "esp": [
-        2.2483,
-        2.88789,
-        0.52949
+        4.48368,
+        6.52806,
+        4.02043
        ],
-       "pai": "portal_Node",
+       "pai": "q05_Node",
        "dupla": false,
        "cesp": [
-        0,
-        1.25336,
-        0.0156
+        -3.85536,
+        3.20908,
+        -5.64419
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://92430825603641",
-        "rbxassetid://32",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://87420980636846",
        "t": [
-        2.248298168182373,
-        2.8878870010375977,
-        0.5294934511184692
+        4.483677864074707,
+        6.528059959411621,
+        4.020428657531738
        ],
        "c": [
-        0,
-        1.2533600330352783,
-        0.015597537159919739
+        -3.85536527633667,
+        3.209080219268799,
+        -5.6441850662231445
        ]
       },
       {
-       "n": "arbusto",
+       "n": "q06",
        "esp": [
-        1.59502,
-        0.7973,
-        0.91432
+        4.37673,
+        6.38609,
+        3.88219
        ],
-       "pai": "arbusto_Node",
+       "pai": "q06_Node",
        "dupla": false,
        "cesp": [
-        7e-05,
-        0.37959,
-        0.0083
+        2.13063,
+        3.13929,
+        -5.52185
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://114090953016998",
-        "rbxassetid://39",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://110594707775387",
        "t": [
-        1.5950229167938232,
-        0.7973045706748962,
-        0.9143231511116028
+        4.376727104187012,
+        6.386094093322754,
+        3.882190227508545
        ],
        "c": [
-        7.480382919311523e-05,
-        0.3795870244503021,
-        0.008304327726364136
+        2.1306328773498535,
+        3.139291763305664,
+        -5.521853446960449
        ]
       },
       {
-       "n": "caixote",
+       "n": "q07",
        "esp": [
-        0.84898,
-        0.7144,
-        0.81286
+        4.32287,
+        6.13186,
+        3.94371
        ],
-       "pai": "caixote_Node",
+       "pai": "q07_Node",
        "dupla": false,
        "cesp": [
-        0,
-        0.36771,
-        0.02152
+        5.16675,
+        3.01432,
+        -5.41073
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://111769875399963",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://101360538997217",
        "t": [
-        0.8489789962768555,
-        0.7144043445587158,
-        0.8128604292869568
+        4.322873115539551,
+        6.131861686706543,
+        3.943709373474121
        ],
        "c": [
-        0,
-        0.36771273612976074,
-        0.021515309810638428
+        5.166747570037842,
+        3.0143160820007324,
+        -5.4107346534729
        ]
       },
       {
-       "n": "velaf",
+       "n": "q08",
        "esp": [
-        0.17977,
-        0.68826,
-        0.17387
+        0.84832,
+        0.98902,
+        0.84827
        ],
-       "pai": "velaf_Node",
+       "pai": "q08_Node",
        "dupla": false,
        "cesp": [
-        0.00295,
-        0.05872,
-        0
+        -7.31515,
+        0.47432,
+        -2.47156
        ],
        "rot": [
         0,
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://96452065142627",
-        "rbxassetid://52",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://95223353655358",
        "t": [
-        0.17976918816566467,
-        0.6882555484771729,
-        0.1738666594028473
+        0.8483219146728516,
+        0.9890172481536865,
+        0.848268985748291
        ],
        "c": [
-        0.00295126810669899,
-        0.05871915817260742,
-        0
+        -7.315149307250977,
+        0.47432059049606323,
+        -2.471555471420288
        ]
       },
+      {
+       "n": "q09",
+       "esp": [
+        1.52687,
+        1.43764,
+        1.52685
+       ],
+       "pai": "q09_Node",
+       "dupla": false,
+       "cesp": [
+        -7.22841,
+        0.71882,
+        0.05264
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://117077720543295",
+       "t": [
+        1.5268712043762207,
+        1.4376368522644043,
+        1.5268465280532837
+       ],
+       "c": [
+        -7.2284135818481445,
+        0.7188184261322021,
+        0.0526430606842041
+       ]
+      },
+      {
+       "n": "q10",
+       "esp": [
+        2.93399,
+        4.8809,
+        3.13206
+       ],
+       "pai": "q10_Node",
+       "dupla": false,
+       "cesp": [
+        8.51702,
+        2.39936,
+        -2.16742
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://110057372791156",
+       "t": [
+        2.9339852333068848,
+        4.880898475646973,
+        3.13205623626709
+       ],
+       "c": [
+        8.517024993896484,
+        2.3993639945983887,
+        -2.1674158573150635
+       ]
+      },
+      {
+       "n": "q11",
+       "esp": [
+        3.04123,
+        5.04247,
+        3.3079
+       ],
+       "pai": "q11_Node",
+       "dupla": false,
+       "cesp": [
+        8.65357,
+        2.47879,
+        -0.58416
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://75160706288004",
+       "t": [
+        3.041232109069824,
+        5.042466163635254,
+        3.307896852493286
+       ],
+       "c": [
+        8.653572082519531,
+        2.478787899017334,
+        -0.5841587781906128
+       ]
+      },
+      {
+       "n": "q12",
+       "esp": [
+        0.96523,
+        1.19867,
+        0.89279
+       ],
+       "pai": "q12_Node",
+       "dupla": false,
+       "cesp": [
+        7.20308,
+        0.58117,
+        3.83531
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://134116636583191",
+       "t": [
+        0.9652299880981445,
+        1.198673963546753,
+        0.8927910327911377
+       ],
+       "c": [
+        7.2030768394470215,
+        0.5811690092086792,
+        3.8353047370910645
+       ]
+      },
+      {
+       "n": "q13",
+       "esp": [
+        0.16179,
+        0.61943,
+        0.15648
+       ],
+       "pai": "q13_Node",
+       "dupla": false,
+       "cesp": [
+        -1.74714,
+        2.37465,
+        -4.0257
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://96688567691517",
+       "t": [
+        0.16179227828979492,
+        0.6194298267364502,
+        0.156480073928833
+       ],
+       "c": [
+        -1.7471442222595215,
+        2.3746471405029297,
+        -4.025700092315674
+       ]
+      },
+      {
+       "n": "q14",
+       "esp": [
+        0.16179,
+        0.61943,
+        0.15648
+       ],
+       "pai": "q14_Node",
+       "dupla": false,
+       "cesp": [
+        2.90776,
+        2.27325,
+        -3.4835
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://72834238941723",
+       "t": [
+        0.16179227828979492,
+        0.6194300651550293,
+        0.1564798355102539
+       ],
+       "c": [
+        2.9077558517456055,
+        2.273247241973877,
+        -3.4835002422332764
+       ]
+      },
+      {
+       "n": "q15",
+       "esp": [
+        1.95257,
+        0.99663,
+        1.25185
+       ],
+       "pai": "q15_Node",
+       "dupla": false,
+       "cesp": [
+        -6.68523,
+        0.22448,
+        5.42589
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://80640726357255",
+       "t": [
+        1.9525742530822754,
+        0.9966307282447815,
+        1.251847267150879
+       ],
+       "c": [
+        -6.68522834777832,
+        0.22448375821113586,
+        5.425889492034912
+       ]
+      },
+      {
+       "n": "q16",
+       "esp": [
+        1.16836,
+        1.64943,
+        1.30892
+       ],
+       "pai": "q16_Node",
+       "dupla": false,
+       "cesp": [
+        6.77211,
+        0.54972,
+        5.44967
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://80487868179234",
+       "t": [
+        1.1683578491210938,
+        1.649430274963379,
+        1.308919906616211
+       ],
+       "c": [
+        6.772110939025879,
+        0.5497151613235474,
+        5.449667930603027
+       ]
+      },
+      {
+       "n": "q17",
+       "esp": [
+        2.36071,
+        3.03228,
+        0.55597
+       ],
+       "pai": "q17_Node",
+       "dupla": false,
+       "cesp": [
+        0,
+        1.31603,
+        -3.97122
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://109617632968563",
+       "t": [
+        2.360713005065918,
+        3.0322813987731934,
+        0.5559680461883545
+       ],
+       "c": [
+        -3.5762786865234375e-07,
+        1.3160278797149658,
+        -3.971222400665283
+       ]
+      },
+      {
+       "n": "b00",
+       "esp": [
+        1.92647,
+        1.11579,
+        1.11903
+       ],
+       "pai": "b00_Node",
+       "dupla": false,
+       "cesp": [
+        3.75013,
+        0.5214,
+        1.90003
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://125324054376788",
+       "t": [
+        1.9264717102050781,
+        1.115788459777832,
+        1.119032621383667
+       ],
+       "c": [
+        3.7501258850097656,
+        0.5213993787765503,
+        1.900025486946106
+       ]
+      },
+      {
+       "n": "b01",
+       "esp": [
+        0.76408,
+        0.64296,
+        0.73157
+       ],
+       "pai": "b01_Node",
+       "dupla": false,
+       "cesp": [
+        -4.1,
+        0.33094,
+        1.36936
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://125070237985008",
+       "t": [
+        0.7640810012817383,
+        0.6429638862609863,
+        0.731574296951294
+       ],
+       "c": [
+        -4.099999904632568,
+        0.33094143867492676,
+        1.3693641424179077
+       ]
+      },
+      {
+       "n": "b02",
+       "esp": [
+        0.76408,
+        0.64296,
+        0.73157
+       ],
+       "pai": "b02_Node",
+       "dupla": false,
+       "cesp": [
+        -3.35,
+        0.33094,
+        2.01936
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://116836469161250",
+       "t": [
+        0.7640812397003174,
+        0.6429638862609863,
+        0.731574296951294
+       ],
+       "c": [
+        -3.3499999046325684,
+        0.33094143867492676,
+        2.0193638801574707
+       ]
+      },
+      {
+       "n": "b03",
+       "esp": [
+        0.76408,
+        0.64296,
+        0.73157
+       ],
+       "pai": "b03_Node",
+       "dupla": false,
+       "cesp": [
+        4.3,
+        0.33094,
+        -1.53064
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://72875922341906",
+       "t": [
+        0.7640812397003174,
+        0.6429638862609863,
+        0.7315744161605835
+       ],
+       "c": [
+        4.300000190734863,
+        0.33094143867492676,
+        -1.5306365489959717
+       ]
+      }
+     ],
+     "ok": true
+    },
+    "objetos": {
+     "pecas": [
       {
        "n": "moeda",
        "esp": [
@@ -2700,13 +2840,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://72647780985672",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://72647780985672",
        "t": [
         0.4551360607147217,
         0.46787285804748535,
@@ -2737,13 +2872,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://76630306579039",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://76630306579039",
        "t": [
         0.43721356987953186,
         0.39515310525894165,
@@ -2774,13 +2904,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://90990773680940",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90990773680940",
        "t": [
         1.8979692459106445,
         0.0010000000474974513,
@@ -2811,13 +2936,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://90990773680940",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://90990773680940",
        "t": [
         2,
         0.0010000000474974513,
@@ -2827,859 +2947,6 @@
         0,
         0,
         0
-       ]
-      }
-     ],
-     "ok": true
-    },
-    "chao": {
-     "pecas": [
-      {
-       "n": "chao2",
-       "esp": false,
-       "pai": "chao2_Node",
-       "dupla": false,
-       "cesp": false,
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://105315135037826",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        48.000003814697266,
-        0.0010000000474974513,
-        35.37000274658203
-       ],
-       "c": [
-        0,
-        0,
-        -4.045000076293945
-       ]
-      },
-      {
-       "n": "grama00",
-       "esp": [
-        6.31444,
-        0.72934,
-        4.86465
-       ],
-       "pai": "grama00_Node",
-       "dupla": false,
-       "cesp": [
-        -8.6002,
-        0.35489,
-        -5.17501
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.314443588256836,
-        0.7293394804000854,
-        4.86465311050415
-       ],
-       "c": [
-        -8.600201606750488,
-        0.3548945188522339,
-        -5.175006866455078
-       ]
-      },
-      {
-       "n": "grama01",
-       "esp": [
-        6.07063,
-        0.72805,
-        4.86239
-       ],
-       "pai": "grama01_Node",
-       "dupla": false,
-       "cesp": [
-        -8.65272,
-        0.3544,
-        -0.59013
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.070627212524414,
-        0.7280532717704773,
-        4.862385272979736
-       ],
-       "c": [
-        -8.652716636657715,
-        0.35440459847450256,
-        -0.5901272296905518
-       ]
-      },
-      {
-       "n": "grama02",
-       "esp": [
-        6.14023,
-        0.72798,
-        4.84738
-       ],
-       "pai": "grama02_Node",
-       "dupla": false,
-       "cesp": [
-        -8.60411,
-        0.35419,
-        3.99506
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.140226364135742,
-        0.7279829978942871,
-        4.847383975982666
-       ],
-       "c": [
-        -8.604105949401855,
-        0.35419178009033203,
-        3.995063543319702
-       ]
-      },
-      {
-       "n": "grama10",
-       "esp": [
-        6.17375,
-        0.72825,
-        4.71227
-       ],
-       "pai": "grama10_Node",
-       "dupla": false,
-       "cesp": [
-        -2.95528,
-        0.35434,
-        -5.2512
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.17375373840332,
-        0.7282546758651733,
-        4.712265491485596
-       ],
-       "c": [
-        -2.9552793502807617,
-        0.3543439507484436,
-        -5.251204490661621
-       ]
-      },
-      {
-       "n": "grama11",
-       "esp": [
-        5.66373,
-        0.37404,
-        4.70346
-       ],
-       "pai": "grama11_Node",
-       "dupla": false,
-       "cesp": [
-        -3.03714,
-        0.17744,
-        -0.65719
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        5.663732528686523,
-        0.37403833866119385,
-        4.703464508056641
-       ],
-       "c": [
-        -3.037137031555176,
-        0.17743560671806335,
-        -0.6571906805038452
-       ]
-      },
-      {
-       "n": "grama12",
-       "esp": [
-        6.07404,
-        0.649,
-        4.8135
-       ],
-       "pai": "grama12_Node",
-       "dupla": false,
-       "cesp": [
-        -2.79453,
-        0.31466,
-        3.99288
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.074040412902832,
-        0.6489962339401245,
-        4.8134989738464355
-       ],
-       "c": [
-        -2.7945284843444824,
-        0.3146570324897766,
-        3.9928762912750244
-       ]
-      },
-      {
-       "n": "grama20",
-       "esp": [
-        6.11392,
-        0.72879,
-        4.72102
-       ],
-       "pai": "grama20_Node",
-       "dupla": false,
-       "cesp": [
-        2.89373,
-        0.3547,
-        -5.25247
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.11391544342041,
-        0.7287943363189697,
-        4.721014976501465
-       ],
-       "c": [
-        2.893725872039795,
-        0.3547011613845825,
-        -5.252472400665283
-       ]
-      },
-      {
-       "n": "grama21",
-       "esp": [
-        5.77953,
-        0.38915,
-        4.70472
-       ],
-       "pai": "grama21_Node",
-       "dupla": false,
-       "cesp": [
-        2.90588,
-        0.18485,
-        -0.67128
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        5.779532432556152,
-        0.3891529440879822,
-        4.7047224044799805
-       ],
-       "c": [
-        2.905879497528076,
-        0.18485155701637268,
-        -0.6712757349014282
-       ]
-      },
-      {
-       "n": "grama22",
-       "esp": [
-        6.07513,
-        0.63037,
-        4.78869
-       ],
-       "pai": "grama22_Node",
-       "dupla": false,
-       "cesp": [
-        2.87048,
-        0.30542,
-        3.98177
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.075134754180908,
-        0.6303739547729492,
-        4.788689136505127
-       ],
-       "c": [
-        2.8704755306243896,
-        0.3054189682006836,
-        3.981768846511841
-       ]
-      },
-      {
-       "n": "grama30",
-       "esp": [
-        6.18935,
-        0.72808,
-        4.89714
-       ],
-       "pai": "grama30_Node",
-       "dupla": false,
-       "cesp": [
-        8.64109,
-        0.35421,
-        -5.15905
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.1893463134765625,
-        0.7280807495117188,
-        4.897138595581055
-       ],
-       "c": [
-        8.641091346740723,
-        0.3542136549949646,
-        -5.1590471267700195
-       ]
-      },
-      {
-       "n": "grama31",
-       "esp": [
-        6.02427,
-        0.72956,
-        4.91098
-       ],
-       "pai": "grama31_Node",
-       "dupla": false,
-       "cesp": [
-        8.67001,
-        0.35502,
-        -0.56643
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.0242719650268555,
-        0.729555606842041,
-        4.91098165512085
-       ],
-       "c": [
-        8.670005798339844,
-        0.3550236225128174,
-        -0.566428005695343
-       ]
-      },
-      {
-       "n": "grama32",
-       "esp": [
-        6.17158,
-        0.72828,
-        4.90715
-       ],
-       "pai": "grama32_Node",
-       "dupla": false,
-       "cesp": [
-        8.65562,
-        0.35424,
-        4.04143
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104384100898603",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        6.171581268310547,
-        0.728283703327179,
-        4.907153606414795
-       ],
-       "c": [
-        8.655621528625488,
-        0.35423681139945984,
-        4.041424751281738
-       ]
-      },
-      {
-       "n": "d_folha_0",
-       "esp": [
-        14.62945,
-        0.06668,
-        8.93041
-       ],
-       "pai": "d_folha_0_Node",
-       "dupla": false,
-       "cesp": [
-        0.10382,
-        0.05445,
-        0.25521
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://109541488776175",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        14.629449844360352,
-        0.06667941808700562,
-        8.93040657043457
-       ],
-       "c": [
-        0.1038215160369873,
-        0.05445268750190735,
-        0.25521278381347656
-       ]
-      },
-      {
-       "n": "d_flor_0",
-       "esp": [
-        14.37142,
-        0.38931,
-        8.35546
-       ],
-       "pai": "d_flor_0_Node",
-       "dupla": false,
-       "cesp": [
-        -0.27553,
-        0.19022,
-        0.00268
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://95248026931172",
-        "rbxassetid://43",
-        1
-       ],
-       "tex": "",
-       "t": [
-        14.371419906616211,
-        0.38931116461753845,
-        8.355461120605469
-       ],
-       "c": [
-        -0.2755305767059326,
-        0.1902233511209488,
-        0.002684354782104492
-       ]
-      },
-      {
-       "n": "d_cogu_0",
-       "esp": [
-        14.44962,
-        0.41495,
-        8.44315
-       ],
-       "pai": "d_cogu_0_Node",
-       "dupla": false,
-       "cesp": [
-        -0.49479,
-        0.19839,
-        0.13934
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://104093485450460",
-        "rbxassetid://49",
-        1
-       ],
-       "tex": "",
-       "t": [
-        14.449621200561523,
-        0.4149460792541504,
-        8.44315242767334
-       ],
-       "c": [
-        -0.4947934150695801,
-        0.1983930468559265,
-        0.13934326171875
-       ]
-      },
-      {
-       "n": "d_pedra_0",
-       "esp": [
-        13.91407,
-        0.19509,
-        7.84557
-       ],
-       "pai": "d_pedra_0_Node",
-       "dupla": false,
-       "cesp": [
-        0.03715,
-        0.0923,
-        0.06077
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://107837224406799",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        13.91407585144043,
-        0.19508688151836395,
-        7.845564365386963
-       ],
-       "c": [
-        0.03714489936828613,
-        0.09229744225740433,
-        0.06077384948730469
-       ]
-      },
-      {
-       "n": "cipo_0",
-       "esp": [
-        15.90983,
-        2.4998,
-        4.27476
-       ],
-       "pai": "cipo_0_Node",
-       "dupla": false,
-       "cesp": [
-        0.00089,
-        2.5592,
-        -2.15824
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://121198671332405",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        15.909832954406738,
-        2.4997992515563965,
-        4.274762153625488
-       ],
-       "c": [
-        0.0008902549743652344,
-        2.5592048168182373,
-        -2.1582388877868652
-       ]
-      },
-      {
-       "n": "cipo_1",
-       "esp": [
-        13.04276,
-        2.39393,
-        4.23455
-       ],
-       "pai": "cipo_1_Node",
-       "dupla": false,
-       "cesp": [
-        1.38589,
-        2.63667,
-        -2.17688
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://121198671332405",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        13.042756080627441,
-        2.393925189971924,
-        4.234550476074219
-       ],
-       "c": [
-        1.3858861923217773,
-        2.6366660594940186,
-        -2.1768798828125
-       ]
-      },
-      {
-       "n": "cipo_2",
-       "esp": [
-        15.92075,
-        2.5118,
-        4.38612
-       ],
-       "pai": "cipo_2_Node",
-       "dupla": false,
-       "cesp": [
-        0.01143,
-        2.57299,
-        -2.10251
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://121198671332405",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        15.920745849609375,
-        2.5118024349212646,
-        4.386124134063721
-       ],
-       "c": [
-        0.011433601379394531,
-        2.5729904174804688,
-        -2.102513074874878
-       ]
-      },
-      {
-       "n": "cipo_3",
-       "esp": [
-        11.0145,
-        1.94262,
-        5.27997
-       ],
-       "pai": "cipo_3_Node",
-       "dupla": false,
-       "cesp": [
-        2.45421,
-        2.87485,
-        -1.63163
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://121198671332405",
-        "",
-        1
-       ],
-       "tex": "",
-       "t": [
-        11.014495849609375,
-        1.9426226615905762,
-        5.279971122741699
-       ],
-       "c": [
-        2.454209089279175,
-        2.8748507499694824,
-        -1.6316313743591309
-       ]
-      }
-     ],
-     "ok": true
-    },
-    "bichos": {
-     "pecas": [
-      {
-       "n": "pepino",
-       "esp": [
-        2.02678,
-        2.01433,
-        1.26872
-       ],
-       "pai": "pepino_Node",
-       "dupla": false,
-       "cesp": [
-        -0.03967,
-        0.97717,
-        0.01431
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://112019821266486",
-        "rbxassetid://5",
-        1
-       ],
-       "tex": "",
-       "t": [
-        2.026782274246216,
-        2.0143308639526367,
-        1.2687222957611084
-       ],
-       "c": [
-        -0.03966641426086426,
-        0.9771654605865479,
-        0.01430562138557434
-       ]
-      },
-      {
-       "n": "borrifador",
-       "esp": [
-        0.6,
-        1.24311,
-        1.0346
-       ],
-       "pai": "borrifador_Node",
-       "dupla": false,
-       "cesp": [
-        0,
-        0.60666,
-        0.2173
-       ],
-       "rot": [
-        0,
-        0,
-        0
-       ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://116380150505035",
-        "rbxassetid://12",
-        1
-       ],
-       "tex": "",
-       "t": [
-        0.6000000238418579,
-        1.243107557296753,
-        1.0346040725708008
-       ],
-       "c": [
-        0,
-        0.606661319732666,
-        0.21730202436447144
        ]
       }
      ],
@@ -3706,13 +2973,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.7043587565422058,
         0.8152490258216858,
@@ -3743,13 +3005,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.7778326272964478,
         0.8397524356842041,
@@ -3780,13 +3037,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.1658020168542862,
         0.1924251765012741,
@@ -3817,13 +3069,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.2253735363483429,
         0.3647948205471039,
@@ -3854,13 +3101,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.17555773258209229,
         0.3198910057544708,
@@ -3891,13 +3133,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.2187175452709198,
         0.28060609102249146,
@@ -3928,13 +3165,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.25476789474487305,
         0.2622893452644348,
@@ -3965,13 +3197,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.21616923809051514,
         0.278486967086792,
@@ -4002,13 +3229,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.25510865449905396,
         0.26407942175865173,
@@ -4039,13 +3261,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.23611587285995483,
         0.3135410249233246,
@@ -4076,13 +3293,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://84353561012707",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://135938567769308",
        "t": [
         0.2366544008255005,
         0.3011896014213562,
@@ -4113,13 +3325,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://114179536727160",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://114179536727160",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -4150,13 +3357,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://89360049784077",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://89360049784077",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -4187,13 +3389,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://114179536727160",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://114179536727160",
        "t": [
         0.2578484117984772,
         0.257595419883728,
@@ -4224,13 +3421,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://89360049784077",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://89360049784077",
        "t": [
         0.26888394355773926,
         0.2656838893890381,
@@ -4261,13 +3453,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://105745667323196",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://105745667323196",
        "t": [
         0.9153615236282349,
         0.4458000659942627,
@@ -4298,13 +3485,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://101250258538751",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://123533047912927",
        "t": [
         0.8809657096862793,
         0.6075525283813477,
@@ -4335,13 +3517,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://79692165571369",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://96488838617099",
        "t": [
         0.21363824605941772,
         0.8672125339508057,
@@ -4372,13 +3549,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://77268226988593",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://110180637894444",
        "t": [
         0.5753667950630188,
         0.05199998617172241,
@@ -4409,13 +3581,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.07199999690055847,
         0.07089197635650635,
@@ -4446,13 +3613,8 @@
         0,
         0
        ],
-       "sa": [
-        "Enum.AlphaMode.Overlay",
-        "rbxassetid://138969187687236",
-        "",
-        1
-       ],
-       "tex": "",
+       "sa": false,
+       "tex": "rbxassetid://138969187687236",
        "t": [
         0.10400000214576721,
         0.09058421850204468,
@@ -4462,6 +3624,555 @@
         2.60770320892334e-08,
         0.4749999940395355,
         0.28999999165534973
+       ]
+      }
+     ],
+     "ok": true
+    },
+    "chao": {
+     "pecas": [
+      {
+       "n": "solo00",
+       "esp": [
+        12,
+        0,
+        6.75
+       ],
+       "pai": "solo00_Node",
+       "dupla": false,
+       "cesp": [
+        -6,
+        0,
+        -3.775
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://91966030928449",
+       "t": [
+        12.000000953674316,
+        0.0010000000474974513,
+        6.750000953674316
+       ],
+       "c": [
+        -6.000000476837158,
+        0,
+        -3.7749996185302734
+       ]
+      },
+      {
+       "n": "solo01",
+       "esp": [
+        12,
+        0,
+        6.75
+       ],
+       "pai": "solo01_Node",
+       "dupla": false,
+       "cesp": [
+        -6,
+        0,
+        2.975
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://128018948089170",
+       "t": [
+        12.000000953674316,
+        0.0010000000474974513,
+        6.750000953674316
+       ],
+       "c": [
+        -5.999999523162842,
+        0,
+        2.9750003814697266
+       ]
+      },
+      {
+       "n": "solo10",
+       "esp": [
+        12,
+        0,
+        6.75
+       ],
+       "pai": "solo10_Node",
+       "dupla": false,
+       "cesp": [
+        6,
+        0,
+        -3.775
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://85895569915937",
+       "t": [
+        12.000000953674316,
+        0.0010000000474974513,
+        6.750000953674316
+       ],
+       "c": [
+        5.999999523162842,
+        0,
+        -3.77500057220459
+       ]
+      },
+      {
+       "n": "solo11",
+       "esp": [
+        12,
+        0,
+        6.75
+       ],
+       "pai": "solo11_Node",
+       "dupla": false,
+       "cesp": [
+        6,
+        0,
+        2.975
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://108039048442062",
+       "t": [
+        12.000000953674316,
+        0.0010000000474974513,
+        6.750000953674316
+       ],
+       "c": [
+        6.000000476837158,
+        0,
+        2.97499942779541
+       ]
+      },
+      {
+       "n": "solo_fora",
+       "esp": [
+        46,
+        0,
+        30
+       ],
+       "pai": "solo_fora_Node",
+       "dupla": false,
+       "cesp": [
+        0,
+        -0.02,
+        -2
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://103876950043730",
+       "t": [
+        46.000003814697266,
+        0.0010000000474974513,
+        30.000003814697266
+       ],
+       "c": [
+        0,
+        -0.019999999552965164,
+        -2
+       ]
+      },
+      {
+       "n": "grama0",
+       "esp": [
+        5.65101,
+        0.6936,
+        13.10464
+       ],
+       "pai": "grama0_Node",
+       "dupla": false,
+       "cesp": [
+        -8.24923,
+        0.32472,
+        -0.45903
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://76310029108291",
+       "t": [
+        5.6510162353515625,
+        0.6935999989509583,
+        13.104644775390625
+       ],
+       "c": [
+        -8.249227523803711,
+        0.32471999526023865,
+        -0.4590268135070801
+       ]
+      },
+      {
+       "n": "grama1",
+       "esp": [
+        5.6154,
+        0.6882,
+        13.06828
+       ],
+       "pai": "grama1_Node",
+       "dupla": false,
+       "cesp": [
+        -2.76264,
+        0.32262,
+        -0.46996
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://76310029108291",
+       "t": [
+        5.615405082702637,
+        0.6881999969482422,
+        13.068280220031738
+       ],
+       "c": [
+        -2.7626423835754395,
+        0.3226200342178345,
+        -0.46995973587036133
+       ]
+      },
+      {
+       "n": "grama2",
+       "esp": [
+        5.68971,
+        0.68995,
+        13.0734
+       ],
+       "pai": "grama2_Node",
+       "dupla": false,
+       "cesp": [
+        2.73339,
+        0.32342,
+        -0.47715
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://76310029108291",
+       "t": [
+        5.689704895019531,
+        0.6899541616439819,
+        13.073399543762207
+       ],
+       "c": [
+        2.7333922386169434,
+        0.323422908782959,
+        -0.47715044021606445
+       ]
+      },
+      {
+       "n": "grama3",
+       "esp": [
+        5.68096,
+        0.69204,
+        13.07615
+       ],
+       "pai": "grama3_Node",
+       "dupla": false,
+       "cesp": [
+        8.25008,
+        0.32382,
+        -0.46062
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://76310029108291",
+       "t": [
+        5.680959701538086,
+        0.692039966583252,
+        13.076149940490723
+       ],
+       "c": [
+        8.25008487701416,
+        0.32381999492645264,
+        -0.46062564849853516
+       ]
+      },
+      {
+       "n": "d_folha_0",
+       "esp": [
+        14.62945,
+        0.06668,
+        8.93041
+       ],
+       "pai": "d_folha_0_Node",
+       "dupla": false,
+       "cesp": [
+        0.10382,
+        0.05445,
+        0.25521
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://85324636830836",
+       "t": [
+        14.629449844360352,
+        0.06667941808700562,
+        8.93040657043457
+       ],
+       "c": [
+        0.1038215160369873,
+        0.05445268750190735,
+        0.25521278381347656
+       ]
+      },
+      {
+       "n": "d_flor_0",
+       "esp": [
+        14.37142,
+        0.38931,
+        8.35546
+       ],
+       "pai": "d_flor_0_Node",
+       "dupla": false,
+       "cesp": [
+        -0.27553,
+        0.19022,
+        0.00268
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://80346363243558",
+       "t": [
+        14.371419906616211,
+        0.38931116461753845,
+        8.355461120605469
+       ],
+       "c": [
+        -0.2755305767059326,
+        0.1902233511209488,
+        0.002684354782104492
+       ]
+      },
+      {
+       "n": "d_cogu_0",
+       "esp": [
+        14.44962,
+        0.41495,
+        8.44315
+       ],
+       "pai": "d_cogu_0_Node",
+       "dupla": false,
+       "cesp": [
+        -0.49479,
+        0.19839,
+        0.13934
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://119058469793980",
+       "t": [
+        14.449621200561523,
+        0.4149460792541504,
+        8.44315242767334
+       ],
+       "c": [
+        -0.4947934150695801,
+        0.1983930468559265,
+        0.13934326171875
+       ]
+      },
+      {
+       "n": "d_pedra_0",
+       "esp": [
+        13.91407,
+        0.19509,
+        7.84557
+       ],
+       "pai": "d_pedra_0_Node",
+       "dupla": false,
+       "cesp": [
+        0.03715,
+        0.0923,
+        0.06077
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://105249243177046",
+       "t": [
+        13.91407585144043,
+        0.19508688151836395,
+        7.845564365386963
+       ],
+       "c": [
+        0.03714489936828613,
+        0.09229744225740433,
+        0.06077384948730469
+       ]
+      },
+      {
+       "n": "d_folha_cipo_0",
+       "esp": [
+        15.90983,
+        2.4998,
+        4.27476
+       ],
+       "pai": "d_folha_cipo_0_Node",
+       "dupla": false,
+       "cesp": [
+        0.00089,
+        2.5592,
+        -2.15824
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://134760164554676",
+       "t": [
+        15.909832954406738,
+        2.4997992515563965,
+        4.274762153625488
+       ],
+       "c": [
+        0.0008902549743652344,
+        2.5592048168182373,
+        -2.1582388877868652
+       ]
+      },
+      {
+       "n": "d_folha_cipo_1",
+       "esp": [
+        13.04276,
+        2.39393,
+        4.23455
+       ],
+       "pai": "d_folha_cipo_1_Node",
+       "dupla": false,
+       "cesp": [
+        1.38589,
+        2.63667,
+        -2.17688
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://134760164554676",
+       "t": [
+        13.042756080627441,
+        2.393925189971924,
+        4.234550476074219
+       ],
+       "c": [
+        1.3858861923217773,
+        2.6366660594940186,
+        -2.1768798828125
+       ]
+      },
+      {
+       "n": "d_folha_cipo_2",
+       "esp": [
+        15.92075,
+        2.5118,
+        4.38612
+       ],
+       "pai": "d_folha_cipo_2_Node",
+       "dupla": false,
+       "cesp": [
+        0.01143,
+        2.57299,
+        -2.10251
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://134760164554676",
+       "t": [
+        15.920745849609375,
+        2.5118024349212646,
+        4.386124134063721
+       ],
+       "c": [
+        0.011433601379394531,
+        2.5729904174804688,
+        -2.102513074874878
+       ]
+      },
+      {
+       "n": "d_folha_cipo_3",
+       "esp": [
+        11.0145,
+        1.94262,
+        5.27997
+       ],
+       "pai": "d_folha_cipo_3_Node",
+       "dupla": false,
+       "cesp": [
+        2.45421,
+        2.87485,
+        -1.63163
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://134760164554676",
+       "t": [
+        11.014495849609375,
+        1.9426226615905762,
+        5.279971122741699
+       ],
+       "c": [
+        2.454209089279175,
+        2.8748507499694824,
+        -1.6316313743591309
        ]
       }
      ],

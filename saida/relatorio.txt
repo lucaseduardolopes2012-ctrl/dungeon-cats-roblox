@@ -1,7 +1,13 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok chao 131956923381048 Approved
-  ok objetos 112664065177694 Approved
+  ok bichos 76425937396771 Approved
+  ok chao 75316592587718 Approved
+  ok g_caramelo 123176717110134 Approved
+  ok g_mistica 88006826508881 Approved
+  ok g_nuvem 107137284551363 Approved
+  ok g_pelado 124256130696170 Approved
+  ok objetos 74043483651082 Approved
+  ok pecas 71969599857553 Approved
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":6}'
+publicar: 200 b'{"versionNumber":7}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
