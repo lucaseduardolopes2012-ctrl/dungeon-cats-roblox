@@ -3,6 +3,7 @@
  "erro": null,
  "saida": [
   {
+   "diario": "carga 0.5553171020001173\nobjetos pecas=13 cogu 0.840204119682312, 0.9798070192337036, 0.8405605554580688\ng_pelado pecas=21 bracoE 0.2187175452709198, 0.28060609102249146, 0.1709212064743042\nchao pecas=21 d_flor_0 14.371419906616211, 0.38931116461753845, 8.355461120605469\ng_caramelo pecas=21 bracoE 0.2417808473110199, 0.34413468837738037, 0.20506128668785095\ng_nuvem pecas=19 bracoE 0.29727891087532043, 0.4128234386444092, 0.2712365984916687\ng_mistica pecas=21 bracoE 0.24837079644203186, 0.30776163935661316, 0.186822310090065\nbichos pecas=2 pepino 2.026782274246216, 2.0143308639526367, 1.2687222957611084\nC Failed to load Workspace.Efeitos.pepino.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load Workspace.Efeitos.borrifador.SurfaceAppearance. PBR textures may not be visible in game.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://73060000133774: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://91928436979357: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://137842918069251: Requester does not have permission for Asset.\nC Failed to load sound rbxassetid://137842918069251: Requester does not have permission for Asset.\nC fps=41 tela=732x360 toque=true rodada=1\nC fps=43 tela=732x360 toque=true rodada=2\nC fps=21 tela=732x360 toque=true rodada=1\nC fps=2 tela=732x360 toque=true rodada=1\nC fps=0 tela=732x360 toque=true rodada=1\nC fps=0 tela=732x360 toque=true rodada=1",
    "ensaio": {
     "erro": "nil",
     "ok": true
@@ -47,7 +48,7 @@
     "ensaio": true,
     "servidor": true,
     "rodada": 0,
-    "carregou": 0.11648799700196832
+    "carregou": 0.11579387297388166
    },
    "erros": [],
    "filhos": [
