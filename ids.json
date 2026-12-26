@@ -86,12 +86,12 @@
  "lugar": 100604764349692,
  "modelos": {
   "bichos": 118057796928627,
-  "chao": 110146326173777,
+  "chao": 131956923381048,
   "g_caramelo": 79356854652786,
   "g_mistica": 113627778196685,
   "g_nuvem": 71674452595420,
   "g_pelado": 103421127606435,
-  "objetos": 74675577959908
+  "objetos": 112664065177694
  },
  "sha": {
   "imagens/brilho.png": "a3aa6d20eb635f52",
@@ -177,12 +177,12 @@
   "imagens/s_unhas.png": "263bbbaf11a3bd4a",
   "imagens/sombra.png": "5f05d38e76edb922",
   "modelos/bichos.glb": "8edfd852beec3289",
-  "modelos/chao.glb": "f9e7f35523d6471e",
+  "modelos/chao.glb": "e2acd2c2e5c4923b",
   "modelos/g_caramelo.glb": "9720e4e50f1cd6a2",
   "modelos/g_mistica.glb": "7c5410e0334851c2",
   "modelos/g_nuvem.glb": "60113b50b3f72917",
   "modelos/g_pelado.glb": "6e173de946561e7d",
-  "modelos/objetos.glb": "1f3ddefc8e18288c",
+  "modelos/objetos.glb": "7ff55d3249a14655",
   "sons/acerto.ogg": "d2ddab900348a1cd",
   "sons/combo.ogg": "fefccc554c780b31",
   "sons/dano.ogg": "7a30f175f1adcca0",

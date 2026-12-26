@@ -48,18 +48,18 @@
     "ensaio": true,
     "servidor": true,
     "rodada": 0,
-    "carregou": 0.11573654296807945
+    "carregou": 0.11583331087604165
    },
    "erros": [],
    "filhos": [
     [
-     "Camera",
-     "Camera",
+     "Terrain",
+     "Terrain",
      0
     ],
     [
-     "Terrain",
-     "Terrain",
+     "Camera",
+     "Camera",
      0
     ],
     [
@@ -2369,7 +2369,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://98476680662692",
+        "rbxassetid://117991007150095",
         "rbxassetid://5",
         1
        ],
@@ -2554,8 +2554,8 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://129303464691001",
-        "rbxassetid://33",
+        "rbxassetid://92430825603641",
+        "rbxassetid://32",
         1
        ],
        "tex": "",
@@ -2592,7 +2592,7 @@
        "sa": [
         "Enum.AlphaMode.Overlay",
         "rbxassetid://114090953016998",
-        "rbxassetid://40",
+        "rbxassetid://39",
         1
        ],
        "tex": "",
@@ -2666,7 +2666,7 @@
        "sa": [
         "Enum.AlphaMode.Overlay",
         "rbxassetid://96452065142627",
-        "rbxassetid://53",
+        "rbxassetid://52",
         1
        ],
        "tex": "",
@@ -2884,7 +2884,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -2921,7 +2921,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -2958,7 +2958,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -2995,7 +2995,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3032,7 +3032,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3069,7 +3069,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3106,7 +3106,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3143,7 +3143,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3180,7 +3180,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3217,7 +3217,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3254,7 +3254,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3291,7 +3291,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://131616776348485",
+        "rbxassetid://104384100898603",
         "",
         1
        ],
@@ -3328,7 +3328,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://81008256659861",
+        "rbxassetid://109541488776175",
         "",
         1
        ],
@@ -3365,7 +3365,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://99210682596553",
+        "rbxassetid://95248026931172",
         "rbxassetid://43",
         1
        ],
@@ -3402,7 +3402,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://138484732543023",
+        "rbxassetid://104093485450460",
         "rbxassetid://49",
         1
        ],
@@ -3439,7 +3439,7 @@
        ],
        "sa": [
         "Enum.AlphaMode.Overlay",
-        "rbxassetid://80006550035240",
+        "rbxassetid://107837224406799",
         "",
         1
        ],
