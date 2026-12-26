@@ -67,7 +67,7 @@ if MODELOS:FindFirstChild("chao") then
 end
 for i,b in D.sala.brilhos do
 	local p=Instance.new("Part");p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.Transparency=1;p.Size=Vector3.one*.2;p.Position=Vector3.new(b[1],b[2],b[3]+.25)*S;p.Name="Luz";p.Parent=cena
-	local l=Instance.new("PointLight");l.Color=Color3.fromHex(b[4]);l.Brightness=b[5]*1.9;l.Range=math.min(60,(4.0+b[5])*S);l.Shadows=false;l.Parent=p
+	local l=Instance.new("PointLight");l.Color=Color3.fromHex(b[4]);l.Brightness=b[5]*.42;l.Range=(2.1+b[5]*.5)*S;l.Shadows=false;l.Parent=p
 end
 for i,b in D.sala.bulbos do
 	local p=Instance.new("Part");p.Shape=Enum.PartType.Ball;p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.CastShadow=false;p.Material=Enum.Material.Neon;p.Size=Vector3.one*.62;p.Color=Color3.fromHex(b[4]);p.Position=Vector3.new(b[1],b[2],b[3])*S;p.Name="Bulbo";p.Parent=cena

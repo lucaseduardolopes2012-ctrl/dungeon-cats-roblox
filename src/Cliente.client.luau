@@ -194,8 +194,13 @@ local gui=Instance.new("ScreenGui");gui.Name="Tela";gui.ResetOnSpawn=false;gui.I
 local function novoGui(c,t,pai) local o=Instance.new(c);for k,v in t do o[k]=v end;o.Parent=pai or gui;return o end
 local dor=novoGui("Frame",{Name="Dor",Size=UDim2.fromScale(1,1),BackgroundColor3=hx("#ff2a4a"),BackgroundTransparency=1,ZIndex=0})
 local pre=novoGui("Frame",{Name="Preto",Size=UDim2.fromScale(1,1),BackgroundColor3=hx("#0a0618"),BackgroundTransparency=1,ZIndex=20,BorderSizePixel=0})
-local esc=novoGui("UIScale",{});local function ajusta() local v=cam.ViewportSize;esc.Scale=math.clamp(math.min(v.X/1100,v.Y/560),.62,1.5) end;ajusta();cam:GetPropertyChangedSignal("ViewportSize"):Connect(ajusta)
+local esc=novoGui("UIScale",{});local function ajusta() local v=cam.ViewportSize;esc.Scale=math.clamp(math.min(v.X/1100,v.Y/560),.62,1.5) end;ajusta()
+local GS=game:GetService("GuiService");cam:GetPropertyChangedSignal("ViewportSize"):Connect(ajusta)
 local vidas=novoGui("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(22,54),Size=UDim2.fromOffset(330,44)});novoGui("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,5)},vidas);local patas={}
+local function topo() -- foge dos botões do próprio Roblox
+	local ok,r=pcall(function() return GS.TopbarInset end);if ok and r and r.Min.X>40 then vidas.Position=UDim2.fromOffset(r.Min.X/esc.Scale+16,14) end
+end
+topo();pcall(function() GS:GetPropertyChangedSignal("TopbarInset"):Connect(topo) end);cam:GetPropertyChangedSignal("ViewportSize"):Connect(function() task.defer(topo) end)
 for i=1,C.VIDAS do patas[i]=novoGui("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(38,38),Image=im("patinha")},vidas) end
 local moe=novoGui("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(22,98),Size=UDim2.fromOffset(140,34)});novoGui("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),Image=im("s_moeda")},moe)
 local function txt(t,pai) t.BackgroundTransparency=1;t.Font=t.Font or Enum.Font.FredokaOne;t.TextColor3=t.TextColor3 or hx("#fff2dc");t.TextStrokeColor3=hx("#1a1030");t.TextStrokeTransparency=t.TextStrokeTransparency or 0;return novoGui("TextLabel",t,pai) end
