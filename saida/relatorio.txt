@@ -1,13 +1,30 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok bichos 76425937396771 Approved
-  ok chao 75316592587718 Approved
-  ok g_caramelo 123176717110134 Approved
-  ok g_mistica 88006826508881 Approved
-  ok g_nuvem 107137284551363 Approved
-  ok g_pelado 124256130696170 Approved
-  ok objetos 74043483651082 Approved
-  ok pecas 71969599857553 Approved
+  ok cap1 94528708117699 Approved
+  ok cap2 81741258073514 Approved
+  ok cap3 89343170963751 Approved
+  ok cap4 130981438788999 Approved
+  ok cap5 110058580404796 Approved
+  ok cap6 139121768767028 Approved
+  ok cap7 138588413748603 Approved
+  ok cap8 83683147917734 Approved
+  ok chao 85613291325254 Approved
+  ok g_barao 72912376619320 Approved
+  ok g_bigode 74189959193888 Approved
+  ok g_bolota 96211040888338 Approved
+  ok g_brisa 125615530273878 Approved
+  ok g_caramelo 136749197707685 Approved
+  ok g_cosmo 118480994003348 Approved
+  ok g_faisca 125652052230555 Approved
+  ok g_fraque 98062224682069 Approved
+  ok g_mistica 101957043027763 Approved
+  ok g_nuvem 76297159380524 Approved
+  ok g_pelado 134950551942067 Approved
+  ok g_pintado 136261672572092 Approved
+  ok g_sombra 120700910958095 Approved
+  ok itens 71827643524078 Approved
+  ok monstros 80965502081686 Approved
+  ok roupas 108975307797893 Approved
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":7}'
+publicar: 200 b'{"versionNumber":8}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
