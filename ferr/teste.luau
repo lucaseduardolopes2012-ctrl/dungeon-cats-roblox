@@ -12,4 +12,16 @@ for nome,id in C.D.ids.modelos do
 	m:Destroy()
 end
 pcall(function() r.diario=game:GetService("DataStoreService"):GetDataStore("diario"):GetAsync("ultimo") end)
+-- ensaio: liga o servidor do jogo de verdade, sem jogador, e confere a sala
+local LS=game:GetService("LogService");local msgs={};LS.MessageOut:Connect(function(m,t) if #msgs<60 then table.insert(msgs,t.Name..": "..string.sub(m,1,300)) end end)
+workspace:SetAttribute("ensaio",true)
+local co=task.spawn(function() local ok,e=xpcall(require(game:GetService("ServerStorage").Ensaio),function(e) return tostring(e).."\n"..debug.traceback() end);r.ensaio={ok=ok,erro=tostring(e)} end)
+task.wait(35)
+r.atributos=workspace:GetAttributes();r.mensagens=msgs;r.filhos={}
+for _,f in workspace:GetChildren() do table.insert(r.filhos,{f.Name,f.ClassName,#f:GetDescendants()}) end
+r.monta={}
+for k in {caramelo=1,mistica=1,pelado=1,nuvem=1} do
+	local ok,m=pcall(function() local ms;for _,x in RS:GetDescendants() do if x.Name=="g_"..k then ms=x.Parent end end;for _,x in workspace:GetDescendants() do if x.Name=="g_"..k then ms=x.Parent end end;return C.montaGato(k,ms) end)
+	if ok and typeof(m)=="Instance" then local cf,t=m:GetBoundingBox();r.monta[k]={t={t.X,t.Y,t.Z},n=#m:GetDescendants()};local cab=m:FindFirstChild("cabeca",true);local ol=m:FindFirstChild("olhos",true);if cab and ol then r.monta[k].olhoZ=ol.Position.Z-cab.Position.Z end;m:Destroy() else r.monta[k]=tostring(m) end
+end
 return r

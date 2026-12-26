@@ -13,7 +13,7 @@ local function acha(m,nomes) -- o importador às vezes muda o nome: aceita varia
 	for _,p in m:GetDescendants() do
 		if p:IsA("MeshPart") then
 			for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do
-				local k=string.gsub(n,"_Node.*$","");k=string.gsub(k,"%.%d+$","")
+				local k=string.gsub(n,"_Node.*$","");k=string.gsub(k,"%.%d+$","");if k=="chao2" then k="chao" end
 				if nomes[k] and not r[k] then r[k]=p;break end
 			end
 		end
@@ -35,7 +35,7 @@ local function carrega(nome,id)
 			local p=r[k]
 			if p then
 				local a=p.Size;p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false
-				p:SetAttribute("orig",a);p.Size=Vector3.new(math.max(.02,q.s[1]*S),math.max(.02,q.s[2]*S),math.max(.02,q.s[3]*S));p.CFrame=CFrame.new(C.vec(q.c)*S);p.Parent=pasta
+				p:SetAttribute("orig",a);if k=="capa" or k=="bigode" then pcall(function() p.DoubleSided=true end) end;p.Size=Vector3.new(math.max(.02,q.s[1]*S),math.max(.02,q.s[2]*S),math.max(.02,q.s[3]*S));p.CFrame=CFrame.new(C.vec(q.c)*S);p.Parent=pasta
 			else table.insert(falta,k) end
 		end
 		if #falta>0 then warn("FALTOU",nome,table.concat(falta," ")) end
@@ -258,5 +258,5 @@ do
 	for _,f in MODELOS:GetChildren() do local n,ex=0,"";for _,p in f:GetChildren() do n+=1;if n==1 then local a=p:GetAttribute("orig");ex=p.Name.." "..tostring(a) end end;nota(f.Name.." pecas="..n.." "..ex) end
 	game:GetService("LogService").MessageOut:Connect(function(m,t) if t==Enum.MessageType.MessageError or t==Enum.MessageType.MessageWarning then nota("S "..m) end end)
 	local vezes={};ev.OnServerEvent:Connect(function(p,n,a) if n=="diario" and typeof(a)=="string" then vezes[p]=(vezes[p] or 0)+1;if vezes[p]<40 then nota("C "..a) end end end)
-	task.spawn(function() while true do task.wait(12);if mudou and DS and not RUN:IsStudio() then mudou=false;pcall(function() DS:SetAsync("ultimo",table.concat(L,"\n")) end) end end end)
+	task.spawn(function() while true do task.wait(12);if mudou and DS and not RUN:IsStudio() and not workspace:GetAttribute("ensaio") then mudou=false;pcall(function() DS:SetAsync("ultimo",table.concat(L,"\n")) end) end end end)
 end
