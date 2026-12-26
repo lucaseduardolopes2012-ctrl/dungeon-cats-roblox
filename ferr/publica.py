@@ -59,6 +59,12 @@ def luau(ids,cod,rot,t=280):
     s,b=http('GET',API+'/cloud/v2/'+p+'/logs?maxPageSize=200');lg=[]
     for l in J(b).get('luauExecutionSessionTaskLogs',[]):lg+=l.get('messages',[])
     r=(o.get('output') or {}).get('results');open(R+'saida/%s.json'%rot,'w').write(json.dumps(dict(estado=o.get('state'),erro=o.get('error'),saida=r,log=lg),indent=1,ensure_ascii=False));diz('  teste',rot,o.get('state'),json.dumps(o.get('error'))[:300] if o.get('error') else '');return r
+def fotos(ids):
+    for n,i in ids['modelos'].items(): # fotinho que o proprio Roblox tira de cada modelo
+        s,b=http('GET','https://thumbnails.roblox.com/v1/assets?assetIds=%s&returnPolicy=PlaceHolder&size=420x420&format=Png'%i,chave=False);u=(J(b).get('data') or [{}])[0]
+        if u.get('imageUrl'):
+            s,c=http('GET',u['imageUrl'],chave=False)
+            if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
 def main():
     try:ids=json.load(open(R+'ids.json'))
     except Exception:ids={}
@@ -68,11 +74,6 @@ def main():
     if not K:diz('FALTA A CHAVE: crie o segredo ROBLOX_KEY neste repositorio.');return 1
     s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '','permissoes',[ (x.get('name'),x.get('operations')) for x in k.get('scopes',[])])
     if not uid:diz('A chave nao foi aceita',b[:200]);return 1
-    if not ids.get('universo'):
-        s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
-        if not o.get('universeId'):return 1
-        ids['universo'],ids['lugar']=o['universeId'],o['rootPlaceId'];grava(ids);diz('jogo novo',ids['universo'],ids['lugar'])
-        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Dungeon Cats',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
     falta=0
     for pasta,gr,tipo,cts in (('modelos','modelos','Model',{'.glb':'model/gltf-binary'}),('imagens','imagens','Image',{'.png':'image/png','.jpg':'image/jpeg'}),('sons','sons','Audio',{'.ogg':'audio/ogg'})):
         if not os.path.isdir(R+pasta):continue
@@ -85,13 +86,14 @@ def main():
             if a:ids[gr][n]=a;ids['sha'][pasta+'/'+f]=h;grava(ids)
             elif gr!='sons':falta+=1
     if falta:diz('faltaram',falta,'arquivos');
+    if not ids.get('universo'):
+        s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
+        if not o.get('universeId'):fotos(ids);diz('FALTA PERMISSAO na chave para criar o jogo');return 1
+        ids['universo'],ids['lugar']=o['universeId'],o['rootPlaceId'];grava(ids);diz('jogo novo',ids['universo'],ids['lugar'])
+        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Dungeon Cats',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
     x=monta(ids);s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),x,{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300]);pub=s==200
     if pub and '--rapido' not in sys.argv:luau(ids,open(R+'ferr/teste.luau').read(),'teste')
-    for n,i in ids['modelos'].items(): # fotinho que o proprio Roblox tira de cada modelo
-        s,b=http('GET','https://thumbnails.roblox.com/v1/assets?assetIds=%s&returnPolicy=PlaceHolder&size=420x420&format=Png'%i,chave=False);u=(J(b).get('data') or [{}])[0]
-        if u.get('imageUrl'):
-            s,c=http('GET',u['imageUrl'],chave=False)
-            if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
+    fotos(ids)
     s,b=http('GET','%s/asset-delivery-api/v1/assetId/%s'%(API,ids['modelos'].get('g_caramelo',0)));u=J(b).get('location')
     if u:
         s,c=http('GET',u,chave=False)
