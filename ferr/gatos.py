@@ -61,15 +61,17 @@ def gato(k,nt=13500):
     rs=np.random.RandomState(7);A=np.linalg.norm(np.cross(m['V'][I[:,1]]-m['V'][I[:,0]],m['V'][I[:,2]]-m['V'][I[:,0]]),axis=1)*(g(m["C"][:,3])*.2>.012);S=[];tot=sum(A[p].sum() for p in P.values())
     lonly=g(m['C'][:,3])*.2;print(k,'pelo medio',round(float(lonly.mean()),4),'max',round(float(lonly.max()),4),{q:int(p.sum()) for q,p in P.items()})
     for q,p in P.items():
-        b=sub({**m,'K':np.repeat(1-.20*np.clip(m['C'][:,3:4]*.2/.03,0,1),3,1)},p);b={x:b[x] for x in 'VNUIK'};n=int(nt*A[p].sum()/max(tot,1e-9)) if tot>0 else 0;n=min(n,(19500-len(b['I']))//3);f=tufos(m,p,n,rs);S.append((q,junta([b,f]) if f else b,'pelo'))
+        b=sub({**m,'K':np.repeat(1-.20*np.clip(m['C'][:,3:4]*.2/.03,0,1),3,1)},p);b={x:b[x] for x in 'VNUIK'};n=int(nt*A[p].sum()/max(tot,1e-9)) if tot>0 else 0;n=min(n,(19500-len(b['I']))//3);f=tufos(m,p,n,rs);b['U']=np.clip(b['U'],0,1)*[.498,1.]+[.001,0.]
+        if f:f['U']=np.clip(f['U'],0,1)*[.498,1.]+[.501,0.]
+        S.append((q,junta([b,f]) if f else b,'pelo'))
     of=np.array([0,.075,-.415])
     for l,n in ((1,'E'),(-1,'D')):
         o=np.array([l*.158,.990,.655])+of;S.append(('olho'+n,esfera(o,.129,l,28,12,np.pi*.62),'olho'));p=esfera(o,.1345,l,22,9,np.pi*.52);S.append(('palp'+n,p,'palp'))
-    S.append(('bigode',fitas(),'fio'));cor=assa(tex('r_%s.png'%k,1024),m,[.40,.42,.50],[.62,.58,.50],[.28,.36,.44],1.);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
+    S.append(('bigode',fitas(),'fio'));cor=np.hstack([cv2.resize(cozido('g_%s_%s'%(k,q_)),(512,1024),interpolation=cv2.INTER_AREA) for q_ in ('base','ponta')]);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
     for n,q in (('capa','capa_'+k),('arma',ARMA[k]))+((('cinto','cinto'),) if k!='nuvem' else ()):
         b=le(q);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
         mt=raster({**b},512,lambda p:np.ones(len(p),np.float32)) if False else None
-        M[n]=dict(cor=assa(tex('r_%s.png'%q,1024 if n!='cinto' else 256),b,[.40,.42,.50],[.62,.58,.50],[.28,.36,.44],1.),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
+        M[n]=dict(cor=cozido('r_%s_%s'%(k,q),256 if n=='cinto' else 1024),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
         if n=='capa': # dois lados: o Roblox so desenha a frente
             y={z:v.copy() for z,v in x.items()};y['I']=y['I'][:,::-1];y['N']=-y['N'];y['V']=y['V']-x['N']*.002;x=junta([x,y])
         S.append((n,x,n))

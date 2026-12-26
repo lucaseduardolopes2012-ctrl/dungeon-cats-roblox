@@ -53,17 +53,8 @@ local piso=parede(0,0,60,60,1);piso.CFrame=CFrame.new(0,-.5*S,0);piso.Name="Piso
 parede(-X-.5,0,1,16);parede(X+.5,0,1,16);parede(0,Z+1.4,20,1);parede(-(X+1.3)*.5-.3,-Z-.5,X-.7,1);parede((X+1.3)*.5+.3,-Z-.5,X-.7,1)
 local porta_=parede(0,-Z-.9,2.6,1);porta_.Name="FundoPortal"
 for _,o in C.OBST do parede(o.x,o.z,o.hx*2,o.hz*2,o.h) end
-local function poe(n,cf,e,sombra)
-	local o=MODELOS:FindFirstChild("objetos") and MODELOS.objetos:FindFirstChild(n);if not o then return end
-	local q=D.mapa.objetos[n];local p=o:Clone();p.Size=C.vec(q.s)*S*e;p.CFrame=cf*CFrame.new(C.vec(q.c)*S*e);p.CastShadow=sombra~=false;p.Parent=cena;return p
-end
-for _,q in D.sala.pecas do
-	local n=string.sub(q[1],3);local bx=Vector3.new(q[5],q[6],q[7]);local by=Vector3.new(q[8],q[9],q[10]);local bz=Vector3.new(q[11],q[12],q[13]);local e=by.Magnitude
-	poe(n,CFrame.fromMatrix(Vector3.new(q[2],q[3],q[4])*S,bx.Unit,by.Unit,bz.Unit),e,n~="velaf")
-end
-for _,o in C.OBST do poe(o.n,CFrame.new(o.x*S,0,o.z*S),.9) end
-if MODELOS:FindFirstChild("chao") then
-	for _,o in MODELOS.chao:GetChildren() do local p=o:Clone();p.CastShadow=false;p.Parent=cena end
+for _,g in {"chao","pecas"} do -- cada peça já vem com a luz do jogo gravada nela, no lugar certo
+	if MODELOS:FindFirstChild(g) then for _,o in MODELOS[g]:GetChildren() do local p=o:Clone();p.CastShadow=false;p.Parent=cena end end
 end
 for i,b in D.sala.bulbos do
 	local p=Instance.new("Part");p.Shape=Enum.PartType.Ball;p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.CastShadow=false;p.Material=Enum.Material.Neon;p.Size=Vector3.one*.44;p.Color=Color3.fromHex(b[4]);p.Position=Vector3.new(b[1],b[2],b[3])*S;p.Name="Bulbo";p.Parent=cena

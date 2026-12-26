@@ -33,7 +33,7 @@ def raster(m,t,f): # pinta uma imagem no espaco da textura: f(posicao)->valor 0.
         if not k.any():continue
         p=w0[k][:,None]*m['V'][a]+w1[k][:,None]*m['V'][b]+w2[k][:,None]*m['V'][c];s=out[y0:y1+1,x0:x1+1];s[k]=np.maximum(s[k],f(p))
     return out
-NIV=.60 # quanta luz lisa a sala do Roblox da: a cor pintada e dividida por isto
+NIV=1. # quanta luz lisa a sala do Roblox da: a cor pintada e dividida por isto
 def lin(c):c=np.asarray(c,np.float32);return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def enc(c):c=np.clip(c,0,1);return np.where(c<.0031308,c*12.92,1.055*c**(1/2.4)-.055)
 def atrib(m,t): # normal e posicao de cada ponto da textura, com margem
@@ -52,6 +52,15 @@ def assa(c,m,amb,lz,bor,ganho=1.,L0=(-.35,.80,.50),f=None,t=None): # pinta a luz
     lu=np.array(amb)*(.55+.55*up)+np.array(lz)*d*1.0+np.array(bor)*b*.6
     if f is not None:lu=lu*f(p,n)
     o=lin(c[...,::-1]/255.)*lu*ganho/NIV;mx=o.max(-1,keepdims=True);o=np.where(mx>1,o/np.maximum(mx,1e-6)*(1.)+(mx-1).clip(0,.6)*.25,o);return (enc(o)[...,::-1]*255).astype(np.uint8)
+AS='/tmp/rba/';SOM=np.array([.0906,.3082,.3537]);LUZ=np.array([1.,.8774,.7059])
+SOM=enc(SOM) if False else SOM
+def acaba(c): # o mesmo acabamento de cor da tela do jogo (sombras azuladas, luzes quentes, curva)
+    c=np.clip(c,0,1);l=(c*[.26,.62,.12]).sum(-1,keepdims=True);t=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1))
+    fr=c+(SOM-.10)*(1-t(0,.55,l))*.55;q=fr*(1+(LUZ*1.10-1)*t(.30,.95,l)*.65);g=(q*[.3,.6,.1]).sum(-1,keepdims=True);q=g+(q-g)*1.10;s=q*q*(3-2*q);return np.clip(q+(s-q)*.34,0,1)
+def estica(a): # leva a cor para fora do recorte, para nao aparecer costura
+    v=(a[...,3]<128).astype(np.uint8);_,lb=cv2.distanceTransformWithLabels(v,cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.where(v==0);q=np.zeros(lb.max()+1,int);q[lb[ys,xs]]=np.arange(len(ys));return a[ys[q[lb]],xs[q[lb]]][...,:3]
+def cozido(n,t=None): # textura gravada pelo shader do jogo, ja com acabamento (BGR, 8 bits)
+    a=cv2.flip(cv2.imread(AS+n+'.png',-1),0);c=estica(a);c=(acaba(c[...,::-1]/255.)[...,::-1]*255).astype(np.uint8);return cv2.resize(c,(t,t),interpolation=cv2.INTER_AREA) if t and t!=c.shape[0] else c
 MRF=np.zeros((16,16,3),np.uint8);MRF[...,1]=225
 def salva(nome,partes,mats):
     # partes: [(nome,malha,material)], mats: {id:{cor,normal,mr,emi,ec,metal,rug,dupla}}
@@ -64,7 +73,7 @@ def salva(nome,partes,mats):
     def img(i,q=None):
         d,t=png(i,q);im.append(dict(bufferView=view(d),mimeType=t));tx.append(dict(source=len(im)-1,sampler=0));return dict(index=len(tx)-1)
     for k,m in mats.items():
-        if m.get('mr') is None:m['mr']=MRF.copy();m['mr'][...,1]=int(255*m.get('rug',.85))
+        if m.get('sa') and m.get('mr') is None:m['mr']=MRF.copy();m['mr'][...,1]=int(255*m.get('rug',.85))
         g=dict(name=k,doubleSided=bool(m.get('dupla',False)),pbrMetallicRoughness=dict(baseColorFactor=m.get('fator',[1,1,1,1]),metallicFactor=m.get('metal',0.),roughnessFactor=m.get('rug',.85)))
         if m.get('cor') is not None:g['pbrMetallicRoughness']['baseColorTexture']=img(m['cor'],m.get('q'))
         if m.get('mr') is not None:g['pbrMetallicRoughness'].update(metallicRoughnessTexture=img(m['mr'],92),metallicFactor=1.,roughnessFactor=1.)

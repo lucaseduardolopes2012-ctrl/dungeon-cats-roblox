@@ -19,10 +19,10 @@ M.MON={
 M.VIDAS=6
 M.ALT=2.8 -- do chão ao meio do corpo invisível
 M.TONS={ -- cor da noite de cada rodada; a luz do Quintal já vem pintada nas texturas
-	{amb="#cbcbcb",nev="#15666c",ceu="#0a2a48",luz="#ffffff",runa="#4afdff",por="#7a4aff"},
-	{amb="#d8b4ea",nev="#4a2a7c",ceu="#1c1048",luz="#fff4ff",runa="#ff7ae8",por="#ff5ab8"},
-	{amb="#ecc090",nev="#7a4428",ceu="#2c1430",luz="#fff6e8",runa="#ffb04a",por="#ff7a3a"},
-	{amb="#aee6b8",nev="#1a6a44",ceu="#082c34",luz="#f4fff4",runa="#7aff9a",por="#3affa0"},
+	{amb="#ffffff",nev="#15666c",ceu="#15606a",luz="#ffffff",runa="#4afdff",por="#7a4aff"},
+	{amb="#ecccff",nev="#4a2a7c",ceu="#4a3a8a",luz="#fff4ff",runa="#ff7ae8",por="#ff5ab8"},
+	{amb="#ffdcb0",nev="#7a4428",ceu="#6a5a4a",luz="#fff6e8",runa="#ffb04a",por="#ff7a3a"},
+	{amb="#ccffd4",nev="#1a6a44",ceu="#1a7a58",luz="#f4fff4",runa="#7aff9a",por="#3affa0"},
 }
 function M.v(p,y) return Vector3.new(p.X*S,(y or 0)*S,p.Y*S) end
 function M.P(v) return Vector2.new(v.X/S,v.Z/S) end
@@ -38,9 +38,9 @@ function M.prende(p,r)
 	return Vector2.new(x,z)
 end
 M.OBST={}
-for _,o in M.D.sala.obst do
-	local n=(string.gsub(o[1],"^s_",""));local q=M.D.mapa.objetos[n]
-	table.insert(M.OBST,{n=n,x=o[2],z=o[3],hx=q.s[1]*.45,hz=q.s[3]*.45,h=q.s[2]*.9})
+for i,o in M.D.sala.obst do
+	local n=(string.gsub(o[1],"^s_",""));local q=M.D.mapa.pecas[string.format("b%02d",i-1)]
+	table.insert(M.OBST,{n=n,x=o[2],z=o[3],hx=q.s[1]*.5,hz=q.s[3]*.5,h=q.s[2]})
 end
 -- juntas do gato: nome={peça mãe, ponto que gira}
 M.JUNTAS={

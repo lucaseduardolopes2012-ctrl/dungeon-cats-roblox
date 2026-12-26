@@ -1,6 +1,7 @@
 import os;os.environ['OPENCV_IO_ENABLE_OPENEXR']='1'
 import sys;sys.path.insert(0,'/home/claude/gatos/roblox/ferr')
 from glb import *
+HF=lambda h:h
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1));IM='/home/claude/gatos/roblox/imagens/'
 S=json.load(open(F+'sala.json'));HX=lambda h:lin([int(h[i:i+2],16)/255. for i in (0,2,4)]);AMB=HX(S['cor']['amb'])*.50;LZ=HX(S['cor']['lz'])*.55;BOR=HX(S['cor']['bor'])*.55;FOG=lin([.10,.40,.52])*.72;rs=np.random.RandomState(5)
 def limpa(m,K=None):r={k:m[k] for k in 'VNUI'};r['K']=np.ones_like(m['V']) if K is None else K;return r
@@ -35,10 +36,12 @@ def objetos():
         for i in range(N):q=i*2;I+=[[q,q+1,q+2],[q+2,q+1,q+3],[q,q+2,q+1],[q+2,q+3,q+1]]
         V=np.array(V,float);return dict(V=V,N=np.tile([0.,1.,0.],(len(V),1)),U=np.tile([.5,.5],(len(V),1)),I=np.array(I),K=np.ones_like(V))
     br=dict(cor=np.full((8,8,3),255,np.uint8),rug=.5);M['branco']=br;P.append(('corte',anel(.62,1.,-1.25,1.25,28,True),'branco'));P.append(('anel',anel(.88,1.,0,2*np.pi,48,False),'branco'))
-    return salva('objetos',P,M)
+    FIC=('moeda','coracao','corte','anel');P=[p for p in P if p[0] in FIC];us={p[2] for p in P}
+    for k in us:M[k].pop('emi',None);M[k].pop('mr',None);M[k].pop('normal',None)
+    return salva('objetos',P,{k:v for k,v in M.items() if k in us})
 def bichos():
     m=le('s_pepino');c=tex('r_s_pepino.png',1024);f=c.astype(np.float32)/255;b,g,r=f[...,0],f[...,1],f[...,2];e=(sm(.55,.85,g-b)*sm(.4,.7,r))[...,None]
-    P=[('pepino',limpa(m),'pepino')];M=dict(pepino=dict(cor=assa(c,m,AMB*1.3,LZ*1.5,BOR,1.1),rug=.75,emi=(c*e).astype(np.uint8)));m,d=velho('borrifador',768);d['cor']=assa(d['cor'],m,AMB*1.3,LZ*1.5,BOR,1.);P.append(('borrifador',m,'borrifador'));M['borrifador']=d;return salva('bichos',P,M)
+    P=[('pepino',limpa(m),'pepino')];M=dict(pepino=dict(cor=cozido('m_pepino')));m,d=velho('borrifador',768);d=dict(cor=cozido('m_borrifador'));P.append(('borrifador',m,'borrifador'));M['borrifador']=d;return salva('bichos',P,M)
 def h1(p):p=np.modf(p*np.array([.1031,.1130]))[0];d=(p*(p[:,::-1]+33.33)).sum(1,keepdims=True);p=p+d;return np.modf((p[:,0]+p[:,1])*p[:,0]*43.7)[0]
 def ns(p):
     i=np.floor(p);f=p-i;f=f*f*(3-2*f);q=lambda a,b:h1(i+[a,b]);return (q(0,0)*(1-f[:,0])+q(1,0)*f[:,0])*(1-f[:,1])+(q(0,1)*(1-f[:,0])+q(1,1)*f[:,0])*f[:,1]
@@ -112,6 +115,55 @@ def chao():
                 if fo:G.append(dict(V=vv-nv/np.linalg.norm(nv,axis=1,keepdims=True)*.001,N=-nv,U=uq,I=I[:,::-1],K=g['K']*.8))
             P.append(('%s_%d'%(mt,a//por),junta(G),mt))
     return salva('chao',P,M)
+KB=np.array([.010,.060,.075]) # o clarao da tela do jogo (BGR)
+def clareia(c,k=1.):return (255-(255-c.astype(np.float32))*(1-KB*k)).clip(0,255).astype(np.uint8)
+def pecas(): # tudo que fica parado na sala, cada peca com a textura que o shader do jogo pintou NELA
+    P=[];M={}
+    for i,q in enumerate(S['pecas']):
+        n=q[0];m=limpa(le(n));O_,BX,BY,BZ=[np.array(q[k:k+3]) for k in (1,4,7,10)];R=np.stack([BX,BY,BZ],1);m['V']=m['V']@R.T+O_;m['N']=m['N']@R.T;k='q%02d'%i;M[k]=dict(cor=cozido('p%02d_%s'%(i,n),(1024 if q[3]>-6.5 else 512) if n in('s_arvore','o_portal') else 512),q=95);M[k]['cor']=clareia(M[k]['cor'],.35);P.append((k,m,k))
+    for i,(n,x,z) in enumerate((('s_tronco',3.75,1.75),('o_caixote',-4.1,1.35),('o_caixote',-3.35,2.0),('o_caixote',4.3,-1.55))):m=limpa(le(n));m['V']=m['V']*.9+[x,0,z];k='b%02d'%i;M[k]=dict(cor=clareia(cozido('b%02d_%s'%(i,n),512),.6),q=95);P.append((k,m,k))
+    return salva('pecas',P,M)
+def chao2():
+    P=[];M={}
+    def placa(n,x0,z0,sx,sz,y=0.,t='piso'):
+        c=clareia(cozido(n));ys=np.linspace(0,1,1152 if False else 1024)
+        if y==0.: # sombra das caixas e do tronco
+            pz,px=np.mgrid[0:1024,0:1024];px=px/1024*sx+x0;pz=pz/1024*sz+z0;f=np.ones((1024,1024))
+            for o_ in S['obst']:rx,rz=(1.35,.62) if 'tronco' in o_[0] else (.78,.70);f*=1-.60*sm(1.35,.55,np.hypot((px-o_[1]-.08)/rx,(pz-o_[2]-.05)/rz))
+            c=(enc(lin(c/255.)*f[...,None])*255).astype(np.uint8)
+        N=6;V=[];U=[];I=[]
+        for i in range(N+1):
+            for j in range(N+1):V.append([x0+sx*i/N,y,z0+sz*j/N]);U.append([np.clip(i/N,.001,.999),np.clip(j/N,.001,.999)])
+        for i in range(N):
+            for j in range(N):a=i*(N+1)+j;I+=[[a,a+1,a+N+1],[a+N+1,a+1,a+N+2]]
+        P.append((n.replace('piso','solo'),dict(V=np.array(V,float),N=np.tile([0.,1.,0.],(len(V),1)),U=np.array(U,float),I=np.array(I),K=np.ones((len(V),3))),n));M[n]=dict(cor=c,q=94)
+    for a in (0,1):
+        for b in (0,1):placa('piso%d%d'%(a,b),-12.+12*a,-7.15+6.75*b,12.,6.75)
+    placa('piso_fora',-23.,-17.,46.,30.,-.02)
+    # grama: os 13 mil fios da versao de celular, cada um com a cor que o shader deu
+    J=json.load(open(AS+'grama.json'));T=np.array(J['L'],np.float64);g=J['g'];im=cv2.flip(cv2.imread(AS+'grama.png',-1),0);W=im.shape[0]/g;n_=len(T);cx=np.arange(n_)%g;cy=np.arange(n_)//g;R_=8;tx=np.zeros((g*R_,g*R_,3),np.uint8)
+    for r in range(R_):
+        v=.06+.88*(1-(r+.5)/R_)if False else .06+.88*np.clip((r-.5)/(R_-2),.02,.93);xx=((cx+.5)*W).astype(int);yy=((cy+(1-0)*v if False else cy+v)*W).astype(int);c=im[np.clip(yy,0,im.shape[0]-1),np.clip(xx,0,im.shape[1]-1)][:,:3]
+        for k in range(R_):tx[cy*R_+r,cx*R_+k]=c
+    tx=(acaba(tx[...,::-1]/255.)[...,::-1]*255).astype(np.uint8);z=np.zeros((1024,1024,3),np.uint8);z[:tx.shape[0],:tx.shape[1]]=tx;M['grama']=dict(cor=clareia(z))
+    o=T[:,:3];X0,Z0,rr=S['X']+0.,S['Z']+0.,S['rr'];r=np.hypot(o[:,0],o[:,2]*1.08)+(ns(o[:,[0,2]]*2.)-.5)*.35;m=sm(rr-.02,rr+.35,r)*sm(.5,1.25,np.hypot(o[:,0],o[:,2]+Z0));bo=sm(X0-1.2,X0+1.4,np.abs(o[:,0]))+sm(-Z0+.6,-Z0-1.4,o[:,2])+sm(Z0,Z0+1.5,o[:,2])*.6;m=m*(1+1.4*np.minimum(1,bo));k=np.where(m>.06)[0]
+    base=np.array([[-.5,0,0],[.5,0,0],[-.4,.5,.09],[.4,.5,.09],[0,1,.35]]);BX,BY,BZ=T[:,3:6],T[:,6:9],T[:,9:12];V=np.stack([o+BX*b[0]+BY*b[1]+BZ*b[2] for b in base],1);V[...,1]*=m[:,None];V[...,0]=o[:,None,0]+(V[...,0]-o[:,None,0])*np.minimum(1,m*3)[:,None]
+    hh=np.array([0,0,.5,.5,1.]);u=(cx+.5)*R_/1024;vv=(cy[:,None]*R_+1.+(R_-2)*(HF(hh)))/1024;U=np.stack([np.repeat(u[:,None],5,1),vv],-1);tri=np.array([[0,1,2],[2,1,3],[2,3,4]]);qx=np.clip(((o[:,0]+11)/22*4).astype(int),0,3)
+    for i in range(4):
+        q=k[qx[k]==i];I=(np.arange(len(q))[:,None,None]*5+tri).reshape(-1,3);P.append(('grama%d'%i,dict(V=V[q].reshape(-1,3),N=np.tile([0,.8,.6],(len(q)*5,1)),U=U[q].reshape(-1,2),I=I,K=np.ones((len(q)*5,3))),'grama'))
+    for n,msh in (('x_d_folha','d_folha'),('x_d_flor','d_flor'),('x_d_cogu','d_cogu'),('x_d_pedra','d_pedra'),('x_d_folha_cipo','d_folha')):
+        J=json.load(open(AS+n+'.json'));g=J['g'];M[n]=dict(cor=clareia(cozido(n),.8),q=95);b=le(msh);por=60
+        for a in range(0,len(J['L']),por):
+            G=[]
+            for it,t in enumerate(J['L'][a:a+por]):
+                it+=a;R=np.stack([t[3:6],t[6:9],t[9:12]],1);vv=b['V']@R.T+np.array(t[:3]);nv=b['N']@R.T;ce=np.array([it%g,it//g]);uq=(ce+.06+np.clip(b['U'],0,1)*.88)/g;G.append(dict(V=vv,N=nv,U=uq,I=b['I'],K=np.ones_like(vv)))
+                if 'folha' in n:G.append(dict(V=vv-nv/np.linalg.norm(nv,axis=1,keepdims=True)*.001,N=-nv,U=uq,I=b['I'][:,::-1],K=np.ones_like(vv)))
+            P.append(('%s_%d'%(n[2:],a//por),junta(G),n))
+    return salva('chao',P,M)
+def solto(): # o que se mexe: moeda, coracao, risco do golpe
+    P=[];M={}
+    for n in ('moeda','coracao'):m,d=velho(n,256);P.append((n,m,n));M[n]=dict(cor=d['cor'])
+    return P,M
 def imagens():
     def alfa(a,n,cor=(255,255,255)):im=np.zeros(a.shape+(4,),np.uint8);im[...,:3]=cor;im[...,3]=np.clip(a,0,1)*255;cv2.imwrite(IM+n+'.png',im)
     r=cv2.imread(P+'m_runa.png',-1);r=(r if r.ndim==2 else r[...,2]).astype(np.float32)/255;b=cv2.GaussianBlur(r,(0,0),9);alfa(np.maximum(r,b*.9),'runa')
@@ -127,6 +179,6 @@ def imagens():
 if __name__=='__main__':
     try:man=json.load(open(O+'mapa.json'))
     except Exception:man={}
-    for n,f in dict(objetos=objetos,bichos=bichos,chao=chao).items():
+    for n,f in dict(objetos=objetos,bichos=bichos,chao=chao2,pecas=pecas).items():
         if len(sys.argv)<2 or n in sys.argv:man[n]=f();print(n,sum(x['tri'] for x in man[n].values()),os.path.getsize(O+n+'.glb')//1024,'KB',{a:b['tri'] for a,b in man[n].items()})
     imagens();json.dump(man,open(O+'mapa.json','w'))
