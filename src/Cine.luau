@@ -33,8 +33,8 @@ end
 -- ---------- luz e cor da cena
 local L0;local foc=LI:FindFirstChild("Foco") or novo("DepthOfFieldEffect",{Name="Foco",Enabled=false},LI);local FO={0,1,0};local mono,onda=0,0;local cc=LI:FindFirstChild("Cor")
 local function guarda_luz() if not L0 then L0={a=LI.Ambient,o=LI.OutdoorAmbient,b=LI.Brightness,s=cc and cc.Saturation or 0} end end
-local function luz_normal() if L0 then LI.Ambient=L0.a;LI.OutdoorAmbient=L0.o;LI.Brightness=L0.b;if cc then cc.Saturation=L0.s end end;mono=0;onda=0 end
-local function noite(k) local p=Color3.new();local f=1-math.clamp(.26+.70*k,0,1);LI.Ambient=L0.a:Lerp(p,f);LI.OutdoorAmbient=L0.o:Lerp(p,f);LI.Brightness=L0.b*(1-f);for _,q in J.lumi do q[1].ImageTransparency=1-(1-q[2])*(1-f)*(1-f) end end
+local function luz_normal() if L0 then if J.lb then LI.Ambient=J.lb.a;LI.OutdoorAmbient=J.lb.a;LI.Brightness=J.lb.b end;if cc then cc.Saturation=L0.s end end;mono=0;onda=0 end
+local function noite(k) local p=Color3.new();local f=1-math.clamp(.42+.56*k,0,1);LI.Ambient=J.lb.a:Lerp(p,f*.8);LI.OutdoorAmbient=LI.Ambient;LI.Brightness=J.lb.b*(1-f*.9);for _,q in J.lumi do q[1].ImageTransparency=1-(1-q[2])*(1-f)*(1-f) end end
 local function foco(y,l,f) FO={y,l,f} end
 local function mono_(v) mono=v;if cc then cc.Saturation=(1+L0.s)*(1-v)-1 end end
 -- ---------- ferramentas de direção
@@ -46,7 +46,7 @@ local function viaja(u,a0,a1,b0,b1,f0,f1) local k=sv(u);olha(a0:Lerp(a1,k),b0:Le
 function C.perto(p,x,y,z,yb,fov) olha(V3(p.X+x,y,p.Y+z),V3(p.X,yb,p.Y),fov) end
 local function ator(k,p,ang,e)
 	local mt=k=="morte";local b=J.gato(mt and "sombra" or k,e or 1,(k==J.sv.gato) and J.sv.roupa[k] or nil);if mt then J.veste_morte(b,true) elseif b.q.arma then b.q.arma[1]:Destroy();b.q.arma=nil end;local f={b=b,p=p,ang=ang,rx=0,rz=0,vis=true,mexeu=true};function f:some() b:some() end
-	if J.leve<1 then local t=b.m:FindFirstChild("torso");if t then novo("PointLight",{Color=cor("#ffe6c8"),Brightness=.35,Range=2.4*S*(e or 1),Shadows=false},t) end end;return f
+	if J.leve<1 then local t=b.m:FindFirstChild("torso");if t then novo("PointLight",{Color=cor("#ffe6c8"),Brightness=.6,Range=2.6*S*(e or 1),Shadows=false},t) end end;return f
 end
 local function velho(p,ang,ida,e) local f=ator("bigode",p,ang,e or 1.12);J.envelhece(f.b,ida);return f end
 local function vive(f,d,vel,K,E,Dt,Tr)
@@ -61,7 +61,7 @@ local function falando(f,d,K) -- fala com o corpo: abre as mãos, inclina, acena
 local function some(k) if A[k] then if A[k].some then A[k]:some() end end;A[k]=nil end
 local function em(t,d,q) return t>=q and t-d<q end
 local feix={};local function limpa_feixe() for _,g in feix do if g.Parent and g.Parent.Parent then g.Parent.Parent:Destroy() end end;table.clear(feix) end
-local function palco(c,o,dirs) table.clear(J.cbr);limpa_feixe();J.sl={};local q=J.gera(7,c,"cena",dirs or {});q.rr=0;q.O={};for k,v in o do q[k]=v end;J.monta(q);J.X=q.X;J.Z=q.Z;if c~=5 then for l=-1,1 do local g=J.placa3(V(1.5,7),CF((V3(l*2.6+rr(-.5,.5),2.7,-q.Z+rr(.2,1.4)))*S)*ANG(-.12,0,-.34+l*.10),"fx_feixe",cor(q.A.lz):Lerp(W,.2));g.ImageTransparency=.80;table.insert(feix,g) end end end
+local function palco(c,o,dirs) table.clear(J.cbr);limpa_feixe();J.sl={};local q=J.gera(7,c,"cena",dirs or {});q.rr=0;q.O={};for k,v in o do q[k]=v end;J.monta(q);J.X=q.X;J.Z=q.Z;if c~=5 then for l=-1,1 do local g=J.placa3(V(1.5,7),CF((V3(l*2.6+rr(-.5,.5),2.7,-q.Z+rr(-.9,-.2)))*S)*ANG(-.12,0,-.34+l*.10),"fx_feixe",cor(q.A.lz):Lerp(W,.2));g.ImageTransparency=.80;table.insert(feix,g) end end end
 local function brilho(p,c,z) local q={p,c,z};table.insert(J.cbr,q);return q end
 local function olhos(p,c) return {brilho(p-V3(.11,0,0),c,0),brilho(p+V3(.11,0,0),c,0)} end
 local function chove(l) J.chuva.Enabled=l end

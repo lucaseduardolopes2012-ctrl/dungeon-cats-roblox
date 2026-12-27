@@ -49,15 +49,15 @@ function Bo:pose(p,y,ang,rot,esc)
 	if self.os then self:ossos(esc*e*S,self.pose_ or POSE0) end;move(self.m,r*CF((self.c+V3(self.cx/e,-self.h/e,self.cz/e))*esc*e*S));if self.sb then move(self.sb,CF(p3(p,.03))*DEIT) end
 end
 function Bo:pisca(c,a) if not self.morto then pisca(self.m,c,a) end end
-function Bo:ver(t) if self.vt~=t and not self.morto then self.vt=t;self.m.Transparency=t;if self.sb then self.sb.Transparency=t>.3 and 1 or .62 end end end
+function Bo:ver(t) if self.vt~=t and not self.morto then self.vt=t;self.m.Transparency=t;if self.sb then self.sb.Transparency=t>.3 and 1 or .74 end end end
 function Bo:some() if self.morto then return end;self.morto=true;self.m:Destroy();if self.sb then self.sb:Destroy() end;if self.luz then self.luz:Destroy() end end
 function J.boneco(g,n,e,pai,semsb)
 	local b=setmetatable({e=e,ang=0,cx=0,cz=0,p=Z0},Bo)
 	if n=="descer" then b.s=V3(1.6,.1,1.6);b.t=b.s;b.c=V3(0,0,0);b.h=.05;b.m=disco(.8,cor("#1a5a9a"),.15,.04,vivos);b.pose=function(s,p) s.p=p;s.m.CFrame=CF(p3(p,.05))*DEIT end;local i,pt=tela(V(1.9,1.9)*S,CF(),im("espiral1"),cor("#7ad8ff"),b.m);b.gira=pt;return b end
 	local o,q=acha(g,n);if not o and g=="item" and ITM[n] then o,q=acha("movel",ITM[n]) end;if not o then if g=="movel" then return nil end;o,q=molde("itens","o_presente");if not o then error("sem modelo "..g.." "..n) end end
 	if g=="mon" then if Da.NOVO[n] then b.e*=Da.NOVO[n][2] end;local cc=Da.CEN[n];if cc then b.cx=-cc[1];b.cz=-cc[2] end end
-	b.m=o:Clone();b.m.CastShadow=false;b.m.Parent=pai or vivos;b.s=V3(q.s[1],q.s[2],q.s[3]);b.t=V3(max(q.s[1],.01),max(q.s[2],.01),max(q.s[3],.01));b.c=V3(q.c[1],q.c[2],q.c[3]);b.h=b.s.Y*.45*b.e;if g=="mon" then b.an=Da.ANIMA[n] or {};liga_ossos(b,q) end
-	if not semsb then b.rs=max(b.s.X,b.s.Z)*b.e*.95;b.sb=disco(b.rs*.5,cor("#050210"),.62,.03,vivos,Enum.Material.SmoothPlastic) end
+	b.m=o:Clone();b.m.CastShadow=true;b.m.Parent=pai or vivos;b.s=V3(q.s[1],q.s[2],q.s[3]);b.t=V3(max(q.s[1],.01),max(q.s[2],.01),max(q.s[3],.01));b.c=V3(q.c[1],q.c[2],q.c[3]);b.h=b.s.Y*.45*b.e;if g=="mon" then b.an=Da.ANIMA[n] or {};liga_ossos(b,q) end
+	if not semsb then b.rs=max(b.s.X,b.s.Z)*b.e*.95;b.sb=disco(b.rs*.42,cor("#050210"),.74,.03,vivos,Enum.Material.SmoothPlastic) end
 	return b
 end
 -- ---------- corpo dos monstros: o mesmo passo() do anima.gd
@@ -101,8 +101,8 @@ local function R3(x,y,z) return ANG(0,0,z)*ANG(x,0,0)*ANG(0,y,0) end
 local ONDE={cab="cabeca",ros="cabeca",pes="torso",cos="torso"}
 function J.gato(k,e,ro,pai)
 	local q=C.montaGato(k,MODELOS,e);assert(q,"sem gato "..k);local m=q.m;local f=setmetatable({m=m,q=q,k=k,pis=0,t=rng:NextNumber(0,9),in_=Z0,inv=Z0,rab=0,rv=0,h=Z0,ac=Z0,pis_=rng:NextNumber(1,4),pv=0,e=e,ang=0,gt=0,L=1,R={},F={}},Ga)
-	for _,n in ro or {} do local o,w=molde("roupas",n);local dono=ONDE[Da.ROUPA[n] and Da.ROUPA[n].s or "cab"];if o then local p=o:Clone();local EE=S*e;p.Size=V3(max(w.s[1],.01),max(w.s[2],.01),max(w.s[3],.01))*EE;p.Anchored=true;p.CastShadow=false;p.Parent=m;table.insert(q.X,{p,dono,CF(V3(w.c[1],w.c[2],w.c[3])*EE-q.piv(dono))}) end end
-	f.palp={m:FindFirstChild("palpE"),m:FindFirstChild("palpD")};f.sb=disco(.42*e,cor("#050210"),.62,.03,vivos,Enum.Material.SmoothPlastic);m.Parent=pai or vivos;return f
+	for _,n in ro or {} do local o,w=molde("roupas",n);local dono=ONDE[Da.ROUPA[n] and Da.ROUPA[n].s or "cab"];if o then local p=o:Clone();local EE=S*e;p.Size=V3(max(w.s[1],.01),max(w.s[2],.01),max(w.s[3],.01))*EE;p.Anchored=true;p.CastShadow=true;p.Parent=m;table.insert(q.X,{p,dono,CF(V3(w.c[1],w.c[2],w.c[3])*EE-q.piv(dono))}) end end
+	f.palp={m:FindFirstChild("palpE"),m:FindFirstChild("palpD")};f.sb=disco(.34*e,cor("#050210"),.74,.03,vivos,Enum.Material.SmoothPlastic);m.Parent=pai or vivos;return f
 end
 function Ga:some() if self.morto then return end;self.morto=true;self.m:Destroy();self.sb:Destroy() end
 function Ga:pisca(c,a) pisca(self.m,c,a) end
@@ -180,7 +180,7 @@ function J.gera(sem,cap,tipo,dirs)
 		for _=1,r:NextInteger(0,3) do table.insert(O,{"o_caixote",V(f(-X+1.2,X-1.2),f(-Z+1,Z-1))}) end end
 	R.O=O;local vl={};for _=1,r:NextInteger(2,5) do table.insert(vl,V3(f(-X,X),f(2.2,3),f(-Z-.9,-Z+.6))) end;R.V=vl;R.f=f;return R
 end
-local function fixo(n,pos,ry,e,escuro) local b=J.boneco("movel",n,e,sala,true);if not b then return end;b.m.Size=b.t*e*S;b.m.CFrame=CF(pos*S)*ANG(0,ry,0)*CF(b.c*e*S);if escuro then b.m.Color=Color3.new(.42,.45,.5);b.m.Transparency=0 end;return b end
+local function fixo(n,pos,ry,e,escuro) local b=J.boneco("movel",n,e,sala,true);if not b then return end;b.m.Size=b.t*e*S;b.m.CFrame=CF(pos*S)*ANG(0,ry,0)*CF(b.c*e*S);if string.sub(n,1,2)=="d_" or n=="o_velaf" or escuro then b.m.CastShadow=false end;if escuro then b.m.Color=Color3.new(.42,.45,.5);b.m.Transparency=0 end;return b end
 local LUZ=Da.LUZ;local halos={};local lamp={};local sign=U.sg
 local MOTE={[0]={"#ffe88a",nil,0,.2,.8},[1]={"#ffe88a",nil,0,.2,.8},[2]={"#ffffff","#ffffff",-.05,.2,.6},[3]={"#ffb0dc",nil,-.05,.2,.8},[4]={"#a8e8ff","#a8e8ff",.12,.1,.4},[5]={"#ffa04a",nil,.15,.1,.5},[6]={"#ffffff","#ffffff",0,.05,.2}} -- poeira, vaga-lumes, bolhas: por capítulo
 local function halo(p,t,c,tr) table.insert(halos,{p,t,c,tr}) end
@@ -221,9 +221,16 @@ function J.monta(R)
 	J.chuva.Enabled=A.fx==7;J.chP.CFrame=CF(0,9*S,0);local mt=MOTE[A.fx] or MOTE[6];J.arE.Color=ColorSequence.new(mt[1] and cor(mt[1]) or run,mt[2] and cor(mt[2]) or run);J.arE.Acceleration=V3(0,mt[3]*S,0);J.arE.Speed=NumberRange.new(mt[4],mt[5]);J.arE.Enabled=A.fx~=7
 	if R.te==3 or R.te==5 or R.te==6 or R.te==8 then local cp=MODELOS:FindFirstChild("cap"..R.te);local L={};for i=0,5 do local o=cp and cp:FindFirstChild("d_folha_cipo_v"..i);if o then table.insert(L,"d_folha_cipo_v"..i) end end;if #L>0 then for i=1,J.leve>0 and 4 or 9 do local x=R.f(-X-1.6,X+1.6);local co=R.f(.9,2.4);local lado=R.f(0,1)<.3;if abs(x)>=1.3 then local q=lado and V3(sign(x)*(X+1.7),3.7,R.f(-Z,1)) or V3(x,3.7,-Z-(R.ab and .95 or 1.1));local y=0;while y<co do local b=fixo(L[1+math.floor(R.f(0,.999)*#L)],q+V3(sin(y*5+i)*.05,-y,.04*cos(y*4)),0,R.f(.75,1.1)*(1-.35*y/co));if b then b.m.CFrame*=ANG(R.f(-.3,.3),R.f(-1,1),R.f(-.7,.7)) end;y+=.17 end end end end end
 	-- poças de luz no chão, embaixo de cada lâmpada, e luz de verdade nas mais fortes
-	table.sort(lamp,function(a,b) return a[3]>b[3] end);for i,h in lamp do if i>8 then break end;local z=(2.6+h[3]*1.5)*2*S;local g=tela(V(z,z*.8),CF(h[1].X*S,.045*S,h[1].Z*S)*ANG(-PI/2,0,0),im("brilho"),h[2],sala);g.ImageTransparency=1-min(.20,.08+.07*h[3])*(R.te==1 and .7 or 1);table.insert(J.lumi,{g,g.ImageTransparency});if i<=4 and J.leve<1 then novo("PointLight",{Color=h[2],Brightness=.35*h[3],Range=(3+h[3]*1.5)*S,Shadows=false},parte(V3(.1,.1,.1),CF(h[1]*S),W,sala)).Parent.Transparency=1 end end
+	table.sort(lamp,function(a,b) return a[3]>b[3] end);for i,h in lamp do if i>8 then break end;local z=(2.6+h[3]*1.5)*2*S;local g=tela(V(z,z*.8),CF(h[1].X*S,.045*S,h[1].Z*S)*ANG(-PI/2,0,0),im("brilho"),h[2],sala);g.ImageTransparency=1-min(.13,.05+.05*h[3])*(R.te==1 and .7 or 1);table.insert(J.lumi,{g,g.ImageTransparency});if i<=4 and J.leve<1 then novo("PointLight",{Color=h[2],Brightness=(R.ab and .8 or 1.25)*h[3],Range=(3.4+h[3]*1.7)*S,Shadows=i<=2},parte(V3(.1,.1,.1),CF(h[1]*S),W,sala)).Parent.Transparency=1 end end
 	local cc=game:GetService("Lighting"):FindFirstChild("Cor");if cc then cc.TintColor=R.tipo=="dura" and cor("#ffe4de") or R.tipo=="segredo" and cor("#ece0ff") or Color3.fromHSV(R.f(0,1),J.cap>9 and R.tipo~="cena" and R.tipo~="morte" and .11 or .035,1) end
+	J.luz_sala(R)
 	if J.ceu then J.ceu(fog) end
+end
+-- luz de verdade: sombra fria, sol quente, e lâmpada mandando nos lugares fechados
+local LI=game:GetService("Lighting");local FORCA={{.48,2.7},{.46,2.1},{.44,2.0},{.52,2.2},{.46,2.4},{.44,2.1},{.48,2.3},{.52,2.7}}
+function J.luz_sala(R)
+	local f=FORCA[R.te] or FORCA[1];local a=cor(R.A.amb):Lerp(W,.55);local m=max(a.R,a.G,a.B);a=Color3.new(a.R/m,a.G/m,a.B/m);local k,b=f[1],f[2];if R.dia then k,b=.58,3.0 end;local on=J.leve<1;if not on then k,b=min(1,k+.36),b*.3 end
+	J.lb={a=Color3.new(a.R*k,a.G*k,a.B*k),b=b};LI.GlobalShadows=on;LI.Ambient=J.lb.a;LI.OutdoorAmbient=J.lb.a;LI.Brightness=b;if J.tela and J.tela~="" and J.fase~="cine" then LI.Ambient=J.lb.a:Lerp(Color3.new(.92,.90,.90),.62);LI.OutdoorAmbient=LI.Ambient;LI.Brightness=b*.62 end
 end
 function J.poe_porta(d,k)
 	local a=J.ponto(d);if d~="N" and d~="S" then a=V((d=="W" and -1 or 1)*J.R.X,-.2) else a=V(0,(d=="N" and -1 or 1)*J.R.Z) end;local v=J.DV[d];local c=cor(Da.SALA[k].c);if k=="boss" then c=cor("#ff2a4a") end;local o={p=a,d=d,k=k,c=c,ab=false}
@@ -343,7 +350,7 @@ function J.desenha(d)
 	for i=#J.num,1,-1 do J.num[i].t+=d;if J.num[i].t>.8 then table.remove(J.num,i) end end
 	for i,q in nu do local n=J.num[#J.num-i+1];q.g.Enabled=n~=nil and not J.folha;if n then local a=math.clamp(2.4-n.t*3,0,1);local z=.46*n.z*(1+max(0,.12-abs(n.t))*4);q.p.Position=p3(n.p,n.y+max(0,n.t)*1.5);q.g.Size=UDim2.fromScale(11*z*S*.5,z*S);numero(q,n.s);for i=1,q.u do local g=q.l[i];g.ImageColor3=i%2==1 and CB or n.c;g.ImageTransparency=1-a end end end
 	if J.cirL and J.cirL.Parent then J.cirL.Transparency=.35+.35*sin(tt*2.1) end
-	local g1=J.G[1];if J.leve<2 then luz(1,g1 and V3(g1.p.X,1.5,g1.p.Y+.25) or Vector3.zero,cor("#ffdca0"),g1 and .30 or 0,3.5);local c=J.cortes[1];luz(2,c and V3(c.p.X+cos(c.a)*1.2,.7,c.p.Y+sin(c.a)*1.2) or Vector3.zero,c and c.c or W,c and 1.3*(1-c.t/.26) or 0,3.8);local p=J.tir[1] or J.bal[1];luz(3,p and V3(p.p.X,.6,p.p.Y) or Vector3.zero,p and p.c or W,p and .8 or 0,2.4);local o=ondas[1];luz(4,o and V3(o.p.X,.7,o.p.Y) or Vector3.zero,o and o.i.ImageColor3 or W,o and 1.6*max(0,1-o.t) or 0,4.5) end
+	local g1=J.G[1];if J.leve<2 then luz(1,g1 and V3(g1.p.X,1.5,g1.p.Y+.25) or Vector3.zero,cor("#ffdca0"),g1 and .55 or 0,4.2);local c=J.cortes[1];luz(2,c and V3(c.p.X+cos(c.a)*1.2,.7,c.p.Y+sin(c.a)*1.2) or Vector3.zero,c and c.c or W,c and 1.3*(1-c.t/.26) or 0,3.8);local p=J.tir[1] or J.bal[1];luz(3,p and V3(p.p.X,.6,p.p.Y) or Vector3.zero,p and p.c or W,p and .8 or 0,2.4);local o=ondas[1];luz(4,o and V3(o.p.X,.7,o.p.Y) or Vector3.zero,o and o.i.ImageColor3 or W,o and 1.6*max(0,1-o.t) or 0,4.5) end
 	J.descarrega();solta_hl();if J.painel then J.painel(d) end
 end
 end

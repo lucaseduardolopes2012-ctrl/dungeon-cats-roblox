@@ -39,7 +39,7 @@ J.MP:FireServer("oi");J.fundo();pcall(J.prepara_livro);J.toca("m1");J.abre("capa
 -- mede o celular o tempo todo e alivia sozinho quando pesa
 local q,ac,ruim,bom=0,0,0,0;local LI=game:GetService("Lighting");local br=LI:FindFirstChild("Brilho");local soma,mxd=0,0
 RUN.RenderStepped:Connect(function(d)
-	q+=1;ac+=d;mxd=math.max(mxd,d);if ac>=2 then local f=q/ac;J.fps=f;soma+=1;if f<22 then ruim+=1;bom=0 else bom+=1;ruim=0 end;if ruim>=3 and J.leve<2 then J.leve+=1;ruim=0;if br then br.Enabled=false end;ev:FireServer("diario","aliviou para "..J.leve.." com fps "..math.floor(f)) end;q=0;ac=0 end
+	q+=1;ac+=d;mxd=math.max(mxd,d);if ac>=2 then local f=q/ac;J.fps=f;soma+=1;if f<(J.leve==0 and 29 or 22) then ruim+=1;bom=0 else bom+=1;ruim=0 end;if ruim>=3 and J.leve<2 then J.leve+=1;ruim=0;if J.leve>1 and br then br.Enabled=false end;if J.R then J.luz_sala(J.R) end;ev:FireServer("diario","aliviou para "..J.leve.." com fps "..math.floor(f)) end;q=0;ac=0 end
 	local o,e=xpcall(J.quadro,function(x) return tostring(x).." "..debug.traceback() end,d);if not o then J.erro(e) end
 	o,e=xpcall(J.quadro_livro,function(x) return tostring(x).." "..debug.traceback() end,d);if not o then J.erro(e) end
 end)

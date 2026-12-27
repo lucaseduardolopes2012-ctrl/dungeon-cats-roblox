@@ -166,7 +166,9 @@ local po_={};for i=1,12 do local p=J.parte(V3(.05,.05,.05),CF(),nil,pasta);p.Tra
 local function fr(x) return x-math.floor(x) end
 local function folha(TB,base,th,fim) local x0,y0=dobra(0,th);for i=0,L.nf-1 do local x1,y1=dobra((i+1)/L.nf,th);local a,b=fim(x0,y0),fim(x1,y1);x0,y0=x1,y1;local cf,z=base(a,b);for _,q in {"ff","fv"} do local o=TB[string.format("%s%02d",q,i)];if o then local gr=TB==LE;local w=(b-a).Magnitude*(gr and 1.004 or 1.03);if not o.w or math.abs(o.w-w)>(gr and .004 or .03) or o.z~=z then o.w=w;o.z=z;o.p.Size=V3(w,o.p.Size.Y,z) end;mv(o.p,cf) end end end end
 local function s_fim() return J.sv.fim or 0 end
+local LUZ_=game:GetService("Lighting");local lon=false
 function J.quadro_livro(d)
+	local la=J.tela~="" and J.fase~="cine";if la~=lon and J.lb then lon=la;local q=J.lb;LUZ_.Ambient=la and q.a:Lerp(Color3.new(.92,.90,.90),.62) or q.a;LUZ_.OutdoorAmbient=LUZ_.Ambient;LUZ_.Brightness=la and q.b*.62 or q.b end -- com o livro aberto, luz boa para ler
 	d=math.min(d,.05);t+=d;local on=J.tela~="";vis=on and math.min(1,vis+d*2.6) or math.max(0,vis-d*4.5);local ve=vis>.01;local cf=cam.CFrame;local TAN=math.tan(math.rad(cam.FieldOfView/2));local v=cam.ViewportSize;local asp=v.X/math.max(1,v.Y)
 	if vs>=0 then
 		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .045 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q1=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or sm(0,1,math.clamp((vs-.55)*2.22,0,1))

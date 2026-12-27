@@ -19,7 +19,7 @@ M.vec=vec
 function M.montaGato(k,modelos,e) -- peças soltas e ancoradas; quem posiciona é a conta das juntas, tudo de uma vez (BulkMoveTo)
 	local mp=M.D.mapa["g_"..k];local pasta=modelos:FindFirstChild("g_"..k);if not pasta then return nil end
 	local E=S*(e or .94);local m=Instance.new("Model");m.Name="Gato";local P={}
-	for n,q in mp do if string.sub(n,1,1)~="_" then local o=pasta:FindFirstChild(n);if o then local p=o:Clone();p.Size=vec(q.s)*E;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false;p.Parent=m;P[n]={p=p,c=vec(q.c)*E};if string.sub(n,1,4)=="palp" then p.Transparency=1 end end end end
+	for n,q in mp do if string.sub(n,1,1)~="_" then local o=pasta:FindFirstChild(n);if o then local p=o:Clone();p.Size=vec(q.s)*E;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=not (n=="capa" or n=="bigode" or string.sub(n,1,4)=="palp" or string.sub(n,1,4)=="olho");p.Parent=m;P[n]={p=p,c=vec(q.c)*E};if string.sub(n,1,4)=="palp" then p.Transparency=1 end end end end
 	local O={} -- ordem: mãe antes do filho -> {nome, mãe, giro, peça, centro}
 	local function piv(n) local q=M.JUNTAS[n];return (q and q[2] and vec(q[2]) or mp._juntas[n] and vec(mp._juntas[n]) or Vector3.zero)*E end
 	for _,n in {"torso","cabeca","capa","bracoE","maoE","bracoD","maoD","pernaE","pernaD","rabo1","rabo2","rabo3"} do local a=P[n];local pai=M.JUNTAS[n][1];local pp=pai=="raiz" and Vector3.zero or piv(pai);table.insert(O,{n,pai,CFrame.new(piv(n)-pp),a and a.p,a and CFrame.new(a.c-piv(n))}) end
