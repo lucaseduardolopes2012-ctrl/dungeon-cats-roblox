@@ -41,7 +41,7 @@ function Bo:ossos(k,P) -- k = escala (vetor) da malha para o mundo; P = pose
 	local function sobe(p) return col((p.Y-y0)/max(.2,alt-y0)) end
 	for l=-1,1,2 do local q=O[l>0 and "bE" or "bD"];if q then local a,b=l>0 and P.bEx or P.bDx,l>0 and P.bEy or P.bDy;poe(q,sobe(q.p)*CF(q.p)*Rx(-a)*ANG(0,0,b*l)*CF(-q.p)) end end
 	local an=r.an or 0;if an>0 then for _,n in {"pE","pD","pEF","pET","pDF","pDT"} do local q=O[n];if q then local ph=P.pax+(string.sub(n,2,2)=="E" and 0 or PI)+(string.sub(n,3,3)=="T" and PI or 0);poe(q,CF(0,max(0,sin(ph))*P.pay*max(.09,an*.42),cos(ph)*P.pay*max(.10,an*.48))) end end end
-	local f=P.pis;for _,n in {"palA","palF"} do local q=O[n];if q then local on=n=="palF" and (f>.72 or (f>.26 and not O.palA)) or n=="palA" and f>.26 and f<=.72;poe(q,sobe(q.p)*(on and CF() or CF(0,0,-self.fundo*.42))) end end
+	local f=P.pis;for _,n in {"palA","palF"} do local q=O[n];if q then local on=n=="palF" and (f>.72 or (f>.26 and not O.palA)) or n=="palA" and f>.26 and f<=.72;poe(q,on and sobe(q.p) or CF(0,-7,0)*sobe(q.p)) end end
 end
 function Bo:pose(p,y,ang,rot,esc)
 	if self.morto then return end;self.p=p;if ang then self.ang=ang end;y=y or 0;esc=esc or Vector3.one;local e=self.e
@@ -279,11 +279,19 @@ local function numero(q,s) if q.t==s then return end;q.t=s;local L={};local w=0;
 local CB=cor("#3a1d5a")
 local nu={};for i=1,14 do local p=parte(V3(.1,.1,.1),CF(0,-60,0));p.Transparency=1;local g=novo("BillboardGui",{Size=UDim2.fromScale(12,3),LightInfluence=0,AlwaysOnTop=true,Enabled=false},p);nu[i]={p=p,g=g,l={},t="",n=0} end
 -- ---------- câmera
-local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero
+local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero;local zoom=.64;local alto=0
 function J.camera(d)
-	if J.camLivre then return end;local a=Vector3.zero;local g=J.G[1];if g then local f=max(0,J.X-4.6)/max(J.X,1);a=V3(g.p.X*(.22+f*.5),0,g.p.Y*.2) elseif J.fase=="livro" then a=V3(sin(J.tt*.12)*1.2,-.8,-.8) end
-	foco=(foco-a).Magnitude<6 and foco:Lerp(a,min(1,d*4)) or a;local v=cam.ViewportSize;local as=math.clamp(v.X/max(1,v.Y),1.2,2.4);cam.CameraType=Enum.CameraType.Scriptable;cam.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(20.8))*max(1,1.86/as)))
-	local s=V3(rng:NextNumber(-1,1)*J.tr*.13,rng:NextNumber(-1,1)*J.tr*.13,0);local cf=CFrame.lookAt((CP+foco)*S,(CA+foco)*S)*CF(s*S);local M=J.camMix;if M and M.k>0 then cf=cf:Lerp(M.cf*CF(s*S*.5),M.k);cam.FieldOfView+=(M.fov-cam.FieldOfView)*M.k end;cam.CFrame=cf
+	if J.camLivre then return end;local a=Vector3.zero;local g=J.G[1];local zq=1;local aq=0
+	if g then -- segue o gato de perto; abre para caber quem está brigando com ele
+		local x,z=g.p.X,g.p.Y;local lx,lz,n,longe=0,0,0,0
+		for _,m in J.mon do if m.p then local dx,dz=m.p.X-x,m.p.Y-z;local w=math.max(math.abs(dx)/1.9,math.abs(dz)*(dz>0 and 1.15 or .8));longe=max(longe,w);lx+=dx;lz+=dz;n+=1 end end
+		zq=math.clamp(.62+(longe-1.6)*.13,.62,.86);local bo=J.boss;if bo and bo.p then zq=max(zq,.80);local dz=bo.p.Y-z;aq=math.clamp(1.5-math.abs(bo.p.X-x)*.75,0,1)*math.clamp(dz*2+.4,0,1)*math.clamp(4-dz,0,1);zq+=aq*.12 end -- chefe na frente do gato: olha mais de cima
+		if n>0 then lx=math.clamp(lx/n*.35,-1.5,1.5);lz=math.clamp(lz/n*.35,-1.1,1.1) end
+		local fx,fz=max(.8,J.X-2.1),max(.6,J.Z-1.0);a=V3(math.clamp(x+lx,-fx,fx),0,math.clamp(z+lz-.15,-fz,fz))
+	elseif J.fase=="livro" then a=V3(sin(J.tt*.12)*1.2,-.8,-.8) end
+	alto+=(aq-alto)*min(1,d*2.4);zoom+=(zq-zoom)*min(1,d*(zq>zoom and 2.6 or 1.1))
+	foco=(foco-a).Magnitude<4 and foco:Lerp(a,min(1,d*4.5)) or a;local v=cam.ViewportSize;local as=math.clamp(v.X/max(1,v.Y),1.2,2.4);cam.CameraType=Enum.CameraType.Scriptable;cam.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(20.8))*max(1,1.86/as)))
+	local s=V3(rng:NextNumber(-1,1)*J.tr*.13,rng:NextNumber(-1,1)*J.tr*.13,0);local cf=CFrame.lookAt((CA+(CP-CA+V3(0,alto*1.7,-alto*3.6))*zoom+foco)*S,(CA+foco)*S)*CF(s*S);local M=J.camMix;if M and M.k>0 then cf=cf:Lerp(M.cf*CF(s*S*.5),M.k);cam.FieldOfView+=(M.fov-cam.FieldOfView)*M.k end;cam.CFrame=cf
 end
 local COR_B=cor("#ff3a5a")
 function J.passo_morte(x,d) -- gata de sombra que flutua e abre os braços quando vai bater
