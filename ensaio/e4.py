@@ -33,3 +33,4 @@ for nome,q in cen.items():
         time.sleep(6);s,b=http('GET','https://thumbnails.roblox.com/v1/assets?assetIds=%s&returnPolicy=PlaceHolder&size=768x432&format=Png'%a,chave=False);u=(J(b).get('data') or [{}])[0]
         if u.get('state')=='Completed':
             s,c_=http('GET',u['imageUrl'],chave=False);open(R+'saida/rbx_%s.png'%nome,'wb').write(c_);diz('foto ok',nome,len(c_));break
+# livro novo 1798364528
