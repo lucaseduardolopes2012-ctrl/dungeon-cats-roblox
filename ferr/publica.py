@@ -70,20 +70,28 @@ def fotos(ids):
         if u.get('imageUrl'):
             s,c=http('GET',u['imageUrl'],chave=False)
             if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
-def loja(ids,uid): # capa e icone da pagina do jogo
-    for f,masc in (('icone.png','icon'),('capa.jpg','previews')):
-        a=R+'loja/'+f
-        if not os.path.exists(a) or ids['sha'].get('loja/'+f)==sha(a):continue
-        i=sobe('loja '+f[:-4],a,'Image','image/png' if f.endswith('png') else 'image/jpeg',uid)
-        if not i:continue
-        q=dict(assetId=str(ids['lugar']));q[masc]='assets/%d'%i if masc=='icon' else [dict(asset='assets/%d'%i,altText='Meowgeon')]
-        lim=uuid.uuid4().hex;c=('--%s\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n%s\r\n--%s--\r\n'%(lim,json.dumps(q),lim)).encode()
+def loja(ids,uid): # capas (na ordem) e icone da pagina do jogo
+    if not os.path.isdir(R+'loja'):return
+    L=ids.setdefault('loja',{});fs=sorted(f for f in os.listdir(R+'loja') if f.endswith(('.png','.jpg')));u='%s/assets/v1/assets/%s'%(API,ids['lugar'])
+    for f in fs:
+        h=sha(R+'loja/'+f)
+        if L.get(f,{}).get('sha')==h:continue
+        i=sobe('loja '+f[:-4],R+'loja/'+f,'Image','image/png' if f.endswith('png') else 'image/jpeg',uid)
+        if i:L[f]=dict(sha=h,id=i);grava(ids)
+    for f in [k for k in L if k not in fs and k[0]!='_']:L.pop(f)
+    cap=[f for f in fs if f.startswith('capa') and f in L]
+    for masc,q in (('icon','assets/%d'%L['icone.png']['id'] if 'icone.png' in L else None),('previews',[dict(asset='assets/%d'%L[f]['id'],altText='Meowgeon') for f in cap])):
+        if not q or L.get('_'+masc)==q:continue
+        lim=uuid.uuid4().hex;c=('--%s\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n%s\r\n--%s--\r\n'%(lim,json.dumps({'assetId':str(ids['lugar']),masc:q}),lim)).encode();op={}
         for v in range(4):
-            s,b=http('PATCH','%s/assets/v1/assets/%s?updateMask=%s'%(API,ids['lugar'],masc),c,{'Content-Type':'multipart/form-data; boundary='+lim})
-            if s==200:break
-            time.sleep(15)
-        diz('pagina do jogo,',masc,s,b[:300])
-        if s==200:ids['sha']['loja/'+f]=sha(a);grava(ids)
+            s,b=http('PATCH',u+'?updateMask='+masc,c,{'Content-Type':'multipart/form-data; boundary='+lim});op=J(b)
+            for _ in range(20):
+                if s!=200 or op.get('done') or not op.get('path'):break
+                time.sleep(3);_s,b=http('GET',API+'/assets/v1/'+op['path']);op=J(b)
+            if s==200 and op.get('done') and not op.get('error'):L['_'+masc]=q;grava(ids);break
+            time.sleep(20)
+        diz('pagina do jogo,',masc,s,json.dumps(op)[:500])
+    s,b=http('GET',u+'?readMask=previews,icon');diz('na pagina agora:',s,b[:900])
 def main():
     try:ids=json.load(open(R+'ids.json'))
     except Exception:ids={}
