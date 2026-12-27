@@ -1,28 +1,14 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok cap1 99564843672744 Approved
-  ok chao3 76840387641166 Approved
-  ok chao5 128604841450697 Approved
-  ok chao6 115060784876434 Approved
-  ok chao7 134949322678244 Approved
-  ok chao8 71458707557307 Approved
-  ok chefes 79968297456027 Approved
-  ok extras 112949923850548 Approved
-  ok monstros 95517821369562 Approved
-  ok roupas 100921763692351 Approved
-  ok fx_anel 107529724669256 Reviewing
-  ok fx_arco 75990460427515 Reviewing
-  ok fx_aviso 115684606823452 Reviewing
-  ok fx_chuva 75875290181723 Reviewing
-  ok fx_corte 81876694030553 Reviewing
-  ok fx_dor 88452598332869 Reviewing
-  ok fx_feixe 84137648498864 Reviewing
-  ok fx_fig 91763406957837 Reviewing
-  ok fx_garra 126546807743244 Reviewing
-  ok fx_poca 106736322287319 Reviewing
-  ok fx_ponto 115189723163577 Reviewing
-  ok fx_vinheta 71472349818844 Reviewing
-na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
-licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":21}'
-  teste teste COMPLETE 
-LINK https://www.roblox.com/games/100604764349692
+  teste e2 COMPLETE 
+mon0_1 182 pecas, faltou 0 145 KB
+  ok ensaio mon0_1 107931870253379 Approved
+foto ok mon0_1 620020
+mon3_1 182 pecas, faltou 0 146 KB
+  ok ensaio mon3_1 115347473280576 Approved
+foto ok mon3_1 622213
+sala2 228 pecas, faltou 0 175 KB
+  ok ensaio sala2 102585083497074 Approved
+foto ok sala2 424827
+sala5 318 pecas, faltou 0 247 KB
+  ok ensaio sala5 115847563535272 Approved
+foto ok sala5 590684
