@@ -10,28 +10,37 @@ for i=0,L.nf-1 do for _,k in {"ff","fv"} do local n=string.format("%s%02d",k,i);
 local function sm(a,b,x) x=math.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x) end
 local function ff_(u) return .155*(1-math.exp(-u*13))*(1-.55*u) end
 local function dobra(u,th) local x,y=0,0;for i=0,11 do local s=(i+.5)/12*u;local a=th+math.sin(th)*(1.15*(s-.30)*(1-2*th/PI)-.55*(1-s)*(1-s)*math.cos(th));x+=math.cos(a)*u/12;y+=math.sin(a)*u/12 end;return x*W,y*W+ff_(u)*math.cos(th)^2+.012+math.sin(th)*.035*math.sin(th*2)*u end
-local function pinta(n,img) local o=P[n];if o and o.i~=img then o.i=img;pcall(function() o.p.TextureID=im(img) end) end end
+-- o papel nunca troca de textura: o Roblox baixa textura de peça 3D aos poucos (borrada ou cinza no começo). Tudo que muda é desenhado por cima.
 local lp,lc,ln={},{},0;local function mv(p,c) ln+=1;lp[ln]=p;lc[ln]=c end;local function solta() if ln>0 then for i=#lp,ln+1,-1 do lp[i]=nil;lc[i]=nil end;workspace:BulkMoveTo(lp,lc,Enum.BulkMoveMode.FireCFrameChanged);ln=0 end end
 local function poe(n,cf) local o=P[n];if o then mv(o.p,cf*CF(o.c)) end end
 local FOLHAS={};for i=0,L.nf-1 do table.insert(FOLHAS,string.format("ff%02d",i));table.insert(FOLHAS,string.format("fv%02d",i)) end
+local function guarda_folha() pl.Parent=workspace;for _,o in LE do o.p.CFrame=CF(0,-.7,0) end end;guarda_folha() -- a folha dos capítulos espera embaixo do chão, já com textura
+for _,n in FOLHAS do local o=P[n];if o then o.p.Transparency=0 end end
 -- ---------- estado, com os nomes do original
 local vis,abr,k,sen,vira,t,vs=0,0,1,1,false,0,-1;local vsf,vsv=nil,1.55;J.tela="";J.ver=J.sv.gato;J.mv="pepino";J.rv="";J.prova_=false;local ABAS={"aventura","amigos","gatos","roupas","album","ajuda"};local ORD={"capa","aventura","amigos","sala","gatos","roupas","album","ajuda","pausa","fim"};local ax={0,0,0,0,0,0};local LIV=CF();local bots={};local mx=0
 local veu=J.parte(V3(120,80,.1),CF(0,-90,0),cor("#080414"),pasta);veu.Transparency=.45
 -- telas de texto em cima das páginas: letra nítida de verdade
 local PX,PY=1000,1033;local R=PY*.001642
 local G={};for _,l in {-1,1} do local p=J.parte(V3(W*B,2*B,.02),CF(),nil,pasta);p.Transparency=1;local g=novo("SurfaceGui",{Face=Enum.NormalId.Back,AlwaysOnTop=true,LightInfluence=0,SizingMode=Enum.SurfaceGuiSizingMode.FixedSize,CanvasSize=V(PX,PY),Adornee=p,ResetOnSpawn=false,Name=l<0 and "PgE" or "PgD"},J.pg);G[l]={p=p,g=g} end
-local cv;local function limpa_pg() for _,q in G do for _,o in q.g:GetChildren() do o:Destroy() end end;bots={} end
+local cv;local pag;local velha;local guard={};local ordg={} -- pag: {E,D,b,ch}; as páginas que não mudam ficam guardadas prontas
+local function mostra_pg(p,e,d) if p.E.Visible~=e then p.E.Visible=e end;if p.D.Visible~=d then p.D.Visible=d end end
+local function larga_pg(p) if not p then return end;if p.ch and guard[p.ch]==p then mostra_pg(p,false,false) else p.E:Destroy();p.D:Destroy() end end
+local function folha_nova() local p={b={}};for _,q in {{"E",-1},{"D",1}} do p[q[1]]=novo("Frame",{BackgroundTransparency=1,Size=UDim2.fromOffset(PX,PY),ZIndex=2},G[q[2]].g) end;return p end
+local function limpa_pg() larga_pg(pag);larga_pg(velha);pag=nil;velha=nil;bots={} end
 local WP=.415/.928*2*PX -- largura útil da página
 local function px(x) return (cv==-1 and (.029+x*.415)/.928*2 or (.491+x*.415)/.928*2-1)*PX end
 local function py(y) return (.034+y*.79)/.859*PY end
 local function bot(id,x,y,w,h) local a=cv==-1 and 0 or .5;table.insert(bots,{id,a+x/PX/2,y/PY,w/PX/2,h/PY}) end
-local function gu() return G[cv].g end
+local function gu() return cv==-1 and pag.E or pag.D end
 local function tt_(x,y,s,z,c,al,w,b) z*=R;return J.letra(gu(),{x=x,y=y-z*1.02,t=s,z=z,c=c,al=al or 0,w=w or PX,b=b}) end -- y = linha de base, como no jogo
 local function mao(x,y,s,z,c,w,al,h) return J.mao(gu(),s,z*R*1.08,c,{Position=UDim2.fromOffset(x,y-z*R),Size=UDim2.fromOffset(w,h or z*R*1.4),TextXAlignment=al==1 and Enum.TextXAlignment.Center or al==2 and Enum.TextXAlignment.Right or Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top}) end
 local function ade(n,x,y,z,rot,c,tr) z*=R;return J.ade(gu(),n,{AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(z,z),Rotation=math.deg(rot or 0),ImageColor3=c or BR,ImageTransparency=tr or 0}) end
 local function carimbo(id,s,x,y,w,h,z,rot,c) w*=R;h*=R;local i=novo("ImageLabel",{BackgroundTransparency=1,Image=im("carimbo"),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),Rotation=math.deg(rot or -.03),ImageColor3=c or BR},gu());local zz=z*R;J.letra(i,{x=0,y=h*.5-zz*.68,t=s,z=zz,c=CR,al=1,w=w});bot(id,x-w/2,y-h/2,w,h) end
 local function anelc(x,y,rr,c,g) local f=novo("Frame",{BackgroundTransparency=1,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(rr*2*R,rr*2*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f);novo("UIStroke",{Color=c,Thickness=g*R,Transparency=.2},f) end
-local function pata(x,y,z) novo("ImageLabel",{BackgroundTransparency=1,Image=im("patinha"),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(z*R,z*R)},gu()) end
+local function pata(x,y,z,a) novo("ImageLabel",{BackgroundTransparency=1,Image=im("patinha"),ImageColor3=a and cor("#6a5a78") or BR,ImageTransparency=a or 0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(z*R,z*R)},gu()) end
+local function vivo(q,x,y,al,apag) al*=R;local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y+al*.02),Size=UDim2.fromOffset(al*.8,al*.8)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f)
+	local w=L.ggr;local g=w.l[q];if g then novo("ImageLabel",{BackgroundTransparency=1,Image=im(g[1]),ImageRectOffset=V(g[2]+2,g[3]+2),ImageRectSize=V(g[4]-4,g[5]-4),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x+w.cx*al,y+w.cy*al),Size=UDim2.fromOffset(w.w*al,w.h*al),ImageColor3=apag and cor("#2a1840") or BR,ImageTransparency=apag and .1 or 0},gu()) end end
+local AZ,RX,AM=Color3.new(.35,.75,1),Color3.new(.7,.62,.85),Color3.new(1,.85,.45)
 local function titulo(y,s) tt_(px(0),py(y),s,54,TI,1,WP);local c=px(.5);local yy=py(y)+16*R;novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.3,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(c,yy),Size=UDim2.fromOffset(WP*.6,2.4*R)},gu());for q=-1,1 do local f=novo("Frame",{BackgroundColor3=OU,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(c+q*14*R,yy),Size=UDim2.fromOffset((q==0 and 9 or 6)*R,(q==0 and 9 or 6)*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f) end end
 local function tem(l,x) return table.find(l,x)~=nil end
 local gato3 -- {x,y (0..1 da página dupla), h}
@@ -42,27 +51,44 @@ local function lista_ad(vz)
 	if J.ad[J.mv] then mao(px(0),py(.985),Da.AD[J.mv].n..": "..Da.AD[J.mv].d,22,T2,WP,1) end
 end
 function PG.aventura()
-	local s=J.sv;cv=-1;mao(px(0),py(.945),s.cap>0 and (s.ponto and "Parou no capítulo "..s.ponto.cap..".   " or "").."Recorde: "..s.cap or "Boa sorte, bichano!",28,T2,WP,1)
-	cv=1;for _,q in {{"som","Som: "..(s.som and "sim" or "não"),.2},{"vib","Vibrar: "..(s.vib and "sim" or "não"),.8}} do local x,y=px(q[3]),py(.96);mao(x-90*R,y,q[2],26,T2,180*R,1);novo("Frame",{BackgroundColor3=T2,BackgroundTransparency=.5,BorderSizePixel=0,Position=UDim2.fromOffset(x-52*R,y+7*R),Size=UDim2.fromOffset(104*R,2*R)},gu());bot(q[1],x-95*R,y-34*R,190*R,52*R) end
+	local s=J.sv;local pt=s.ponto;cv=-1;titulo(.13,"Aventura");mao(px(.08),py(.25),(s.fim or 0)<2 and "Oito andares, e uma lembrança que falta. Seu Bigode já desceu na frente." or "A história terminou, mas a casa continua. Quantos andares você aguenta?",28,TI,WP*.84,1,130*R)
+	if not pt then carimbo("comecar","Começar",px(.5),py(.57),380,132,62) else carimbo("continua",s.fim==1 and "Voltar" or "Continuar",px(.5),py(.50),360,112,50);carimbo("comecar","Começar de novo",px(.5),py(.645),270,68,26,.02,RX) end
+	carimbo("amigos",J.am.dentro() and "Voltar para a turma" or "Jogar com amigos",px(.5),py(.80),344,84,32,.015,AM)
+	mao(px(0),py(.945),s.cap>0 and (pt and "Parou no capítulo "..pt.cap..".   " or "").."Recorde: "..s.cap or "Boa sorte, bichano!",28,T2,WP,1)
+	cv=1;local D_=Da.GATOS[s.gato];tt_(px(0),py(.12),"Seu gato",44,TI,1,WP);vivo(s.gato,px(.5),py(.39),360);tt_(px(0),py(.765),D_.n,46,cor(D_.c):Lerp(Color3.new(),.35),1,WP)
+	carimbo("gatos","Trocar gato",px(.27),py(.85),224,76,27,.02,AZ);carimbo("roupas","Vestir",px(.75),py(.85),184,76,27,-.02,Color3.new(1,.6,1))
+	for _,q in {{"som","Som: "..(s.som and "sim" or "não"),.2},{"vib","Vibrar: "..(s.vib and "sim" or "não"),.8}} do local x,y=px(q[3]),py(.96);mao(x-90*R,y,q[2],26,T2,180*R,1);novo("Frame",{BackgroundColor3=T2,BackgroundTransparency=.5,BorderSizePixel=0,Position=UDim2.fromOffset(x-52*R,y+7*R),Size=UDim2.fromOffset(104*R,2*R)},gu());bot(q[1],x-95*R,y-34*R,190*R,52*R) end
+end
+local function item(x,y,ic,z,rot,t,c,d) ade(ic,px(x+.11),py(y+.06),z,rot);tt_(px(x+.25),py(y+.035),t,29,c);mao(px(x+.25),py(y+.085),d,23,TI,WP*.74,0,110*R) end
+function PG.ajuda()
+	cv=-1;titulo(.11,"Como joga");for _,q in {{.18,"Polegar esquerdo anda","Encoste em qualquer lugar da metade esquerda e arraste.","erva"},{.38,"Botão de ataque","Segure para continuar batendo. O gato mira sozinho no monstro mais perto.","unhas"},{.58,"Pular e bomba","Pular atravessa ataques. A bomba abre paredes suspeitas.","bomba"},{.78,"Truque","Golpe especial. Recarrega limpando salas.","truque"}} do item(0,q[1],q[4],104,-.05,q[2],VE,q[3]) end
+	cv=1;for _,q in {{.02,"Limpe a sala","As portas só abrem quando não sobra monstro.","caveira"},{.22,"Tesouro e adesivos","Cada adesivo muda seu gato, e eles se somam.","coroa"},{.42,"Loja","Custa uma chave para entrar. Encoste no que quiser comprar.","loja"},{.62,"Sala secreta","Todo andar tem uma escondida. Exploda a parede certa.","segredo"},{.82,"Chefe","Vença e desça para o próximo capítulo.","coracao"}} do item(0,q[1],q[4],98,.05,q[2],cor("#2a7ab8"),q[3]) end
+end
+local function ficha_gato(D_,q)
+	cv=1;vivo(q,px(.20),py(.185),262);tt_(px(.44),py(.10),D_.n,48,TI);mao(px(.44),py(.165),"Elemento: "..D_.el,26,cor(D_.c):Lerp(Color3.new(),.35),WP*.56);mao(px(.44),py(.22),D_.d,24,T2,WP*.54,0,130*R)
+	for j,b in {{"Dano",D_.dmg/D_.cad/40},{"Pressa",(D_.vel-3.4)/2},{"Alcance",math.min(1,D_.alc/9)}} do j-=1;mao(px(.08),py(.42+j*.062),b[1],25,TI,WP*.3);local n=math.floor(math.clamp(b[2],.2,1)*5+.5);for l=0,4 do pata(px(.40+l*.085),py(.409+j*.062),32,l>=n and .5 or nil) end end
+	mao(px(.84),py(.42),"Vida",25,TI,WP*.2);tt_(px(.84),py(.485),tostring(D_.vid),40,VE)
+	local f=novo("Frame",{BackgroundColor3=cor("#ffe6b0"),BorderSizePixel=0,Position=UDim2.fromOffset(px(.03),py(.586)),Size=UDim2.fromOffset(WP*.94,PY/.859*.226)},gu());novo("UICorner",{CornerRadius=UDim.new(0,16*R)},f);novo("UIStroke",{Color=OU,Thickness=2.5*R,Transparency=.2},f)
+	tt_(px(.07),py(.638),D_.an,28,VE);mao(px(.07),py(.677),D_.ad_ or D_.ad or "",22,TI,WP*.86,0,70*R);tt_(px(.07),py(.768),"Truque: "..D_.tn,28,cor("#2a7ab8"));mao(px(.07),py(.807),D_.td,22,TI,WP*.86,0,70*R)
+	carimbo("eq",J.sv.gato==q and "Jogando com ele" or "Jogar com ele",px(.5),py(.925),300,84,J.sv.gato==q and 30 or 34,-.015)
 end
 function PG.gatos()
-	cv=-1;for i,q in Da.ORD_GATOS do i-=1;local x,y=px(.125+.25*(i%4)),py(.255+.275*(i//4));local t_=tem(J.sv.gatos,q);local v=J.ver==q;ade("g_"..q,x,y,v and 164 or 142,i%2==0 and .05 or -.05,t_ and BR or cor("#3d265c"),t_ and 0 or .38);if v then anelc(x,y+4*R,80,VE,4) end;if not t_ then tt_(x-40*R,y+16*R,"?",46,CR,1,80*R) end;mao(x-80*R,y+90*R,t_ and Da.GATOS[q].n or "???",23,TI,160*R,1);if J.sv.gato==q then pata(x+50*R,y-50*R,40) end;bot("v_"..q,x-76*R,y-76*R,152*R,170*R) end
+	cv=-1;titulo(.11,"Gatos");for i,q in Da.ORD_GATOS do i-=1;local x,y=px(.125+.25*(i%4)),py(.255+.275*(i//4));local t_=tem(J.sv.gatos,q);local v=J.ver==q;ade("g_"..q,x,y,v and 164 or 142,i%2==0 and .05 or -.05,t_ and BR or cor("#3d265c"),t_ and 0 or .38);if v then anelc(x,y+4*R,80,VE,4) end;if not t_ then tt_(x-40*R,y+16*R,"?",46,CR,1,80*R) end;mao(x-80*R,y+90*R,t_ and Da.GATOS[q].n or "???",23,TI,160*R,1);if J.sv.gato==q then pata(x+50*R,y-50*R,40) end;bot("v_"..q,x-76*R,y-76*R,152*R,170*R) end
 	mao(px(0),py(1.025),#J.sv.gatos.." de "..#Da.ORD_GATOS.." gatos",25,T2,WP,1)
-	if not tem(J.sv.gatos,J.ver) then cv=1;local o=Da.GATOS[J.ver].onde or 9;local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(px(.2),py(.185)),Size=UDim2.fromOffset(210*R,210*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f);tt_(px(.44),py(.12),"Quem será?",44,TI);mao(px(.08),py(.52),"Tem um gato perdido lá embaixo.\n\n"..(o<9 and "Vença o chefe do capítulo "..o.." para soltar ele." or "Dizem que ele só aparece para quem termina a história."),30,TI,WP*.84,1,240*R) end
+	if tem(J.sv.gatos,J.ver) then ficha_gato(Da.GATOS[J.ver],J.ver) else cv=1;local o=Da.GATOS[J.ver].onde or 9;vivo(J.ver,px(.2),py(.185),262,true);tt_(px(.44),py(.12),"Quem será?",44,TI);mao(px(.08),py(.52),"Tem um gato perdido lá embaixo.\n\n"..(o<9 and "Vença o chefe do capítulo "..o.." para soltar ele." or "Dizem que ele só aparece para quem termina a história."),30,TI,WP*.84,1,240*R) end
 end
 function PG.roupas()
-	local s=J.sv;local g=s.gato;local ro=s.roupa[g] or {};cv=-1
+	local s=J.sv;local g=s.gato;local ro=s.roupa[g] or {};cv=-1;titulo(.09,"Guarda-roupa")
 	for i,q in Da.ORD_ROUPA do i-=1;local Q=Da.ROUPA[q];local x,y=px(.1+.2*(i%5)),py(.225+.172*(i//5));local t_=tem(s.tem,q);local on=ro[Q.s]==q
 		if on then local f=novo("Frame",{BackgroundColor3=cor("#ffcf5a"),BackgroundTransparency=.45,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(100*R,100*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f) end;if J.rv==q then anelc(x,y,54,VE,4) end
 		ade(q,x,y,J.rv==q and 112 or 100,.05*(i%3-1),t_ and BR or cor("#9e8cad"),t_ and 0 or .2);if not t_ then ade("moeda",x-17*R,y+39*R,26);tt_(x-3*R,y+49*R,tostring(Q.p),24,s.cofre<Q.p and VE or cor("#2a7a3a"),0,80*R,CR) end;if on then pata(x+38*R,y-34*R,30) end;bot("r_"..q,x-54*R,y-50*R,108*R,100*R) end
 	ade("moeda",px(.64),py(.945)-10*R,44);tt_(px(.70),py(.945),s.cofre.." guardadas",27,TI)
-	cv=1;tt_(px(0),py(.10),Da.GATOS[g].n,42,cor(Da.GATOS[g].c):Lerp(Color3.new(),.35),1,WP);local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(px(.5),py(.425)),Size=UDim2.fromOffset(320*R,320*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f)
-	ade("g_"..g,px(.5),py(.425),330);local vz=table.clone(ro);if J.rv~="" and J.prova_ then vz[Da.ROUPA[J.rv].s]=J.rv end;local n=0;for _,l in {"cab","ros","pes","cos"} do if vz[l] then ade(vz[l],px(.88),py(.22+n*.13),92,.05);n+=1 end end
+	cv=1;tt_(px(0),py(.10),Da.GATOS[g].n,42,cor(Da.GATOS[g].c):Lerp(Color3.new(),.35),1,WP);vivo(g,px(.5),py(.425),400);local vz=table.clone(ro);if J.rv~="" and J.prova_ then vz[Da.ROUPA[J.rv].s]=J.rv end;local n=0;for _,l in {"cab","ros","pes","cos"} do if vz[l] then ade(vz[l],px(.88),py(.22+n*.13),92,.05);n+=1 end end
 	if J.rv=="" then mao(px(.1),py(.79),"Toque numa roupa para provar.\nAs moedas que você acha nas salas ficam guardadas aqui.",26,T2,WP*.8,1,150*R);return end
 	local Q=Da.ROUPA[J.rv];tt_(px(0),py(.755),Q.n,36,TI,1,WP);mao(px(0),py(.812),Q.d,24,T2,WP,1);local t_=tem(s.tem,J.rv);local on=ro[Q.s]==J.rv;carimbo(not t_ and "compra" or on and "tira" or "veste",not t_ and "Comprar por "..Q.p or on and "Tirar" or "Vestir",px(.5),py(.915),330,88,34,.015,(not t_ and s.cofre<Q.p) and cor("#9e94ad") or on and cor("#b39ed9") or BR)
 end
 function PG.album()
-	cv=-1;local n=0;local L_={};for _,q in Da.ORD_MON do table.insert(L_,q) end;for _,q in Da.ORD_BOSS do table.insert(L_,q) end
+	cv=-1;titulo(.09,"Álbum de monstros");local n=0;local L_={};for _,q in Da.ORD_MON do table.insert(L_,q) end;for _,q in Da.ORD_BOSS do table.insert(L_,q) end
 	for i,q in L_ do i-=1;local x,y=px(.085+.166*(i%6)),py(.21+.133*(i//6));local t_=tem(J.sv.alb,q);if t_ then n+=1 end;ade(q,x,y,J.mv==q and 116 or 100,.05*(i%3-1),t_ and BR or cor("#52336b"),t_ and 0 or .45);if not t_ then tt_(x-40*R,y+18*R,"?",44,CR,1,80*R) end;bot("m_"..q,x-45*R,y-45*R,90*R,90*R) end
 	mao(px(0),py(1.02),n.." de "..#L_.." colados",26,T2,WP,1);cv=1;local q=J.mv;if not (Da.MON[q] or Da.BOSS[q]) then q="pepino" end;local t_=tem(J.sv.alb,q);local Q=Da.MON[q] or Da.BOSS[q];ade(q,px(.5),py(.33),380,0,t_ and BR or cor("#4d336b"),t_ and 0 or .4);if not t_ then tt_(px(0),py(.38),"?",130,CR,1,WP) end
 	tt_(px(0),py(.70),t_ and Q.n or "Quem será?",46,TI,1,WP);mao(px(.1),py(.775),t_ and Q.d or "Vença esse monstro para colar o adesivo dele aqui.",28,T2,WP*.8,1,110*R);if Da.BOSS[q] then mao(px(0),py(.95),"Chefe de capítulo",26,VE,WP,1) end
@@ -79,11 +105,11 @@ function PG.amigos()
 	if not dentro then titulo(.11,tem_gente() and "Entrar na turma" or "Criar uma turma")
 		mao(px(.08),py(.25),tem_gente() and (A.cap>0 and A.nome().." está no capítulo "..A.cap..". Dá para entrar no meio da partida." or A.nome().." está esperando a turma.") or "Até 4 gatos na mesma aventura. Crie a turma e chame seus amigos para este servidor.",28,TI,WP*.84,1,150*R)
 		if n<4 then carimbo("mp_entra",tem_gente() and "Entrar" or "Criar turma",px(.5),py(.56),360,118,46) else mao(px(0),py(.56),"A turma está cheia.",30,TI,WP,1) end
-		carimbo("mp_chama","Chamar amigos",px(.5),py(.77),320,88,32,.015,cor("#73d9ff"));return end
-	local k=J.sv.gato;ade("g_"..k,px(.5),py(.19),215);tt_(px(0),py(.437),Da.GATOS[k].n,38,cor(Da.GATOS[k].c):Lerp(Color3.new(),.35),1,WP);carimbo("gatos","Trocar gato",px(.5),py(.50),214,64,25,.02,cor("#73d9ff"))
-	if don then carimbo("mp_novo","Começar",px(.5),py(.645),320,96,43);if J.sv.pontom then carimbo("mp_cont","Continuar do capítulo "..J.sv.pontom.cap,px(.5),py(.785),370,72,25,.015,cor("#ffe08a")) end
+		carimbo("mp_chama","Chamar amigos",px(.5),py(.77),320,88,32,.015,AZ);return end
+	local k=J.sv.gato;vivo(k,px(.5),py(.20),236);tt_(px(0),py(.437),Da.GATOS[k].n,38,cor(Da.GATOS[k].c):Lerp(Color3.new(),.35),1,WP);carimbo("gatos","Trocar gato",px(.5),py(.50),214,64,25,.02,AZ)
+	if don then carimbo("mp_novo","Começar",px(.5),py(.645),320,96,43);if J.sv.pontom then carimbo("mp_cont","Continuar do capítulo "..J.sv.pontom.cap,px(.5),py(.785),370,72,25,.015,AM) end
 	else mao(px(.08),py(.66),A.cap>0 and "Entrando na partida..." or "Esperando "..A.nome().." começar...",30,TI,WP*.84,1,120*R) end
-	carimbo("mp_chama","Chamar amigos",px(.27),py(.93),250,66,23,.015,cor("#73d9ff"));carimbo("mp_sai","Sair da turma",px(.75),py(.93),230,66,23,-.015,cor("#b39ed9"))
+	carimbo("mp_chama","Chamar amigos",px(.27),py(.93),250,66,23,.015,AZ);carimbo("mp_sai","Sair da turma",px(.75),py(.93),230,66,23,-.015,cor("#b39ed9"))
 end
 function PG.pausa()
 	cv=-1;titulo(.11,"Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
@@ -93,20 +119,22 @@ function PG.fim()
 	cv=-1;titulo(.14,"Você caiu...");tt_(px(0),py(.33),"Capítulo "..J.cap,78,VE,1,WP);mao(px(0),py(.42),J.rec_novo and "NOVO RECORDE!" or "mas gato cai de pé",30,OU,WP,1);mao(px(.08),py(.51),string.format("Quem estragou tudo: %s.\n%d monstros em %d salas, %d min %02d s.",J.fim_por,J.mortos,J.salas,J.tempo//60,J.tempo%60),27,TI,WP*.84,1,130*R)
 	if J.am.cli then mao(px(.08),py(.77),"Todos caíram. Esperando "..J.am.nome().." levantar a turma...",30,TI,WP*.84,1,120*R) else carimbo("continua","Levantar",px(.5),py(.77),340,120,54) end;mao(px(0),py(.965),"voltar ao começo do livro",27,T2,WP,1);bot("casa",px(.1),py(.915),WP*.8,56*R);cv=1;lista_ad("Nenhum adesivo ainda.");if J.presente then mao(px(0),py(1.03),"Presente do Seu Bigode: "..Da.AD[J.presente].n,25,VE,WP,1) end
 end
-local function imgs(n) local T=L.tel;local s=J.sv;if n=="aventura" then return (s.ponto and T.aventura_c or T["aventura_"..s.gato]).e,T["aventura_"..s.gato].d elseif n=="amigos" then return T.nada.e,T.nada.d elseif n=="gatos" then return T["gatos_"..J.ver].e,tem(s.gatos,J.ver) and T["gatos_"..J.ver].d or T.nada.d elseif T[n] then return T[n].e,T[n].d end;return T.nada.e,T.nada.d end
-local function caixas(n) local T=L.tel;local s=J.sv;local function jun(b,l) for q,r in b do if (l==-1 and r[1]<.5) or (l==1 and r[1]>=.5) then table.insert(bots,{q,r[1],r[2],r[3],r[4]}) end end end
-	if n=="aventura" then jun((s.ponto and T.aventura_c or T["aventura_"..s.gato]).b,-1);jun(T["aventura_"..s.gato].b,1) elseif n=="gatos" then if tem(s.gatos,J.ver) then jun(T["gatos_"..J.ver].b,1) end elseif n~="amigos" and T[n] then jun(T[n].b,-1);jun(T[n].b,1) end end
+local function chave(n) local s=J.sv;if n=="aventura" then return table.concat({"av",s.gato,tostring(s.ponto and s.ponto.cap),tostring(s.cap),tostring(s.som),tostring(s.vib),tostring(s.fim),tostring(J.am.dentro())},"/") elseif n=="ajuda" then return "aj" elseif n=="gatos" then return "ga/"..J.ver.."/"..s.gato.."/"..#s.gatos end end
+local function faz_pg(n) -- devolve a página pronta e escondida
+	local c=chave(n);local p=c and guard[c];if p then local i=table.find(ordg,c);if i then table.remove(ordg,i) end;table.insert(ordg,c);return p end
+	p=folha_nova();p.E.Visible=false;p.D.Visible=false;local a,b=pag,bots;pag=p;bots=p.b;if PG[n] then PG[n]() end;pag=a;bots=b
+	if c then p.ch=c;guard[c]=p;table.insert(ordg,c);if #ordg>7 then for i,k_ in ordg do local v=guard[k_];if v~=p and v~=pag and v~=velha then guard[k_]=nil;table.remove(ordg,i);v.E:Destroy();v.D:Destroy();break end end end end;return p end
 -- ---------- trocar de página
 local prox
 local function pronto() return J.tela~="" and k>=1 and (J.tela=="capa" or abr>.96) and vis>.9 end;J.livro_pronto=pronto
-local function monta() limpa_pg();local n=J.tela;local e,d=imgs(n);pinta("pagE",e);pinta("pagD",d);if n=="capa" then return end;caixas(n);if PG[n] then PG[n]() end end
+local function monta() local n=J.tela;local p=n~="capa" and n~="" and faz_pg(n) or nil;if p~=pag then larga_pg(pag);pag=p end;if velha and velha~=p then larga_pg(velha) end;velha=nil;bots=p and p.b or {};if p then mostra_pg(p,true,true) end end
+function J.prepara_livro() for _,n in {"ajuda","gatos","aventura"} do faz_pg(n);task.wait() end end
 J.remonta=monta
 function J.abre(n)
 	J.som("pagina",-2);if J.solta_dedos then J.solta_dedos() end;if n=="pausa" then J.pausado=true end
 	if J.tela=="" or J.tela=="capa" or vis<.3 then if vis<.05 then abr=0 end;J.tela=n;k=1;vira=false;monta();return end
 	if n==J.tela then monta();return end
-	local e0,d0=imgs(J.tela);sen=(table.find(ORD,n) or 1)>=(table.find(ORD,J.tela) or 1) and 1 or -1;if J.ultE then e0,d0=J.ultE,J.ultD end;J.tela=n;local e1,d1=imgs(n);limpa_pg()
-	for i=0,L.nf-1 do pinta(string.format("ff%02d",i),sen>0 and d0 or d1);pinta(string.format("fv%02d",i),sen>0 and e1 or e0) end;k=0;vira=true;if sen>0 then pinta("pagE",e0);pinta("pagD",d1) else pinta("pagE",e1);pinta("pagD",d0) end
+	sen=(table.find(ORD,n) or 1)>=(table.find(ORD,J.tela) or 1) and 1 or -1;J.tela=n;if velha then larga_pg(velha) end;velha=pag;pag=nil;local p=faz_pg(n);if p==velha then velha=nil end;pag=p;bots=p.b;mostra_pg(p,false,false);k=0;vira=true
 end
 function J.fecha() J.tela="";J.pausado=false;limpa_pg() end
 function J.fundo() J.limpa();J.cap=J.sv.ponto and J.sv.ponto.cap or 1;J.sl={};J.monta(J.gera(math.random(1,2^30),1,"menu",{}));J.X=J.R.X;J.Z=J.R.Z;J.fase="livro" end
@@ -143,7 +171,7 @@ function J.quadro_livro(d)
 		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .045 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q1=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or sm(0,1,math.clamp((vs-.55)*2.22,0,1))
 		local di=4;local hh=TAN*di*1.13;local ww=hh*asp*1.03;local sx=2*ww/W;local l=vs>=.5 and 1 or -1;pl.Parent=workspace;local cc=cam.CFrame
 		folha(LE,function(p,q2) local x=(q2-p).Unit;local zz=V3(0,-1,0);return cc*CFrame.fromMatrix((p+q2)/2,x,zz:Cross(x),zz),2*hh*B end,vs<.5 and PI*(1-q1) or PI*q1,function(x,y) return V3(x*sx*l-ww*l,0,-y*sx*.55-di)*B end)
-		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set("Capítulo "..J.cap);tc:set(J.titulo(J.cap)) end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;pl.Parent=nil;tc:alfa(1);tc2:alfa(1);J.folha=nil end end
+		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set("Capítulo "..J.cap);tc:set(J.titulo(J.cap)) end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
 	pasta.Parent=ve and workspace or nil;for _,q in G do q.g.Enabled=ve end;if not ve then return end
 	if on then local m=J.tela=="capa" and 0 or 1;abr=abr<m and math.min(m,abr+d*1.15) or math.max(m,abr-d*1.15) end
 	if k<1 then k=math.min(1,k+d*1.5);if k>=1 then vira=false;monta() end end
@@ -153,9 +181,11 @@ function J.quadro_livro(d)
 	local esq=LIV*CF(V3(-.02*(1-a),.30*(1-a),0)*B)*ANG(0,0,-PI*(1-a));local la=sm(.1,.9,a);for _,n in {"capaE","frente","mioloE","pagE"} do poe(n,esq) end;for _,n in {"capaD","mioloD","pagD"} do poe(n,LIV) end
 	poe("lombada",LIV*CF(V3(-.13*(1-la),.115+(-.042-.115)*la,0)*B)*ANG(0,0,PI*.5*(1-la)))
 	for i=1,6 do local s=tab and sm(.75,1,a) or 0;local o=P["aba"..(i-1)];if o then local on_=s>.01;if o.v~=on_ then o.v=on_;o.p.Transparency=on_ and 0 or 1 end;ax[i]+=((W-.35+.72*s+(ABAS[i]==J.tela and .10 or 0))-ax[i])*math.min(1,d*10);poe("aba"..(i-1),LIV*CF(V3(ax[i],.03,-.80+(i-1)*.298)*B)) end end
-	for _,n in FOLHAS do local o=P[n];if o and o.v~=vira then o.v=vira;o.p.Transparency=vira and 0 or 1 end end
+	if not vira then local g=LIV*CF(V3(W*.5,.035,0)*B);for _,n in FOLHAS do local o=P[n];if o then mv(o.p,g) end end end -- folha guardada dentro do miolo, sempre carregada
 	if vira then folha(P,function(p,q2) local x=(q2-p).Unit;return LIV*CFrame.fromMatrix((p+q2)/2,x,V3(-x.Y,x.X,0),V3(0,0,1)),2*B end,th,function(x,y) return V3(x,y,0)*B end) end
-	local pro=J.tela~="capa" and abr>.97 and k>=1 and on;for l,q in G do q.g.Enabled=pro;local s=-.06/W;mv(q.p,(l<0 and esq or LIV)*CF(V3(l*W/2,.118,0)*B)*ANG(0,0,l*s)*ANG(-PI/2,0,0)) end
+	local pro=J.tela~="capa" and abr>.97 and on
+	if vira and pag then local z=sen>0;local a1,a2=kk<.62,kk>.46;if velha then mostra_pg(velha,z and a1,not z and a1) end;mostra_pg(pag,not z and a2,z and a2) end
+	for l,q in G do q.g.Enabled=pro;local s=-.06/W;mv(q.p,(l<0 and esq or LIV)*CF(V3(l*W/2,.118,0)*B)*ANG(0,0,l*s)*ANG(-PI/2,0,0)) end
 	for i,o in po_ do local x,y,z=fr(math.sin(i*12.9)*4375),fr(math.sin(i*78.2)*4375),fr(math.sin(i*37.7)*4375);local u=fr(t*(.05+.06*z)+y);mv(o.p,base*CF(V3((x-.5)*5.6+.2*math.sin(t+i),.15+u*1.5,(y-.5)*2.8+.2*math.cos(t*.7+i))*B));local s=(.05+.08*z)*math.sin(u*PI)*B;o.g.Size=UDim2.fromScale(s,s) end
 	solta()
 end

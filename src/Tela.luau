@@ -9,17 +9,17 @@ function J.som(n,v,p) if not J.sv.som or not SOM[n] then return end;pi_=pi_%#ps+
 local tocando;function J.toca(n) if not J.sv.som then mus:Stop();tocando=nil;return end;if tocando==n or not SOM[n] then return end;tocando=n;mus.SoundId="rbxassetid://"..SOM[n];mus.Volume=.28;mus:Play() end
 function J.vibra() if not J.sv.vib then return end;pcall(function() local H=game:GetService("HapticService");H:SetMotor(Enum.UserInputType.Gamepad1,Enum.VibrationMotor.Small,.6);task.delay(.08,function() H:SetMotor(Enum.UserInputType.Gamepad1,Enum.VibrationMotor.Small,0) end) end) end
 -- ---------- a letra do livro, desenhada com a fonte de verdade
-local LT,LZ,LH,LF=D.livro.let.l,D.livro.let.z,D.livro.let.h,D.livro.let.f;local PAR=D.livro.par
+local LT,LZ,LH,LF=D.livro.let.l,D.livro.let.z,D.livro.let.h,D.livro.let.f;local PAR=D.livro.par;local LG=D.livro.letg -- a mesma letra em folha maior, para título não ficar borrado
 local Le={};Le.__index=Le
 function J.letra(pai,q) -- q: x,y (px), w, z (altura da letra), c, al (0 esq, 1 meio, 2 dir), b (contorno), zi
 	local f=novo("Frame",{BackgroundTransparency=1,Size=UDim2.fromOffset(q.w or 10,q.z*1.45),ZIndex=q.zi or 1},pai);if q.pos then f.Position=q.pos else f.Position=UDim2.fromOffset(q.x or 0,q.y or 0) end;if q.anc then f.AnchorPoint=q.anc end
 	local o=setmetatable({f=f,q=q,g={},c=q.c or TI,a=0},Le);o:set(q.t or "");return o
 end
 function Le:set(t)
-	if t==self.t then return end;self.t=t;local q=self.q;local k=q.z/LZ;local w=0;local L={};local an_="";local cs={};for _,c in utf8.codes(t) do table.insert(cs,c) end;local function le_(c) return c and (c>=65 and c<=90 or c>=97 and c<=122 or c>=192 and c<=255) end;for i_,c in cs do local s=utf8.char(c);local m=le_(c) and le_(cs[i_-1]) and not le_(cs[i_+1]) and LT[utf8.char(0xE000+c)] or LT[s];local kp=(PAR[an_..s] or 0)*LZ;an_=s;table.insert(L,{m or false,kp});w+=((m and m[4] or LZ*.2)+kp)*k end;self.larg=w
+	if t==self.t then return end;self.t=t;local q=self.q;local k=q.z/LZ;local w=0;local L={};local an_="";local cs={};for _,c in utf8.codes(t) do table.insert(cs,c) end;local function le_(c) return c and (c>=65 and c<=90 or c>=97 and c<=122 or c>=192 and c<=255) end;for i_,c in cs do local s=utf8.char(c);local m=le_(c) and le_(cs[i_-1]) and not le_(cs[i_+1]) and LT[utf8.char(0xE000+c)] and utf8.char(0xE000+c) or s;local gl=LG.l[m];m=LT[m];local kp=(PAR[an_..s] or 0)*LZ;an_=s;table.insert(L,{m or false,kp,gl or false});w+=((m and m[4] or LZ*.2)+kp)*k end;self.larg=w
 	if q.w and w>q.w and not q.livre then k*=q.w/w;w=q.w end;local x=(q.al==1 and ((q.w or 0)-w)/2) or (q.al==2 and (q.w or 0)-w) or 0;local n=0
 	for _,mm in L do local m=mm[1];x+=mm[2]*k;if m then
-		for z=(q.b and 1 or 2),2 do n+=1;local i=self.g[n];if not i then i=novo("ImageLabel",{BackgroundTransparency=1},self.f);self.g[n]=i end;i.Image=im(z==1 and "lt_borda" or "lt_cheia");i.ImageRectOffset=V(m[1],m[2]);i.ImageRectSize=V(m[3],LH);i.Position=UDim2.fromOffset(x-LF*k,-4*k);i.Size=UDim2.fromOffset(m[3]*k,LH*k);i.ImageColor3=z==1 and (q.b or TI) or self.c;i.ImageTransparency=self.a;i.ZIndex=(q.zi or 1)+(z-1);i.Visible=true;i:SetAttribute("b",z==1) end end
+		for z=(q.b and 1 or 2),2 do n+=1;local i=self.g[n];if not i then i=novo("ImageLabel",{BackgroundTransparency=1},self.f);self.g[n]=i end;local gr=z==2 and q.z>40 and mm[3];if gr then local kg=k*LZ/LG.z;i.Image=im("lg_letra"..gr[5]);i.ImageRectOffset=V(gr[1],gr[2]);i.ImageRectSize=V(gr[3],LG.h);i.Position=UDim2.fromOffset(x-LG.f*kg,-4*k);i.Size=UDim2.fromOffset(gr[3]*kg,LG.h*kg) else i.Image=im(z==1 and "lt_borda" or "lt_cheia");i.ImageRectOffset=V(m[1],m[2]);i.ImageRectSize=V(m[3],LH);i.Position=UDim2.fromOffset(x-LF*k,-4*k);i.Size=UDim2.fromOffset(m[3]*k,LH*k) end;i.ImageColor3=z==1 and (q.b or TI) or self.c;i.ImageTransparency=self.a;i.ZIndex=(q.zi or 1)+(z-1);i.Visible=true;i:SetAttribute("b",z==1) end end
 		x+=(m and m[4] or LZ*.2)*k end
 	for i=n+1,#self.g do self.g[i].Visible=false end
 end
@@ -138,4 +138,6 @@ function J.painel(d)
 	for i=pn+1,#pool do pool[i].f.Visible=false end
 end
 J.gui=gui
+-- deixa todas as folhas de desenho sempre na tela, quase invisíveis: assim o celular nunca joga fora e nada pisca ao abrir uma página
+do local f=F{Name="Segura",Size=UDim2.fromOffset(60,2),Position=UDim2.fromScale(0,0),BackgroundTransparency=1};local n=0;for nm in D.vivas do if string.match(nm,"^l[tmg]_") or string.match(nm,"^ic_") or nm=="carimbo" or nm=="patinha" or nm=="fita" or nm=="brilho" then novo("ImageLabel",{BackgroundTransparency=1,Image=im(nm),ImageTransparency=.985,Size=UDim2.fromOffset(2,2),Position=UDim2.fromOffset(n*2,0)},f);n+=1 end end end
 end

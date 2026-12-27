@@ -34,7 +34,7 @@ task.spawn(function() while true do task.wait(4);if sujo then sujo=false;ev:Fire
 require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J)
 _G.DC=J
 function J.pedecap() end -- agora vem tudo na telinha de espera
-J.MP:FireServer("oi");J.fundo();J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)
+J.MP:FireServer("oi");J.fundo();pcall(J.prepara_livro);J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)
 -- mede o celular o tempo todo e alivia sozinho quando pesa
 local q,ac,ruim,bom=0,0,0,0;local LI=game:GetService("Lighting");local br=LI:FindFirstChild("Brilho");local soma,mxd=0,0
 RUN.RenderStepped:Connect(function(d)
