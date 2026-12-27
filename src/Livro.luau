@@ -67,17 +67,35 @@ function PG.album()
 	mao(px(0),py(1.02),n.." de "..#L_.." colados",26,T2,WP,1);cv=1;local q=J.mv;if not (Da.MON[q] or Da.BOSS[q]) then q="pepino" end;local t_=tem(J.sv.alb,q);local Q=Da.MON[q] or Da.BOSS[q];ade(q,px(.5),py(.33),380,0,t_ and BR or cor("#4d336b"),t_ and 0 or .4);if not t_ then tt_(px(0),py(.38),"?",130,CR,1,WP) end
 	tt_(px(0),py(.70),t_ and Q.n or "Quem será?",46,TI,1,WP);mao(px(.1),py(.775),t_ and Q.d or "Vença esse monstro para colar o adesivo dele aqui.",28,T2,WP*.8,1,110*R);if Da.BOSS[q] then mao(px(0),py(.95),"Chefe de capítulo",26,VE,WP,1) end
 end
+local function tem_gente() return next(J.am.jog)~=nil end
+function PG.amigos()
+	local A=J.am;local dentro=A.dentro();local don=A.sou();local n=0;for _ in A.jog do n+=1 end
+	cv=-1;titulo(.11,not tem_gente() and "Com amigos" or don and "Sua turma" or "Turma de "..A.nome())
+	for i=1,4 do local x,y=px(.27+.46*((i-1)%2)),py(.335+.385*((i-1)//2));local f=A.jog[i]
+		if f then local g=Da.GATOS[f.g] and f.g or "caramelo";ade("g_"..g,x,y,158,i%2==1 and -.04 or .04);mao(x-150*R,y+104*R,f.n,28,cor(Da.GATOS[g].c):Lerp(Color3.new(),.45),300*R,1);if i==A.chefe then pata(x-56*R,y-58*R,44) end;if i==A.eu then mao(x-140*R,y+130*R,"você",21,T2,280*R,1) end
+		else anelc(x,y,62,T2,3);mao(x-90*R,y+8*R,"livre",25,T2,180*R,1) end end
+	mao(px(0),py(1.01),A.tav>0 and A.aviso or n.." de 4 gatos",24,A.tav>0 and VE or T2,WP,1)
+	cv=1
+	if not dentro then titulo(.11,tem_gente() and "Entrar na turma" or "Criar uma turma")
+		mao(px(.08),py(.25),tem_gente() and (A.cap>0 and A.nome().." está no capítulo "..A.cap..". Dá para entrar no meio da partida." or A.nome().." está esperando a turma.") or "Até 4 gatos na mesma aventura. Crie a turma e chame seus amigos para este servidor.",28,TI,WP*.84,1,150*R)
+		if n<4 then carimbo("mp_entra",tem_gente() and "Entrar" or "Criar turma",px(.5),py(.56),360,118,46) else mao(px(0),py(.56),"A turma está cheia.",30,TI,WP,1) end
+		carimbo("mp_chama","Chamar amigos",px(.5),py(.77),320,88,32,.015,cor("#73d9ff"));return end
+	local k=J.sv.gato;ade("g_"..k,px(.5),py(.19),215);tt_(px(0),py(.437),Da.GATOS[k].n,38,cor(Da.GATOS[k].c):Lerp(Color3.new(),.35),1,WP);carimbo("gatos","Trocar gato",px(.5),py(.50),214,64,25,.02,cor("#73d9ff"))
+	if don then carimbo("mp_novo","Começar",px(.5),py(.645),320,96,43);if J.sv.pontom then carimbo("mp_cont","Continuar do capítulo "..J.sv.pontom.cap,px(.5),py(.785),370,72,25,.015,cor("#ffe08a")) end
+	else mao(px(.08),py(.66),A.cap>0 and "Entrando na partida..." or "Esperando "..A.nome().." começar...",30,TI,WP*.84,1,120*R) end
+	carimbo("mp_chama","Chamar amigos",px(.27),py(.93),250,66,23,.015,cor("#73d9ff"));carimbo("mp_sai","Sair da turma",px(.75),py(.93),230,66,23,-.015,cor("#b39ed9"))
+end
 function PG.pausa()
 	cv=-1;titulo(.11,"Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
-	carimbo("segue","Continuar",px(.5),py(.70),320,108,46);carimbo("larga","Fechar o livro",px(.5),py(.86),270,76,28,.02,cor("#b39ed9"));mao(px(0),py(.985),"Som: "..(J.sv.som and "sim" or "não").." (toque para mudar)",24,T2,WP,1);bot("som",px(.1),py(.94),WP*.8,50*R);cv=1;lista_ad("Você ainda não tem nenhum. Ache a sala do tesouro!")
+	carimbo("segue","Continuar",px(.5),py(.70),320,108,46);carimbo("larga",J.am.on and "Sair da partida" or "Fechar o livro",px(.5),py(.86),270,76,28,.02,cor("#b39ed9"));mao(px(0),py(.985),"Som: "..(J.sv.som and "sim" or "não").." (toque para mudar)",24,T2,WP,1);bot("som",px(.1),py(.94),WP*.8,50*R);cv=1;lista_ad("Você ainda não tem nenhum. Ache a sala do tesouro!")
 end
 function PG.fim()
 	cv=-1;titulo(.14,"Você caiu...");tt_(px(0),py(.33),"Capítulo "..J.cap,78,VE,1,WP);mao(px(0),py(.42),J.rec_novo and "NOVO RECORDE!" or "mas gato cai de pé",30,OU,WP,1);mao(px(.08),py(.51),string.format("Quem estragou tudo: %s.\n%d monstros em %d salas, %d min %02d s.",J.fim_por,J.mortos,J.salas,J.tempo//60,J.tempo%60),27,TI,WP*.84,1,130*R)
-	carimbo("continua","Levantar",px(.5),py(.77),340,120,54);mao(px(0),py(.965),"voltar ao começo do livro",27,T2,WP,1);bot("casa",px(.1),py(.915),WP*.8,56*R);cv=1;lista_ad("Nenhum adesivo ainda.");if J.presente then mao(px(0),py(1.03),"Presente do Seu Bigode: "..Da.AD[J.presente].n,25,VE,WP,1) end
+	if J.am.cli then mao(px(.08),py(.77),"Todos caíram. Esperando "..J.am.nome().." levantar a turma...",30,TI,WP*.84,1,120*R) else carimbo("continua","Levantar",px(.5),py(.77),340,120,54) end;mao(px(0),py(.965),"voltar ao começo do livro",27,T2,WP,1);bot("casa",px(.1),py(.915),WP*.8,56*R);cv=1;lista_ad("Nenhum adesivo ainda.");if J.presente then mao(px(0),py(1.03),"Presente do Seu Bigode: "..Da.AD[J.presente].n,25,VE,WP,1) end
 end
-local function imgs(n) local T=L.tel;local s=J.sv;if n=="aventura" then return (s.ponto and T.aventura_c or T["aventura_"..s.gato]).e,T["aventura_"..s.gato].d elseif n=="gatos" then return T["gatos_"..J.ver].e,tem(s.gatos,J.ver) and T["gatos_"..J.ver].d or T.nada.d elseif T[n] then return T[n].e,T[n].d end;return T.nada.e,T.nada.d end
+local function imgs(n) local T=L.tel;local s=J.sv;if n=="aventura" then return (s.ponto and T.aventura_c or T["aventura_"..s.gato]).e,T["aventura_"..s.gato].d elseif n=="amigos" then return T.nada.e,T.nada.d elseif n=="gatos" then return T["gatos_"..J.ver].e,tem(s.gatos,J.ver) and T["gatos_"..J.ver].d or T.nada.d elseif T[n] then return T[n].e,T[n].d end;return T.nada.e,T.nada.d end
 local function caixas(n) local T=L.tel;local s=J.sv;local function jun(b,l) for q,r in b do if (l==-1 and r[1]<.5) or (l==1 and r[1]>=.5) then table.insert(bots,{q,r[1],r[2],r[3],r[4]}) end end end
-	if n=="aventura" then jun((s.ponto and T.aventura_c or T["aventura_"..s.gato]).b,-1);jun(T["aventura_"..s.gato].b,1) elseif n=="gatos" then if tem(s.gatos,J.ver) then jun(T["gatos_"..J.ver].b,1) end elseif T[n] then jun(T[n].b,-1);jun(T[n].b,1) end end
+	if n=="aventura" then jun((s.ponto and T.aventura_c or T["aventura_"..s.gato]).b,-1);jun(T["aventura_"..s.gato].b,1) elseif n=="gatos" then if tem(s.gatos,J.ver) then jun(T["gatos_"..J.ver].b,1) end elseif n~="amigos" and T[n] then jun(T[n].b,-1);jun(T[n].b,1) end end
 -- ---------- trocar de página
 local prox
 local function pronto() return J.tela~="" and k>=1 and (J.tela=="capa" or abr>.96) and vis>.9 end;J.livro_pronto=pronto
@@ -92,19 +110,22 @@ function J.abre(n)
 end
 function J.fecha() J.tela="";J.pausado=false;limpa_pg() end
 function J.fundo() J.limpa();J.cap=J.sv.ponto and J.sv.ponto.cap or 1;J.sl={};J.monta(J.gera(math.random(1,2^30),1,"menu",{}));J.X=J.R.X;J.Z=J.R.Z;J.fase="livro" end
-function J.casa() J.pausado=false;J.fundo();J.toca("m1");J.abre("aventura") end
+function J.casa() if J.am.on then J.am.sai() end;J.pausado=false;J.fundo();J.toca("m1");J.abre("aventura") end
 function J.vira_sala(f,v) vs=0;J.folha=v<2 and 2 or 1;vsf=f;vsv=v;J.som("pagina",-6) end
 local tc=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-52),anc=V(.5,0),w=1200,z=128,c=TI,al=1,zi=9});tc:alfa(1);local tc2=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-128),anc=V(.5,0),w=700,z=58,c=J.CO.VE,al=1,zi=9});tc2:alfa(1)
 function J.clica(id)
 	local s=J.sv
-	if id=="capa" then J.abre("aventura") elseif id=="comecar" or id=="continua" then J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
+	if id=="capa" then J.abre("aventura") elseif id=="comecar" or id=="continua" then if J.am.cli then return end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
+	elseif id=="mp_entra" then J.som("ui");J.am.entra() elseif id=="mp_sai" then J.som("ui");J.am.sai()
+	elseif id=="mp_chama" then J.som("ui");task.spawn(function() local SO=game:GetService("SocialService");local p=game:GetService("Players").LocalPlayer;local ok,pode=pcall(function() return SO:CanSendGameInviteAsync(p) end);if ok and pode then pcall(function() SO:PromptGameInvite(p) end) else J.am.diz("O Roblox não deixou abrir o convite aqui.");if J.tela=="amigos" then monta() end end end)
+	elseif id=="mp_novo" or id=="mp_cont" then s.ini=true;J.am.comeca(id=="mp_cont")
 	elseif id=="segue" then J.fecha();J.som("ui") elseif id=="larga" or id=="casa" then J.casa()
 	elseif id=="som" then s.som=not s.som;J.salva();J.toca(J.fase=="livro" and "m1" or "m2");J.som("ui");monta() elseif id=="vib" then s.vib=not s.vib;J.salva();J.som("ui");monta()
-	elseif id=="eq" then s.gato=J.ver;J.salva();J.som("miau",-2);J.abre("aventura")
+	elseif id=="eq" then s.gato=J.ver;J.salva();J.am.diz_ficha();J.som("miau",-2);J.abre(J.am.dentro() and "amigos" or "aventura")
 	elseif id=="compra" then local Q=Da.ROUPA[J.rv];if s.cofre<Q.p then J.som("aviso",-6,.7);return end;s.cofre-=Q.p;table.insert(s.tem,J.rv);J.som("poder",-3);J.clica("veste")
-	elseif id=="veste" or id=="tira" then local l=Da.ROUPA[J.rv].s;s.roupa[s.gato]=s.roupa[s.gato] or {};s.roupa[s.gato][l]=id=="veste" and J.rv or nil;if id=="tira" then J.prova_=false end;J.salva();J.som("miau",-5,1.4);monta()
+	elseif id=="veste" or id=="tira" then local l=Da.ROUPA[J.rv].s;s.roupa[s.gato]=s.roupa[s.gato] or {};s.roupa[s.gato][l]=id=="veste" and J.rv or nil;if id=="tira" then J.prova_=false end;J.salva();J.am.diz_ficha();J.som("miau",-5,1.4);monta()
 	else local p,r=string.sub(id,1,2),string.sub(id,3)
-		if p=="v_" then J.ver=r;if tem(s.gatos,r) then s.gato=r;J.salva() end;J.som("miau",-7,1.3);monta() elseif p=="r_" then J.rv=r;J.prova_=true;J.som("ui",-4);monta() elseif p=="m_" or p=="a_" then J.mv=r;J.som("ui",-4);monta()
+		if p=="v_" then J.ver=r;if tem(s.gatos,r) then s.gato=r;J.salva();J.am.diz_ficha() end;J.som("miau",-7,1.3);monta() elseif p=="r_" then J.rv=r;J.prova_=true;J.som("ui",-4);monta() elseif p=="m_" or p=="a_" then J.mv=r;J.som("ui",-4);monta()
 		else if id=="roupas" then J.rv="";J.prova_=false elseif id=="gatos" then J.ver=s.gato end;if id~=J.tela then J.abre(id) end end end
 end
 function J.toca_livro(o,dr) -- raio da câmera até a página, igual ao original

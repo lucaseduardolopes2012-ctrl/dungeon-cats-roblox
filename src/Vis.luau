@@ -113,7 +113,7 @@ function Ga:passo(d,p,ang,o)
 	for _,x in g.q.X do move(x[1],F[x[2]]*x[3]) end;local a_=g.q.arma;if a_ and F.maoD then move(a_[1],F.maoD*a_[2]*ANG(0,0,-.15)*ANG(ax,0,0)*a_[3]) end;move(g.sb,CF(p3(p,.03))*DEIT)
 end
 function Ga:pose(p,y,ang) self:passo(0,p,ang or 0,{y=y}) end
-function Ga:ver(on) if on~=self.von then self.von=on;for _,p in self.m:GetChildren() do if p:IsA("MeshPart") and string.sub(p.Name,1,4)~="palp" then p.LocalTransparencyModifier=on and 0 or 1 end end end end
+function Ga:ver(on,fan) local z=on and (fan and .55 or 0) or 1;if z~=self.von then self.von=z;for _,p in self.m:GetChildren() do if p:IsA("MeshPart") and string.sub(p.Name,1,4)~="palp" then p.LocalTransparencyModifier=z end end end end
 -- ---------- sala sorteada: a mesma receita do gera()
 local FIMN=Da.FIM
 function J.gera(sem,cap,tipo,dirs)
@@ -206,14 +206,18 @@ function J.camera(d)
 end
 local COR_B=cor("#ff3a5a")
 local EST={[3]="estrela"}
+local function fantasma(g) local tt=J.tt;poe(V3(g.p.X,.65,g.p.Y),2.5+.2*sin(tt*3),cor("#8ad0ff"),.42)
+	for j=0,4 do local u=(tt*.45+j*.2)%1;poe(V3(g.p.X+sin(j*2.4+tt)*.35,.2+u*1.3,g.p.Y+cos(j*2.4)*.35),.2*sin(u*PI)+.01,cor("#d8f0ff"),.8) end
+	for j=0,math.floor((g.rev or 0)*24)-1 do local q=j*TAU/24-PI*.5;poe(V3(g.p.X+cos(q)*1.05,.08,g.p.Y+sin(q)*1.05),.3,cor("#ffe07a"),.95) end end
 function J.desenha(d)
 	local tt=J.tt;k_=0;J.camera(d)
-	for _,g in J.G do -- meu gato
+	for _,g in J.am.A do if not table.find(J.am.vl,g) then if g.perto then g.perto=false;g.b:passo(d,V(0,-400),0,{}) end else g.perto=true end end -- amigo em outra sala some
+	for _,g in J.todos() do -- meu gato e os dos amigos
 		g.sq+=(1-g.sq)*min(1,d*9);g.dor=max(0,g.dor-d*2);g.gol=max(0,g.gol-d/(g.k=="barao" and .46 or .34));g.fst=max(0,g.fst-d);g.seg=max(0,g.seg-d);if g.gir>0 then g.gir=max(0,g.gir-d/.34) end
 		local ol=g.at~=Z0 and g.at or g.mv.Magnitude>.1 and g.mv or Z0;if ol~=Z0 then g.ang=lang(g.ang,math.atan2(ol.X,ol.Y),min(1,d*16)) end;if J.fase=="morte" or J.fase=="fim" then g.mt+=d/max(.05,J.escT) end
-		g.b:passo(d,g.p,g.ang,{v=J.fase=="jogo" and g.v or Z0,gol=g.gol,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2)
+		g.b:passo(d,g.p,g.ang,{v=J.fase=="jogo" and g.v or Z0,gol=g.gol,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2,g.fan)
 		if g.dor>0 then g.b:pisca(cor("#ff5a5a"),.75*g.dor^3) elseif g.car>0 then g.b:pisca(cor("#ffffd8"),.35*g.car*(.5+.5*sin(tt*22))) end
-		if J.fase~="morte" then local c=cor(Da.GATOS[g.k].c);if g.car>0 then local u=g.ua;poe(V3(g.p.X+u.X*.5,.6,g.p.Y+u.Y*.5),.4+1.1*g.car,c,.6*g.car+.2) end;if J.bolha>0 then poe(V3(g.p.X,.55,g.p.Y),1.7,cor("#a0e8ff"),.3) end;if J.pl("furia")>0 and J.vidas<=2 then poe(V3(g.p.X,.5,g.p.Y),2.4,cor("#ff3a3a"),.35) end;if g.seg>0 then poe(V3(g.p.X,1.75,g.p.Y),1.6,cor("#ffe07a"),.6) end end
+		if J.fase~="morte" then local c=cor(Da.GATOS[g.k].c);if g.car>0 then local u=g.ua;poe(V3(g.p.X+u.X*.5,.6,g.p.Y+u.Y*.5),.4+1.1*g.car,c,.6*g.car+.2) end;if g.fan then fantasma(g) end;if J.bolha>0 and not g.am then poe(V3(g.p.X,.55,g.p.Y),1.7,cor("#a0e8ff"),.3) end;if not g.am and J.pl("furia")>0 and J.vidas<=2 then poe(V3(g.p.X,.5,g.p.Y),2.4,cor("#ff3a3a"),.35) end;if g.seg>0 then poe(V3(g.p.X,1.75,g.p.Y),1.6,cor("#ffe07a"),.6) end end
 	end
 	for _,x in J.aju do
 		if x.t=="amigo" then x.gol=max(0,x.gol-d/.34);x.b:passo(d,x.p,x.ang,{v=(x.p-x.ult)/max(d,.001)*.8,gol=x.gol,lado=x.lado});x.ult=x.p else x.b:pose(x.p,(x.t=="orb" and .25 or .1*abs(sin(tt*7))),x.t=="orb" and tt*4 or x.ang,nil,V3(2-x.sq,x.sq,2-x.sq)) end end

@@ -1,7 +1,7 @@
 -- servidor: traz os modelos, guarda o progresso de cada jogador e anota erros. As regras rodam no aparelho.
 local RS=game:GetService("ReplicatedStorage");local PL=game:GetService("Players");local IS=game:GetService("InsertService");local RUN=game:GetService("RunService");local DSS=game:GetService("DataStoreService")
 local C=require(RS:WaitForChild("Comum"));local D=C.D;local S=C.S;PL.CharacterAutoLoads=false
-local ev=Instance.new("RemoteEvent");ev.Name="Ev";ev.Parent=RS;local pede=Instance.new("RemoteFunction");pede.Name="Pede";pede.Parent=RS;local MODELOS=Instance.new("Folder");MODELOS.Name="Modelos";MODELOS.Parent=RS
+local ev=Instance.new("RemoteEvent");ev.Name="Ev";ev.Parent=RS;local mp=Instance.new("RemoteEvent");mp.Name="MP";mp.Parent=RS;local pede=Instance.new("RemoteFunction");pede.Name="Pede";pede.Parent=RS;local MODELOS=Instance.new("Folder");MODELOS.Name="Modelos";MODELOS.Parent=RS
 local function acha(m,nomes) -- o importador às vezes muda o nome: aceita variações e o nome do pai
 	local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=string.gsub(n,"_Node.*$","");k=string.gsub(k,"%.%d+$","");if nomes[k] and not r[k] then r[k]=p;break end end end end;return r
 end
@@ -27,6 +27,22 @@ game:GetService("LogService").MessageOut:Connect(function(m,t) if t==Enum.Messag
 task.spawn(function() while true do task.wait(12);if mudou and DD and not RUN:IsStudio() and not ensaio then mudou=false;pcall(function() DD:SetAsync("ultimo",table.concat(L,"\n")) end) end end end)
 local feito={};local function traz(c) if c<2 or c>8 or c%1~=0 or feito[c] then return end;feito[c]=true;for _,g in {"cap"..c,"chao"..c} do if D.ids.modelos[g] and not MODELOS:FindFirstChild(g) then task.spawn(carrega,g,D.ids.modelos[g]) end end end
 local vezes={};ev.OnServerEvent:Connect(function(p,n,a) if type(a)~="string" then return end;if n=="diario" then vezes[p]=(vezes[p] or 0)+1;if vezes[p]<60 then nota("C "..a) end elseif n=="cap" then traz(tonumber(a) or 0) elseif n=="salva" and #a<60000 then guarda[p]=a;suja[p]=true end end)
+-- ---------- turma: até 4 gatos deste servidor jogam juntos. Aqui só se guarda quem está dentro e se repassam os recados.
+local T={};local chefe=0;local capt=0;local gasto={}
+local function slot(p) for i=1,4 do if T[i] and T[i].p==p then return i end end;return 0 end
+local function diz_turma(so) local L={};for i=1,4 do local q=T[i];if q then table.insert(L,{i=i,n=q.p.DisplayName,g=q.g,r=q.r}) end end;for _,p in so and {so} or PL:GetPlayers() do mp:FireClient(p,"jog",L,{eu=slot(p),chefe=chefe,cap=capt}) end end
+local function ficha(q,a) q.g="caramelo";q.r={};if type(a)=="table" then if type(a.g)=="string" and #a.g<20 then q.g=a.g end;if type(a.r)=="table" then local n=0;for k,v in a.r do n+=1;if n<8 and type(k)=="string" and type(v)=="string" and #k<12 and #v<24 then q.r[k]=v end end end end end
+local function sai(p) local i=slot(p);if i==0 then return end;T[i]=nil;if chefe==i then chefe=0;capt=0;for k=1,4 do if T[k] then chefe=k;break end end end;diz_turma() end
+mp.OnServerEvent:Connect(function(p,q,a,b,c)
+	local g=gasto[p];local t=os.clock();if not g or t-g.t>1 then g={t=t,n=0};gasto[p]=g end;g.n+=1;if g.n>60 then return end
+	if q=="oi" then diz_turma(p)
+	elseif q=="entra" then if slot(p)>0 then return end;for i=1,4 do if not T[i] then T[i]={p=p};ficha(T[i],a);if chefe==0 then chefe=i;capt=0 end;diz_turma();return end end
+	elseif q=="sai" then sai(p)
+	elseif q=="ficha" then local i=slot(p);if i>0 then ficha(T[i],a);diz_turma() end
+	elseif q=="cap" then if slot(p)==chefe and chefe>0 and type(a)=="number" then capt=a;traz(a);diz_turma() end
+	elseif q=="m" then local i=slot(p);if i==0 or type(a)~="number" or type(b)~="number" or type(c)~="table" then return end;for k=1,4 do if T[k] and k~=i and (a==0 or a==k) then mp:FireClient(T[k].p,"m",i,b,c) end end end
+end)
+PL.PlayerRemoving:Connect(function(p) sai(p);gasto[p]=nil end)
 -- ---------- modelos: primeiro o que a tela inicial e o capítulo 1 usam, depois o resto
 local n,tot=0,0;local t0=os.clock();for nome,id in D.ids.modelos do if not C.USA[nome] then continue end;tot+=1;task.spawn(function() carrega(nome,id);n+=1;MODELOS:SetAttribute("n",n) end) end
 MODELOS:SetAttribute("tot",tot);while n<tot and os.clock()-t0<150 do task.wait(.1) end;MODELOS:SetAttribute("pronto",true);workspace:SetAttribute("carregou",os.clock()-t0);nota("carga "..(os.clock()-t0).." de "..n.."/"..tot)

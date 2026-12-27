@@ -100,7 +100,13 @@ local bl=F({Size=UDim2.fromScale(1,1),BackgroundColor3=cor("#05000d"),Background
 -- ---------- plaquinhas presas no mundo: adesivos, preços, portas e vida dos monstros
 local pool={};local pn=0
 local function placa(w,h,p,y) pn+=1;local q=pool[pn];if not q then local f=F({AnchorPoint=V(.5,.5),BackgroundTransparency=1},J0);q={f=f,ic=novo("ImageLabel",{BackgroundTransparency=1,AnchorPoint=V(.5,.5)},f)};q.bx=cx({Visible=false,AnchorPoint=V(.5,1)},f);q.t=J.letra(q.bx,{x=5,y=2,w=260,z=26,c=VE,al=1});q.d=J.mao(q.bx,"",20,TI,{Position=UDim2.fromOffset(8,38),Size=UDim2.fromOffset(254,46)});q.pr=cx({Visible=false,AnchorPoint=V(.5,.5),Size=UDim2.fromOffset(88,40)},f);J.ade(q.pr,"moeda",{Position=UDim2.fromOffset(4,3),Size=UDim2.fromOffset(34,34)});q.n=J.letra(q.pr,{x=42,y=2,w=44,z=28,c=TI});q.br=F({BackgroundColor3=TI,Size=UDim2.fromOffset(54,9),AnchorPoint=V(.5,.5),Visible=false},f);q.b2=F({BackgroundColor3=cor("#ff5a7a"),Position=UDim2.fromOffset(2,2),Size=UDim2.fromOffset(50,5)},q.br);pool[pn]=q end
-	local v=cam:WorldToViewportPoint(J.p3(p,y));q.f.Position=UDim2.fromOffset(v.X/r,v.Y/r);q.f.Visible=v.Z>0;q.ic.Visible=false;q.bx.Visible=false;q.pr.Visible=false;q.br.Visible=false;return q end
+	local v=cam:WorldToViewportPoint(J.p3(p,y));q.f.Position=UDim2.fromOffset(v.X/r,v.Y/r);q.f.Visible=v.Z>0;q.ic.Visible=false;q.bx.Visible=false;q.pr.Visible=false;q.br.Visible=false;if q.nm then q.nm.Visible=false end;return q end
+local av=J.mao(J0,"",27,CR,{AnchorPoint=V(.5,0),Position=UDim2.new(.5,0,0,120),Size=UDim2.fromOffset(900,40),TextStrokeColor3=TI});local ctT=J.letra(J0,{pos=UDim2.new(.5,0,.70,0),anc=V(.5,0),w=900,z=36,c=cor("#ffe08a"),b=TI,al=1});local fi={}
+for i=1,3 do local f=F({Position=UDim2.fromOffset(18,190+(i-1)*52),Size=UDim2.fromOffset(300,48),BackgroundTransparency=1,Visible=false},J0);local q={f=f,ic=J.ade(f,"g_caramelo",{Size=UDim2.fromOffset(48,48)}),n=J.mao(f,"",20,CR,{Position=UDim2.fromOffset(54,-2),Size=UDim2.fromOffset(240,26),TextXAlignment=Enum.TextXAlignment.Left,TextStrokeColor3=TI}),p={}};for k=1,8 do q.p[k]=novo("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(20,20),Position=UDim2.fromOffset(54+(k-1)*21,26),Image=im("patinha")},f) end;fi[i]=q end
+local PN={N="pela porta de cima",S="pela porta de baixo",W="pela porta da esquerda",E="pela porta da direita",P="para descer"}
+local function turma() -- amigos: vidas, avisos e contagem da porta
+	local A=J.am;local n=0;if A.on then for i=1,4 do local g=A.A[i];if g and n<3 then n+=1;local q=fi[n];q.f.Visible=true;if q.k~=g.k then q.k=g.k;J.troca(q.ic,"g_"..g.k) end;q.n.Text=g.nome..(g.fan and " caiu!" or g.livro and " (no livro)" or "");q.ic.ImageColor3=g.fan and cor("#6a8ab0") or W;for k,p in q.p do p.Visible=k<=g.vmx;p.ImageColor3=k<=g.vid and W or cor("#403059") end end end end;for i=n+1,3 do fi[i].f.Visible=false end
+	local e=A.espera_txt();local g=J.G[1];if e=="" and g and g.fan then e="Você caiu! Peça para um amigo chegar perto" end;av.Text=e~="" and e or A.tav>0 and A.aviso or "";ctT:set(A.ct.t>0 and A.ct.p~="" and "Indo "..(PN[A.ct.p] or "").." em "..A.ct.s or "") end
 local up=0
 local function chv(m) return m.t..tostring(m.vista)..tostring(m.sabe) end;local mk=""
 function J.painel(d)
@@ -111,7 +117,7 @@ function J.painel(d)
 	bl.Visible=J.bilhete~=nil;if J.bilhete then J.bil_t=(J.bil_t or 0)+d;bl1.Text="Página perdida "..J.bilhete.." de 8";bl2.Text=BIL[J.bilhete] or "" end
 	if not jogo then return end;up+=d;local cheio=up>=.09;if cheio then up=0 end;J.nome_t=math.max(0,(J.nome_t or 0)-d)
 	local tc=UI.TouchEnabled;local g=J.G[1];if jd then jk.Position=UDim2.fromScale(.5+J.jv.X*.31,.5+J.jv.Y*.31) end
-	if cheio then -- o painel só se refaz 11 vezes por segundo
+	if cheio then turma() -- o painel só se refaz 11 vezes por segundo
 	for i,p in pat do p.Visible=i<=J.vmax;p.ImageColor3=i<=J.vidas and W or cor("#403059");p.ImageTransparency=i<=J.vidas and 0 or .5 end;for i,b in bols do b.Visible=i<=J.bolha;b.Position=UDim2.fromOffset(math.min(8,J.vmax)*41+(i-1)*36,-2) end
 	bolso.Position=UDim2.fromOffset(0,40*((J.vmax-1)//8)+46);bt[1]:set(tostring(J.moedas));bt[2]:set(tostring(J.chaves));bt[3]:set(tostring(J.bombas))
 	local b=J.boss;al.Visible=b~=nil or J.nome_t>0;al.Position=UDim2.new(.5,0,0,b and 2 or 2-90*(1-math.clamp(J.nome_t*2,0,1)));bv.Visible=b~=nil;alT.Visible=not b;alC:set(b and b.nm or "");if b then bv2.Size=UDim2.fromOffset(292*math.clamp(b.hp/b.mx,0,1),11);bv2.BackgroundColor3=b.fu and cor("#ff6a4a") or cor("#ffd04a") else alT.Text=J.R and J.R.nome or "" end
@@ -124,6 +130,7 @@ function J.painel(d)
 	local d1=tc and J.fase=="jogo" and J.cap==1 and J.sl.t=="inicio" and J.salas==0;dica1.f.Visible=d1;dica2.f.Visible=d1
 	pn=0;if J.folha then for i=1,#pool do pool[i].f.Visible=false end;return end
 	for _,x in J.mon do if not x.dis and not x.boss and not x.som_ and x.hp<x.mx then local p=placa(1,1,x.p,x.b.h*2.15+.2+x.y);p.br.Visible=true;p.b2.Size=UDim2.fromOffset(50*math.clamp(x.hp/x.mx,0,1),5) end end
+	for _,a in J.am.vl do local p=placa(1,1,a.p,2.0);if not p.nm then p.nm=J.mao(p.f,"",21,CR,{AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(0,0),Size=UDim2.fromOffset(260,28),TextStrokeColor3=TI}) end;p.nm.Text=a.nome;p.nm.Visible=true end
 	for _,q in J.itens do
 		if q.k=="ped" and q.ad then local p=placa(1,1,q.p,1.25+.07*math.sin(q.t*3));p.ic.Visible=true;J.troca(p.ic,q.ad);p.ic.Size=UDim2.fromOffset(92,92);p.ic.Rotation=3*math.sin(q.t*2);if g and (g.p-q.p).Magnitude<2.4 then p.bx.Visible=true;p.bx.Position=UDim2.fromOffset(0,-62);p.bx.Size=UDim2.fromOffset(270,88);local n=J.pl(q.ad);p.t:set(Da.AD[q.ad].n..(n>0 and " "..(n+1) or ""));p.d.Text=Da.AD[q.ad].d end end
 		if q.preco>0 then local p=placa(1,1,q.p+V(0,.75),0);p.pr.Visible=true;p.n:set(tostring(q.preco));p.n:cor(J.moedas<q.preco and VE or TI) end end
