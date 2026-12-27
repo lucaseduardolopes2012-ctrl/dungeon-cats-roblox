@@ -3,20 +3,20 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 1.3281686820555478 de 37/37\nC esperou 9s itens 874/874\nC fps=37 pior=240ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=178 SceneTriangleCount=167260 InstanceCount=53060 mem=769\nC fps=34 pior=202ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=159 SceneTriangleCount=162684 InstanceCount=53060 mem=721\nC fps=53 pior=463ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=8 SceneDrawcallCount=149 SceneTriangleCount=135593 InstanceCount=53732 mem=652\nC fps=29 pior=246ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=205 SceneTriangleCount=163884 InstanceCount=53898 mem=646\nC fps=43 pior=110ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=170 SceneTriangleCount=96159 InstanceCount=53926 mem=646\nC fps=34 pior=104ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=5 SceneDrawcallCount=235 SceneTriangleCount=185368 InstanceCount=54025 mem=673",
+   "diario": "carga 1.3281686820555478 de 37/37\nC esperou 9s itens 874/874\nC fps=37 pior=240ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=178 SceneTriangleCount=167260 InstanceCount=53060 mem=769\nC fps=34 pior=202ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=159 SceneTriangleCount=162684 InstanceCount=53060 mem=721\nC fps=53 pior=463ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=8 SceneDrawcallCount=149 SceneTriangleCount=135593 InstanceCount=53732 mem=652\nC fps=29 pior=246ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=205 SceneTriangleCount=163884 InstanceCount=53898 mem=646\nC fps=43 pior=110ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=170 SceneTriangleCount=96159 InstanceCount=53926 mem=646\nC fps=34 pior=104ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=5 SceneDrawcallCount=235 SceneTriangleCount=185368 InstanceCount=54025 mem=673\nC fps=59 pior=41ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=161 SceneTriangleCount=163561 InstanceCount=54088 mem=663\nC fps=44 pior=123ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=177 SceneTriangleCount=159491 InstanceCount=54120 mem=661\nC fps=56 pior=110ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=162 SceneTriangleCount=164327 InstanceCount=54124 mem=667\nC fps=53 pior=152ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=9 SceneDrawcallCount=86 SceneTriangleCount=3145 InstanceCount=54201 mem=642\nC fps=56 pior=130ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=1 SceneDrawcallCount=163 SceneTriangleCount=174899 InstanceCount=54180 mem=660\nC fps=54 pior=59ms leve=0 tela=732x360 cap=7 fase=vira pagina= monstros=0 SceneDrawcallCount=158 SceneTriangleCount=161521 InstanceCount=54224 mem=686\nC fps=57 pior=109ms leve=0 tela=732x360 cap=7 fase=cine pagina= monstros=0 SceneDrawcallCount=126 SceneTriangleCount=171503 InstanceCount=54142 mem=677\nC fps=56 pior=124ms leve=0 tela=732x360 cap=7 fase=cine pagina= monstros=0 SceneDrawcallCount=54 SceneTriangleCount=82993 InstanceCount=54156 mem=675",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0xcc910ecc732c0cf7",
-    "caramelo": "table: 0xb292f4c137f4eff9",
-    "pelado": "table: 0xbfc5d5a1b3e5fc15",
-    "nuvem": "table: 0xb7880943ec9fe9a3"
+    "mistica": "table: 0x3d26dd97fe8d1124",
+    "caramelo": "table: 0x691e7c86b3f20602",
+    "pelado": "table: 0xd7a7a2d21660dd70",
+    "nuvem": "table: 0xd86b7eb516337e74"
    },
    "atributos": {
-    "carregou": 0.2154967359965667,
+    "carregou": 0.2156701220665127,
     "ensaio": true,
     "servidor": true
    },
@@ -3554,7 +3554,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://100811823858729",
+       "tex": "rbxassetid://131517195979156",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3650,7 +3650,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://93659353104999",
+       "tex": "rbxassetid://124346832315180",
        "t": [
         1.160701870918274,
         1.6374170780181885,
@@ -3659,7 +3659,391 @@
        "c": [
         -0.00028973817825317383,
         0.7782914638519287,
-        0.00024959444999694824
+        0.00024956464767456055
+       ]
+      },
+      {
+       "n": "g_foice",
+       "esp": [
+        1.64559,
+        0.23841,
+        2.3061
+       ],
+       "pai": "g_foice_Node",
+       "dupla": false,
+       "cesp": [
+        -0.67335,
+        -1e-05,
+        1.04931
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.6455914974212646,
+        0.23840665817260742,
+        2.3060972690582275
+       ],
+       "c": [
+        -0.6733458042144775,
+        -1.204758882522583e-05,
+        1.0493067502975464
+       ]
+      },
+      {
+       "n": "g_agulha",
+       "esp": [
+        0.53623,
+        1.9036,
+        0.53659
+       ],
+       "pai": "g_agulha_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00036,
+        0.8815,
+        0.00028
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        0.536234438419342,
+        1.903595209121704,
+        0.5365906357765198
+       ],
+       "c": [
+        -0.0003624260425567627,
+        0.8814979791641235,
+        0.0002818107604980469
+       ]
+      },
+      {
+       "n": "g_dentes",
+       "esp": [
+        1.49581,
+        0.59692,
+        0.83575
+       ],
+       "pai": "g_dentes_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00034,
+        0.05171,
+        0.03201
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.4958105087280273,
+        0.5969154834747314,
+        0.8357473015785217
+       ],
+       "c": [
+        -0.0003447532653808594,
+        0.05171096324920654,
+        0.03201332688331604
+       ]
+      },
+      {
+       "n": "g_onda",
+       "esp": [
+        1.11891,
+        1.18314,
+        1.625
+       ],
+       "pai": "g_onda_Node",
+       "dupla": false,
+       "cesp": [
+        0.00049,
+        0.55843,
+        -0.00856
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.118910789489746,
+        1.1831419467926025,
+        1.624997854232788
+       ],
+       "c": [
+        0.00048595666885375977,
+        0.5584336519241333,
+        -0.008559077978134155
+       ]
+      },
+      {
+       "n": "g_pata",
+       "esp": [
+        1.41918,
+        2.23041,
+        1.87161
+       ],
+       "pai": "g_pata_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00112,
+        1.1447,
+        0.02747
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.4191800355911255,
+        2.23040771484375,
+        1.871612787246704
+       ],
+       "c": [
+        -0.0011230707168579102,
+        1.1447031497955322,
+        0.02747201919555664
+       ]
+      },
+      {
+       "n": "g_mao",
+       "esp": [
+        0.98887,
+        1.54851,
+        0.74072
+       ],
+       "pai": "g_mao_Node",
+       "dupla": false,
+       "cesp": [
+        0.0544,
+        0.65426,
+        0.0808
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        0.9888724088668823,
+        1.5485109090805054,
+        0.7407242059707642
+       ],
+       "c": [
+        0.05440486967563629,
+        0.6542554497718811,
+        0.08079950511455536
+       ]
+      },
+      {
+       "n": "g_raio",
+       "esp": [
+        0.79798,
+        3.47041,
+        0.40981
+       ],
+       "pai": "g_raio_Node",
+       "dupla": false,
+       "cesp": [
+        -0.02819,
+        1.836,
+        0.03432
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        0.7979844212532043,
+        3.4704089164733887,
+        0.409811794757843
+       ],
+       "c": [
+        -0.02818506956100464,
+        1.8360040187835693,
+        0.03432116657495499
+       ]
+      },
+      {
+       "n": "g_osso",
+       "esp": [
+        1.15198,
+        0.27977,
+        0.5292
+       ],
+       "pai": "g_osso_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00021,
+        -0.00017,
+        0.00062
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.1519768238067627,
+        0.2797701060771942,
+        0.5292001366615295
+       ],
+       "c": [
+        -0.00020611286163330078,
+        -0.00017020106315612793,
+        0.0006247162818908691
+       ]
+      },
+      {
+       "n": "g_porta",
+       "esp": [
+        1.03442,
+        1.95971,
+        0.30621
+       ],
+       "pai": "g_porta_Node",
+       "dupla": false,
+       "cesp": [
+        -0.01779,
+        0.98015,
+        0.06311
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.0344157218933105,
+        1.9597088098526,
+        0.30621254444122314
+       ],
+       "c": [
+        -0.017792165279388428,
+        0.9801456332206726,
+        0.06310632079839706
+       ]
+      },
+      {
+       "n": "g_trouxa",
+       "esp": [
+        0.91902,
+        0.64003,
+        0.9443
+       ],
+       "pai": "g_trouxa_Node",
+       "dupla": false,
+       "cesp": [
+        0.0006,
+        -0.00038,
+        0.0006
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        0.9190225601196289,
+        0.6400317549705505,
+        0.944298505783081
+       ],
+       "c": [
+        0.0006021261215209961,
+        -0.0003763437271118164,
+        0.0006018280982971191
+       ]
+      },
+      {
+       "n": "g_terra",
+       "esp": [
+        1.24721,
+        0.47666,
+        1.35471
+       ],
+       "pai": "g_terra_Node",
+       "dupla": false,
+       "cesp": [
+        0.00319,
+        0.23832,
+        -0.06034
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        1.2472118139266968,
+        0.476656973361969,
+        1.3547098636627197
+       ],
+       "c": [
+        0.0031922459602355957,
+        0.23832204937934875,
+        -0.06034296751022339
+       ]
+      },
+      {
+       "n": "g_bocal",
+       "esp": [
+        0.84,
+        0.43974,
+        0.80918
+       ],
+       "pai": "g_bocal_Node",
+       "dupla": false,
+       "cesp": [
+        0,
+        0.23987,
+        -0.05459
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://129768870436082",
+       "t": [
+        0.8400000333786011,
+        0.4397377371788025,
+        0.8091830015182495
+       ],
+       "c": [
+        1.4901161193847656e-08,
+        0.23986884951591492,
+        -0.05459146201610565
        ]
       }
      ],
