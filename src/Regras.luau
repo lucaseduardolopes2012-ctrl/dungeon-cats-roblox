@@ -62,6 +62,7 @@ local function dist(M,alvo)
 end
 local function cela(p,t) return {p=p,t=t,sem=ri(1,2^30),limpa=false,vista=false,sabe=false,itens=nil,obs={},dir={}} end
 function J.andar()
+	if J.pedecap then J.pedecap(J.cap);J.pedecap(J.cap+1) end
 	local n=math.min(17,7+math.floor(J.cap*1.5)+ri(0,1))
 	for _=1,300 do
 		local M={["0,0"]=true};local L={Z0};local f={Z0};local becos={};local i=1

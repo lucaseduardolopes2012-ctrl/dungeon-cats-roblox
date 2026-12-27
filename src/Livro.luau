@@ -1,24 +1,24 @@
 -- livro3d.gd e livro.gd: o livro é um objeto 3D de verdade na frente da câmera, com o gato vivo em cima da página
 return function(J)
-local Da,D,C=J.Da,J.C.D,J.C;local U=J.u;local cor=U.cor;local L=D.livro;local V,V3,CF,ANG=Vector2.new,Vector3.new,CFrame.new,CFrame.Angles;local UI=game:GetService("UserInputService");local LI=game:GetService("Lighting");local CP=game:GetService("ContentProvider")
-local cam=workspace.CurrentCamera;local im=J.im;local novo=J.cria;local PI=math.pi;local B=2;local W=1.936;local TI,T2,OU,VE,CR=J.CO.TI,J.CO.T2,J.CO.OU,J.CO.VE,J.CO.CR;local BR=Color3.new(1,1,1)
-local pasta=Instance.new("Folder");pasta.Name="Livro3D"
-local P={};for _,g in {"livro3d","livrofolha"} do local mo=J.MODELOS:FindFirstChild(g);for _,o in mo and mo:GetChildren() or {} do local q=D.mapa[g][o.Name];if q then local c=o:Clone();c.CastShadow=false;c.Size=V3(math.max(.02,q.s[1]*B),math.max(.02,q.s[2]*B),math.max(.02,q.s[3]*B));c.Parent=pasta;P[o.Name]={p=c,c=V3(q.c[1],q.c[2],q.c[3])*B} end end end
-if P.lombada then P.lombada.p.Size*=V3(1,1,.993) end
-local LE={};local pl=Instance.new("Folder");pl.Name="FolhaGigante"
-for i=0,L.nf-1 do for _,k in {"ff","fv"} do local n=string.format("%s%02d",k,i);local o=P[n];if o then local c=o.p:Clone();pcall(function() c.TextureID=im("pg_folha") end);c.Parent=pl;LE[n]={p=c,c=o.c} end end end
-local function sm(a,b,x) x=math.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x) end
-local function ff_(u) return .155*(1-math.exp(-u*13))*(1-.55*u) end
-local function dobra(u,th) local x,y=0,0;for i=0,11 do local s=(i+.5)/12*u;local a=th+math.sin(th)*(1.15*(s-.30)*(1-2*th/PI)-.55*(1-s)*(1-s)*math.cos(th));x+=math.cos(a)*u/12;y+=math.sin(a)*u/12 end;return x*W,y*W+ff_(u)*math.cos(th)^2+.012+math.sin(th)*.035*math.sin(th*2)*u end
-local function pinta(n,img) local o=P[n];if o and o.i~=img then o.i=img;pcall(function() o.p.TextureID=im(img) end) end end
-local function poe(n,cf) local o=P[n];if o then o.p.CFrame=cf*CF(o.c) end end
-local FOLHAS={};for i=0,L.nf-1 do table.insert(FOLHAS,string.format("ff%02d",i));table.insert(FOLHAS,string.format("fv%02d",i)) end
+local Da,D,C=J.Da,J.C.D,J.C;local U=J.u;local cor=U.cor;local L=D.livro;local V=Vector2.new;local UI=game:GetService("UserInputService");local CP=game:GetService("ContentProvider")
+local im=J.im;local novo=J.cria;local PI=math.pi;local TI,T2,OU,VE,CR=J.CO.TI,J.CO.T2,J.CO.OU,J.CO.VE,J.CO.CR;local BR=Color3.new(1,1,1);local cam=workspace.CurrentCamera
 -- ---------- estado, com os nomes do original
-local vis,abr,k,sen,vira,t,vs=0,0,1,1,false,0,-1;local vsf,vsv=nil,1.55;J.tela="";J.ver=J.sv.gato;J.mv="pepino";J.rv="";J.prova_=false;local ABAS={"aventura","amigos","gatos","roupas","album","ajuda"};local ORD={"capa","aventura","amigos","sala","gatos","roupas","album","ajuda","pausa","fim"};local ax={0,0,0,0,0,0};local LIV=CF();local bots={};local mx=0
-local foco=novo("DepthOfFieldEffect",{Enabled=false,FocusDistance=7,InFocusRadius=6,FarIntensity=1,NearIntensity=0},LI);local veu=J.parte(V3(120,80,.1),CF(0,-90,0),cor("#080414"),pasta);veu.Transparency=.45
--- telas de texto em cima das páginas: letra nítida de verdade
+local vis,abr,k,sen,vira,vs=0,0,1,1,false,-1;local vsf,vsv=nil,1.55;J.tela="";J.ver=J.sv.gato;J.mv="pepino";J.rv="";J.prova_=false;local ABAS={"aventura","amigos","gatos","roupas","album","ajuda"};local NOME={"Aventura","Amigos","Gatos","Roupas","Monstros","Como joga"};local CORA={"#e8486a","#ff7a3a","#3a9ad8","#b85ad8","#4aa85a","#e89a2a"};local ORD={"capa","aventura","amigos","sala","gatos","roupas","album","ajuda","pausa","fim"};local bots={}
 local PX,PY=1000,1033;local R=PY*.001642
-local G={};for _,l in {-1,1} do local p=J.parte(V3(W*B,2*B,.02),CF(),nil,pasta);p.Transparency=1;local g=novo("SurfaceGui",{Face=Enum.NormalId.Back,AlwaysOnTop=true,LightInfluence=0,SizingMode=Enum.SurfaceGuiSizingMode.FixedSize,CanvasSize=V(PX,PY),Adornee=p,ResetOnSpawn=false,Name=l<0 and "PgE" or "PgD"},J.pg);G[l]={p=p,g=g} end
+-- ---------- o livro é todo desenho: nenhuma peça 3D
+local gui=novo("ScreenGui",{Name="Livro",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=10,Enabled=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},J.pg)
+local veu=novo("Frame",{Size=UDim2.fromScale(1,1),BackgroundColor3=cor("#0b0618"),BackgroundTransparency=.3,BorderSizePixel=0},gui)
+local base=novo("Frame",{BackgroundTransparency=1,AnchorPoint=V(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.fromOffset(2000,PY),ZIndex=2},gui);local esc=novo("UIScale",{},base)
+local function mede() local v=cam.ViewportSize;esc.Scale=math.min(v.X/2420,v.Y/1130) end;mede();cam:GetPropertyChangedSignal("ViewportSize"):Connect(mede)
+local ab_={};for i,a in ABAS do local f=novo("Frame",{BackgroundColor3=cor(CORA[i]),BorderSizePixel=0,Position=UDim2.fromOffset(1970,20+(i-1)*154),Size=UDim2.fromOffset(290,140),ZIndex=1},base);novo("UICorner",{CornerRadius=UDim.new(0,18)},f);novo("UIStroke",{Color=cor(CORA[i]):Lerp(Color3.new(),.35),Thickness=5},f);J.mao(f,NOME[i],58,cor("#fff6e0"),{Position=UDim2.fromOffset(44,0),Size=UDim2.new(1,-54,1,0)});ab_[i]=f end
+local capas={};for _,l in {-1,1} do local f=novo("Frame",{BackgroundColor3=cor("#4a1f8c"),BorderSizePixel=0,Position=UDim2.fromOffset(l<0 and -40 or 1000,-36),Size=UDim2.fromOffset(1040,PY+72),ZIndex=2},base);novo("UICorner",{CornerRadius=UDim.new(0,22)},f);novo("UIStroke",{Color=cor("#e8b84a"),Thickness=7},f);capas[l]=f;for q=1,3 do novo("Frame",{BackgroundColor3=cor(q%2==0 and "#c9b48a" or "#f0dfba"),BorderSizePixel=0,Position=UDim2.fromOffset(l<0 and 40-q*7 or q*7,36+q*5),Size=UDim2.fromOffset(1000,PY),ZIndex=1},f) end end
+local G={};for _,l in {-1,1} do local q=novo("ImageLabel",{BackgroundColor3=cor("#f0d6b8"),BorderSizePixel=0,Position=UDim2.fromOffset(l<0 and 0 or 1000,0),Size=UDim2.fromOffset(1000,PY),ZIndex=3},base);local g=novo("Frame",{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=4},q);G[l]={p=q,g=g} end
+local fl=novo("ImageLabel",{BackgroundColor3=cor("#f0d6b8"),BorderSizePixel=0,ZIndex=6,Visible=false},base);local fs=novo("Frame",{BackgroundColor3=Color3.new(),BorderSizePixel=0,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ZIndex=7},fl)
+local capa=novo("ImageLabel",{BackgroundTransparency=1,Image=im("pg_capa"),AnchorPoint=V(0,.5),Position=UDim2.new(0,1000,0,PY/2),Size=UDim2.fromOffset(1020,1090),ZIndex=8},base)
+local lencol=novo("ImageLabel",{BackgroundColor3=cor("#f4e6c8"),BorderSizePixel=0,Image=im("pg_folha"),Visible=false,ZIndex=20},novo("ScreenGui",{Name="Folha",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=20},J.pg))
+local FE,FD="",""
+local function sm(a,b,x) x=math.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x) end
+local function pinta(l,img) if G[l].i~=img then G[l].i=img;G[l].p.Image=im(img) end end
 local cv;local function limpa_pg() for _,q in G do for _,o in q.g:GetChildren() do o:Destroy() end end;bots={} end
 local WP=.415/.928*2*PX -- largura útil da página
 local function px(x) return (cv==-1 and (.029+x*.415)/.928*2 or (.491+x*.415)/.928*2-1)*PX end
@@ -56,6 +56,7 @@ function PG.roupas()
 		ade(q,x,y,J.rv==q and 112 or 100,.05*(i%3-1),t_ and BR or cor("#9e8cad"),t_ and 0 or .2);if not t_ then ade("moeda",x-17*R,y+39*R,26);tt_(x-3*R,y+49*R,tostring(Q.p),24,s.cofre<Q.p and VE or cor("#2a7a3a"),0,80*R,CR) end;if on then pata(x+38*R,y-34*R,30) end;bot("r_"..q,x-54*R,y-50*R,108*R,100*R) end
 	ade("moeda",px(.64),py(.945)-10*R,44);tt_(px(.70),py(.945),s.cofre.." guardadas",27,TI)
 	cv=1;tt_(px(0),py(.10),Da.GATOS[g].n,42,cor(Da.GATOS[g].c):Lerp(Color3.new(),.35),1,WP);local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(px(.5),py(.425)),Size=UDim2.fromOffset(320*R,320*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f)
+	ade("g_"..g,px(.5),py(.425),330);local vz=table.clone(ro);if J.rv~="" and J.prova_ then vz[Da.ROUPA[J.rv].s]=J.rv end;local n=0;for _,l in {"cab","ros","pes","cos"} do if vz[l] then ade(vz[l],px(.88),py(.22+n*.13),92,.05);n+=1 end end
 	if J.rv=="" then mao(px(.1),py(.79),"Toque numa roupa para provar.\nAs moedas que você acha nas salas ficam guardadas aqui.",26,T2,WP*.8,1,150*R);return end
 	local Q=Da.ROUPA[J.rv];tt_(px(0),py(.755),Q.n,36,TI,1,WP);mao(px(0),py(.812),Q.d,24,T2,WP,1);local t_=tem(s.tem,J.rv);local on=ro[Q.s]==J.rv;carimbo(not t_ and "compra" or on and "tira" or "veste",not t_ and "Comprar por "..Q.p or on and "Tirar" or "Vestir",px(.5),py(.915),330,88,34,.015,(not t_ and s.cofre<Q.p) and cor("#9e94ad") or on and cor("#b39ed9") or BR)
 end
@@ -76,27 +77,17 @@ end
 local function imgs(n) local T=L.tel;local s=J.sv;if n=="aventura" then return (s.ponto and T.aventura_c or T["aventura_"..s.gato]).e,T["aventura_"..s.gato].d elseif n=="gatos" then return T["gatos_"..J.ver].e,tem(s.gatos,J.ver) and T["gatos_"..J.ver].d or T.nada.d elseif T[n] then return T[n].e,T[n].d end;return T.nada.e,T.nada.d end
 local function caixas(n) local T=L.tel;local s=J.sv;local function jun(b,l) for q,r in b do if (l==-1 and r[1]<.5) or (l==1 and r[1]>=.5) then table.insert(bots,{q,r[1],r[2],r[3],r[4]}) end end end
 	if n=="aventura" then jun((s.ponto and T.aventura_c or T["aventura_"..s.gato]).b,-1);jun(T["aventura_"..s.gato].b,1) elseif n=="gatos" then if tem(s.gatos,J.ver) then jun(T["gatos_"..J.ver].b,1) end elseif T[n] then jun(T[n].b,-1);jun(T[n].b,1) end end
--- ---------- gato vivo na página
-local vg,vk
-local function vitrine(d,on)
-	local n=J.tela;local r=n=="aventura" and L.gato.aventura or n=="gatos" and L.gato.gatos or nil;if n=="roupas" then local al=400*.001642;cv=1;r={.5+px(.5)/PX/2,py(.425)/PY-al/2,0,al} end
-	if not on or not r then if vg then vg:some();vg=nil;vk=nil end;return end
-	local kk=n=="gatos" and J.ver or J.sv.gato;local ro=table.clone(J.sv.roupa[kk] or {});if n=="roupas" and J.rv~="" and J.prova_ then ro[Da.ROUPA[J.rv].s]=J.rv end;local id=n..kk;for q,x in ro do id..=q..x end
-	if id~=vk then vk=id;if vg then vg:some() end;vg=J.gato(kk,r[4]*2/2.29*B/C.S,ro,pasta);if not tem(J.sv.gatos,kk) then for _,p in vg.m:GetChildren() do if p:IsA("MeshPart") then p.Color=cor("#2a1a44") end end end end
-	local u=r[4]*2/2.29;local x=(r[1]+(n=="roupas" and 0 or r[3]/2)-.5)*2*W;local z=(r[2]+r[4]/2-.5)*2+.98*u;local cos_=n=="roupas" and J.rv~="" and Da.ROUPA[J.rv].s=="cos"
-	vg.giro=(vg.giro or 0)+((cos_ and 2.45 or 0)-(vg.giro or 0))*math.min(1,d*4);vg:passo(d,V(0,0),vg.giro+.42*math.sin(t*.7),{base=LIV*CFrame.fromMatrix(V3(x,.20,z)*B,V3(1,0,0),V3(0,0,-1),V3(0,1,0)),olha=-.2*math.sin(t*.7)})
-end
 -- ---------- trocar de página
 local prox
 local function pronto() return J.tela~="" and k>=1 and (J.tela=="capa" or abr>.96) and vis>.9 end;J.livro_pronto=pronto
-local function monta() limpa_pg();local n=J.tela;local e,d=imgs(n);pinta("pagE",e);pinta("pagD",d);if n=="capa" then return end;caixas(n);if PG[n] then PG[n]() end end
+local function monta() limpa_pg();local n=J.tela;local e,d=imgs(n);pinta(-1,e);pinta(1,d);if n=="capa" then return end;caixas(n);if PG[n] then PG[n]() end end
 J.remonta=monta
 function J.abre(n)
 	J.som("pagina",-2);if J.solta_dedos then J.solta_dedos() end;if n=="pausa" then J.pausado=true end
 	if J.tela=="" or J.tela=="capa" or vis<.3 then if vis<.05 then abr=0 end;J.tela=n;k=1;vira=false;monta();return end
 	if n==J.tela then monta();return end
-	local e0,d0=imgs(J.tela);sen=(table.find(ORD,n) or 1)>=(table.find(ORD,J.tela) or 1) and 1 or -1;if J.ultE then e0,d0=J.ultE,J.ultD end;J.tela=n;local e1,d1=imgs(n);limpa_pg()
-	for i=0,L.nf-1 do pinta(string.format("ff%02d",i),sen>0 and d0 or d1);pinta(string.format("fv%02d",i),sen>0 and e1 or e0) end;k=0;vira=true;if sen>0 then pinta("pagE",e0);pinta("pagD",d1) else pinta("pagE",e1);pinta("pagD",d0) end
+	local e0,d0=imgs(J.tela);sen=(table.find(ORD,n) or 1)>=(table.find(ORD,J.tela) or 1) and 1 or -1;J.tela=n;local e1,d1=imgs(n);limpa_pg()
+	FE=sen>0 and d0 or e0;FD=sen>0 and e1 or d1;k=0;vira=true;if sen>0 then pinta(-1,e0);pinta(1,d1) else pinta(-1,e1);pinta(1,d0) end
 end
 function J.fecha() J.tela="";J.pausado=false;limpa_pg() end
 function J.fundo() J.limpa();J.cap=J.sv.ponto and J.sv.ponto.cap or 1;J.sl={};J.monta(J.gera(math.random(1,2^30),1,"menu",{}));J.X=J.R.X;J.Z=J.R.Z;J.fase="livro" end
@@ -115,37 +106,34 @@ function J.clica(id)
 		if p=="v_" then J.ver=r;if tem(s.gatos,r) then s.gato=r;J.salva() end;J.som("miau",-7,1.3);monta() elseif p=="r_" then J.rv=r;J.prova_=true;J.som("ui",-4);monta() elseif p=="m_" or p=="a_" then J.mv=r;J.som("ui",-4);monta()
 		else if id=="roupas" then J.rv="";J.prova_=false elseif id=="gatos" then J.ver=s.gato end;if id~=J.tela then J.abre(id) end end end
 end
-function J.toca_livro(o,dr) -- raio da câmera até a página, igual ao original
-	if not pronto() then return "" end;if J.tela=="capa" then return "capa" end;o=LIV:PointToObjectSpace(o);dr=LIV:VectorToObjectSpace(dr);if math.abs(dr.Y)<1e-4 then return "" end;local q=(o+dr*((.10*B-o.Y)/dr.Y))/B
-	if ABAS and J.tela~="pausa" and J.tela~="fim" then for i,a in ABAS do if math.abs(q.X-ax[i])<.40 and math.abs(q.Z-(-.80+(i-1)*.298))<.148 and q.X>W-.02 then return a end end end
-	local x,y=q.X/W*.5+.5,q.Z*.5+.5;for i=#bots,1,-1 do local b=bots[i];if x>=b[2] and x<=b[2]+b[4] and y>=b[3] and y<=b[3]+b[5] then return b[1] end end;return ""
+function J.toca_livro(p) -- ponto da tela -> botão da página
+	if not pronto() then return "" end;if J.tela=="capa" then return "capa" end;local o,z=base.AbsolutePosition,base.AbsoluteSize;local x,y=(p.X-o.X)/z.X,(p.Y-o.Y)/z.Y
+	if J.tela~="pausa" and J.tela~="fim" and x>1 then for i,f in ab_ do local a,b=f.AbsolutePosition,f.AbsoluteSize;if p.X>=a.X and p.X<=a.X+b.X and p.Y>=a.Y and p.Y<=a.Y+b.Y then return ABAS[i] end end end
+	for i=#bots,1,-1 do local b=bots[i];if x>=b[2] and x<=b[2]+b[4] and y>=b[3] and y<=b[3]+b[5] then return b[1] end end;return ""
 end
-UI.InputBegan:Connect(function(i) if J.tela=="" or not (i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1) then return end;local g=game:GetService("GuiService"):GetGuiInset();local y=cam:ScreenPointToRay(i.Position.X,i.Position.Y);local id=J.toca_livro(y.Origin,y.Direction);if id~="" then J.clica(id) end end)
-local po_={};for i=1,26 do local p=J.parte(V3(.05,.05,.05),CF(),nil,pasta);p.Transparency=1;po_[i]={p=p,g=novo("BillboardGui",{Size=UDim2.fromScale(.1,.1),LightInfluence=0},p)};novo("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),Image=im("brilho"),ImageColor3=cor(i%3>0 and "#ffdf9a" or "#c8a0ff")},po_[i].g) end
-local function fr(x) return x-math.floor(x) end
-local function folha(TB,base,th,fim) local x0,y0=dobra(0,th);for i=0,L.nf-1 do local x1,y1=dobra((i+1)/L.nf,th);local a,b=fim(x0,y0),fim(x1,y1);x0,y0=x1,y1;local cf,z=base(a,b);for _,q in {"ff","fv"} do local o=TB[string.format("%s%02d",q,i)];if o then o.p.Size=V3((b-a).Magnitude*1.03,o.p.Size.Y,z);o.p.CFrame=cf end end end end
+UI.InputBegan:Connect(function(i) if J.tela=="" or not (i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1) then return end;local id=J.toca_livro(V(i.Position.X,i.Position.Y));if id~="" then J.clica(id) end end)
 function J.quadro_livro(d)
-	d=math.min(d,.05);t+=d;local on=J.tela~="";vis=on and math.min(1,vis+d*2.6) or math.max(0,vis-d*4.5);local ve=vis>.01;local cf=cam.CFrame;local TAN=math.tan(math.rad(cam.FieldOfView/2));local v=cam.ViewportSize;local asp=v.X/math.max(1,v.Y)
-	foco.Enabled=ve;local fv=LI:FindFirstChild("Foco");if fv then fv.Enabled=not ve end;if vs>=0 then
-		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .09 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q1=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or sm(0,1,math.clamp((vs-.55)*2.22,0,1))
-		local di=4;local hh=TAN*di*1.06;local ww=hh*asp*1.03;local sx=2*ww/W;local l=vs>=.5 and 1 or -1;pl.Parent=workspace;local cc=cam.CFrame
-		folha(LE,function(p,q2) local x=(q2-p).Unit;local zz=V3(0,-1,0);return cc*CFrame.fromMatrix((p+q2)/2,x,zz:Cross(x),zz),2*hh*B end,vs<.5 and PI*(1-q1) or PI*q1,function(x,y) return V3(x*sx*l-ww*l,0,-y*sx*.55-di)*B end)
-		if vsv<2 then tc:set("Capítulo "..J.cap);tc:alfa(1-sm(.42,.5,vs)*(1-sm(.56,.64,vs))) end;if vs>=1 then vs=-1;pl.Parent=nil;tc:alfa(1) end end
-	pasta.Parent=ve and workspace or nil;for _,q in G do q.g.Enabled=ve end;if not ve then vitrine(d,false);return end
-	if on then local m=J.tela=="capa" and 0 or 1;abr=abr<m and math.min(m,abr+d*1.15) or math.max(m,abr-d*1.15) end
-	if k<1 then k=math.min(1,k+d*1.5);if k>=1 then vira=false;monta() end end
-	local a=sm(0,1,abr);local e=1-(1-vis)^3;local kk=sm(0,1,k);local th=vira and PI*(sen>0 and kk or 1-kk) or 0;local tab=on and J.tela~="capa" and J.tela~="pausa" and J.tela~="fim"
-	local DD=math.max(1.22,(tab and 2.92 or 2.42)/asp)/TAN;local inc=math.rad(21);local base=cf*CFrame.lookAt(V3(0,math.cos(inc)*DD,math.sin(inc)*DD+.04)*B,V3(0,.03,.04)*B,V3(0,0,-1)):Inverse();foco.FocusDistance=DD*B;foco.InFocusRadius=5;veu.CFrame=cf*CF(0,0,-(DD+2.6)*B);veu.Transparency=1-.42*vis
-	LIV=base*CF(V3(-1.02*(1-a)-.16*a,-3.2*(1-e),1.2*(1-e))*B)*CFrame.fromEulerAnglesYXZ(.35*(1-e)+.012*math.sin(t*.9),.02*math.sin(t*.6)-.5*(1-e),.010*math.sin(t*.75)-.12*(1-e))
-	local esq=LIV*CF(V3(-.02*(1-a),.30*(1-a),0)*B)*ANG(0,0,-PI*(1-a));local la=sm(.1,.9,a);for _,n in {"capaE","frente","mioloE","pagE"} do poe(n,esq) end;for _,n in {"capaD","mioloD","pagD"} do poe(n,LIV) end
-	poe("lombada",LIV*CF(V3(-.13*(1-la),.115+(-.042-.115)*la,0)*B)*ANG(0,0,PI*.5*(1-la)))
-	for i=1,6 do local s=tab and sm(.75,1,a) or 0;local o=P["aba"..(i-1)];if o then o.p.Transparency=s>.01 and 0 or 1;ax[i]+=((W-.35+.72*s+(ABAS[i]==J.tela and .10 or 0))-ax[i])*math.min(1,d*10);poe("aba"..(i-1),LIV*CF(V3(ax[i],.03,-.80+(i-1)*.298)*B)) end end
-	for _,n in FOLHAS do local o=P[n];if o then o.p.Transparency=vira and 0 or 1 end end
-	if vira then folha(P,function(p,q2) local x=(q2-p).Unit;return LIV*CFrame.fromMatrix((p+q2)/2,x,V3(-x.Y,x.X,0),V3(0,0,1)),2*B end,th,function(x,y) return V3(x,y,0)*B end) end
-	local pro=J.tela~="capa" and abr>.97 and k>=1 and on;for l,q in G do q.g.Enabled=pro;local s=-.06/W;q.p.CFrame=(l<0 and esq or LIV)*CF(V3(l*W/2,.118,0)*B)*ANG(0,0,l*s)*ANG(-PI/2,0,0) end
-	vitrine(d,on and k>=1 and abr>.7);if J.tela=="album" then end
-	for i,o in po_ do local x,y,z=fr(math.sin(i*12.9)*4375),fr(math.sin(i*78.2)*4375),fr(math.sin(i*37.7)*4375);local u=fr(t*(.05+.06*z)+y);o.p.Position=(base*CF(V3((x-.5)*5.6+.2*math.sin(t+i),.15+u*1.5,(y-.5)*2.8+.2*math.cos(t*.7+i))*B)).Position;local s=(.05+.08*z)*math.sin(u*PI)*B;o.g.Size=UDim2.fromScale(s,s) end
+	d=math.min(d,.05);local on=J.tela~=""
+	if vs>=0 then
+		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .09 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or 1-sm(0,1,math.clamp((vs-.55)*2.22,0,1))
+		lencol.Visible=true;lencol.AnchorPoint=V(vs<.5 and 1 or 0,0);lencol.Position=UDim2.fromScale(vs<.5 and 1 or 0,0);lencol.Size=UDim2.fromScale(q,1)
+		if vsv<2 then tc:set("Capítulo "..J.cap);tc:alfa(1-sm(.42,.5,vs)*(1-sm(.56,.64,vs))) end;if vs>=1 then vs=-1;lencol.Visible=false;tc:alfa(1) end
+	end
+	if not on and vis<=0 then return end;vis=on and math.min(1,vis+d*3) or math.max(0,vis-d*6);local ve=vis>0;if gui.Enabled~=ve then gui.Enabled=ve end;if not ve then return end
+	local ant=abr;local m=J.tela=="capa" and 0 or 1;if on then abr=abr<m and math.min(m,abr+d*2.2) or math.max(m,abr-d*2.2) end;local e=1-(1-vis)^3
+	local tab=on and J.tela~="capa" and J.tela~="pausa" and J.tela~="fim"
+	if vis<1 or ant~=abr or J.ulT~=J.tela then -- só mexe no que mudou
+		J.ulT=J.tela;local a=sm(0,1,abr);base.Position=UDim2.new(.5,(-510*(1-a)-(tab and 105 or 0)*a)*esc.Scale,.5+(1-e)*1.1,0);veu.BackgroundTransparency=1-.7*vis
+		local ab=a>=.5;capa.Visible=not ab;capa.Size=UDim2.fromOffset(1020*math.max(0,1-a*2),1090);capas[-1].Visible=ab;G[-1].p.Visible=ab;capas[1].Visible=a>0;G[1].p.Visible=a>0
+		if ab and a<1 then local w=a*2-1;G[-1].p.Size=UDim2.fromOffset(1000*w,PY);G[-1].p.Position=UDim2.fromOffset(1000-1000*w,0);capas[-1].Size=UDim2.fromOffset(1040*w,PY+72);capas[-1].Position=UDim2.fromOffset(1000-1040*w,-36) elseif ab then G[-1].p.Size=UDim2.fromOffset(1000,PY);G[-1].p.Position=UDim2.fromOffset(0,0);capas[-1].Size=UDim2.fromOffset(1040,PY+72);capas[-1].Position=UDim2.fromOffset(-40,-36) end
+		for i,f in ab_ do f.Visible=tab and a>.8;f.Position=UDim2.fromOffset(ABAS[i]==J.tela and 2010 or 1970,20+(i-1)*154) end
+	end
+	if k<1 then
+		k=math.min(1,k+d*2.6);local dir=sen>0;local p1=k<.5;local w=p1 and 1-sm(0,1,k*2) or sm(0,1,k*2-1);local lado=(dir==p1) and 1 or -1 -- metade sai de um lado, metade entra do outro
+		fl.Visible=k<1;local ig=p1 and FE or FD;if fl:GetAttribute("i")~=ig then fl:SetAttribute("i",ig);fl.Image=im(ig) end;fl.Size=UDim2.fromOffset(1000*w,PY);fl.Position=UDim2.fromOffset(lado>0 and 1000 or 1000-1000*w,0);fs.BackgroundTransparency=.62+.38*w
+		if k>=1 then vira=false;fl.Visible=false;monta() end
+	end
 end
 -- baixa as páginas antes de precisar delas
-task.spawn(function() local l={};for _,n in {"pg_folha","lt_cheia","lt_borda","ic_ad","ic_gatos","ic_mon","ic_roupa","carimbo","patinha","brilho"} do table.insert(l,im(n)) end;for n,q in L.tel do table.insert(l,im(q.e));table.insert(l,im(q.d)) end;pcall(function() CP:PreloadAsync(l) end) end)
+task.spawn(function() local l={};for _,n in {"pg_folha","lt_cheia","lt_borda","ic_ad","ic_gatos","ic_mon","ic_roupa","carimbo","patinha","brilho"} do table.insert(l,im(n)) end;for _,n in {"nada","aventura_c","aventura_"..J.sv.gato} do table.insert(l,im(L.tel[n].e));table.insert(l,im(L.tel[n].d)) end;table.insert(l,im("pg_capa"));pcall(function() CP:PreloadAsync(l) end) end)
 end

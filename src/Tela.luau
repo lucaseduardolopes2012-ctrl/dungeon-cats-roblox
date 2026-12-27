@@ -99,15 +99,18 @@ function J.painel(d)
 	local q=COL[1];co.Visible=q~=nil;if q then if q.t==0 then J.troca(coI,q.k);coN:set(Da.AD[q.k].n);coD.Text=Da.AD[q.k].d end;q.t+=d;local e=math.clamp(math.min(q.t*3,(2.2-q.t)*3),0,1);coI.Size=UDim2.fromOffset(210*(1.4-.4*e),210*(1.4-.4*e));coI.ImageTransparency=1-e;coN:alfa(1-e);coD.TextTransparency=1-e;coD.TextStrokeTransparency=1-e;if q.t>2.2 then table.remove(COL,1) end end
 	re.Visible=J.resgate~=nil and J.tela=="";if J.resgate then local s=J.resgate;if s.t==0 then J.troca(reI,"g_"..s.k);reN:cor(cor(Da.GATOS[s.k].c):Lerp(W,.3));reN:set(Da.GATOS[s.k].n);reD.Text=Da.GATOS[s.k].an..". Já está no livro, em Gatos." end;s.t+=d;if s.t>4.6 then J.resgate=nil end end
 	bl.Visible=J.bilhete~=nil;if J.bilhete then J.bil_t=(J.bil_t or 0)+d;bl1.Text="Página perdida "..J.bilhete.." de 8";bl2.Text=BIL[J.bilhete] or "" end
-	if not jogo then return end;J.nome_t=math.max(0,(J.nome_t or 0)-d)
+	if not jogo then return end;up+=d;local cheio=up>=.09;if cheio then up=0 end;J.nome_t=math.max(0,(J.nome_t or 0)-d)
+	local tc=UI.TouchEnabled;local g=J.G[1];if jd then jk.Position=UDim2.fromScale(.5+J.jv.X*.31,.5+J.jv.Y*.31) end
+	if cheio then -- o painel só se refaz 11 vezes por segundo
 	for i,p in pat do p.Visible=i<=J.vmax;p.ImageColor3=i<=J.vidas and W or cor("#403059");p.ImageTransparency=i<=J.vidas and 0 or .5 end;for i,b in bols do b.Visible=i<=J.bolha;b.Position=UDim2.fromOffset(math.min(8,J.vmax)*41+(i-1)*36,-2) end
 	bolso.Position=UDim2.fromOffset(0,40*((J.vmax-1)//8)+46);bt[1]:set(tostring(J.moedas));bt[2]:set(tostring(J.chaves));bt[3]:set(tostring(J.bombas))
 	local b=J.boss;al.Visible=b~=nil or J.nome_t>0;al.Position=UDim2.new(.5,0,0,b and 2 or 2-90*(1-math.clamp(J.nome_t*2,0,1)));bv.Visible=b~=nil;alT.Visible=not b;alC:set(b and b.nm or "");if b then bv2.Size=UDim2.fromOffset(292*math.clamp(b.hp/b.mx,0,1),11);bv2.BackgroundColor3=b.fu and cor("#ff6a4a") or cor("#ffd04a") else alT.Text=J.R and J.R.nome or "" end
 	local s=J.aqui;for k,m in J.mapa do s..=k..chv(m) end;if #s~=#mk or s~=mk then mk=s;J.mapa_ui(mpi,160,102,33) end
-	local tc=UI.TouchEnabled;for _,o in {jb,bA,bP,bT,bB} do o.Visible=tc end;local g=J.G[1]
+	for _,o in {jb,bA,bP,bT,bB} do o.Visible=tc end;
 	if tc and g then local gc=cor(Da.GATOS[J.sv.gato].c);bA.BackgroundColor3=gc:Lerp(Color3.new(),(bt_ or atk>0) and .05 or .3);local ra=(bt_ or atk>0) and 162 or 176;bA.Size=UDim2.fromOffset(ra,ra);carga.Size=UDim2.fromScale(g.car,g.car);local ok=g.pcd<=0;bPs.Transparency=ok and .05 or .6;pt:alfa(ok and 0 or .5)
 		local mx=J.carga_mx();local ch=J.carga>=mx;ti.ImageColor3=ch and W or cor("#8c80a6");local z=.82+(ch and .05*math.sin(tt*7) or 0);ti.Size=UDim2.fromScale(z,z);for i,p in tp do p.Visible=i<=mx;p.Position=UDim2.new(.5,(i-(mx+1)/2)*24,1,10);p.BackgroundColor3=i<=J.carga and cor("#ffd04a") or cor("#5a5070") end;bi.ImageColor3=J.bombas>0 and W or cor("#8c80a6")
 		jb.Position=jd and UDim2.fromOffset(jo.X/r,jo.Y/r) or UDim2.new(0,160,1,-150);jk.Position=UDim2.fromScale(.5+J.jv.X*.31,.5+J.jv.Y*.31);jb.BackgroundTransparency=jd and .7 or .84;J.troca(jg,"g_"..J.sv.gato) end
+	end
 	local d1=tc and J.fase=="jogo" and J.cap==1 and J.sl.t=="inicio" and J.salas==0;dica1.f.Visible=d1;dica2.f.Visible=d1
 	pn=0
 	for _,x in J.mon do if not x.dis and not x.boss and not x.som_ and x.hp<x.mx then local p=placa(1,1,x.p,x.b.h*2.15+.2+x.y);p.br.Visible=true;p.b2.Size=UDim2.fromOffset(50*math.clamp(x.hp/x.mx,0,1),5) end end

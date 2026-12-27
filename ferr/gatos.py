@@ -1,7 +1,7 @@
 import sys;sys.path.insert(0,'/home/claude/gatos/roblox/ferr')
 from glb import *
 # BIGODE e todos os outros: cores e armas saem direto do codigo do jogo
-import re,glb
+import re,glb,leve
 FG=open('/home/claude/gatos/jogo/felino.gd').read()
 OLHO={k:[a,b] for k,a,b in re.findall(r'(\w+)=\["(#\w+)","(#\w+)"\]',re.search(r'const O:=\{(.*?)\}',FG,re.S).group(1))}
 PALP=dict(re.findall(r'(\w+)="(#\w+)"',re.search(r'const PALP:=\{(.*?)\}',FG,re.S).group(1)))
@@ -51,12 +51,12 @@ def tufos(m,tri,n,rs,comp=1.):
     p=q(V);nn=q(N);nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9;uv=q(U);f=q(C[:,:3]*2-1);L=q(C[:,3:4])*.2*comp
     f=f-nn*(f*nn).sum(1,keepdims=True);f/=np.linalg.norm(f,axis=1,keepdims=True)+1e-6;f+=np.cross(nn,f)*(rs.randn(n,1)*.30);f/=np.linalg.norm(f,axis=1,keepdims=True)+1e-6
     s=np.cross(nn,f);z=rs.rand(n,1);l=L*(.75+.6*z);sob=.34+.34*rs.rand(n,1)
-    wd=np.clip(l*.15,.0034,.0062)*(.8+.5*rs.rand(n,1));p0=p-nn*.004;m1=p0+(f*.52+nn*sob)*l*.62;tip=p0+(f*1.0+nn*sob*.95+[0,-.16,0])*l*1.02
+    wd=np.clip(l*.34,.009,.017)*(.8+.5*rs.rand(n,1));p0=p-nn*.004;m1=p0+(f*.52+nn*sob)*l*.62;tip=p0+(f*1.0+nn*sob*.95+[0,-.16,0])*l*1.02
     VV=np.stack([p0-s*wd,p0+s*wd,m1-s*wd*.82,m1+s*wd*.82,tip],1).reshape(-1,3);nt=nn*.80+f*-.10+s*(rs.randn(n,1)*.13);nt/=np.linalg.norm(nt,axis=1,keepdims=True)
     NN=np.repeat(nt,5,0);UU=np.repeat(uv,5,0);tom=(.93+.09*z)
     K=np.stack([tom*.66,tom*.66,tom*.90,tom*.90,tom*1.06],1).reshape(-1,1)*np.ones((1,3));o=np.arange(n)[:,None]*5
     T=np.concatenate([o+[0,1,2],o+[2,1,3],o+[2,3,4]],1).reshape(-1,3);g=np.cross(VV[T[:,1]]-VV[T[:,0]],VV[T[:,2]]-VV[T[:,0]]);k=(g*NN[T[:,0]]).sum(1)<0;T[k]=T[k][:,::-1];return dict(V=VV,N=NN,U=UU,K=K,I=T)
-def gato(k,nt=13500):
+def gato(k,nt=1500):
     m=le(k);u=m['U2'];I=m['I'];leg=np.floor(u[:,0]);t=u[:,0]-leg;c=np.maximum(u[:,1],0);e=np.maximum(-u[:,1],0);g=lambda x:x[I].mean(1);L=np.round(np.median(leg[I],axis=1)).astype(int);T=g(t);Cc=g(c);E=g(e)
     cab=Cc>.5;rab=(E>.02)&~cab;br=(T>.08)&(L<2)&~cab&~rab;pn=(T>.25)&(L>=2)&~cab&~rab;tor=~(cab|rab|br|pn)
     P=dict(torso=tor|((T>.0)&(T<.45)&(L<2)&~cab)|((Cc>.0)&(Cc<.85))|((T<.45)&(L>=2)&~cab)|((E>0)&(E<.12)),cabeca=Cc>.30,rabo1=rab&(E<.42),rabo2=rab&(E>.36)&(E<.75),rabo3=rab&(E>.69))
@@ -65,22 +65,22 @@ def gato(k,nt=13500):
     rs=np.random.RandomState(7);A=np.linalg.norm(np.cross(m['V'][I[:,1]]-m['V'][I[:,0]],m['V'][I[:,2]]-m['V'][I[:,0]]),axis=1)*(g(m["C"][:,3])*.2>.012);S=[];tot=sum(A[p].sum() for p in P.values())
     lonly=g(m['C'][:,3])*.2;print(k,'pelo medio',round(float(lonly.mean()),4),'max',round(float(lonly.max()),4),{q:int(p.sum()) for q,p in P.items()})
     for q,p in P.items():
-        b=sub({**m,'K':np.repeat(1-.20*np.clip(m['C'][:,3:4]*.2/.03,0,1),3,1)},p);b={x:b[x] for x in 'VNUIK'};n=int(nt*A[p].sum()/max(tot,1e-9)) if tot>0 else 0;n=min(n,(19500-len(b['I']))//3);f=tufos(m,p,n,rs);b['U']=np.clip(b['U'],0,1)*[.498,1.]+[.001,0.]
+        b=sub({**m,'K':np.repeat(1-.20*np.clip(m['C'][:,3:4]*.2/.03,0,1),3,1)},p);b={x:b[x] for x in 'VNUIK'};b=leve.reduz(b,max(60,5200*int(p.sum())/sum(int(z.sum()) for z in P.values())));n=int(nt*A[p].sum()/max(tot,1e-9)) if tot>0 else 0;n=min(n,(19500-len(b['I']))//3);f=tufos(m,p,n,rs);b['U']=np.clip(b['U'],0,1)*[.498,1.]+[.001,0.]
         if f:f['U']=np.clip(f['U'],0,1)*[.498,1.]+[.501,0.]
         S.append((q,junta([b,f]) if f else b,'pelo'))
     of=np.array([0,.075,-.415])
     for l,n in ((1,'E'),(-1,'D')):
-        o=np.array([l*.158,.990,.655])+of;S.append(('olho'+n,esfera(o,.129,l,28,12,np.pi*.62),'olho'));p=esfera(o,.1345,l,22,9,np.pi*.52);S.append(('palp'+n,p,'palp'))
-    S.append(('bigode',fitas(),'fio'));cor=np.hstack([cv2.resize(cozido('g_%s_%s'%(k,q_)),(512,1024),interpolation=cv2.INTER_AREA) for q_ in ('base','ponta')]);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=olho(k),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
+        o=np.array([l*.158,.990,.655])+of;S.append(('olho'+n,esfera(o,.129,l,14,6,np.pi*.62),'olho'));p=esfera(o,.1345,l,12,5,np.pi*.52);S.append(('palp'+n,p,'palp'))
+    S.append(('bigode',fitas(),'fio'));cor=np.hstack([cv2.resize(cozido('g_%s_%s'%(k,q_)),(256,512),interpolation=cv2.INTER_AREA) for q_ in ('base','ponta')]);M=dict(pelo=dict(cor=cor,rug=.86),olho=dict(cor=cv2.resize(olho(k),(128,128),interpolation=cv2.INTER_AREA),rug=.12),palp=dict(cor=np.full((8,8,3),(hx(PALP[k])[::-1]*255),np.uint8),rug=.8),fio=dict(cor=np.full((8,8,3),245,np.uint8),rug=.5))
     for n,q in (('capa','capa_'+k),)+((('arma',ARMA[k]),) if k in ARMA else ())+((('cinto','cinto'),) if k!='nuvem' else ()):
-        b=le(q);b['V']=b['V']*(1.25 if k=='bolota' and n=='arma' else 1.);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
+        b=le(q);r_=leve.reduz(dict(V=b['V'],N=b['N'],U=b['U'],I=b['I'],K=np.ones((len(b['V']),3))),{'capa':500,'arma':700,'cinto':260}[n]);b={**r_,'C':np.zeros((len(r_['V']),4))};b['V']=b['V']*(1.25 if k=='bolota' and n=='arma' else 1.);met=b['C'][:,3];x={y:b[y] for y in 'VNUI'};x['K']=np.ones_like(b['V'])
         mt=raster({**b},512,lambda p:np.ones(len(p),np.float32)) if False else None
-        M[n]=dict(cor=cozido('r_%s_%s'%(k,q),256 if n=='cinto' else 1024),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
+        M[n]=dict(cor=cozido('r_%s_%s'%(k,q),64 if n=='cinto' else 256),rug=.55 if n=='arma' else .8,metal=.35 if n=='arma' else 0.,dupla=n=='capa')
         if n=='capa': # dois lados: o Roblox so desenha a frente
             y={z:v.copy() for z,v in x.items()};y['I']=y['I'][:,::-1];y['N']=-y['N'];y['V']=y['V']-x['N']*.002;x=junta([x,y])
         S.append((n,x,n))
     def bola(p,z,n):
-        b=esfera([0,0,0],1.,0,18,10);b['V']=b['V']*z+p;b['N']=b['N']/np.array(z);S.append((n,b,'ouro'))
+        b=esfera([0,0,0],1.,0,10,5);b['V']=b['V']*z+p;b['N']=b['N']/np.array(z);S.append((n,b,'ouro'))
     M['ouro']=dict(cor=np.full((8,8,3),(70,190,245),np.uint8))
     bola(np.array([0,.770,.232]),np.array([.036,.036,.022]),'broche')
     if k!='nuvem':bola(np.array([0,.475,.290 if k!='bolota' else .325]),np.array([.052,.046,.014]),'fivela')
