@@ -120,6 +120,7 @@ def main():
             a=sobe(n,R+pasta+'/'+f,tipo,cts[e],uid)
             if a:ids[gr][n]=a;ids['sha'][pasta+'/'+f]=h;grava(ids)
             elif gr!='sons':falta+=1
+            else:diz('sons recusados, pulo o resto');break
     if falta:diz('faltaram',falta,'arquivos')
     if 'livro3d' not in ids['modelos'] or 'g_caramelo' not in ids['modelos']:diz('SEM O LIVRO: nao publiquei, fica a versao anterior');return 0
     if not ids.get('universo'):
@@ -130,12 +131,17 @@ def main():
         s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Meowgeon',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
         diz('nome do jogo:',s,b[:200] if s!=200 else 'Meowgeon')
         if s==200:ids['nome']='Meowgeon';grava(ids)
-    try:loja(ids,uid)
-    except Exception as e:diz('loja falhou',str(e)[:200])
     if ids['sons']: # som so toca se o jogo tiver licenca para usar
-        s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in ids['sons'].values()])).encode(),{'Content-Type':'application/json-patch+json'},vezes=2);diz('licenca dos sons:',s,b[:300])
+        L=sorted(ids['sons'].values());foi=0
+        for k in range(0,len(L),20):
+            s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in L[k:k+20]])).encode(),{'Content-Type':'application/json-patch+json'},vezes=3)
+            foi+=len(J(b).get('successAssetIds') or []);diz('licenca dos sons:',s,b[:400])
+            if s==403:break
+        diz('sons liberados:',foi,'de',len(L))
     x=monta(ids);s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),x,{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300]);pub=s==200
     if pub and '--rapido' not in sys.argv:luau(ids,open(R+'ferr/teste.luau').read(),'teste')
+    try:loja(ids,uid)
+    except Exception as e:diz('loja falhou',str(e)[:200])
     fotos(ids)
     s,b=http('GET','%s/asset-delivery-api/v1/assetId/%s'%(API,ids['modelos'].get('g_caramelo',0)));u=J(b).get('location')
     if u:
