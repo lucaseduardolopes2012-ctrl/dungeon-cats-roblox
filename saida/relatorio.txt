@@ -1,16 +1,16 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok extras 111881516352003 Approved
-  ok fundo2 71608530039217 Reviewing
-  ERRO subir fx_palpebra 503 b'<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
-  ok v_bigode1 105049609743989 Reviewing
-  ok v_bigode2 137094290647418 Approved
-  ok v_bigode3 73205747517414 Approved
-  ok v_bigode4 80413496969350 Reviewing
-  ok v_morte 108615776269620 Reviewing
-  ok v_olho 70430198497802 Approved
-faltaram 1 arquivos
-na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
-licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":22}'
-  teste teste COMPLETE 
-LINK https://www.roblox.com/games/100604764349692
+  teste e2 COMPLETE 
+abe_6 226 pecas, faltou 0 169 KB
+  ok ensaio abe_6 87580876164189 Approved
+foto ok abe_6 464922
+cap4_4 230 pecas, faltou 0 172 KB
+  ok ensaio cap4_4 91719314601082 Approved
+foto ok cap4_4 479247
+vol_2 204 pecas, faltou 0 163 KB
+  ok ensaio vol_2 119536231537042 Approved
+foto ok vol_2 457729
+vol_3 211 pecas, faltou 0 153 KB
+  ok ensaio vol_3 72608761758676 Approved
+foto ok vol_3 406676
+mort2 221 pecas, faltou 0 161 KB
+  ok ensaio mort2 136783837835420 Approved
