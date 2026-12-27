@@ -10,26 +10,26 @@
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x917c35f6909b706a",
-    "caramelo": "table: 0xaf6f723db3d9b2cc",
-    "pelado": "table: 0xa02ccb5db09ee06b",
-    "nuvem": "table: 0x9f5d5c4d35e1289e"
+    "mistica": "table: 0x3fa2ca91cbd8a96c",
+    "caramelo": "table: 0x60479beb10a3980a",
+    "pelado": "table: 0x711a00107983b390",
+    "nuvem": "table: 0xf53a0b52c3407fb0"
    },
    "atributos": {
-    "carregou": 0.23178182903211564,
+    "carregou": 0.11569272691849619,
     "ensaio": true,
     "servidor": true
    },
    "erros": [],
    "filhos": [
     [
-     "Terrain",
-     "Terrain",
+     "Camera",
+     "Camera",
      0
     ],
     [
-     "Camera",
-     "Camera",
+     "Terrain",
+     "Terrain",
      0
     ]
    ],
