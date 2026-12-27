@@ -107,7 +107,7 @@ function J.boss_vive(x)
 		if x.tonto>0 then espera(.2);continue end
 		if x.hp<x.mx*.5 and not x.fu then x.fu=true;J.falam(x.p,"FÚRIA!",cor("#ff4a5a"),1.8);J.somm("chefe",-2,1.3);x.sq=1.4;J.tremem(.6) end
 		local L={};for _,k in x.g do if k~=x.ug then table.insert(L,k) end end;local k=pega(L);x.ug=k;x.ocup=true;if J.am.on then local T={};for _,g in J.todos() do if not g.fan then table.insert(T,g) end end;x.vit=#T>0 and pega(T) or nil end;x.sq=1.2;B[k](x,i,x.fu)
-		if i~=J.id or x.hp<=0 then return end;x.ocup=false;espera(x.fu and .55 or 1)
+		if i~=J.id or x.hp<=0 then return end;x.ocup=false;espera(x.fu and .35 or .70)
 	end
 end
 J.CHEFE=B;J.MONS=M

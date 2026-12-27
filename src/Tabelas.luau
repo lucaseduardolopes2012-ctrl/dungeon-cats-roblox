@@ -26,47 +26,47 @@ M.ROUPA={
  ac_mochila={n="Mochilinha",s="cos",p=26,d="Cabe um sachê e um sonho."},ac_morcego={n="Asas de Morcego",s="cos",p=60,d="Bate sozinha quando ele corre."},ac_anjo={n="Asas de Anjo",s="cos",p=90,d="Não voa, mas pousa bonito."}}
 M.ORD_ROUPA={"ac_laco","ac_palha","ac_sapo","ac_flor","ac_chef","ac_natal","ac_pirata","ac_bruxo","ac_viking","ac_cartola","ac_aureola","ac_coroa","ac_nariz","ac_oculos","ac_escuros","ac_tapaolho","ac_monoculo","ac_gravata","ac_cachecol","ac_sino","ac_mochila","ac_morcego","ac_anjo"}
 M.MON={
- pepino={n="Pepino",hp=26,r=0.42,e=0.9,a=1,p=1,c="#8ae04a",d="O clássico. Pula em cima de você."},
+ pepino={n="Pepino",hp=26,r=0.42,e=0.9,a=1,p=1,c="#8ae04a",d="O clássico. Pula até você e dá uma cabeçada."},
  pulga={n="Pulga",hp=14,r=0.34,e=0.8,a=1,p=0.55,c="#ff9a5a",d="Fraquinha, mas nunca vem sozinha."},
- borrifador={n="Borrifador",hp=24,r=0.42,e=0.9,a=1,p=1.2,c="#6ac8ff",d="Jato d'água de longe. Que horror."},
+ borrifador={n="Borrifador",hp=24,r=0.42,e=0.9,a=1,p=1.2,c="#6ac8ff",d="Varre a sala com um jato d'água. Que horror."},
  balao={n="Balão",hp=26,r=0.38,e=0.9,a=1,p=0.9,c="#ff6a9a",d="Chega perto e estoura. Acerta os outros monstros também."},
  robozinho={n="Robozinho",hp=36,r=0.5,e=0.9,a=1,p=1.4,c="#8ab0ff",d="Ficou na linha dele? Ele vem com tudo."},
  bolapelo={n="Bola de Pelo",hp=32,r=0.48,e=0.85,a=2,p=1.5,c="#b0a0d8",d="Cospe bolas de pelo que espalham no chão."},
- papelao={n="Caixa Faminta",hp=38,r=0.48,e=0.9,a=2,p=1.5,c="#e8b47a",d="Parece uma caixa comum. Não é."},
- cortador={n="Cortador de Unha",hp=28,r=0.42,e=0.95,a=2,p=1.4,c="#c0d0ff",d="Mira, pula longe e corta."},
- pantufa={n="Pantufa",hp=34,r=0.48,e=0.9,a=2,p=1.7,c="#ff8ac8",d="Tem escudo na frente. Acerte pelas costas."},
+ papelao={n="Caixa Faminta",hp=38,r=0.48,e=0.9,a=2,p=1.5,c="#e8b47a",d="Parece uma caixa comum. Não é. E morde."},
+ cortador={n="Cortador de Unha",hp=28,r=0.42,e=0.95,a=2,p=1.4,c="#c0d0ff",d="Chega perto e corta duas vezes seguidas."},
+ pantufa={n="Pantufa",hp=34,r=0.48,e=0.9,a=2,p=1.7,c="#ff8ac8",d="Tem escudo na frente e um chute forte. Acerte pelas costas."},
  ratocorda={n="Rato de Corda",hp=28,r=0.4,e=0.85,a=2,p=1,c="#d0b0f0",d="Corre em diagonal e bate nas paredes."},
  secador={n="Secador",hp=36,r=0.44,e=0.9,a=3,p=1.8,c="#ff8ad0",d="Sopra você para longe e cospe calor."},
- despertador={n="Despertador",hp=40,r=0.46,e=0.9,a=3,p=1.6,c="#5affe0",d="Toca e solta barulho para todo lado."},
- meia={n="Meia Fantasma",hp=26,r=0.42,e=0.9,a=3,p=1.6,c="#c8d0ff",d="Some, aparece do seu lado e atira."},
+ despertador={n="Despertador",hp=40,r=0.46,e=0.9,a=3,p=1.6,c="#5affe0",d="Toca e solta uma onda de barulho. Passe pela brecha."},
+ meia={n="Meia Fantasma",hp=26,r=0.42,e=0.9,a=3,p=1.6,c="#c8d0ff",d="Some, aparece do seu lado e morde."},
  remedio={n="Remédio",hp=24,r=0.4,e=0.85,a=4,p=1.4,c="#8affa0",d="Foge de você e cura os outros. Acabe com ele primeiro."},
- espanador={n="Espanador Bruxo",hp=36,r=0.42,e=0.9,a=4,p=1.7,c="#b08aff",d="Troca de lugar e invoca pulgas do nada."},
+ espanador={n="Espanador Bruxo",hp=36,r=0.42,e=0.9,a=4,p=1.7,c="#b08aff",d="Aparece do seu lado rodando, e chama pulgas do nada."},
  limao={n="Limão Azedo",hp=26,r=0.40,e=0.9,a=1,p=1.2,c="#ffe23a",d="Pinga ácido no chão. Quando perde, vira dois limõezinhos."},
  sabonete={n="Sabonete",hp=24,r=0.42,e=0.88,a=1,p=1,c="#ff8ac8",d="Desliza pela sala e deixa bolhas no caminho."},
  cebola={n="Cebola Chorona",hp=30,r=0.42,e=0.88,a=2,p=1.3,c="#d88ae0",d="Joga nuvens de fedor. Não fique parado dentro delas."},
- escova={n="Escova",hp=34,r=0.44,e=0.86,a=2,p=1.4,c="#5aeadc",d="Se você bate, ela solta espinhos. Bata e saia de perto."},
- pato={n="Pato do Banho",hp=32,r=0.44,e=0.98,a=3,p=1.5,c="#ffd23a",d="Os tiros dele batem na parede e voltam."},
+ escova={n="Escova",hp=34,r=0.44,e=0.86,a=2,p=1.4,c="#5aeadc",d="Se você bate, sobem espinhos em volta dela. Bata e saia de perto."},
+ pato={n="Pato do Banho",hp=32,r=0.44,e=0.98,a=3,p=1.5,c="#ffd23a",d="Três bicadas seguidas. QUAC!"},
  vassoura={n="Vassoura",hp=44,r=0.42,e=0.86,a=3,p=1.7,c="#ffc04a",d="Corre até você e varre tudo em volta."},
  termometro={n="Termômetro",hp=30,r=0.38,e=0.84,a=4,p=1.6,c="#ff5a5a",d="Marca uma linha e solta febre pela sala toda."},
  guia={n="Guia de Passeio",hp=40,r=0.44,e=0.86,a=4,p=1.6,c="#ff4a6a",d="Laça você de longe e puxa para perto."},
  rojao={n="Rojão",hp=26,r=0.38,e=0.82,a=5,p=1.3,c="#6a9aff",d="Voa até você e estoura. Pega os outros monstros também."},
- espelho={n="Espelho",hp=38,r=0.44,e=0.88,a=5,p=1.9,c="#8ae0ff",d="Só atira quando você ataca."},
- cone={n="Cone da Vergonha",hp=52,r=0.50,e=0.92,a=6,p=2.1,c="#a8e8ff",d="Pula bem alto e cai em cima de você."},
+ espelho={n="Espelho",hp=38,r=0.44,e=0.88,a=5,p=1.9,c="#8ae0ff",d="Quando você ataca, ele devolve um raio de luz."},
+ cone={n="Cone da Vergonha",hp=52,r=0.50,e=0.92,a=6,p=2.1,c="#a8e8ff",d="Pula bem alto, cai em cima de você e o chão treme."},
  fita={n="Fita Grudenta",hp=46,r=0.44,e=0.92,a=6,p=1.6,c="#b88aff",d="Rola pela sala e deixa cola no chão. A cola te deixa lento."}}
 M.ORD_MON={"pepino","pulga","borrifador","balao","robozinho","bolapelo","papelao","cortador","pantufa","ratocorda","secador","despertador","meia","remedio","espanador","limao","sabonete","cebola","escova","pato","vassoura","termometro","guia","rojao","espelho","cone","fita"}
 M.BOSS={
- aspirador={n="Rei Aspirador",c="#ff7a6a",at={"puxa","corrida","leque"},d="O inimigo número um. Suga todo mundo."},
- banheira={n="Banheira",c="#6ae0ff",at={"chuva","paredao","pisao"},d="Hora do banho. Corre."},
- caixa={n="Caixa de Transporte",c="#5affe0",at={"teleporte","pisao","corrida"},d="Ninguém entra por vontade própria."},
- agulha={n="Doutora Agulha",c="#7affa0",at={"leque","cruz","invoca"},d="Diz que não vai doer nada."},
- cachorro={n="Cachorro do Vizinho",c="#ffb06a",at={"corrida","pisao","chuva"},d="Late, baba e corre atrás."},
- porta={n="Porta Fechada",c="#d08aff",at={"paredao","cruz","invoca"},d="Todo gato odeia uma porta fechada."},
- trovao={n="Trovão",c="#8ab0ff",at={"chuva","cruz","teleporte"},d="Assusta até o Sombra."},
- lavadora={n="Lavadora",c="#a0c8ff",at={"pisao","leque","puxa"},d="Engole meias. E gatos distraídos."}}
+ aspirador={n="Rei Aspirador",c="#ff7a6a",at={"mangueira","engole","escovao","corrida"},d="O inimigo número um. Suga todo mundo."},
+ banheira={n="Banheira",c="#6ae0ff",at={"enxurrada","jatao","geiser","tampada"},d="Hora do banho. Corre."},
+ caixa={n="Caixa de Transporte",c="#5affe0",at={"bote","maos","tesouros","tampada"},d="Ninguém entra por vontade própria."},
+ agulha={n="Doutora Agulha",c="#7affa0",at={"espetadas","costura","injecoes","invoca"},d="Diz que não vai doer nada."},
+ cachorro={n="Cachorro do Vizinho",c="#ffb06a",at={"mordidas","rabada","enterra","patada"},d="Late, baba e corre atrás."},
+ porta={n="Porta Fechada",c="#d08aff",at={"portadas","corredor","maos","invoca"},d="Todo gato odeia uma porta fechada."},
+ trovao={n="Trovão",c="#8ab0ff",at={"raios","varredura","trovoada","teleporte"},d="Assusta até o Sombra."},
+ lavadora={n="Lavadora",c="#a0c8ff",at={"centrifuga","roupa_suja","enxurrada","tampada"},d="Engole meias. E gatos distraídos."}}
 M.ORD_BOSS={"aspirador","banheira","caixa","agulha","cachorro","porta","trovao","lavadora"}
 M.CORPO={pepino=0.71,pulga=0.65,borrifador=0.52,balao=0.74,robozinho=0.88,bolapelo=0.62,papelao=0.90,cortador=0.67,pantufa=0.83,ratocorda=0.85,secador=0.68,despertador=0.59,meia=0.64,remedio=0.62,espanador=0.67,limao=0.95,sabonete=0.81,cebola=0.93,escova=0.61,pato=1.02,vassoura=0.74,termometro=0.74,guia=0.75,rojao=0.71,espelho=0.59,cone=0.98,fita=0.82,aspirador=0.93,banheira=0.80,caixa=0.81,agulha=0.80,cachorro=0.75,porta=0.65,trovao=0.79,lavadora=0.74,morte=0.62}
 M.ORD_CORPO={"pepino","pulga","borrifador","balao","robozinho","bolapelo","papelao","cortador","pantufa","ratocorda","secador","despertador","meia","remedio","espanador","limao","sabonete","cebola","escova","pato","vassoura","termometro","guia","rojao","espelho","cone","fita","aspirador","banheira","caixa","agulha","cachorro","porta","trovao","lavadora","morte"}
-M.GOLPES={"leque","cruz","chuva","pisao","corrida","invoca","puxa","paredao","teleporte"}
+M.GOLPES={"maos","trovoada","costura","raios","patada","varredura","corrida","pisao"}
 M.FEIT={{"",""},{"em Chamas","#ff6a2a"},{"de Gelo","#6ad8ff"},{"de Ouro","#ffcf3a"},{"Venenoso","#8aff3a"},{"das Trevas","#7a3aff"},{"Cor-de-Rosa","#ff7ac8"}}
 M.AD={
  unhas={n="Unhas Afiadas",d="+25% de dano"},bigodes={n="Bigodes Longos",d="+22% de alcance e +8% de dano"},mola={n="Mola",d="Seus tiros quicam mais uma vez"},

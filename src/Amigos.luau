@@ -88,6 +88,7 @@ function CLI.bz(a) J.bate_zona(a[1],a[2],nome_ok(a[3])) end
 function CLI.pc(a) A.rx=true;J.poca(v_(a[1]),n_(a[2]),n_(a[3]),a[4],a[5],nome_ok(a[6]));A.rx=false end
 function CLI.mo(a) local x=M[a[1]];if x then J.arco(x,v_(a[2]),n_(a[3]),n_(a[4])) end end
 function CLI.sa(a) local x=M[a[1]];if x then x.p=x.p:Lerp(v_(a[2]),.5);J.salta(x,v_(a[3]),n_(a[4]),n_(a[5])) end end
+function CLI.gv(a) J.golpe_cli(M[a[1]],a[2],a[3]) end
 function CLI.va(a) J.varrida(v_(a[1]),n_(a[2])) end
 function CLI.pu(a) J.puxada(a[1],v_(a[2]),a[3]) end
 function CLI.ex(a) J.explode(v_(a[1]),n_(a[2]),0,a[3],a[4],nome_ok(a[5])) end
