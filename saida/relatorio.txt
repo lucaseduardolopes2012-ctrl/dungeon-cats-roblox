@@ -1,14 +1,5 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
   teste e2 COMPLETE 
-mon0_1 182 pecas, faltou 0 145 KB
-  ok ensaio mon0_1 107931870253379 Approved
-foto ok mon0_1 620020
-mon3_1 182 pecas, faltou 0 146 KB
-  ok ensaio mon3_1 115347473280576 Approved
-foto ok mon3_1 622213
-sala2 228 pecas, faltou 0 175 KB
-  ok ensaio sala2 102585083497074 Approved
-foto ok sala2 424827
-sala5 318 pecas, faltou 0 247 KB
-  ok ensaio sala5 115847563535272 Approved
-foto ok sala5 590684
+tinta 228 pecas, faltou 0 175 KB
+  ok ensaio tinta 138761653506569 Approved
+foto ok tinta 424439
