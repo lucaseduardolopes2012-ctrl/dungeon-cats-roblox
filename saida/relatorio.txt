@@ -1,21 +1,8 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok carimbo 82117813044069 Reviewing
-  ok ic_ad0 78948172187930 Reviewing
-  ok ic_ad1 119713342655998 Reviewing
-  ok ic_ad2 94036105886187 Reviewing
-  ok ic_gatos0 102235165978883 Approved
-  ok ic_mon0 135715867277638 Reviewing
-  ok ic_mon1 94371808220793 Reviewing
-  ok ic_mon2 86167602420302 Reviewing
-  ok ic_roupa0 94207797695100 Reviewing
-  ok ic_roupa1 130410397552074 Reviewing
-  ok lg_gatos0 121401593566192 Reviewing
-  ok lg_gatos1 135571082468432 Reviewing
-  ok lg_letra0 92855241259503 Reviewing
-  ok lg_letra1 117295142157207 Reviewing
-  ok lg_letra2 71948056851390 Reviewing
+  ok ensaio_osso 140582626623843 Approved
+  teste osso COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":19}'
+publicar: 200 b'{"versionNumber":20}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692

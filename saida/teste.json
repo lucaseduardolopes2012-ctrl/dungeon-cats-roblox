@@ -3,20 +3,20 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 1.320819156942889 de 35/35\nC esperou 10s itens 878/878\nC fps=24 pior=321ms leve=0 tela=732x360 cap=2 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=113 SceneTriangleCount=312259 InstanceCount=50619 mem=767\nC fps=22 pior=347ms leve=0 tela=732x360 cap=2 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=90 SceneTriangleCount=311403 InstanceCount=50803 mem=754\nC fps=33 pior=224ms leve=0 tela=732x360 cap=2 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=87 SceneTriangleCount=326709 InstanceCount=50728 mem=775\nC fps=31 pior=144ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=82 SceneTriangleCount=120420 InstanceCount=50615 mem=706\nC fps=44 pior=129ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=82 SceneTriangleCount=120412 InstanceCount=51252 mem=693\nC fps=59 pior=70ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=91 SceneTriangleCount=120394 InstanceCount=51164 mem=696\nC fps=59 pior=144ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=3 SceneDrawcallCount=145 SceneTriangleCount=122458 InstanceCount=51269 mem=680\nC fps=59 pior=139ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=6 SceneDrawcallCount=121 SceneTriangleCount=148994 InstanceCount=51309 mem=628\nC fps=59 pior=84ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=6 SceneDrawcallCount=111 SceneTriangleCount=142912 InstanceCount=51426 mem=684\nC fps=59 pior=59ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=102 SceneTriangleCount=128022 InstanceCount=51623 mem=641\nC fps=59 pior=56ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=171 SceneTriangleCount=126178 InstanceCount=51638 mem=678\nC fps=59 pior=58ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=5 SceneDrawcallCount=112 SceneTriangleCount=128310 InstanceCount=51675 mem=639\nC fps=59 pior=43ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=92 SceneTriangleCount=117970 InstanceCount=51660 mem=656\nC fps=59 pior=146ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=135 SceneTriangleCount=142777 InstanceCount=51692 mem=688",
+   "diario": "carga 1.5352300480008125 de 35/35\nC esperou 7s itens 840/840\nC fps=57 pior=122ms leve=0 tela=732x360 cap=6 fase=livro pagina=album monstros=0 SceneDrawcallCount=130 SceneTriangleCount=320686 InstanceCount=51935 mem=986\nC fps=59 pior=53ms leve=0 tela=732x360 cap=6 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=133 SceneTriangleCount=320866 InstanceCount=52000 mem=967\nC fps=57 pior=135ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=143 SceneTriangleCount=321184 InstanceCount=52392 mem=994\nC fps=59 pior=110ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=143 SceneTriangleCount=321164 InstanceCount=52056 mem=995\nC fps=54 pior=223ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=474\nC fps=54 pior=0ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=273\nC fps=54 pior=0ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=258",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0xe7142240433d3423",
-    "caramelo": "table: 0xb9d8fd987e3e2bfd",
-    "pelado": "table: 0xbc29deaa870672fb",
-    "nuvem": "table: 0xcd48be104b5eb148"
+    "mistica": "table: 0xbcbe2bc10d258bb0",
+    "caramelo": "table: 0x5369d47f03bc7c19",
+    "pelado": "table: 0xe0c1e24d088e6a29",
+    "nuvem": "table: 0xecc04c55092a5691"
    },
    "atributos": {
-    "carregou": 0.11660828907042742,
+    "carregou": 0.11762029398232698,
     "ensaio": true,
     "servidor": true
    },
