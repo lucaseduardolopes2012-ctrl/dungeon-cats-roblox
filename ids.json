@@ -2,6 +2,7 @@
  "imagens": {
   "brilho": 98400224278515,
   "carimbo": 82117813044069,
+  "ceu": 91202130932438,
   "espiral1": 109605936964476,
   "espiral2": 84796891242120,
   "estrela": 109899597734411,
@@ -316,6 +317,7 @@
   "ensaio/e5.py": "091b4e3529e34376",
   "imagens/brilho.png": "a3aa6d20eb635f52",
   "imagens/carimbo.png": "5cbf0c1ec4fb905a",
+  "imagens/ceu.jpg": "a29c80be1469da85",
   "imagens/espiral1.png": "611e436ce0577987",
   "imagens/espiral2.png": "78a136729b8bcfb2",
   "imagens/estrela.png": "e8126ad7c4d86243",
