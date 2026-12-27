@@ -28,7 +28,7 @@ def sobe(nome,arq,tipo,ct,uid):
         if r:return r
         time.sleep(5)
 def sobe1(nome,arq,tipo,ct,uid):
-    lim=uuid.uuid4().hex;req=json.dumps(dict(assetType=tipo,displayName=('DC '+nome)[:50],description='Dungeon Cats',creationContext=dict(creator=dict(userId=str(uid)))))
+    lim=uuid.uuid4().hex;req=json.dumps(dict(assetType=tipo,displayName=('DC '+nome)[:50],description='Meowgeon',creationContext=dict(creator=dict(userId=str(uid)))))
     c=b''.join([b'--',lim.encode(),b'\r\nContent-Disposition: form-data; name="request"\r\n\r\n',req.encode(),b'\r\n--',lim.encode(),b'\r\nContent-Disposition: form-data; name="fileContent"; filename="',os.path.basename(arq).encode(),b'"\r\nContent-Type: ',ct.encode(),b'\r\n\r\n',open(arq,'rb').read(),b'\r\n--',lim.encode(),b'--\r\n'])
     s,b=http('POST',API+'/assets/v1/assets',c,{'Content-Type':'multipart/form-data; boundary='+lim},t=300)
     if s!=200:diz('  ERRO subir',nome,s,b[:300]);return None
@@ -96,7 +96,10 @@ def main():
         s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
         if not o.get('universeId'):fotos(ids);diz('FALTA PERMISSAO na chave para criar o jogo');return 1
         ids['universo'],ids['lugar']=o['universeId'],o['rootPlaceId'];grava(ids);diz('jogo novo',ids['universo'],ids['lugar'])
-        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Dungeon Cats',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
+    if ids.get('nome')!='Meowgeon':
+        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Meowgeon',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
+        diz('nome do jogo:',s,b[:200] if s!=200 else 'Meowgeon')
+        if s==200:ids['nome']='Meowgeon';grava(ids)
     if ids['sons']: # som so toca se o jogo tiver licenca para usar
         s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in ids['sons'].values()])).encode(),{'Content-Type':'application/json-patch+json'},vezes=2);diz('licenca dos sons:',s,b[:300])
     x=monta(ids);s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),x,{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300]);pub=s==200

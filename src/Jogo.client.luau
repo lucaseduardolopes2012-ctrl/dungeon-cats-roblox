@@ -1,4 +1,4 @@
--- Dungeon Cats no Roblox: liga as partes e bate o relógio. O jogo inteiro roda no aparelho, como no original.
+-- Meowgeon no Roblox: liga as partes e bate o relógio. O jogo inteiro roda no aparelho, como no original.
 local RS=game:GetService("ReplicatedStorage");local eu=game:GetService("Players").LocalPlayer;local RUN=game:GetService("RunService");local H=game:GetService("HttpService")
 local C=require(RS:WaitForChild("Comum"));local ev=RS:WaitForChild("Ev");local pede=RS:WaitForChild("Pede");local MODELOS=RS:WaitForChild("Modelos");local pg=eu:WaitForChild("PlayerGui")
 local IMG=C.D.ids.imagens or {};local J={C=C,Da=require(RS:WaitForChild("Tabelas")),MODELOS=MODELOS,pg=pg};local nd=0
