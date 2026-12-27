@@ -35,13 +35,13 @@ task.spawn(function() while true do task.wait(4);if sujo then sujo=false;ev:Fire
 require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Golpes"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J);require(RS:WaitForChild("Cine"))(J)
 _G.DC=J
 function J.pedecap() end -- agora vem tudo na telinha de espera
-J.MP:FireServer("oi");J.fundo();pcall(J.prepara_livro);J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)
+J.MP:FireServer("oi");J.fundo();pcall(J.enche_golpes);pcall(J.prepara_livro);J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)
 -- mede o celular o tempo todo e alivia sozinho quando pesa
 local q,ac,ruim,bom=0,0,0,0;local LI=game:GetService("Lighting");local br=LI:FindFirstChild("Brilho");local soma,mxd=0,0
-RUN.RenderStepped:Connect(function(d)
+RUN.RenderStepped:Connect(function(d) J.dreal=d
 	q+=1;ac+=d;mxd=math.max(mxd,d);if ac>=2 then local f=q/ac;J.fps=f;soma+=1;if f<(J.leve==0 and 29 or 22) then ruim+=1;bom=0 else bom+=1;ruim=0 end;if ruim>=3 and J.leve<2 then J.leve+=1;ruim=0;if J.leve>1 and br then br.Enabled=false end;if J.R then J.luz_sala(J.R) end;ev:FireServer("diario","aliviou para "..J.leve.." com fps "..math.floor(f)) end;q=0;ac=0 end
 	local o,e=xpcall(J.quadro,function(x) return tostring(x).." "..debug.traceback() end,d);if not o then J.erro(e) end
 	o,e=xpcall(J.quadro_livro,function(x) return tostring(x).." "..debug.traceback() end,d);if not o then J.erro(e) end
 end)
 pcall(function() workspace.CurrentCamera.CameraType=Enum.CameraType.Scriptable end)
-task.spawn(function() local ST=game:GetService("Stats");for _=1,14 do task.wait(10);local v=workspace.CurrentCamera.ViewportSize;local s="";for _,n in {"SceneDrawcallCount","SceneTriangleCount","InstanceCount","FrameTime","RenderCPUFrameTime","RenderGPUFrameTime","HeartbeatTime"} do pcall(function() local v_=ST[n];s..=" "..n.."="..(v_<9 and string.format("%.4f",v_) or math.floor(v_)) end) end;pcall(function() s..=" mem="..math.floor(ST:GetTotalMemoryUsageMb()) end);ev:FireServer("diario",string.format("fps=%d pior=%dms leve=%d tela=%dx%d cap=%d fase=%s pagina=%s monstros=%d%s",J.fps or 0,mxd*1000,J.leve,v.X,v.Y,J.cap,J.fase,J.tela,#J.mon,s));mxd=0 end end)
+task.spawn(function() local ST=game:GetService("Stats");for i_=1,50 do task.wait(i_<12 and 10 or 25);local v=workspace.CurrentCamera.ViewportSize;local s="";for _,n in {"SceneDrawcallCount","SceneTriangleCount","InstanceCount","FrameTime","RenderCPUFrameTime","RenderGPUFrameTime","HeartbeatTime"} do pcall(function() local v_=ST[n];s..=" "..n.."="..(v_<9 and string.format("%.4f",v_) or math.floor(v_)) end) end;pcall(function() s..=" mem="..math.floor(ST:GetTotalMemoryUsageMb()) end);for k,v in J.golmax or {} do s..=" "..k..":"..math.floor(v*1000) end;if J.golmax then table.clear(J.golmax) end;ev:FireServer("diario",string.format("fps=%d pior=%dms leve=%d tela=%dx%d cap=%d fase=%s pagina=%s monstros=%d%s",J.fps or 0,mxd*1000,J.leve,v.X,v.Y,J.cap,J.fase,J.tela,#J.mon,s));mxd=0 end end)

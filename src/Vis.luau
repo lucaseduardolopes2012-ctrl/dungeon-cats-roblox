@@ -259,15 +259,15 @@ local function poe(p,s,c,a,fig,rot) if k_>=#rl then return end;k_+=1;local q=rl[
 	if q.n~=n then q.n=n;if n=="brilho" then q.i.Image=im("brilho");q.i.ImageRectSize=Vector2.zero;q.i.ImageRectOffset=Vector2.zero;q.j.Visible=false else q.i.Image=FG;q.i.ImageRectSize=V(126,126);local x,y=n%8*128+1,n//8*128+1;q.i.ImageRectOffset=V(x,y);q.j.ImageRectOffset=V(x,y+512);q.j.Visible=true end end
 	if not q.a or abs(q.a-a)>.04 then q.a=a;q.i.ImageTransparency=1-a;q.j.ImageTransparency=1-a end;local gr=fig and rot or 0;if q.gr~=gr then q.gr=gr;q.i.Rotation=gr;q.j.Rotation=gr end;if not q.on then q.on=true;q.g.Enabled=true end end
 -- raios agora são bolinhas de luz tremendo, como no original
-local ondas={};function J.onda(p,r,c) if #ondas>14 then return end;local i,m=tela(V(r*2,r*2)*S,CF(p3(p,.05))*ANG(-PI/2,0,0),im("fx_anel"),c,fx);table.insert(ondas,{m=m,i=i,p=p,r=r,t=0}) end
-local Av={};Av.__index=Av
-function J.avisoN(a) local v=setmetatable({},Av);if a.c then v.i,v.a=tela(V(a.r*2,a.r*2)*S,CF(p3(a.p,.035))*ANG(-PI/2,0,0),im("fx_aviso"),cor("#ff3850"),fx);v.b=disco(.1,cor("#ff3850"),.5) else local c=cor("#ff3850");v.a=parte(V3(a.w*2*S,.06,a.l*S),CF(),c,fx,Enum.Material.Neon);v.a.Transparency=.75;v.b=parte(V3(a.w*2*S,.08,.1),CF(),c,fx,Enum.Material.Neon);v.b.Transparency=.5 end;v:quadro(0,a);return v end
+local ondas={};local on_={};function J.onda(p,r,c) if #ondas>14 then return end;local q=table.remove(on_);local i,m;if q then i,m=q[1],q[2];i.ImageColor3=c;i.ImageTransparency=0;m.CFrame=CF(p3(p,.05))*ANG(-PI/2,0,0) else i,m=tela(V(r*2,r*2)*S,CF(p3(p,.05))*ANG(-PI/2,0,0),im("fx_anel"),c,fx) end;table.insert(ondas,{m=m,i=i,p=p,r=r,t=0}) end
+local av_={};local Av={};Av.__index=Av
+function J.avisoN(a) local v=setmetatable({},Av);if a.c and #av_>0 then local q=table.remove(av_);v.i,v.a,v.b=q.i,q.a,q.b;v.c=true;v.a.Size=V3(a.r*2*S,a.r*2*S,.05) elseif a.c then v.c=true;v.i,v.a=tela(V(a.r*2,a.r*2)*S,CF(p3(a.p,.035))*ANG(-PI/2,0,0),im("fx_aviso"),cor("#ff3850"),fx);v.b=disco(.1,cor("#ff3850"),.5) else local c=cor("#ff3850");v.a=parte(V3(a.w*2*S,.06,a.l*S),CF(),c,fx,Enum.Material.Neon);v.a.Transparency=.75;v.b=parte(V3(a.w*2*S,.08,.1),CF(),c,fx,Enum.Material.Neon);v.b.Transparency=.5 end;v:quadro(0,a);return v end
 function Av:quadro(u,a) if a.c then self.a.CFrame=CF(p3(a.p,.035))*ANG(-PI/2,0,0);self.b.CFrame=CF(p3(a.p,.05))*DEIT;local z=max(.05,a.r*2*u*S);self.b.Size=V3(.08,z,z) else local r=CFrame.lookAt(p3(a.p,.035),p3(a.p+a.d,.035));self.a.CFrame=r*CF(0,0,-a.l*.5*S);local l=max(.05,a.l*u*S);self.b.Size=V3(a.w*2*S,.08,l);self.b.CFrame=r*CF(0,.05,-l*.5) end end
-function Av:some() self.a:Destroy();self.b:Destroy() end
-local Po={};Po.__index=Po
-function J.pocaN(p,r,c,k) local z=r*2.24*S;local i,m=tela(V(z,z),CF(p3(p,.03+rng:NextNumber(0,.01)))*ANG(-PI/2,0,0)*ANG(0,0,rng:NextNumber(0,TAU)),im("fx_poca"),c,fx);local v=setmetatable({r=r,k=k,m=m,i=i,z=z},Po);return v end
+function Av:some() if self.c then self.a.CFrame=CF(0,-90,0);self.b.CFrame=CF(0,-90,0);table.insert(av_,self) else self.a:Destroy();self.b:Destroy() end end
+local po_={};local Po={};Po.__index=Po
+function J.pocaN(p,r,c,k) local z=r*2.24*S;local cf=CF(p3(p,.03+rng:NextNumber(0,.01)))*ANG(-PI/2,0,0)*ANG(0,0,rng:NextNumber(0,TAU));local q=table.remove(po_);local i,m;if q then i,m=q[1],q[2];i.ImageColor3=c;m.CFrame=cf else i,m=tela(V(z,z),cf,im("fx_poca"),c,fx) end;local v=setmetatable({r=r,k=k,m=m,i=i,z=z},Po);return v end
 function Po:quadro(e,a) local z=max(.05,self.z*e);self.m.Size=V3(z,z,.05);self.i.ImageTransparency=1-a*(self.k=="gas" and .6 or .9) end
-function Po:some() self.m:Destroy() end
+function Po:some() self.m.CFrame=CF(0,-90,0);table.insert(po_,{self.i,self.m}) end
 local ct={};for i=1,6 do ct[i]=false end
 local function arco(i) if not ct[i] then local g,m=tela(V(4,4),CF(0,-90,0),im("fx_corte"),W,fx);g.Parent.LightInfluence=0;ct[i]={m=m,i=g} end;return ct[i] end
 -- números e falas
@@ -346,7 +346,7 @@ function J.desenha(d)
 	for _,r in J.raios do local l=(r.a-r.b).Magnitude;local z=r.z or 0;local n=l<7 and 12 or 22;local e=z<=0 and .36 or (z>.3 and min(z,1)*2.3 or .8)*r.t/.25;for i=0,n-1 do local p=r.a:Lerp(r.b,i/(n-1));poe(V3(p.X+rng:NextNumber(-.13,.13),.6,p.Y+rng:NextNumber(-.13,.13)),e,r.c,z<=0 and .95 or .6) end end
 	for i=k_+1,ka do rl[i].g.Enabled=false;rl[i].on=false end;ka=k_
 	for i=#J.raios,1,-1 do J.raios[i].t-=d;if J.raios[i].t<=0 then table.remove(J.raios,i) end end
-	for i=#ondas,1,-1 do local o=ondas[i];o.t+=d*3.6;local k=min(1,o.t);local z=o.r*2*(.3+.8*k)*S;o.m.Size=V3(z,z,.05);o.i.ImageTransparency=k;if k>=1 then o.m:Destroy();table.remove(ondas,i) end end
+	for i=#ondas,1,-1 do local o=ondas[i];o.t+=d*3.6;local k=min(1,o.t);local z=o.r*2*(.3+.8*k)*S;o.m.Size=V3(z,z,.05);o.i.ImageTransparency=k;if k>=1 then o.m.CFrame=CF(0,-90,0);table.insert(on_,{o.i,o.m});table.remove(ondas,i) end end
 	for i=#J.num,1,-1 do J.num[i].t+=d;if J.num[i].t>.8 then table.remove(J.num,i) end end
 	for i,q in nu do local n=J.num[#J.num-i+1];q.g.Enabled=n~=nil and not J.folha;if n then local a=math.clamp(2.4-n.t*3,0,1);local z=.46*n.z*(1+max(0,.12-abs(n.t))*4);q.p.Position=p3(n.p,n.y+max(0,n.t)*1.5);q.g.Size=UDim2.fromScale(11*z*S*.5,z*S);numero(q,n.s);for i=1,q.u do local g=q.l[i];g.ImageColor3=i%2==1 and CB or n.c;g.ImageTransparency=1-a end end end
 	if J.cirL and J.cirL.Parent then J.cirL.Transparency=.35+.35*sin(tt*2.1) end
