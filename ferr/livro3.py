@@ -78,15 +78,23 @@ def folha(nome,L,k):
     A.save(IM+nome+'.png');print(nome,len(L))
 folha('ic_gatos',['g_'+g for g in G],4);folha('ic_mon',MO,6);folha('ic_roupa',RO,5)
 ex=[n for n in ('caveira','perigo','coracao','coroa','loja','segredo','moeda','chave','bomba') if n not in AD];folha('ic_ad',AD+ex,7)
-# a letra do jogo (Berkshire Swash), cheia e contorno
-C="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÀÂÃÇÉÊÍÓÔÕÚáàâãçéêíóôõú!?.,:;-+%()'·";F=ImageFont.truetype('/root/.fonts/titulo.ttf',72);LE={};a1=Image.new('L',(1024,1024));a2=Image.new('L',(1024,1024));x=y=2;alt=106;asc=F.getmetrics()[0]
-for c in C:
-    w=F.getlength(c);bw=int(w)+36
-    if x+bw>1022:x=2;y+=alt
-    assert y+alt<1024,c
-    ImageDraw.Draw(a1).text((x+18,y+4),c,255,F);ImageDraw.Draw(a2).text((x+18,y+4),c,255,F,stroke_width=7,stroke_fill=255);LE[c]=[x,y,bw,round(w,1)];x+=bw+2
-for n,a in (('lt_cheia',a1),('lt_borda',a2)):
-    o=np.zeros((1024,1024,4),np.uint8);o[...,:3]=255;o[...,3]=np.array(a);cv2.imwrite(IM+n+'.png',o)
-json.dump(dict(tel=T,gato=dict(aventura=B['gato_aventura'],gatos=B['gato_gatos']),nf=NF,ico=ICO,let=LE,lz=72,lh=alt),open('/home/claude/gatos/roblox/fonte/livro.json','w'),separators=(',',':'))
+# a Bichana (letra propria do jogo): titulo e texto, cheia e contorno, com os pares ajustados
+C="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÀÂÃÇÉÊÍÓÔÕÚáàâãçéêíóôõú!?.,:;-+%()'·º…/“”×";BI='/home/claude/gatos/fonte_bichana/'
+from fontTools.ttLib import TTFont
+FIN=''.join(chr(c) for c in sorted(TTFont(BI+'Bichana-Titulo.ttf').getBestCmap()) if 0xE000<=c<0xE200 and chr(c-0xE000) in C) # finais com rabo
+def atlas(arq,z,alt,nomes,bord,C=C,luz=False):
+    F=ImageFont.truetype(BI+arq,z);E={};a1=Image.new('L',(1024,1024));a2=Image.new('L',(1024,1024));x=y=2;fol=bord+11
+    for c in C:
+        w=F.getlength(c);bw=int(w)+fol*2
+        if x+bw>1022:x=2;y+=alt
+        assert y+alt<=1024,c
+        ImageDraw.Draw(a1).text((x+fol,y+4),c,255,F);ImageDraw.Draw(a2).text((x+fol,y+4),c,255,F,stroke_width=bord,stroke_fill=255);E[c]=[x,y,bw,round(w,1)];x+=bw+2
+    print(arq,'ultima linha',y+alt)
+    lu=np.interp((np.arange(1024)-2)%alt/alt,[.15,.45,.62,.95],[1,1,.86,.74]) if luz else np.ones(1024)
+    for n,a in zip(nomes,(a1,a2)):o=np.zeros((1024,1024,4),np.uint8);o[...,:3]=(255*(lu if n==nomes[0] else np.ones(1024)))[:,None,None];o[...,3]=np.array(a);cv2.imwrite(IM+n+'.png',o)
+    return dict(l=E,z=z,h=alt,f=fol)
+AT=atlas('Bichana-Titulo.ttf',62,92,('lt_cheia','lt_borda'),6,C+FIN,True);AM=atlas('Bichana-Texto.ttf',54,82,('lm_cheia','lm_borda'),4);PAR=json.load(open(BI+'pares.json'))
+Image.open(BI+'logo.png').resize((1024,697),Image.LANCZOS).save(IM+'logo.png')
+json.dump(dict(tel=T,gato=dict(aventura=B['gato_aventura'],gatos=B['gato_gatos']),nf=NF,ico=ICO,let=AT,mao=AM,par={k:round(v/1080,4) for k,v in PAR.items()}),open('/home/claude/gatos/roblox/fonte/livro.json','w'),separators=(',',':'))
 for g in glob.glob(IM+'l_g_*')+glob.glob(IM+'s_g_*'):os.remove(g)
 F=glob.glob(IM+'*');print(len(F),'imagens',sum(os.path.getsize(x) for x in F)//1024,'KB')

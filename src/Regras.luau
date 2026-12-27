@@ -88,7 +88,7 @@ function J.andar()
 		break
 	end
 	J.aqui="0,0";if pl("mapa")>0 then J.revela() end
-	J.sala("");J.anuncio(J.titulo(J.cap),"Capítulo "..J.cap);J.marca()
+	J.sala("");if not J.folha then J.anuncio(J.titulo(J.cap),"Capítulo "..J.cap) end;J.marca()
 end
 function J.revela() for _,m in J.mapa do m.sabe=true end end
 function J.guarda() if not J.sl.t then return end;J.sl.itens={};for _,q in J.itens do table.insert(J.sl.itens,{k=q.k,ad=q.ad,p=q.p,preco=q.preco}) end end

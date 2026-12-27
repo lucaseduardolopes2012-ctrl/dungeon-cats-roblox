@@ -190,7 +190,13 @@ function Po:some() self.m:Destroy() end
 local ct={};for i=1,6 do ct[i]=false end
 local function arco(i) if not ct[i] then local o=molde("objetos","corte");if not o then return end;local m=o:Clone();m.Material=Enum.Material.Neon;pcall(function() m.TextureID="" end);m.CastShadow=false;m.Parent=fx;ct[i]=m end;return ct[i] end
 -- números e falas
-local nu={};for i=1,14 do local p=parte(V3(.1,.1,.1),CF(0,-60,0));p.Transparency=1;local g=novo("BillboardGui",{Size=UDim2.fromScale(12,3),LightInfluence=0,AlwaysOnTop=true,Enabled=false},p);nu[i]={p=p,g=g,l=novo("TextLabel",{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),TextScaled=true,Font=Enum.Font.Fondamento,TextStrokeColor3=cor("#3a1d5a")},g)} end
+-- números de dano com a letra do jogo
+local LT=J.C.D.livro.let;local im=J.im
+local function numero(q,s) if q.t==s then return end;q.t=s;local L={};local w=0;for _,c in utf8.codes(s) do local m=LT.l[utf8.char(c)];table.insert(L,m or false);w+=m and m[4] or LT.z*.2 end;local e=.80/LT.z;local as=5.5;local k=math.min(1,as/(w*e));e*=k;local x=(as-w*e)/2;local n=0
+	for _,m in L do if m then for c=1,2 do n+=1;local g=q.l[n];if not g then g=novo("ImageLabel",{BackgroundTransparency=1,ZIndex=c},q.g);q.l[n]=g end;g.ZIndex=c;g.Image=im(c==1 and "lt_borda" or "lt_cheia");g.ImageRectOffset=Vector2.new(m[1],m[2]);g.ImageRectSize=Vector2.new(m[3],LT.h);g.Position=UDim2.fromScale((x-LT.f*e)/as,.5-.62*k);g.Size=UDim2.fromScale(m[3]*e/as,LT.h*e);g.Visible=true end end;x+=(m and m[4] or LT.z*.2)*e end
+	for i=n+1,q.n do q.l[i].Visible=false end;q.n=math.max(q.n,n);q.u=n end
+local CB=cor("#3a1d5a")
+local nu={};for i=1,14 do local p=parte(V3(.1,.1,.1),CF(0,-60,0));p.Transparency=1;local g=novo("BillboardGui",{Size=UDim2.fromScale(12,3),LightInfluence=0,AlwaysOnTop=true,Enabled=false},p);nu[i]={p=p,g=g,l={},t="",n=0} end
 -- ---------- câmera
 local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero
 function J.camera(d)
@@ -245,7 +251,7 @@ function J.desenha(d)
 	for i,p in linhas do local r=J.raios[i];if r then local a,b=p3(r.a,.6),p3(r.b,.6);local l=(b-a).Magnitude;local z=((r.z or .07)*(.6+.4*rng:NextNumber()))*2*S;p.Size=V3(z,.12,max(.1,l));if l>.01 then p.CFrame=CFrame.lookAt((a+b)/2,b) end;p.Color=r.c;p.Transparency=1-.85*math.clamp(r.t/(r.T or .2),0,1) elseif p.Position.Y>-50 then p.CFrame=CF(0,-90,0) end end
 	for i=#ondas,1,-1 do local o=ondas[i];o.t+=d*3.6;local k=min(1,o.t);o.m.Size=V3(o.r*2*(.3+.8*k)*S,.06,o.r*2*(.3+.8*k)*S);o.m.CFrame=CF(p3(o.p,.06));o.m.Transparency=k;if k>=1 then o.m:Destroy();table.remove(ondas,i) end end
 	for i=#J.num,1,-1 do J.num[i].t+=d;if J.num[i].t>.8 then table.remove(J.num,i) end end
-	for i,q in nu do local n=J.num[#J.num-i+1];q.g.Enabled=n~=nil;if n then local a=math.clamp(2.4-n.t*3,0,1);local z=.62*n.z*(1+max(0,.12-abs(n.t))*4);q.p.Position=p3(n.p,n.y+max(0,n.t)*1.5);q.g.Size=UDim2.fromScale(11*z*S*.5,z*S);q.l.Text=n.s;q.l.TextColor3=n.c;q.l.TextTransparency=1-a;q.l.TextStrokeTransparency=1-a end end
+	for i,q in nu do local n=J.num[#J.num-i+1];q.g.Enabled=n~=nil and not J.folha;if n then local a=math.clamp(2.4-n.t*3,0,1);local z=.62*n.z*(1+max(0,.12-abs(n.t))*4);q.p.Position=p3(n.p,n.y+max(0,n.t)*1.5);q.g.Size=UDim2.fromScale(11*z*S*.5,z*S);numero(q,n.s);for i=1,q.u do local g=q.l[i];g.ImageColor3=i%2==1 and CB or n.c;g.ImageTransparency=1-a end end end
 	if J.cirL and J.cirL.Parent then J.cirL.Transparency=.35+.35*sin(tt*2.1) end
 	J.descarrega();solta_hl();if J.painel then J.painel(d) end
 end
