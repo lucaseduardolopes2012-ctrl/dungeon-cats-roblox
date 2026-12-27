@@ -46,9 +46,9 @@ def monta(ids): # arquivo do jogo em xml
     def co(k,h):r=[int(h[i:i+2],16)/255 for i in (1,3,5)];return '<Color3 name="%s"><R>%f</R><G>%f</G><B>%f</B></Color3>'%(k,*r)
     src=lambda f:'<ProtectedString name="Source"><![CDATA[%s]]></ProtectedString>'%open(R+'src/'+f).read().replace(']]>',']] >')
     mapa=json.load(open(R+'modelos/mapa.json'));USA=set(re.findall(r'(\w+)=1',re.search(r'M\.USA=\{(.*?)\}',open(R+'src/Comum.luau').read()).group(1)));cheio=mapa;mapa={k:v for k,v in mapa.items() if k in USA};sala=json.load(open(R+'fonte/sala.json'));sala.pop('miudo',None);livro=json.load(open(R+'fonte/livro.json'))
-    dj=json.dumps(dict(mapa=mapa,sala=sala,livro=livro,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']==]' not in dj
+    dj=json.dumps(dict(vivas={os.path.splitext(f)[0]:1 for f in os.listdir(R+'imagens')},mapa=mapa,sala=sala,livro=livro,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']==]' not in dj
     dados='<ProtectedString name="Source"><![CDATA[return [==[%s]==]]]></ProtectedString>'%dj
-    L=it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',0)+fl('Contrast',0)+fl('Brightness',0))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.3)+fl('Size',18)+fl('Threshold',.92))
+    L=it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',0)+fl('Contrast',0)+fl('Brightness',0))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.45)+fl('Size',30)+fl('Threshold',.92))
     x='<roblox version="4">'+it('Workspace',st('Name','Workspace')+bo('StreamingEnabled',False)+fl('Gravity',196.2))+it('Lighting',st('Name','Lighting')+tk('Technology',4)+tk('LightingStyle',0)+bo('PrioritizeLightingQuality',True)+bo('GlobalShadows',False)+fl('Brightness',0)+fl('ExposureCompensation',0)+fl('EnvironmentDiffuseScale',0)+fl('EnvironmentSpecularScale',0)+fl('GeographicLatitude',18)+st('TimeOfDay','23:10:00')+co('Ambient','#ffffff')+co('OutdoorAmbient','#ffffff')+co('ColorShift_Top','#ffe9d6'),L)
     x+=it('Players',st('Name','Players')+bo('CharacterAutoLoads',False)+'<int name="MaxPlayers">4</int>')+it('ReplicatedStorage',st('Name','ReplicatedStorage'),it('ModuleScript',st('Name','Dados')+dados)+''.join(it('ModuleScript',st('Name',n)+src(n+'.luau')) for n in ('Comum','Tabelas','Regras','Mente','Vis','Tela','Livro')))
     x+=it('ServerScriptService',st('Name','ServerScriptService'),it('Script',st('Name','Servidor')+src('Servidor.server.luau')))+it('ServerStorage',st('Name','ServerStorage'),it('ModuleScript',st('Name','Ensaio')+'<ProtectedString name="Source"><![CDATA[return function()\n%s\nend]]></ProtectedString>'%open(R+'src/Servidor.server.luau').read()))+it('ReplicatedFirst',st('Name','ReplicatedFirst'),it('LocalScript',st('Name','Abertura')+src('Abertura.client.luau')))
@@ -91,7 +91,7 @@ def main():
             if a:ids[gr][n]=a;ids['sha'][pasta+'/'+f]=h;grava(ids)
             elif gr!='sons':falta+=1
     if falta:diz('faltaram',falta,'arquivos')
-    if 'g_caramelo' not in ids['modelos']:diz('SEM O LIVRO: nao publiquei, fica a versao anterior');return 0
+    if 'livro3d' not in ids['modelos'] or 'g_caramelo' not in ids['modelos']:diz('SEM O LIVRO: nao publiquei, fica a versao anterior');return 0
     if not ids.get('universo'):
         s,b=http('POST',API+'/universes/v1/universes/create',json.dumps(dict(templatePlaceId=95206881,isPublish=False)).encode(),{'Content-Type':'application/json'});o=J(b);diz('criar jogo:',s,b[:300] if s!=200 else '')
         if not o.get('universeId'):fotos(ids);diz('FALTA PERMISSAO na chave para criar o jogo');return 1
