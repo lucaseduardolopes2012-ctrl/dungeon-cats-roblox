@@ -3,20 +3,20 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 0.6273429759312421 de 35/35\nC esperou 39s itens 875/875\nC fps=31 pior=373ms leve=0 tela=732x360 cap=2 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=110 SceneTriangleCount=338534 InstanceCount=51130 mem=724\nC fps=35 pior=316ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=85 SceneTriangleCount=125320 InstanceCount=51132 mem=686\nC fps=47 pior=153ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=159 SceneTriangleCount=160898 InstanceCount=51212 mem=699\nC fps=55 pior=61ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=105 SceneTriangleCount=128666 InstanceCount=51210 mem=666\nC fps=47 pior=49ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=2 SceneDrawcallCount=112 SceneTriangleCount=122456 InstanceCount=51206 mem=670\nC fps=48 pior=71ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=6 SceneDrawcallCount=214 SceneTriangleCount=294554 InstanceCount=51231 mem=687\nC fps=47 pior=144ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=1 SceneDrawcallCount=104 SceneTriangleCount=125978 InstanceCount=51219 mem=674\nC fps=49 pior=130ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=127 SceneTriangleCount=140026 InstanceCount=51237 mem=673\nC fps=56 pior=71ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=85 SceneTriangleCount=115018 InstanceCount=51253 mem=657\nC fps=51 pior=65ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=4 SceneDrawcallCount=116 SceneTriangleCount=143285 InstanceCount=51276 mem=651\nC fps=51 pior=101ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=98 SceneTriangleCount=112672 InstanceCount=51248 mem=642\nC fps=50 pior=134ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=88 SceneTriangleCount=114382 InstanceCount=51210 mem=381\nC fps=50 pior=0ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=88 SceneTriangleCount=114382 InstanceCount=51210 mem=336",
+   "diario": "carga 0.6585427549434826 de 35/35\nC esperou 16s itens 878/878\nC fps=29 pior=183ms leve=0 tela=732x360 cap=2 fase=livro pagina=album monstros=0 SceneDrawcallCount=111 SceneTriangleCount=326027 InstanceCount=50616 mem=810\nC fps=55 pior=165ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=106 SceneTriangleCount=113420 InstanceCount=50626 mem=775\nC fps=53 pior=67ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=87 SceneTriangleCount=111364 InstanceCount=50743 mem=783\nC fps=52 pior=208ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=82 SceneTriangleCount=109480 InstanceCount=51378 mem=783\nC fps=59 pior=53ms leve=0 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=83 SceneTriangleCount=113300 InstanceCount=51290 mem=772",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x865b43e979e4e3c2",
-    "caramelo": "table: 0x9c798d7fe09a89da",
-    "pelado": "table: 0x72b53184ac39dada",
-    "nuvem": "table: 0xa72418f5f59ba9a6"
+    "mistica": "table: 0xf65d9c22be7d7500",
+    "caramelo": "table: 0x7a56f562d9c5c44b",
+    "pelado": "table: 0x4edad8b7f81bc3e9",
+    "nuvem": "table: 0xa40bf6f3a2638af8"
    },
    "atributos": {
-    "carregou": 0.11745194101240486,
+    "carregou": 0.23230277199763805,
     "ensaio": true,
     "servidor": true
    },
@@ -681,7 +681,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://79348229292019",
+       "tex": "rbxassetid://102111696726267",
        "t": [
         2.0200002193450928,
         0.06999999284744263,
@@ -713,7 +713,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://97713003753184",
+       "tex": "rbxassetid://121983171895161",
        "t": [
         2.0200002193450928,
         0.0010000000474974513,
