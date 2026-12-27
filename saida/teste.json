@@ -10,13 +10,13 @@
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x3fa2ca91cbd8a96c",
-    "caramelo": "table: 0x60479beb10a3980a",
-    "pelado": "table: 0x711a00107983b390",
-    "nuvem": "table: 0xf53a0b52c3407fb0"
+    "mistica": "table: 0x261a1ff0ec2311ab",
+    "caramelo": "table: 0xa5e14ccccf65cf52",
+    "pelado": "table: 0xcffc035a49b8fd39",
+    "nuvem": "table: 0x366b2927dc2b7a9c"
    },
    "atributos": {
-    "carregou": 0.11569272691849619,
+    "carregou": 0.10471600200980902,
     "ensaio": true,
     "servidor": true
    },
@@ -3490,7 +3490,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://104605186310476",
+       "tex": "rbxassetid://129728697664274",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3522,7 +3522,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://109095775756272",
+       "tex": "rbxassetid://96965603338434",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3554,7 +3554,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://106613129340420",
+       "tex": "rbxassetid://100811823858729",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3586,7 +3586,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://77608160481354",
+       "tex": "rbxassetid://123031606925696",
        "t": [
         0.42000001668930054,
         4.199999809265137,

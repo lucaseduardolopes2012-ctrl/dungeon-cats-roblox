@@ -1,7 +1,25 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok fx_palpebra 104341895943631 Reviewing
+  ok extras 91075630758547 Approved
+  ok g_barao 137253919199107 Approved
+  ok g_bigode 101159793456701 Approved
+  ok g_bolota 126797937403015 Approved
+  ok g_brisa 73999901478724 Approved
+  ok g_caramelo 78158414413128 Approved
+  ok g_cosmo 78585671786617 Approved
+  ok g_faisca 76351571587147 Approved
+  ok g_fraque 115662347100242 Approved
+  ok g_mistica 96123064756978 Approved
+  ok g_nuvem 105253246875867 Approved
+  ok g_pelado 92977403676054 Approved
+  ok g_pintado 129536715619418 Approved
+  ok g_sombra 78677349691746 Approved
+  ok v_bigode1 78963954784140 Approved
+  ok v_bigode2 113987695961967 Reviewing
+  ok v_bigode3 105437210078374 Reviewing
+  ok v_bigode4 140426535422745 Reviewing
+  ok v_morte 102532649434728 Approved
 na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
-licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":23}'
+licenca dos sons: 503 b'<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+publicar: 200 b'{"versionNumber":24}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
