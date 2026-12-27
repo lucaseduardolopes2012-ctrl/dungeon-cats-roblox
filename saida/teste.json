@@ -3,33 +3,33 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 1.3281686820555478 de 37/37\nC esperou 9s itens 874/874\nC fps=37 pior=240ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=178 SceneTriangleCount=167260 InstanceCount=53060 mem=769\nC fps=34 pior=202ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=159 SceneTriangleCount=162684 InstanceCount=53060 mem=721\nC fps=53 pior=463ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=8 SceneDrawcallCount=149 SceneTriangleCount=135593 InstanceCount=53732 mem=652\nC fps=29 pior=246ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=205 SceneTriangleCount=163884 InstanceCount=53898 mem=646\nC fps=43 pior=110ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=170 SceneTriangleCount=96159 InstanceCount=53926 mem=646\nC fps=34 pior=104ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=5 SceneDrawcallCount=235 SceneTriangleCount=185368 InstanceCount=54025 mem=673\nC fps=59 pior=41ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=161 SceneTriangleCount=163561 InstanceCount=54088 mem=663\nC fps=44 pior=123ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=177 SceneTriangleCount=159491 InstanceCount=54120 mem=661\nC fps=56 pior=110ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=162 SceneTriangleCount=164327 InstanceCount=54124 mem=667\nC fps=53 pior=152ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=9 SceneDrawcallCount=86 SceneTriangleCount=3145 InstanceCount=54201 mem=642\nC fps=56 pior=130ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=1 SceneDrawcallCount=163 SceneTriangleCount=174899 InstanceCount=54180 mem=660\nC fps=54 pior=59ms leve=0 tela=732x360 cap=7 fase=vira pagina= monstros=0 SceneDrawcallCount=158 SceneTriangleCount=161521 InstanceCount=54224 mem=686\nC fps=57 pior=109ms leve=0 tela=732x360 cap=7 fase=cine pagina= monstros=0 SceneDrawcallCount=126 SceneTriangleCount=171503 InstanceCount=54142 mem=677\nC fps=56 pior=124ms leve=0 tela=732x360 cap=7 fase=cine pagina= monstros=0 SceneDrawcallCount=54 SceneTriangleCount=82993 InstanceCount=54156 mem=675",
+   "diario": "carga 0.7698637507855892 de 37/37\nC esperou 9s itens 887/887\nC fps=22 pior=217ms leve=0 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=134 SceneTriangleCount=304808 InstanceCount=52883 FrameTime=0.0448 RenderCPUFrameTime=0.0443 RenderGPUFrameTime=0.0410 HeartbeatTime=0.0009 mem=831\nC aliviou para 1 com fps 15\nC fps=24 pior=178ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=9 SceneDrawcallCount=170 SceneTriangleCount=341610 InstanceCount=53094 FrameTime=0.0974 RenderCPUFrameTime=0.0969 RenderGPUFrameTime=0.1329 HeartbeatTime=0.0007 mem=734\nC fps=27 pior=3586ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=120 SceneTriangleCount=284368 InstanceCount=53019 FrameTime=0.0303 RenderCPUFrameTime=0.0296 RenderGPUFrameTime=0.0302 HeartbeatTime=0.0008 mem=789\nC fps=28 pior=176ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=6 SceneDrawcallCount=183 SceneTriangleCount=317847 InstanceCount=53122 FrameTime=0.0332 RenderCPUFrameTime=0.0327 RenderGPUFrameTime=0.0325 HeartbeatTime=0.0006 mem=704\nC fps=22 pior=179ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=128 SceneTriangleCount=288151 InstanceCount=53027 FrameTime=0.0071 RenderCPUFrameTime=0.0066 RenderGPUFrameTime=0.0325 HeartbeatTime=0.0037 mem=714\nC fps=30 pior=111ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=110 SceneTriangleCount=272128 InstanceCount=53131 FrameTime=0.0323 RenderCPUFrameTime=0.0319 RenderGPUFrameTime=0.0344 HeartbeatTime=0.0010 mem=725\nC fps=29 pior=141ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=143 SceneTriangleCount=294678 InstanceCount=53165 FrameTime=0.0316 RenderCPUFrameTime=0.0303 RenderGPUFrameTime=0.0321 HeartbeatTime=0.0009 mem=756\nC fps=25 pior=305ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=145 SceneTriangleCount=284090 InstanceCount=53225 FrameTime=0.0964 RenderCPUFrameTime=0.0320 RenderGPUFrameTime=0.1247 HeartbeatTime=0.0040 mem=750\nC fps=31 pior=130ms leve=1 tela=732x360 cap=1 fase=fim pagina=fim monstros=0 SceneDrawcallCount=156 SceneTriangleCount=213442 InstanceCount=53529 FrameTime=0.0290 RenderCPUFrameTime=0.0275 RenderGPUFrameTime=0.0294 HeartbeatTime=0.0013 mem=751\nC fps=28 pior=845ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=122 SceneTriangleCount=277480 InstanceCount=53126 FrameTime=0.0451 RenderCPUFrameTime=0.0443 RenderGPUFrameTime=0.3544 HeartbeatTime=0.0011 mem=439\nC fps=28 pior=0ms leve=1 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=122 SceneTriangleCount=277480 InstanceCount=53126 FrameTime=0.0451 RenderCPUFrameTime=0.0443 RenderGPUFrameTime=0.3544 HeartbeatTime=0.0111 mem=364",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x3d26dd97fe8d1124",
-    "caramelo": "table: 0x691e7c86b3f20602",
-    "pelado": "table: 0xd7a7a2d21660dd70",
-    "nuvem": "table: 0xd86b7eb516337e74"
+    "mistica": "table: 0x14097cda1d76fac9",
+    "caramelo": "table: 0xe21214b52bf409c8",
+    "pelado": "table: 0x60262010c7627b59",
+    "nuvem": "table: 0x2850d8bcb2e54ada"
    },
    "atributos": {
-    "carregou": 0.2156701220665127,
+    "carregou": 0.11546321399509907,
     "ensaio": true,
     "servidor": true
    },
    "erros": [],
    "filhos": [
     [
-     "Terrain",
-     "Terrain",
+     "Camera",
+     "Camera",
      0
     ],
     [
-     "Camera",
-     "Camera",
+     "Terrain",
+     "Terrain",
      0
     ]
    ],
@@ -3554,7 +3554,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://131517195979156",
+       "tex": "rbxassetid://92275360140509",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3650,7 +3650,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://124346832315180",
+       "tex": "rbxassetid://123527949752508",
        "t": [
         1.160701870918274,
         1.6374170780181885,
@@ -3665,16 +3665,16 @@
       {
        "n": "g_foice",
        "esp": [
-        1.64559,
-        0.23841,
-        2.3061
+        2.04906,
+        0.2436,
+        2.49339
        ],
        "pai": "g_foice_Node",
        "dupla": false,
        "cesp": [
-        -0.67335,
-        -1e-05,
-        1.04931
+        -0.61709,
+        0.00668,
+        1.0024
        ],
        "rot": [
         0,
@@ -3682,31 +3682,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://76873832287212",
        "t": [
-        1.6455914974212646,
-        0.23840665817260742,
-        2.3060972690582275
+        2.049055576324463,
+        0.24359700083732605,
+        2.4933857917785645
        ],
        "c": [
-        -0.6733458042144775,
-        -1.204758882522583e-05,
-        1.0493067502975464
+        -0.6170857548713684,
+        0.006676152348518372,
+        1.0024020671844482
        ]
       },
       {
        "n": "g_agulha",
        "esp": [
-        0.53623,
-        1.9036,
-        0.53659
+        0.5976,
+        1.85115,
+        0.39555
        ],
        "pai": "g_agulha_Node",
        "dupla": false,
        "cesp": [
-        -0.00036,
-        0.8815,
-        0.00028
+        8e-05,
+        0.84058,
+        0.00121
        ],
        "rot": [
         0,
@@ -3714,31 +3714,63 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://131274453022260",
        "t": [
-        0.536234438419342,
-        1.903595209121704,
-        0.5365906357765198
+        0.5975952744483948,
+        1.8511484861373901,
+        0.3955509662628174
        ],
        "c": [
-        -0.0003624260425567627,
-        0.8814979791641235,
-        0.0002818107604980469
+        7.846951484680176e-05,
+        0.8405786156654358,
+        0.0012138038873672485
+       ]
+      },
+      {
+       "n": "g_espinho",
+       "esp": [
+        0.98924,
+        1.72993,
+        0.87047
+       ],
+       "pai": "g_espinho_Node",
+       "dupla": false,
+       "cesp": [
+        -0.02097,
+        0.76197,
+        0.01127
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://121252300725283",
+       "t": [
+        0.9892445802688599,
+        1.729933500289917,
+        0.8704683780670166
+       ],
+       "c": [
+        -0.02096666395664215,
+        0.7619714736938477,
+        0.011267483234405518
        ]
       },
       {
        "n": "g_dentes",
        "esp": [
-        1.49581,
-        0.59692,
-        0.83575
+        1.64603,
+        0.66124,
+        0.97504
        ],
        "pai": "g_dentes_Node",
        "dupla": false,
        "cesp": [
-        -0.00034,
-        0.05171,
-        0.03201
+        0.00158,
+        0.04105,
+        0.02
        ],
        "rot": [
         0,
@@ -3746,31 +3778,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://108972138939665",
        "t": [
-        1.4958105087280273,
-        0.5969154834747314,
-        0.8357473015785217
+        1.646030068397522,
+        0.6612436175346375,
+        0.975043535232544
        ],
        "c": [
-        -0.0003447532653808594,
-        0.05171096324920654,
-        0.03201332688331604
+        0.0015755891799926758,
+        0.04105064272880554,
+        0.020002290606498718
        ]
       },
       {
        "n": "g_onda",
        "esp": [
-        1.11891,
-        1.18314,
-        1.625
+        1.00007,
+        1.22089,
+        1.63861
        ],
        "pai": "g_onda_Node",
        "dupla": false,
        "cesp": [
-        0.00049,
-        0.55843,
-        -0.00856
+        3e-05,
+        0.57044,
+        -0.03092
        ],
        "rot": [
         0,
@@ -3778,31 +3810,95 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://125148701873528",
        "t": [
-        1.118910789489746,
-        1.1831419467926025,
-        1.624997854232788
+        1.0000673532485962,
+        1.2208930253982544,
+        1.6386134624481201
        ],
        "c": [
-        0.00048595666885375977,
-        0.5584336519241333,
-        -0.008559077978134155
+        3.361701965332031e-05,
+        0.5704399943351746,
+        -0.030919551849365234
+       ]
+      },
+      {
+       "n": "g_ondap",
+       "esp": [
+        1.00235,
+        1.22199,
+        1.58919
+       ],
+       "pai": "g_ondap_Node",
+       "dupla": false,
+       "cesp": [
+        0.00117,
+        0.57075,
+        -0.02688
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://116251231046062",
+       "t": [
+        1.0023472309112549,
+        1.2219905853271484,
+        1.5891923904418945
+       ],
+       "c": [
+        0.001173466444015503,
+        0.5707473754882812,
+        -0.026883453130722046
+       ]
+      },
+      {
+       "n": "g_ondaq",
+       "esp": [
+        1.0012,
+        1.22206,
+        1.59027
+       ],
+       "pai": "g_ondaq_Node",
+       "dupla": false,
+       "cesp": [
+        0.00016,
+        0.57067,
+        -0.02554
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://103446285850182",
+       "t": [
+        1.0012025833129883,
+        1.2220571041107178,
+        1.5902700424194336
+       ],
+       "c": [
+        0.00016131997108459473,
+        0.5706658363342285,
+        -0.025543898344039917
        ]
       },
       {
        "n": "g_pata",
        "esp": [
-        1.41918,
-        2.23041,
-        1.87161
+        1.33461,
+        4.62092,
+        2.1645
        ],
        "pai": "g_pata_Node",
        "dupla": false,
        "cesp": [
-        -0.00112,
-        1.1447,
-        0.02747
+        0.00109,
+        2.32311,
+        -0.05038
        ],
        "rot": [
         0,
@@ -3810,31 +3906,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://75730790815576",
        "t": [
-        1.4191800355911255,
-        2.23040771484375,
-        1.871612787246704
+        1.33461332321167,
+        4.620923042297363,
+        2.1645047664642334
        ],
        "c": [
-        -0.0011230707168579102,
-        1.1447031497955322,
-        0.02747201919555664
+        0.0010866224765777588,
+        2.3231091499328613,
+        -0.05037510395050049
        ]
       },
       {
        "n": "g_mao",
        "esp": [
-        0.98887,
-        1.54851,
-        0.74072
+        0.89326,
+        1.46516,
+        0.85193
        ],
        "pai": "g_mao_Node",
        "dupla": false,
        "cesp": [
-        0.0544,
-        0.65426,
-        0.0808
+        0.04915,
+        0.58917,
+        0.10368
        ],
        "rot": [
         0,
@@ -3842,31 +3938,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://88267774743870",
        "t": [
-        0.9888724088668823,
-        1.5485109090805054,
-        0.7407242059707642
+        0.8932586312294006,
+        1.4651641845703125,
+        0.8519341945648193
        ],
        "c": [
-        0.05440486967563629,
-        0.6542554497718811,
-        0.08079950511455536
+        0.04915338754653931,
+        0.5891749858856201,
+        0.10367922484874725
        ]
       },
       {
        "n": "g_raio",
        "esp": [
-        0.79798,
-        3.47041,
-        0.40981
+        1.31415,
+        4.69105,
+        0.27798
        ],
        "pai": "g_raio_Node",
        "dupla": false,
        "cesp": [
-        -0.02819,
-        1.836,
-        0.03432
+        -0.03637,
+        2.40537,
+        0.00903
        ],
        "rot": [
         0,
@@ -3874,31 +3970,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://106384039244839",
        "t": [
-        0.7979844212532043,
-        3.4704089164733887,
-        0.409811794757843
+        1.3141478300094604,
+        4.691047668457031,
+        0.27798235416412354
        ],
        "c": [
-        -0.02818506956100464,
-        1.8360040187835693,
-        0.03432116657495499
+        -0.03636753559112549,
+        2.4053688049316406,
+        0.009031638503074646
        ]
       },
       {
        "n": "g_osso",
        "esp": [
-        1.15198,
-        0.27977,
-        0.5292
+        1.25166,
+        0.34197,
+        0.57058
        ],
        "pai": "g_osso_Node",
        "dupla": false,
        "cesp": [
-        -0.00021,
-        -0.00017,
-        0.00062
+        0.00091,
+        0.0002,
+        6e-05
        ],
        "rot": [
         0,
@@ -3906,31 +4002,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://93349812991343",
        "t": [
-        1.1519768238067627,
-        0.2797701060771942,
-        0.5292001366615295
+        1.2516587972640991,
+        0.3419741988182068,
+        0.5705850124359131
        ],
        "c": [
-        -0.00020611286163330078,
-        -0.00017020106315612793,
-        0.0006247162818908691
+        0.0009121298789978027,
+        0.0001970827579498291,
+        5.9485435485839844e-05
        ]
       },
       {
        "n": "g_porta",
        "esp": [
-        1.03442,
-        1.95971,
-        0.30621
+        1.10713,
+        2.01433,
+        0.30069
        ],
        "pai": "g_porta_Node",
        "dupla": false,
        "cesp": [
-        -0.01779,
-        0.98015,
-        0.06311
+        -0.00157,
+        0.99517,
+        0.03316
        ],
        "rot": [
         0,
@@ -3938,31 +4034,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://114771199574976",
        "t": [
-        1.0344157218933105,
-        1.9597088098526,
-        0.30621254444122314
+        1.1071306467056274,
+        2.014331340789795,
+        0.3006868064403534
        ],
        "c": [
-        -0.017792165279388428,
-        0.9801456332206726,
-        0.06310632079839706
+        -0.0015653371810913086,
+        0.9951655864715576,
+        0.03316466882824898
        ]
       },
       {
        "n": "g_trouxa",
        "esp": [
-        0.91902,
-        0.64003,
-        0.9443
+        1.17226,
+        0.84229,
+        1.01601
        ],
        "pai": "g_trouxa_Node",
        "dupla": false,
        "cesp": [
-        0.0006,
-        -0.00038,
-        0.0006
+        0.07562,
+        0.02777,
+        0.09239
        ],
        "rot": [
         0,
@@ -3970,31 +4066,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://74421176930401",
        "t": [
-        0.9190225601196289,
-        0.6400317549705505,
-        0.944298505783081
+        1.1722617149353027,
+        0.842288076877594,
+        1.016010046005249
        ],
        "c": [
-        0.0006021261215209961,
-        -0.0003763437271118164,
-        0.0006018280982971191
+        0.07561936974525452,
+        0.027765929698944092,
+        0.0923868715763092
        ]
       },
       {
        "n": "g_terra",
        "esp": [
-        1.24721,
-        0.47666,
-        1.35471
+        1.38928,
+        0.47134,
+        1.40836
        ],
        "pai": "g_terra_Node",
        "dupla": false,
        "cesp": [
-        0.00319,
-        0.23832,
-        -0.06034
+        0.00101,
+        0.20564,
+        -0.01327
        ],
        "rot": [
         0,
@@ -4002,31 +4098,31 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://78450112721892",
        "t": [
-        1.2472118139266968,
-        0.476656973361969,
-        1.3547098636627197
+        1.3892754316329956,
+        0.47134435176849365,
+        1.408362627029419
        ],
        "c": [
-        0.0031922459602355957,
-        0.23832204937934875,
-        -0.06034296751022339
+        0.0010077953338623047,
+        0.20564478635787964,
+        -0.013268709182739258
        ]
       },
       {
        "n": "g_bocal",
        "esp": [
-        0.84,
-        0.43974,
-        0.80918
+        0.88,
+        0.51005,
+        0.91465
        ],
        "pai": "g_bocal_Node",
        "dupla": false,
        "cesp": [
         0,
-        0.23987,
-        -0.05459
+        0.23614,
+        -0.08727
        ],
        "rot": [
         0,
@@ -4034,16 +4130,144 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://129768870436082",
+       "tex": "rbxassetid://73894041596182",
        "t": [
-        0.8400000333786011,
-        0.4397377371788025,
-        0.8091830015182495
+        0.8800007104873657,
+        0.5100542902946472,
+        0.9146511554718018
        ],
        "c": [
-        1.4901161193847656e-08,
-        0.23986884951591492,
-        -0.05459146201610565
+        -3.8743019104003906e-07,
+        0.23614123463630676,
+        -0.08727128803730011
+       ]
+      },
+      {
+       "n": "g_mang",
+       "esp": [
+        1.00004,
+        0.24311,
+        0.24278
+       ],
+       "pai": "g_mang_Node",
+       "dupla": false,
+       "cesp": [
+        2e-05,
+        -0.00025,
+        -8e-05
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://96851231373012",
+       "t": [
+        1.0000371932983398,
+        0.24311120808124542,
+        0.24277806282043457
+       ],
+       "c": [
+        1.8596649169921875e-05,
+        -0.00025456398725509644,
+        -7.651746273040771e-05
+       ]
+      },
+      {
+       "n": "g_jato",
+       "esp": [
+        1,
+        1.0376,
+        1.00594
+       ],
+       "pai": "g_jato_Node",
+       "dupla": false,
+       "cesp": [
+        0,
+        -0.00741,
+        -0.00375
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://102003627471565",
+       "t": [
+        1.0000001192092896,
+        1.0375984907150269,
+        1.0059400796890259
+       ],
+       "c": [
+        0,
+        -0.007414042949676514,
+        -0.00375385582447052
+       ]
+      },
+      {
+       "n": "g_feixe",
+       "esp": [
+        0.99958,
+        0.99647,
+        0.99863
+       ],
+       "pai": "g_feixe_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00021,
+        -0.00278,
+        0.00208
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://98539231408691",
+       "t": [
+        0.9995772838592529,
+        0.9964655041694641,
+        0.9986319541931152
+       ],
+       "c": [
+        -0.0002113431692123413,
+        -0.0027841031551361084,
+        0.0020814985036849976
+       ]
+      },
+      {
+       "n": "g_anel",
+       "esp": [
+        0.97436,
+        0.52574,
+        0.35289
+       ],
+       "pai": "g_anel_Node",
+       "dupla": false,
+       "cesp": [
+        0.00063,
+        0.24287,
+        0.00021
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://73198396980219",
+       "t": [
+        0.9743648171424866,
+        0.5257415771484375,
+        0.35289305448532104
+       ],
+       "c": [
+        0.0006283819675445557,
+        0.2428707778453827,
+        0.0002091526985168457
        ]
       }
      ],
