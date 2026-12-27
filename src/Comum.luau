@@ -5,7 +5,7 @@ M.D=H:JSONDecode(require(script.Parent:WaitForChild("Dados")))
 M.S=4 -- 1 metro do jogo = 4 studs
 local S=M.S
 M.ALT=0
-M.USA={livro3d=1,livrofolha=1,chao=1,chao2=1,chao3=1,chao4=1,chao5=1,chao6=1,chao7=1,chao8=1,objetos=1,itens=1,monstros=1,roupas=1,cap1=1,cap2=1,cap3=1,cap4=1,cap5=1,cap6=1,cap7=1,cap8=1,g_caramelo=1,g_mistica=1,g_pelado=1,g_nuvem=1,g_bolota=1,g_faisca=1,g_sombra=1,g_fraque=1,g_pintado=1,g_barao=1,g_brisa=1,g_cosmo=1,g_bigode=1}
+M.USA={livro3d=1,livrofolha=1,chao=1,chao2=1,chao3=1,chao4=1,chao5=1,chao6=1,chao7=1,chao8=1,objetos=1,itens=1,monstros=1,chefes=1,extras=1,roupas=1,cap1=1,cap2=1,cap3=1,cap4=1,cap5=1,cap6=1,cap7=1,cap8=1,g_caramelo=1,g_mistica=1,g_pelado=1,g_nuvem=1,g_bolota=1,g_faisca=1,g_sombra=1,g_fraque=1,g_pintado=1,g_barao=1,g_brisa=1,g_cosmo=1,g_bigode=1}
 -- juntas do gato: nome={peça mãe, ponto que gira}
 M.JUNTAS={
 	torso={"raiz",{0,.34,0}},cabeca={"torso",{0,.86,-.01}},capa={"torso",{0,.80,-.13}},

@@ -5,12 +5,16 @@ local ev=Instance.new("RemoteEvent");ev.Name="Ev";ev.Parent=RS;local mp=Instance
 local function acha(m,nomes) -- o importador às vezes muda o nome: aceita variações e o nome do pai
 	local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=string.gsub(n,"_Node.*$","");k=string.gsub(k,"%.%d+$","");if nomes[k] and not r[k] then r[k]=p;break end end end end;return r
 end
+local function ossos(m,p,k,q) -- põe o esqueleto dentro da própria peça, na medida do jogo
+	if not q.ossos then return end;local raiz;for _,o in m:GetDescendants() do if o:IsA("Bone") and o.Name==k.."_raiz" then raiz=o end end;if not raiz then warn("SEM OSSOS",k);return end
+	local rel=p.CFrame:ToObjectSpace(raiz.WorldCFrame);raiz.Parent=p;raiz.CFrame=CFrame.new(rel.Position*S)*rel.Rotation;for _,o in raiz:GetDescendants() do if o:IsA("Bone") then o.CFrame=CFrame.new(o.CFrame.Position*S)*o.CFrame.Rotation end end
+end
 local function carrega(nome,id)
 	local m;for t=1,6 do local ok,e=pcall(function() m=IS:LoadAsset(id) end);if ok and m then break end;warn("CARGA",nome,t,e);task.wait(t) end
 	local pasta=Instance.new("Folder");pasta.Name=nome
 	if m then local r=acha(m,D.mapa[nome]);local falta={}
 		for k,q in D.mapa[nome] do if string.sub(k,1,1)=="_" then continue end;local p=r[k]
-			if p then p:SetAttribute("orig",p.Size);p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;if k=="capa" or k=="bigode" or string.sub(k,1,2)=="d_" then pcall(function() p.DoubleSided=true end) end;p.Size=Vector3.new(math.max(.02,q.s[1]*S),math.max(.02,q.s[2]*S),math.max(.02,q.s[3]*S));p.CFrame=CFrame.new(C.vec(q.c)*S);p.Parent=pasta
+			if p then ossos(m,p,k,q);p:SetAttribute("orig",p.Size);p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;if k=="capa" or k=="bigode" or string.sub(k,1,2)=="d_" then pcall(function() p.DoubleSided=true end) end;p.Size=Vector3.new(math.max(.02,q.s[1]*S),math.max(.02,q.s[2]*S),math.max(.02,q.s[3]*S));p.CFrame=CFrame.new(C.vec(q.c)*S);p.Parent=pasta
 			else table.insert(falta,k) end end
 		if #falta>0 then warn("FALTOU",nome,table.concat(falta," ")) end;m:Destroy() end
 	pasta.Parent=MODELOS
