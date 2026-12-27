@@ -61,7 +61,7 @@ function PG.aventura()
 end
 local function item(x,y,ic,z,rot,t,c,d) ade(ic,px(x+.11),py(y+.06),z,rot);tt_(px(x+.25),py(y+.035),t,29,c);mao(px(x+.25),py(y+.085),d,23,TI,WP*.74,0,110*R) end
 function PG.ajuda()
-	cv=-1;titulo(.11,"Como joga");for _,q in {{.18,"Polegar esquerdo anda","Encoste em qualquer lugar da metade esquerda e arraste.","erva"},{.38,"Botão de ataque","Segure para continuar batendo. O gato mira sozinho no monstro mais perto.","unhas"},{.58,"Pular e bomba","Pular atravessa ataques. A bomba abre paredes suspeitas.","bomba"},{.78,"Truque","Golpe especial. Recarrega limpando salas.","truque"}} do item(0,q[1],q[4],104,-.05,q[2],VE,q[3]) end
+	cv=-1;titulo(.11,"Como joga");for _,q in {{.18,"Polegar esquerdo anda","Encoste em qualquer lugar da metade esquerda e arraste.","erva"},{.38,"Botão de ataque","Segure para continuar batendo. O gato mira sozinho no monstro mais perto.","unhas"},{.58,"Bomba","Machuca todo mundo por perto e abre paredes suspeitas.","bomba"},{.78,"Truque","Golpe especial. Recarrega limpando salas.","truque"}} do item(0,q[1],q[4],104,-.05,q[2],VE,q[3]) end
 	cv=1;for _,q in {{.02,"Limpe a sala","As portas só abrem quando não sobra monstro.","caveira"},{.22,"Tesouro e adesivos","Cada adesivo muda seu gato, e eles se somam.","coroa"},{.42,"Loja","Custa uma chave para entrar. Encoste no que quiser comprar.","loja"},{.62,"Sala secreta","Todo andar tem uma escondida. Exploda a parede certa.","segredo"},{.82,"Chefe","Vença e desça para o próximo capítulo.","coracao"}} do item(0,q[1],q[4],98,.05,q[2],cor("#2a7ab8"),q[3]) end
 end
 local function ficha_gato(D_,q)

@@ -128,6 +128,9 @@ b.poe('seta',90,90,seta)
 def marca(k,w,h): # pegadas na sala por onde ja passou
     for x,y,z,g in ((w*.34,h*.64,w*.40,.25),(w*.66,h*.36,w*.40,.45)):k.save();k.translate(x,y);k.rotate(g);k.set_source_rgba(.40,.22,.14,.55);pata(k,0,0,z,lambda k:k.fill());k.restore()
 b.poe('marca',96,96,marca)
+def patao(k,w,h): # patinha dourada do analogico
+    z=w*.80;pata(k,w/2,h/2+4,z,lambda k:(k.set_source_rgba(*hx(TI)),k.set_line_width(12),k.set_line_join(C.LINE_JOIN_ROUND),k.stroke()));pata(k,w/2,h/2+4,z,lambda k:(k.set_source(lin(0,h*.12,0,h*.95,OURO[:3])),k.fill()))
+b.poe('patao',130,130,patao)
 def halo(k,w,h):k.rectangle(0,0,w,h);k.set_source(rad(w/2,h/2,w/2,[(0,(1,1,1,.95)),(.35,(1,1,1,.55)),(.7,(1,1,1,.14)),(1,(1,1,1,0))]));k.fill()
 b.poe('halo',160,160,halo)
 def salva(s,n):

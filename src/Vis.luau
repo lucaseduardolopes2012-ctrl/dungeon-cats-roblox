@@ -46,7 +46,7 @@ end
 function Bo:pose(p,y,ang,rot,esc)
 	if self.morto then return end;self.p=p;if ang then self.ang=ang end;y=y or 0;esc=esc or Vector3.one;local e=self.e
 	local z=self.t*esc*e*S;if not self.z or (self.z-z).Magnitude>.05 then self.z=z;self.m.Size=z end;local r=CF(p3(p,self.h*esc.Y+y))*ANG(0,self.ang,0);if rot then r*=CFrame.fromEulerAnglesYXZ(rot.X,rot.Y,rot.Z) end
-	if self.os then self:ossos(esc*e*S,self.pose_ or POSE0) end;move(self.m,r*CF((self.c+V3(self.cx/e,-self.h/e,self.cz/e))*esc*e*S));if self.sb then move(self.sb,CF(p3(p,.03))*DEIT) end
+	if self.os then self.qo=(self.qo or 0)+1;if J.leve<1 or self.boss_ or self.qo%2==0 or self.kz==nil then self:ossos(esc*e*S,self.pose_ or POSE0) end end;move(self.m,r*CF((self.c+V3(self.cx/e,-self.h/e,self.cz/e))*esc*e*S));if self.sb then move(self.sb,CF(p3(p,.03))*DEIT) end
 end
 function Bo:pisca(c,a) if not self.morto then pisca(self.m,c,a) end end
 function Bo:ver(t) if self.vt~=t and not self.morto then self.vt=t;self.m.Transparency=t;if self.sb then self.sb.Transparency=t>.3 and 1 or .74 end end end
@@ -320,7 +320,7 @@ function J.desenha(d)
 			if x.nasc>0 then
 				if not x.boss then local u=1-x.nasc/.45;e=max(.02,volta(u));gx=(1-u)*(1-u)*7;cy=.55*sin(PI*u)
 				else local u=1-x.nasc/1.6;if u<.3 then cy=7*(1-(u/.3)^2);ex*=.88;ey*=1.2;ez*=.88 else if not x.caiu then x.caiu=true;J.treme(1.3);J.som("boom",-1,.6);J.puf(x.p,cor("#e8dcc8"),34,7,.8);J.onda(x.p,2.6,x.c);x.an.cai=1 end;local v=(u-.3)/.7;local k=sua((v-.3)/.12)*sua((1-v)/.2);ey*=1+.14*k;rz+=.05*sin(tt*46)*k;rx-=.22*k;local P=b.pose_;if P then P.bEx=-.3*k;P.bDx=-.3*k;P.bEy=1.35*k;P.bDy=1.35*k end end end end
-			b:pose(x.p,x.y+y*b.e+cy+((x.voa and not x.boss) and .2 or 0),ang,V3(rx,ry+gx,rz),V3(ex*e,ey*e,ez*e)) end
+			b.boss_=x.boss;b:pose(x.p,x.y+y*b.e+cy+((x.voa and not x.boss) and .2 or 0),ang,V3(rx,ry+gx,rz),V3(ex*e,ey*e,ez*e)) end
 		if x.pi<=.05 then if x.tonto>0 or x.lento>0 then pc=cor("#80d8ff");pa=.42 elseif x.ouro then pc=cor("#ffcc33");pa=.38 end;if x.st=="acende" or x.st=="mira" then pc=cor("#ff4c33");pa=.35+.35*sin(tt*30) end end
 		if x.som_ then b:ver(.85) elseif x.st=="surge" then b:ver(.4) else b:ver(0) end;b:pisca(pc,pa)
 		if x.fo>0 then for j=0,2 do local u=(tt*1.6+j*.33)%1;poe(V3(x.p.X+sin(tt*7+j*2)*x.r*.6,.3+u*1.1,x.p.Y+.1),.45*(1-u),x.fc,.9) end end
