@@ -7,7 +7,7 @@ local fx=Instance.new("Folder");fx.Name="Efeitos";fx.Parent=workspace;local sala
 local function novo(c,t,p) local o=Instance.new(c);for k,v in t do o[k]=v end;o.Parent=p;return o end;J.cria=novo
 local function parte(t,cf,c,pai,mat,forma) local p=Instance.new("Part");p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.CastShadow=false;p.TopSurface=0;p.BottomSurface=0;if forma then p.Shape=forma end;p.Size=t;p.CFrame=cf;p.Color=c or W;p.Material=mat or Enum.Material.SmoothPlastic;p.Parent=pai or fx;return p end;J.parte=parte
 -- tudo que se mexe no quadro vai numa lista e muda de lugar numa chamada só
-local bp,bc,bn={},{},0;local function move(p,c) bn+=1;bp[bn]=p;bc[bn]=c end;function J.descarrega() if bn>0 then for i=#bp,bn+1,-1 do bp[i]=nil;bc[i]=nil end;workspace:BulkMoveTo(bp,bc,Enum.BulkMoveMode.FireCFrameChanged);bn=0 end end
+local bp,bc,bn={},{},0;local TR;function J.move_tr(c) TR=c end;local function move(p,c) bn+=1;bp[bn]=p;bc[bn]=TR and TR*c or c end;function J.descarrega() if bn>0 then for i=#bp,bn+1,-1 do bp[i]=nil;bc[i]=nil end;workspace:BulkMoveTo(bp,bc,Enum.BulkMoveMode.FireCFrameChanged);bn=0 end end
 J.move=move;local function p3(p,y) return V3(p.X*S,(y or 0)*S,p.Y*S) end;J.p3=p3
 local DEIT=ANG(0,0,PI/2)
 local function disco(r,c,tr,y,pai,mat) local q=parte(V3(.06,r*2*S,r*2*S),CF(0,-60,0),c,pai,mat or Enum.Material.Neon,Enum.PartType.Cylinder);q.Transparency=tr;return q end

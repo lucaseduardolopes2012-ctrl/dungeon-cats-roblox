@@ -16,12 +16,12 @@ local LIV=CF();local inv_;local function poe(n,cf) local q=LV and LV.os[n];if q 
 -- a folha dobra seguindo a curva do papel; y0 abaixa a folha quando ela está guardada
 local function curva(o,inv,cen,ex,ey,th,y0) for i=0,NB do local u=i/NB;local x,y=dobra(u,th);local xa,ya=dobra(math.max(0,u-.04),th);local xb,yb=dobra(math.min(1,u+.04),th);local q=o.os["b"..i];if q then q.o.CFrame=inv*(CF(V3(x*ex,y*ey+y0,0)-cen)*ANG(0,0,math.atan2((yb-ya)*ey,(xb-xa)*ex))*q.r) end end end
 local function gigante(base,ex,ey,ez,th) if not LE then return end;local k=V3(ex,1,ez);if (LE.k-k).Magnitude>.01 then LE.k=k;LE.p.Size=V3(LE.s.X*ex,math.max(.05,LE.s.Y*B),LE.s.Z*ez);if LE.raiz then LE.raiz.CFrame=CF(-LE.cen*k)*LE.rr end end;mv(LE.p,base*CF(LE.cen*k));if LE.raiz then curva(LE,LE.raiz.CFrame:Inverse(),LE.cen*k,ex,ey,th,0) end end
-local function guarda_folha() pl.Parent=workspace;gigante(CF(0,-9,0),B,B,B,0) end;guarda_folha()
+local function guarda_folha() pl.Parent=workspace;gigante(CF(0,-60,0),B,B,B,0);solta() end;guarda_folha()
 -- ---------- estado, com os nomes do original
 local vis,abr,k,sen,vira,t,vs=0,0,1,1,false,0,-1;local vsf,vsv=nil,1.55;J.tela="";J.ver=J.sv.gato;J.mv="pepino";J.rv="";J.prova_=false;local ABAS={"aventura","amigos","gatos","roupas","album","ajuda"};local ORD={"capa","aventura","amigos","sala","gatos","roupas","album","ajuda","pausa","fim"};local ax={0,0,0,0,0,0};local bots={};local mx=0
 local veu=J.parte(V3(120,80,.1),CF(0,-90,0),cor("#080414"),pasta);veu.Transparency=.45
 -- telas de texto em cima das páginas: letra nítida de verdade
-local PX,PY=1000,1033;local R=PY*.001642
+local H3=6.5;local PX,PY=1000,1033;local R=PY*.001642
 -- com o livro aberto a câmera fica bem de cima: a página vira um retângulo e o texto é desenhado direto na tela, no tamanho certo, sem passar por textura (era isso que borrava)
 local tl=novo("ScreenGui",{Name="LivroTela",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=4,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,Enabled=false},J.pg)
 local G={};for _,l in {-1,1} do local g=novo("Frame",{BackgroundTransparency=1,Size=UDim2.fromOffset(PX,PY),Name=l<0 and "PgE" or "PgD"},tl);G[l]={g=g,s=novo("UIScale",{},g)} end
@@ -45,8 +45,14 @@ local function ade(n,x,y,z,rot,c,tr) z*=R;return J.ade(gu(),n,{AnchorPoint=V(.5,
 local function carimbo(id,s,x,y,w,h,z,rot,c) w*=R;h*=R;local i=novo("ImageLabel",{BackgroundTransparency=1,Image=im("carimbo"),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),Rotation=math.deg(rot or -.03),ImageColor3=c or BR},gu());local zz=z*R;J.letra(i,{x=0,y=h*.5-zz*.68,t=s,z=zz,c=CR,al=1,w=w});bot(id,x-w/2,y-h/2,w,h) end
 local function anelc(x,y,rr,c,g) local f=novo("Frame",{BackgroundTransparency=1,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(rr*2*R,rr*2*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f);novo("UIStroke",{Color=c,Thickness=g*R,Transparency=.2},f) end
 local function pata(x,y,z,a) novo("ImageLabel",{BackgroundTransparency=1,Image=im("patinha"),ImageColor3=a and cor("#6a5a78") or BR,ImageTransparency=a or 0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(z*R,z*R)},gu()) end
-local function vivo(q,x,y,al,apag) al*=R;local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y+al*.02),Size=UDim2.fromOffset(al*.8,al*.8)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f)
-	local w=L.ggr;local g=w.l[q];if g then novo("ImageLabel",{BackgroundTransparency=1,Image=im(g[1]),ImageRectOffset=V(g[2]+2,g[3]+2),ImageRectSize=V(g[4]-4,g[5]-4),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x+w.cx*al,y+w.cy*al),Size=UDim2.fromOffset(w.w*al,w.h*al),ImageColor3=apag and cor("#2a1840") or BR,ImageTransparency=apag and .1 or 0},gu()) end end
+local function vivo(q,x,y,al,apag,rp) al*=R;local f=novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.87,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y+al*.02),Size=UDim2.fromOffset(al*.8,al*.8)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f)
+	local w=L.ggr;local g=w.l[q];if g then local im_=novo("ImageLabel",{BackgroundTransparency=1,Image=im(g[1]),ImageRectOffset=V(g[2]+2,g[3]+2),ImageRectSize=V(g[4]-4,g[5]-4),AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x+w.cx*al,y+w.cy*al),Size=UDim2.fromOffset(w.w*al,w.h*al),ImageColor3=apag and cor("#2a1840") or BR,ImageTransparency=apag and .1 or 0},gu());if not apag then pag.g3={k=q,l=cv,x=x,y=y+(w.cy+w.h/2)*al,h=w.h*al,im=im_,ro=rp} end end end
+-- o gato de verdade em cima da página, respirando e com a roupa que está vestindo; a foto só aparece enquanto a folha vira
+local g3;local ch3="";local function tira3() if g3 then g3:some();g3=nil;ch3="" end end
+local function gato_vivo(d,on) local q=on and pag and pag.g3;if not q or not q.im.Parent then if g3 then tira3() end;return end
+	local ro=q.ro or J.sv.roupa[q.k] or {};local s=q.k;for _,l in {"cab","ros","pes","cos"} do s..="/"..tostring(ro[l]) end;local e=q.h/PY*2*B/H3
+	if s~=ch3 then tira3();ch3=s;g3=J.gato(q.k,e,ro,pasta);g3.sb.Transparency=1 end;if q.im.Visible then q.im.Visible=false end
+	local x=(q.l<0 and -W or 0)+q.x/PX*W;local z=-1+q.y/PY*2;local o=(LIV*V3(x*B,.62*B*e,z*B));J.move_tr(CFrame.fromMatrix(o,LIV.Rotation*V3(1,0,0),LIV.Rotation*V3(0,0,-1),LIV.Rotation*V3(0,1,0)));g3:passo(d,V(0,0),.42*math.sin(t*.7),{});J.move_tr(nil);J.descarrega() end
 local AZ,RX,AM=Color3.new(.35,.75,1),Color3.new(.7,.62,.85),Color3.new(1,.85,.45)
 local function titulo(y,s) tt_(px(0),py(y),s,54,TI,1,WP);local c=px(.5);local yy=py(y)+16*R;novo("Frame",{BackgroundColor3=OU,BackgroundTransparency=.3,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(c,yy),Size=UDim2.fromOffset(WP*.6,2.4*R)},gu());for q=-1,1 do local f=novo("Frame",{BackgroundColor3=OU,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(c+q*14*R,yy),Size=UDim2.fromOffset((q==0 and 9 or 6)*R,(q==0 and 9 or 6)*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f) end end
 local function tem(l,x) return table.find(l,x)~=nil end
@@ -90,7 +96,7 @@ function PG.roupas()
 		if on then local f=novo("Frame",{BackgroundColor3=cor("#ffcf5a"),BackgroundTransparency=.45,BorderSizePixel=0,AnchorPoint=V(.5,.5),Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(100*R,100*R)},gu());novo("UICorner",{CornerRadius=UDim.new(1,0)},f) end;if J.rv==q then anelc(x,y,54,VE,4) end
 		ade(q,x,y,J.rv==q and 112 or 100,.05*(i%3-1),t_ and BR or cor("#9e8cad"),t_ and 0 or .2);if not t_ then ade("moeda",x-17*R,y+39*R,26);tt_(x-3*R,y+49*R,tostring(Q.p),24,s.cofre<Q.p and VE or cor("#2a7a3a"),0,80*R,CR) end;if on then pata(x+38*R,y-34*R,30) end;bot("r_"..q,x-54*R,y-50*R,108*R,100*R) end
 	ade("moeda",px(.64),py(.945)-10*R,44);tt_(px(.70),py(.945),s.cofre.." guardadas",27,TI)
-	cv=1;tt_(px(0),py(.10),Da.GATOS[g].n,42,cor(Da.GATOS[g].c):Lerp(Color3.new(),.35),1,WP);vivo(g,px(.5),py(.425),400);local vz=table.clone(ro);if J.rv~="" and J.prova_ then vz[Da.ROUPA[J.rv].s]=J.rv end;local n=0;for _,l in {"cab","ros","pes","cos"} do if vz[l] then ade(vz[l],px(.88),py(.22+n*.13),92,.05);n+=1 end end
+	cv=1;tt_(px(0),py(.10),Da.GATOS[g].n,42,cor(Da.GATOS[g].c):Lerp(Color3.new(),.35),1,WP);local vz=table.clone(ro);if J.rv~="" and J.prova_ then vz[Da.ROUPA[J.rv].s]=J.rv end;vivo(g,px(.5),py(.425),400,false,vz);local n=0;for _,l in {"cab","ros","pes","cos"} do if vz[l] then ade(vz[l],px(.88),py(.22+n*.13),92,.05);n+=1 end end
 	if J.rv=="" then mao(px(.1),py(.79),"Toque numa roupa para provar.\nAs moedas que você acha nas salas ficam guardadas aqui.",26,T2,WP*.8,1,150*R);return end
 	local Q=Da.ROUPA[J.rv];tt_(px(0),py(.755),Q.n,36,TI,1,WP);mao(px(0),py(.812),Q.d,24,T2,WP,1);local t_=tem(s.tem,J.rv);local on=ro[Q.s]==J.rv;carimbo(not t_ and "compra" or on and "tira" or "veste",not t_ and "Comprar por "..Q.p or on and "Tirar" or "Vestir",px(.5),py(.915),330,88,34,.015,(not t_ and s.cofre<Q.p) and cor("#9e94ad") or on and cor("#b39ed9") or BR)
 end
@@ -182,7 +188,7 @@ function J.quadro_livro(d)
 		local di=4;local hh=TAN*di*1.13;local ww=hh*asp*1.03;local sx=2*ww/W;local l=vs>=.5 and 1 or -1;pl.Parent=workspace;local cc=cam.CFrame
 		gigante(cc*CFrame.fromMatrix(V3(-ww*l,0,-di)*B,V3(l,0,0),V3(0,0,l),V3(0,-1,0)),sx*B,-l*sx*.55*B,hh*B,vs<.5 and PI*(1-q1) or PI*q1)
 		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set((J.cap<9 or s_fim()==2) and "Capítulo "..J.cap or "");tc:set((J.cap<9 or s_fim()==2) and J.titulo(J.cap) or "...") end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
-	pasta.Parent=ve and workspace or nil;if not ve and tl.Enabled then tl.Enabled=false end;if not ve then return end
+	pasta.Parent=ve and workspace or nil;if not ve then if tl.Enabled then tl.Enabled=false end;gato_vivo(0,false) end;if not ve then return end
 	if on then local m=J.tela=="capa" and 0 or 1;abr=abr<m and math.min(m,abr+d*1.15) or math.max(m,abr-d*1.15) end
 	if k<1 then k=math.min(1,k+d*1.5);if k>=1 then vira=false;monta() end end
 	local a=sm(0,1,abr);local e=1-(1-vis)^3;local kk=sm(0,1,k);local th=vira and PI*(sen>0 and kk or 1-kk) or 0;local tab=on and J.tela~="capa" and J.tela~="pausa" and J.tela~="fim"
@@ -193,14 +199,14 @@ function J.quadro_livro(d)
 	poe("lombada",LIV*CF(V3(.030*(1-la),.15+(-.042-.15)*la,0)*B)*ANG(0,0,-PI*.5*(1-la)))
 	for i=1,6 do local s=tab and sm(.75,1,a) or 0;ax[i]+=((W-.35+.72*s+(ABAS[i]==J.tela and .10 or 0))-ax[i])*math.min(1,d*10);poe("aba"..(i-1),LIV*CF(V3(s>.01 and ax[i] or W-.40,s>.01 and .03 or .022,-.80+(i-1)*.298)*B)) end
 	if LV and LV.raiz and (vira or not LV.deit) then curva(LV,inv_,LV.cen*B,B,vira and B or 0,vira and th or 0,vira and 0 or -.045*B);LV.deit=not vira end
-	local pro=J.tela~="capa" and abr>.97 and on and e>.97 and not J.folha;if tl.Enabled~=pro then tl.Enabled=pro end
+	local pro=J.tela~="capa" and abr>.97 and on and e>.97 and not J.folha;if not pro then gato_vivo(0,false) end;if tl.Enabled~=pro then tl.Enabled=pro end
 	if pro then
 		local function na(v3) local q=cam:WorldToViewportPoint(LIV*(v3*B));return q.X,q.Y end
 		for l,q in G do local x0,y0=na(V3(l<0 and -W or 0,.128,-1));local x1,y1=na(V3(l<0 and 0 or W,.128,1));local s=(x1-x0)/PX;if abs_(s-(q.v or 0))>.0004 then q.v=s;q.s.Scale=s end;q.g.Position=UDim2.fromOffset(x0,(y0+y1)/2-PY*s/2);q.x0=x0;q.x1=x1 end
 		if vira and pag then local ex,ey=dobra(1,th);local X=na(V3(ex,ey,0));local gx=G[1].x0;local w=G[1].x1-gx;X=(X-gx)/w;local fr_=sen>0;local novo_,ant=pag,velha
 			local baixoD,folhaD=fr_ and novo_ or ant,fr_ and ant or novo_;local baixoE,folhaE=fr_ and ant or novo_,fr_ and novo_ or ant
 			if baixoD then corta(baixoD,1,max_(X,0),1) end;if folhaD then corta(folhaD,1,0,X>.45 and X or 0) end;if baixoE then corta(baixoE,-1,0,1+min_(X,0)) end;if folhaE then corta(folhaE,-1,X<-.45 and 1+X or 1,1) end end
-		ab_.Visible=tab;if tab then for i,q in abt do local x0,y=na(V3(ax[i]-.31,.052,-.80+(i-1)*.298));local x1=na(V3(ax[i]+.31,.052,-.80+(i-1)*.298));local xi=max_(x0,G[1].x1);q.f.Position=UDim2.fromOffset((xi+x1)/2,y);local s=min_((x1-xi)*.86/200,(x1-x0)/200*.9);if abs_(s-(q.v or 0))>.004 then q.v=s;q.s.Scale=s end end end
+		ab_.Visible=tab;gato_vivo(d,not vira);if tab then for i,q in abt do local x0,y=na(V3(ax[i]-.31,.052,-.80+(i-1)*.298));local x1=na(V3(ax[i]+.31,.052,-.80+(i-1)*.298));local xi=max_(x0,G[1].x1);q.f.Position=UDim2.fromOffset((xi+x1)/2,y);local s=min_((x1-xi)*.86/200,(x1-x0)/200*.9);if abs_(s-(q.v or 0))>.004 then q.v=s;q.s.Scale=s end end end
 	end
 	for i,o in po_ do local x,y,z=fr(math.sin(i*12.9)*4375),fr(math.sin(i*78.2)*4375),fr(math.sin(i*37.7)*4375);local u=fr(t*(.05+.06*z)+y);mv(o.p,base*CF(V3((x-.5)*5.6+.2*math.sin(t+i),.15+u*1.5,(y-.5)*2.8+.2*math.cos(t*.7+i))*B));local s=(.05+.08*z)*math.sin(u*PI)*B;o.g.Size=UDim2.fromScale(s,s) end
 	solta()
