@@ -43,6 +43,7 @@ local function sv(u) return u*u*u*(u*(u*6-15)+10) end -- arranca e para devagar
 local alvo=8
 local function olha(a,b,fov,rolo) alvo=(a-b).Magnitude;cam.CFrame=CFrame.lookAt(a*S,b*S)*ANG(0,0,rolo or 0);cam.FieldOfView=fov+onda*1.2*sin(T*2.4) end
 local function viaja(u,a0,a1,b0,b1,f0,f1) local k=sv(u);olha(a0:Lerp(a1,k),b0:Lerp(b1,k),f0+(f1-f0)*k) end
+function C.perto(p,x,y,z,yb,fov) olha(V3(p.X+x,y,p.Y+z),V3(p.X,yb,p.Y),fov) end
 local function ator(k,p,ang,e)
 	local mt=k=="morte";local b=J.gato(mt and "sombra" or k,e or 1,(k==J.sv.gato) and J.sv.roupa[k] or nil);if mt then J.veste_morte(b,true) elseif b.q.arma then b.q.arma[1]:Destroy();b.q.arma=nil end;local f={b=b,p=p,ang=ang,rx=0,rz=0,vis=true,mexeu=true};function f:some() b:some() end
 	if J.leve<1 then local t=b.m:FindFirstChild("torso");if t then novo("PointLight",{Color=cor("#ffe6c8"),Brightness=.35,Range=2.4*S*(e or 1),Shadows=false},t) end end;return f
@@ -50,15 +51,17 @@ end
 local function velho(p,ang,ida,e) local f=ator("bigode",p,ang,e or 1.12);J.envelhece(f.b,ida);return f end
 local function vive(f,d,vel,K,E,Dt,Tr)
 	f.mexeu=true;local v=V(sin(f.ang),cos(f.ang))*(vel or 0);local rot=f.ang;local base=CF(f.p*S)*ANG(0,rot,0)*ANG(f.rx,0,0)*ANG(0,0,f.rz)*ANG(0,-rot,0)
-	f.b:passo(d,f.vis and V(f.p.X,f.p.Z) or V(0,-900),f.ang,{v=v,base=f.vis and base or nil,K=K or Z,E=E,D=Dt,T=Tr})
+	f.b:passo(d,f.vis and V(f.p.X,f.p.Z) or V(0,-900),f.ang,{v=v,base=f.vis and base or nil,K=K or Z,E=E,D=Dt,T=Tr,quieto=true})
 end
 local function anda(f,a,b,u,d,K)
 	local q=a:Lerp(b,cl(u));local v=(q-f.p).Magnitude/max(d,.001);if v>.05 and v<9 then f.ang=lang(f.ang,math.atan2(b.X-a.X,b.Z-a.Z),min(1,d*9)) end;f.p=q;vive(f,d,math.clamp(v,0,4),K)
 end
-local function falando(f,d,K) local m=(te.txt~="" and te.tq*24<#te.n) and 1 or 0;vive(f,d,0,K+V3(.03*sin(T*5)*m,.05*sin(T*9)*m,.03*sin(T*3)),nil,V3(-.42-.45*m-.12*sin(T*4)*m,0,.45+.1*sin(T*3)*m)) end
+local function falando(f,d,K) -- fala com o corpo: abre as mãos, inclina, acena com a cabeça no ritmo da frase
+	local m=(te.txt~="" and te.tq*24<#te.n) and 1 or 0;f.m=(f.m or 0)+(m-(f.m or 0))*min(1,d*7);m=f.m;local z,w=sin(T*4.1),sin(T*2.3+1);local g1=max(0,sin(T*1.15));vive(f,d,0,K+V3(.07*sin(T*2.6)*m,.07*sin(T*8.2)*m,.07*w*m),V3(-.16-(.75+.25*z)*g1*m,0,-.62-.22*g1*m),V3(-.42-.70*m-.22*z*m,0,.45+.18*w*m)) end
 local function some(k) if A[k] then if A[k].some then A[k]:some() end end;A[k]=nil end
 local function em(t,d,q) return t>=q and t-d<q end
-local function palco(c,o,dirs) table.clear(J.cbr);J.sl={};local q=J.gera(7,c,"cena",dirs or {});q.rr=0;q.O={};for k,v in o do q[k]=v end;J.monta(q);J.X=q.X;J.Z=q.Z end
+local feix={};local function limpa_feixe() for _,g in feix do if g.Parent and g.Parent.Parent then g.Parent.Parent:Destroy() end end;table.clear(feix) end
+local function palco(c,o,dirs) table.clear(J.cbr);limpa_feixe();J.sl={};local q=J.gera(7,c,"cena",dirs or {});q.rr=0;q.O={};for k,v in o do q[k]=v end;J.monta(q);J.X=q.X;J.Z=q.Z;if c~=5 then for l=-1,1 do local g=J.placa3(V(1.5,7),CF((V3(l*2.6+rr(-.5,.5),2.7,-q.Z+rr(.2,1.4)))*S)*ANG(-.12,0,-.34+l*.10),"fx_feixe",cor(q.A.lz):Lerp(W,.2));g.ImageTransparency=.80;table.insert(feix,g) end end end
 local function brilho(p,c,z) local q={p,c,z};table.insert(J.cbr,q);return q end
 local function olhos(p,c) return {brilho(p-V3(.11,0,0),c,0),brilho(p+V3(.11,0,0),c,0)} end
 local function chove(l) J.chuva.Enabled=l end
@@ -184,12 +187,24 @@ function C.final()
 		viaja(u,V3(-.4,1.2,4.6),V3(-1.8,2.8,7.6),V3(1,.9,-.5),V3(3.4,1.4,-1.8),36,44);anda(A.b,V3(.7,0,-.2),V3(6.4,0,-.9),t/8,d);if t>1 then anda(A.f,V3(-.5,0,.2),V3(5.4,0,-.5),(t-1)/7.2,d) else vive(A.f,d,0,V3(0,.1,0)) end
 		te.preto=cl((t-5.4)*.6)*.97;te.tit=t<8.7 and math.clamp((t-5.8)*1.2,0,2) or max(0,(9.4-t)*2.8) end}}
 end
+-- ---------- entrada do chefe e golpe final: a câmera sai da sala, chega perto e volta sozinha, sem parar o jogo
+local FR={cachorro="Ele só queria brincar. Você não sabia.",aspirador="O barulho que engole tudo.",lavadora="Roda, roda, e a porta não abre.",agulha="Não vai doer nada.",banheira="A água nunca foi sua amiga.",trovao="Debaixo da cama ninguém te acha.",porta="Ela fechou, e ninguém veio abrir.",caixa="Quando ela aparece, alguém vai embora.",morte="Fica quem ninguém vem buscar."}
+local en,gf;local fx_=F{AnchorPoint=V(.5,.5),Position=UDim2.fromScale(.5,.76),Size=UDim2.new(1.1,0,0,112),BackgroundColor3=W,BackgroundTransparency=1,Rotation=-2,ZIndex=4};local grad=novo("UIGradient",{Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.22,.12),NumberSequenceKeypoint.new(.78,.12),NumberSequenceKeypoint.new(1,1)}},fx_)
+local n1=J.letra(gui,{pos=UDim2.new(.5,0,.76,-62),anc=V(.5,0),w=1100,z=88,c=cor("#fff3d6"),b=cor("#1a0529"),al=1,zi=6});n1:alfa(1);local n2=J.mao(gui,"",32,cor("#ffe0a8"),{AnchorPoint=V(.5,0),Position=UDim2.new(.5,0,.76,52),Size=UDim2.fromOffset(1200,44),ZIndex=6});n2.TextTransparency=1;local n3=J.mao(gui,"",27,cor("#ffb8c8"),{AnchorPoint=V(.5,0),Position=UDim2.new(.5,0,.76,-94),Size=UDim2.fromOffset(1200,38),ZIndex=6});n3.TextTransparency=1
+function C.entrada(x,nome,sub,c) if C.ativo then return end;guarda_luz();en={x=x,t=0,id=J.id,c=type(c)=="string" and cor(c) or cor("#ff4a5a")};n1:set(nome);n2.Text=FR[x.k] or "";n3.Text=sub;fx_.BackgroundColor3=en.c:Lerp(Color3.new(),.62);J.entr=true;J.sem_anuncio();gui.Enabled=true;te.palp=1;te.tit=0;cala() end
+function C.golpe_final(x) J.gf=true;gf={p=x.p,t=0,id=J.id,h=x.k=="morte" and 1.2 or 1};if en then en=nil;J.entr=false end end
+local function cenas_vivas(d)
+	if en then en.t+=d;local t=en.t;local x=en.x;if en.id~=J.id or x.hp<=0 then t=9 end;local k=sv(cl(t/.32))*(1-sv(cl((t-2.35)/.55)));local mt=x.k=="morte";local al=mt and 2.0 or x.b.s.Y*x.e;local lg=mt and 1.4 or max(x.b.s.X,x.b.s.Z)*x.e;local h=al*.40;local w=-.50+.30*t;local R_=max(al*2.3,lg*1.9)+1.1-.30*min(t,2.4);local a=V3(x.p.X+sin(w)*R_,al*.34+.16*t,x.p.Y+cos(w)*R_);if t<2.6 then x.dir=V(sin(w),cos(w)) end;J.camMix={cf=CFrame.lookAt(a*S,V3(x.p.X,h+.05*sin(t*2),x.p.Y)*S)*ANG(0,0,-.05*(1-min(1,t*.5))),fov=44-3*min(t,2.4),k=k}
+		te.barra=.86*k;local q=cl((t-.55)*5)*(1-cl((t-2.35)*3.4));fx_.BackgroundTransparency=1-q;fx_.Size=UDim2.new(1.1,0,0,112*(.3+.7*q));n1:alfa(1-q);n1.f.Position=UDim2.new(.5,(1-sv(q))*(t<1.4 and -160 or 160),.76,-62);n2.TextTransparency=1-q*cl((t-.95)*4);n3.TextTransparency=1-q;te.flash=max(te.flash-d*3,abs(t-.52)<d and .5 or 0)
+		if t>=2.9 then en=nil;J.entr=false;J.camMix=nil;te.barra=0;n1:alfa(1);n2.TextTransparency=1;n3.TextTransparency=1;fx_.BackgroundTransparency=1 end;pinta_tela();return true end
+	if gf then gf.t+=d;local t=gf.t;local k=.80*sv(cl(t/.16))*(1-sv(cl((t-.85)/.6)));local w=.5-.25*t;J.camMix={cf=CFrame.lookAt(V3(gf.p.X+sin(w)*4.6,2.2,gf.p.Y+cos(w)*4.6)*S,V3(gf.p.X,gf.h,gf.p.Y)*S),fov=42,k=k};te.flash=t<d*1.5 and .55 or max(0,te.flash-d*2.2);te.barra=.7*k;gui.Enabled=true;if t>1.5 or gf.id~=J.id then gf=nil;J.gf=false;J.camMix=nil;te.barra=0;te.flash=0 end;pinta_tela();return true end
+end
 -- ---------- o projetor
 local function proximo() i+=1;s=0;if not P[i] then C.acaba();return end;if P[i].ini then P[i].ini() end end
 function C.comeca(L,trilha,f)
-	if C.ativo then C.limpa() end;guarda_luz();J.limpa();J.fase="cine";J.camLivre=true;fim=f;P=L;i=0;T=0;A={};C.ativo=true;te.barra=0;te.preto=1;te.palp=1;te.flash=0;te.tit=0;cala();gui.Enabled=true;cam.CameraType=Enum.CameraType.Scriptable;foc.Enabled=J.leve<1;J.toca(trilha);proximo();pinta_tela()
+	if C.ativo then C.limpa() end;en=nil;gf=nil;J.gf=false;J.camMix=nil;J.entr=false;n1:alfa(1);n2.TextTransparency=1;n3.TextTransparency=1;fx_.BackgroundTransparency=1;guarda_luz();J.limpa();J.fase="cine";J.camLivre=true;fim=f;P=L;i=0;T=0;A={};C.ativo=true;te.barra=0;te.preto=1;te.palp=1;te.flash=0;te.tit=0;cala();gui.Enabled=true;cam.CameraType=Enum.CameraType.Scriptable;foc.Enabled=J.leve<1;J.toca(trilha);proximo();pinta_tela()
 end
-function C.limpa() for _,k in (function() local L={};for k in A do table.insert(L,k) end;return L end)() do if k~="o" then some(k) end end;A={};table.clear(J.cbr);chove(false);luz_normal();if cc then cc.TintColor=W end;foc.Enabled=false;J.camLivre=false;C.ativo=false;cala();te.tit=0;te.palp=1;te.flash=0 end
+function C.limpa() for _,k in (function() local L={};for k in A do table.insert(L,k) end;return L end)() do if k~="o" then some(k) end end;A={};table.clear(J.cbr);limpa_feixe();chove(false);luz_normal();if cc then cc.TintColor=W end;foc.Enabled=false;J.camLivre=false;C.ativo=false;cala();te.tit=0;te.palp=1;te.flash=0 end
 function C.acaba() if not C.ativo then return end;C.limpa();te.preto=1;te.barra=0;local f=fim;fim=nil;if f then f() end end
 function C.troca(f) fim=f;C.acaba() end -- a turma já desceu: pula para lá
 pul.Activated:Connect(function() if C.ativo and T>.4 then J.som("ui");C.acaba() end end)
@@ -200,12 +215,13 @@ function C.volta_() ff.Visible=false;ft=-1;C.comeca(C.volta(),"m3",function() J.
 fb.Activated:Connect(function() if ft>8 then J.som("ui");C.volta_() end end)
 function C.quadro(d)
 	if ft>=0 then ft+=d;local a=cl(ft-.6)*(1-.75*cl(ft-6));f1:alfa(1-a);f2.TextTransparency=1-a*cl(ft-2);f3:alfa(ft>7.5 and 1-cl((ft-7.5)*.6)*(.7+.3*sin(ft*2.4)) or 1);if J.robo and ft>8 then C.volta_() end;return end
-	if not C.ativo then if gui.Enabled then te.preto=max(0,te.preto-d*2.4);pinta_tela();if te.preto<=0 then gui.Enabled=false end end;return end
+	if not C.ativo then if cenas_vivas(d) then return end;if gui.Enabled then te.preto=max(0,te.preto-d*2.4);pinta_tela();if te.preto<=0 then gui.Enabled=false end end;return end
 	if J.folha then local p=P[i];p.q(0,0,0);te.preto=1;pinta_tela();return end -- espera a página virar
 	T+=d;s+=d;te.barra=min(1,te.barra+d*1.6);te.flash=max(0,te.flash-d*3.2);te.tq+=d;treme_=max(0,treme_-d*1.6)
 	if te.txt~="" and te.quem~="" then local n=math.floor(min(#te.n,te.tq*24)/3);if n>te.ult then te.ult=n;J.som("voz"..math.random(0,2),-9,te.quem=="Seu Bigode" and .92 or 1.7) end end
 	local p=P[i];for _,f in A do if f.b then f.mexeu=false end end;p.q(min(1,s/p.d),s,d);if not C.ativo then return end
 	for _,f in A do if f.b and not f.mexeu then vive(f,d) end end -- quem está fora do plano continua respirando
+	cam.CFrame*=CF(sin(T*.83)*.018*S,sin(T*1.13+1)*.014*S,0)*ANG(sin(T*.71)*.0035,sin(T*.57)*.0045,sin(T*.43)*.004) -- câmera na mão
 	if treme_>0 then cam.CFrame*=CF(rr(-1,1)*treme_*.06*S,rr(-1,1)*treme_*.06*S,0) end
 	if foc.Enabled then foc.FocusDistance=alvo*S;foc.InFocusRadius=(1.2+FO[2]*5)*S;foc.FarIntensity=.42*FO[3];foc.NearIntensity=.35*FO[3] end
 	pinta_tela();if s>=p.d then proximo() end

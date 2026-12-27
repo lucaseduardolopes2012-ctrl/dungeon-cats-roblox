@@ -68,7 +68,7 @@ function J.continua(ja) -- volta ao começo do capítulo, com um presente do Seu
 end
 function J.morte() -- duelo final, numa sala só
 	J.cap=9;J.mapa={["0,0"]={p=Z0,t="morte",sem=11,limpa=false,vista=false,sabe=true,itens=nil,obs={},dir={}}};J.vidas=J.vmax;J.carga=3;am.capitulo();J.aqui="0,0";if am.on then J.marca() end
-	J.sala("");J.anuncio("Dona Morte","Último capítulo")
+	J.sala("")
 end
 function J.acabou()
 	if am.on then am.acabou();return end
@@ -195,12 +195,12 @@ function J.cria_boss(k_,fi,nid)
 	fi=fi or (cap<=9 and 1 or ri(1,#Da.FEIT));local fe=Da.FEIT[fi] or Da.FEIT[1];local g=cop(D.at);local o={};for _,q in Da.GOLPES do if not table.find(g,q) then table.insert(o,q) end end;emb(o);for i=1,math.min(cap-1,3) do table.insert(g,o[i]) end
 	local p=V(0,-1);local c=cap-1;local h=440*(1+.46*c+.09*c*c)*(1+.9*(am.np()-1))
 	J.boss={b=b,k=k,p=p,r=r,hp=h,mx=h,t=1,st="",c=fe[2]~="" and cor(fe[2]) or cor(D.c),pi=0,sq=1,y=0,dir=V(0,1),fo=0,fd=0,fc=W,ft=0,lento=0,tonto=0,dis=false,som_=false,boss=true,g=g,ug="",vv=Z0,nm=fe[1]~="" and D.n.." "..fe[1] or D.n,nasc=1.6,w=Z0,voa=true,fu=false,ocup=false,e=e,ph=0}
-	table.insert(J.mon,J.boss);som("chefe",0);J.anuncio(J.boss.nm,"Chefe do capítulo "..cap);J.boss.fei=fi;am.nasceu(J.boss,nid,1);if not am.cli then J.vai(J.boss_vive,J.boss) end
+	table.insert(J.mon,J.boss);som("chefe",0);J.cine.entrada(J.boss,J.boss.nm,"Chefe do capítulo "..cap,D.c);J.boss.fei=fi;am.nasceu(J.boss,nid,1);if not am.cli then J.vai(J.boss_vive,J.boss) end
 end
 function J.cria_morte(nid)
 	local b=J.gato("sombra",1.5);J.veste_morte(b,true);local h=(2600+260*#J.ordAd)*(1+.9*(am.np()-1))
 	J.boss={b=b,k="morte",p=V(0,-1.4),r=.8,hp=h,mx=h,t=1,st="",c=cor("#d07aff"),pi=0,sq=1,y=0,dir=V(0,1),fo=0,fd=0,fc=W,ft=0,lento=0,tonto=0,dis=false,som_=false,boss=true,g={"teleporte","cruz","chuva","leque","puxa","invoca"},ug="",vv=Z0,nm="Dona Morte",nasc=1.6,w=Z0,voa=true,fu=false,ocup=false,e=1.5,ph=0}
-	table.insert(J.mon,J.boss);som("chefe",0,.7);am.nasceu(J.boss,nid,1);if not am.cli then J.vai(J.boss_vive,J.boss) end
+	table.insert(J.mon,J.boss);som("chefe",0,.7);J.cine.entrada(J.boss,"Dona Morte","Último capítulo","#c86aff");am.nasceu(J.boss,nid,1);if not am.cli then J.vai(J.boss_vive,J.boss) end
 end
 function J.dano() local D=Da.GATOS[J.sv.gato];return D.dmg*(1+.25*pl("unhas")+.08*pl("bigodes")+.15*pl("gigante"))*(J.vidas<=2 and 1+.6*pl("furia") or 1) end
 function J.cad() return Da.GATOS[J.sv.gato].cad*.85^pl("cafe")*(1+.12*pl("gemeos")) end
@@ -277,7 +277,7 @@ function J.acerta(x,d,e,o)
 end
 function J.fere(x,d,e,c,z)
 	e=e or Z0;if x.hp<=0 or x.nasc>.5 or J.Q then return end
-	if am.cli then am.dano(x,d,e) else if x.dis then J.acorda(x) end;x.hp-=d end;x.pi=1;x.sq=x.boss and 1.05 or 1.18;x.vv+=e*(x.boss and .08 or 1)
+	if am.cli then am.dano(x,d,e) else if x.dis then J.acorda(x) end;x.hp-=d end;x.pi=1;x.sq=x.boss and 1.05 or 1.18;x.vv+=e*(x.boss and .08 or 1);if d>0 then J.combo=(J.combo or 0)+1;J.combo_t=2.4 end
 	if #J.num<40 then table.insert(J.num,{p=x.p+V(rr(-.3,.3),0),y=1.2,t=0,s=tostring(math.max(1,math.floor(d+.5))),c=c or W,z=(z or 1)*.72*(1+math.min(.8,d*.006))}) end
 	if x.hp<=0 and not am.cli then J.morre(x) end
 end
@@ -291,7 +291,7 @@ function J.morre(x)
 	if x.k=="limao" and not x.fi and J.fase=="jogo" and not am.cli then for _,s in {-1,1} do local y=J.nasce("limao",prende(x.p+V(s*.45,.05),.25),.34);y.vv=V(s*2.5,0) end end
 	J.defunto(x)
 	if x.ouro then J.poe_item(pega_{"chave","bomba","peixe","bau"},x.p) elseif not x.boss and rnd:NextNumber()<.04+.02*pl("sorte")+.05*pl("peixe") then J.poe_item(rnd:NextNumber()<.3+.2*pl("peixe") and "peixe" or "moeda",x.p) end
-	if x.boss then J.boss=nil;if not am.cli then for _,y in cop(J.mon) do J.Q=nil;y.nasc=0;J.fere(y,99999) end end;table.clear(J.bal);J.camera_lenta() end
+	if x.boss then J.boss=nil;if not am.cli then for _,y in cop(J.mon) do J.Q=nil;y.nasc=0;J.fere(y,99999) end end;table.clear(J.bal);J.camera_lenta();J.cine.golpe_final(x) end
 end
 function J.defunto(x)
 	if x.dis or x.k=="morte" then x.b:some();return end
@@ -321,7 +321,7 @@ function J.quebra(o)
 	if rnd:NextNumber()<(o.cx and .22 or .1)+.05*pl("sorte") then J.poe_item(pega_{"moeda","moeda","peixe","chave","bomba"},o.p) end
 end
 function J.machuca(g,nome)
-	if g.fan or (am.on and J.tela~="") then return end;if J.vidas<=0 or g.inv>0 or J.fase~="jogo" then return end;g.sq=.5;g.dor=1;g.inv=1.15
+	if g.fan or (am.on and J.tela~="") or J.entr then return end;J.combo=0;if J.vidas<=0 or g.inv>0 or J.fase~="jogo" then return end;g.sq=.5;g.dor=1;g.inv=1.15
 	if J.bolha>0 then J.bolha-=1;J.fala(g.p,"BOLHA!",cor("#a0e8ff"),1.2);som("gelo",0,.7);J.puf(g.p,cor("#a0e8ff"),18,4);return end
 	for _,x in J.mon do if x.nm==nome and x.an and (x.p-g.p).Magnitude<5 then x.an.ri=.75;break end end
 	J.vidas-=1+J.cap//6;J.fim_por=nome;J.dorT=1;som("dano",0);som("miau",-3,.72);J.treme(.7);J.vibra();J.puf(g.p,cor("#ff5a6a"),14,4)

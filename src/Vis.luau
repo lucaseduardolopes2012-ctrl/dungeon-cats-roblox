@@ -106,27 +106,51 @@ function J.gato(k,e,ro,pai)
 end
 function Ga:some() if self.morto then return end;self.morto=true;self.m:Destroy();self.sb:Destroy() end
 function Ga:pisca(c,a) pisca(self.m,c,a) end
-local JEITO={espada="corte",garra="corte",martelo="corte",lua="corte",vento="corte"}
--- o: v=velocidade, gol=1..0 do ataque, lado, dor, rola=0..1, festa, segura, morto, olha
+local JEITO={caramelo="corte",mistica="aponta",bolota="dois",faisca="aponta",pelado="aponta",sombra="lanca",barao="esmaga",pintado="arranha",brisa="varre",fraque="aponta",nuvem="aponta",cosmo="aponta",bigode="corte"}
 function Ga:passo(d,p,ang,o)
 	if self.morto then return end;local g=self;local v=o.v or Z0;g.t+=d;local t=g.t;g.ang=ang;g.p=p;local vl=v.Magnitude;local a=o.rola and 0 or math.clamp(vl/4,0,1)
 	local ac=gira(U.lim((v-g.h)/max(d,.001),70),ang);g.h=v;g.ac=g.ac:Lerp(ac,min(1,d*14));local pux=V(g.ac.X,-g.ac.Y)*.0065
 	local dd=min(d,.03);g.inv+=((pux-g.in_)*150-g.inv*14)*dd;g.in_+=g.inv*dd;g.in_=U.lim(g.in_,.5);g.pis+=d*vl*3.1;local c=sin(g.pis)
 	g.rv+=((-pux.X*2.2+.55*sin(t*1.9)+.35*c*a)-g.rab)*90*dd-g.rv*9*dd;g.rab=math.clamp(g.rab+g.rv*dd,-1.3,1.3)
-	local E=V3(-.12+.72*c*a,0,-.62+.14*a+.02*sin(t*2.6));local Dt=V3(-.42-.42*c*a+.03*sin(t*2.6),0,.60);local cE,cD=-.35-.65*a,-.70-.15*a;local T=V3(.13*a+g.in_.Y,.17*c*a,.045*c*a+g.in_.X);local cb=V3(sin(t*.7)*.10*(1-a),sin(t*1.1)*.03,.03*sin(t*1.3));if o.olha then cb=V3(o.olha,cb.Y,cb.Z) end;if o.K then cb=o.K+V3(0,0,.03*sin(t*1.3)) end;local fecha=false;local ax=.95
-	local gol=o.gol or 0
-	if gol>0 then local gg=1-gol;local L=o.lado or 1
-		if JEITO[Da.GATOS[g.k].at] then local p_=sua(gg/.18)*(1-sua((gg-.22)/.12));local q=sua((gg-.20)/.12)*(1-sua((gg-.62)/.38));Dt=Dt:Lerp(V3(-2.5,0,.25-.55*L),p_);Dt=Dt:Lerp(V3(-1.2,.45*L,.62+.95*L),q);cD+=(-1.05-cD)*p_;cD+=(-.05-cD)*q;T+=V3(-.20*p_+.30*q,(.75*q-.60*p_)*L,.10*L*q);E=E:Lerp(V3(.75,0,-.35),max(p_,q));ax+=.5*max(p_,q)
-		else local q=sua(gg/.2)*(1-sua((gg-.45)/.55));Dt=Dt:Lerp(V3(-1.62,.1,.12),q);cD+=(-.05-cD)*q;E=E:Lerp(V3(.5,0,-.5),q);T+=V3(-.16*q,.2*q,0);ax+=.25*q end end
-	if (o.festa or 0)>0 then local k=min(1,o.festa*3);E=E:Lerp(V3(-2.5,0,-.5+.3*sin(t*12)),k);Dt=Dt:Lerp(V3(-2.5,0,.5-.3*sin(t*12)),k) end
-	if (o.segura or 0)>0 then E=E:Lerp(V3(-2.8,0,-.25),1);Dt=Dt:Lerp(V3(-2.8,0,.25),1);cb+=V3(0,-.3,0) end
-	if (o.dor or 0)>0 then local k=sua(o.dor);E=E:Lerp(V3(-2,0,-1.3+.3*sin(t*38)),k);Dt=Dt:Lerp(V3(-2,0,1.3-.3*sin(t*38)),k);T+=V3(-.42*k,.22*sin(t*30)*k,0);fecha=k>.35 end
-	if (o.morto or 0)>0 then E=V3(-1.4,0,-1.2);Dt=V3(-1.4,0,1.2);fecha=true end
-	cb+=V3(-T.Y*.7,-T.X*.6,0);g.pis_-=d;if g.pis_<0 then g.pis_=rng:NextNumber()>.2 and rng:NextNumber(1.8,5) or .28;g.pv=.11 end;g.pv-=d;fecha=fecha or g.pv>0;if fecha~=g.fecha then g.fecha=fecha;for _,q in g.palp do q.Transparency=fecha and 0 or 1 end end
+	-- anda: corpo inclina, quadril gira, braço contrário, patinha sobe; parado: respira e troca o peso de lado
+	local c2=cos(g.pis);local i_=1-a;local E=V3(-.12+.95*c*a,0,-.62+.12*a+.03*sin(t*2.6));local Dt=V3(-.42-.66*c*a+.04*sin(t*2.6),0,.60);local cE,cD=-.35-.80*a-.25*a*max(0,c),-.70-.20*a
+	local T=V3(.20*a+g.in_.Y+.022*sin(t*2.6)*i_,.24*c*a+.05*sin(t*.55)*i_,.065*c*a+g.in_.X+.045*sin(t*.83)*i_);local cb=V3((sin(t*.7)*.10+sin(t*.31)*.12)*i_,sin(t*1.1)*.03+.07*cos(g.pis*2)*a,.03*sin(t*1.3));if o.olha then cb=V3(o.olha,cb.Y,cb.Z) end;if o.K then cb=o.K+V3(.03*sin(t*.9),.02*sin(t*1.7),.03*sin(t*1.3)) end;local fecha=0;local ax=.95;local alto,volta_,av,lado_,rx_=0,0,0,0,0
+	local gol=o.gol or 0;local acao=gol>0 or a>.06 or (o.festa or 0)>0 or (o.segura or 0)>0 or (o.dor or 0)>0 or (o.morto or 0)>0 or o.rola or (o.carga or 0)>0
+	if acao or o.base or o.quieto then g.oc=0;g.man=nil else g.oc=(g.oc or 0)+d end
+	if (g.oc or 0)>1.8 then -- manias de gato parado
+		if not g.man then repeat g.man=rng:NextInteger(0,8) until g.man~=g.man0;g.man0=g.man end;local u=g.oc-1.8;local M=g.man;local D_=M==7 and 1.5 or M==5 and 2.6 or 2.3;local w=sua(u/.35)*(1-sua((u-D_+.4)/.4))
+		if M==0 then cb+=V3(.80*sin(u*2.9),.10*sin(u*2),.12*sin(u*2.9))*w;T+=V3(0,.22*sin(u*2.9-.4),0)*w -- olha em volta
+		elseif M==1 then E=E:Lerp(V3(-2.5,0,.25+.14*sin(u*26)),w);cE+=(-1.2+.35*sin(u*26)-cE)*w;cb+=V3(.15,.10,.34+.05*sin(u*26))*w;T+=V3(0,0,.10*w);fecha=.75*w -- coça a orelha
+		elseif M==2 then E=E:Lerp(V3(-2.9,0,-.35),w);Dt=Dt:Lerp(V3(-2.9,0,.35),w);cE+=(-.05-cE)*w;cD+=(-.05-cD)*w;T+=V3(-.24*w,0,0);cb-=V3(0,.38*w,0);alto=.05*w;fecha=w -- espreguiça
+		elseif M==3 then local z=sin(u*7);T+=V3(0,.24*sin(u*3.5),.15*z)*w;cb+=V3(0,0,-.16*z)*w;E=E:Lerp(V3(-1.2+.4*z,0,-.75),w);Dt=Dt:Lerp(V3(-1.2-.4*z,0,.75),w);alto=.06*abs(z)*w;g.rab+=.5*z*w*d*8 -- dança
+		elseif M==4 then E=E:Lerp(V3(-1.9+.22*sin(u*11),0,.30),w);cE+=(-1.5-cE)*w;cb+=V3(.10,.24+.10*sin(u*11),0)*w;fecha=.85*w -- lambe a pata
+		elseif M==5 then local k=sua((u-.3)/.7)*(1-sua((u-1.5)/.6));cb-=V3(0,.42*k,0);T-=V3(.16*k,0,0);E=E:Lerp(V3(-.5,0,-1.15),k);fecha=k -- boceja
+		elseif M==6 then local z=sin(u*9);cb+=V3(.55*w,.12*w,.08*z*w);T+=V3(.10*w,.40*w,0);g.rab+=(1.1*z-g.rab)*min(1,d*14)*w -- brinca com o próprio rabo
+		elseif M==7 then local k=math.clamp((u-.25)/.6,0,1);volta_=TAU*sua(k);alto=.42*sin(k*PI);E=E:Lerp(V3(-1.9,0,-.9),sin(k*PI));Dt=Dt:Lerp(V3(-1.9,0,.9),sin(k*PI));T-=V3(.12*sin(k*PI),0,0);if k<=0 or k>=1 then T+=V3(.18*w,0,0);alto-=.05*w end -- pirueta
+		else local z=sin(u*13);Dt=Dt:Lerp(V3(-2.5,0,.35+.35*z),w);cD+=(-.45-cD)*w;cb+=V3(0,-.08,.16*z*.4)*w;alto=.03*abs(z)*w end -- acena
+		if u>D_ then g.oc=rng:NextNumber(-2.2,1);g.man=nil end end
+	if (o.carga or 0)>0 then local k=min(1,o.carga);Dt=Dt:Lerp(V3(-1.45,0,.22),k);cD+=(-.10-cD)*k;T+=V3(-.16*k+.02*sin(t*50)*k,.18*k,0);alto-=.06*k end
+	if gol>0 then local gg=1-gol;local L=o.lado or 1;local p_=sua(gg/.18)*(1-sua((gg-.22)/.12));local q=sua((gg-.20)/.12)*(1-sua((gg-.62)/.38));local j=JEITO[g.k] or "corte";local m=max(p_,q);av=-.10*p_+.26*q;alto=.05*p_-.05*q
+		if j=="corte" then Dt=Dt:Lerp(V3(-2.5,0,.25-.55*L),p_):Lerp(V3(-1.2,.45*L,.62+.95*L),q);cD+=(-1.05-cD)*p_;cD+=(-.05-cD)*q;T+=V3(-.20*p_+.34*q,(.85*q-.65*p_)*L,.12*L*q);E=E:Lerp(V3(.75,0,-.35),m);ax+=.5*m
+		elseif j=="esmaga" then Dt=Dt:Lerp(V3(-3,0,.15),p_):Lerp(V3(-.75,0,.10),q);E=E:Lerp(V3(-3,0,-.15),p_):Lerp(V3(-.75,0,-.10),q);cD+=(-.1-cD)*m;cE=cD;T+=V3(-.42*p_+.70*q,0,0);alto=.24*p_*(1-q)-.08*q;fecha=max(fecha,.6*q)
+		elseif j=="arranha" then local A1,A2=V3(-2.2,0,-.5*L),V3(-1.1,0,.9*L);T+=V3(.30*q-.12*p_,(.95*q-.6*p_)*L,.10*L*q);if L>0 then Dt=Dt:Lerp(A1,p_):Lerp(A2,q);cD+=(-.05-cD)*q;E=E:Lerp(V3(.5,0,-.5),q) else E=E:Lerp(A1,p_):Lerp(A2,q);cE+=(-.05-cE)*q;Dt=Dt:Lerp(V3(.5,0,.5),q) end
+		elseif j=="varre" then Dt=Dt:Lerp(V3(-1.5,.2,1.2),p_):Lerp(V3(-1.4,-.2,-.5),q);cD+=(-.05-cD)*q;T+=V3(.14*q,-.75*p_+.80*q,0);volta_-=.35*q
+		else local k=max(p_*.35,q);Dt=Dt:Lerp(V3(-.9,0,.45),p_):Lerp(V3(-1.55,0,.16),q);cD+=(-1.3-cD)*p_;cD+=(-.02-cD)*q;local co=sua((gg-.30)/.12)*(1-sua((gg-.42)/.33));T+=V3(-.12*p_+.20*q-.24*co,.22*k,0);cb-=V3(0,.14*co,0);av=.16*q-.16*co;ax+=.25*q;E=E:Lerp(V3(.5,0,-.5),q)
+			if j=="dois" then E=E:Lerp(V3(-2.4,0,-.4),p_):Lerp(V3(-1.4,0,-.16),q);Dt=Dt:Lerp(V3(-2.4,0,.4),p_*.8);cE+=(-.05-cE)*q;T+=V3(.18*q-.15*p_,-.22*k,0)
+			elseif j=="lanca" then Dt+=V3(-.6*p_,0,.9*p_-.7*q);T+=V3(0,.75*p_-.55*q,0) end end end
+	if o.rola then local k=sin(PI*math.clamp(o.rola,0,1));E=E:Lerp(V3(-1.5,0,.25),k);Dt=Dt:Lerp(V3(-1.5,0,-.25),k);cE+=(-1.6-cE)*k;cD=cE;T=T:Lerp(V3(.62,0,0),k);cb+=V3(0,.45*k,0);fecha=max(fecha,.6*k) end
+	if (o.segura or 0)>0 then local k=sua((1.1-o.segura)/.18);E=E:Lerp(V3(-2.75,0,-.55),k);Dt=Dt:Lerp(V3(-2.75,0,.55),k);cE+=(-.12-cE)*k;cD=cE;T-=V3(.10*k,0,0);cb-=V3(0,.34*k,0);alto+=.05*abs(sin(t*9))*k end
+	if (o.festa or 0)>0 then local k=sua(o.festa/.2);local z=sin(t*13);E=E:Lerp(V3(-2.7,0,-.45+.28*z),k*(1-.45*a));Dt=Dt:Lerp(V3(-2.7,0,.45+.28*z),k*(1-.45*a));cE+=(-.25-cE)*k;cD=cE;T+=V3(0,0,.10*z*k);cb-=V3(0,.16*k,0);fecha=max(fecha,k) end
+	if (o.dor or 0)>0 then local k=sua(o.dor);E=E:Lerp(V3(-2,0,-1.3+.3*sin(t*38)),k);Dt=Dt:Lerp(V3(-2,0,1.3-.3*sin(t*38)),k);cE+=(-.2-cE)*k;cD=cE;T+=V3(-.42*k,.22*sin(t*30)*k,0);cb-=V3(0,.30*k,0);fecha=max(fecha,k);av-=.10*k end
+	if (o.morto or 0)>0 then E=V3(-1.9,0,-1.25);Dt=V3(-1.9,0,1.25);cE=-.3;cD=-.3;T=V3(-.15,0,0);fecha=1 end
+	-- chega em cada pose com suavidade, menos no golpe e na dor, que têm que ser secos
+	local sz=(gol>0 or (o.dor or 0)>0 or d<=0) and 1 or min(1,d*20);g.sE=(g.sE or E):Lerp(E,sz);g.sD=(g.sD or Dt):Lerp(Dt,sz);g.sT=(g.sT or T):Lerp(T,sz);g.cE_=(g.cE_ or cE)+(cE-(g.cE_ or cE))*sz;g.cD_=(g.cD_ or cD)+(cD-(g.cD_ or cD))*sz;E,Dt,T,cE,cD=g.sE,g.sD,g.sT,g.cE_,g.cD_;if o.T2 then T+=o.T2 end
+	cb+=V3(-T.Y*.7,-T.X*.6,0);g.sC=(g.sC or cb):Lerp(cb,d<=0 and 1 or min(1,d*13));cb=g.sC;g.pis_-=d;if g.pis_<0 then g.pis_=rng:NextNumber()>.2 and rng:NextNumber(1.8,5) or .28;g.pv=.11 end;g.pv-=d;local fe=fecha>.5 or g.pv>0;if fe~=g.fecha then g.fecha=fe;for _,q in g.palp do q.Transparency=fe and 0 or 1 end end
 	E=o.E or E;Dt=o.D or Dt;T=o.T or T;local Sc=S*g.e*(o.ey or 1);local R=g.R;local function po(n,r) R[n]=r end
-	local y=(abs(c)*.045*a+.008*sin(t*2.6))*Sc;po("torso",CF(0,y,0)*R3(T.X,T.Y,T.Z));po("cabeca",ANG(0,0,cb.Z)*ANG(cb.Y,0,0)*ANG(0,cb.X,0));po("bracoE",R3(E.X,E.Y,E.Z));po("maoE",ANG(cE,0,0));po("bracoD",R3(Dt.X,Dt.Y,Dt.Z));po("maoD",ANG(cD,0,0))
-	po("pernaE",CF(0,max(0,cos(g.pis))*.075*a*Sc,0)*ANG(-c*.62*a,0,0));po("pernaD",CF(0,max(0,-cos(g.pis))*.075*a*Sc,0)*ANG(c*.62*a,0,0));po("rabo1",ANG(0,g.rab*.35,0));po("rabo2",ANG(0,g.rab*.35,0));po("rabo3",ANG(.1*sin(t*1.7),g.rab*.45,.12*sin(t*2.3)));po("capa",ANG(.10+.62*a+.05*sin(t*7)*a+.02*sin(t*2),0,.05*sin(t*3.2)*(.4+a)-g.in_.X*.6))
-	local h=(o.y or 0)+.085*abs(c)*a+.16*abs(sin(t*9))*min(1,(o.festa or 0)*3)+.30*sin((1-(o.dor or 0))*PI)*((o.dor or 0)>0 and 1 or 0);local r=o.base and o.base or CF(p3(p,h));local ce=CF(0,.55*g.e*S,0);local gx=ANG(0,ang,0)
+	local y=(abs(c)*.05*a+.010*sin(t*2.6)-.05*max(0,T.X-.25))*Sc;po("torso",CF(0,y,0)*R3(T.X,T.Y,T.Z));po("cabeca",ANG(0,0,cb.Z)*ANG(cb.Y,0,0)*ANG(0,cb.X,0));po("bracoE",R3(E.X,E.Y,E.Z));po("maoE",ANG(cE,0,0));po("bracoD",R3(Dt.X,Dt.Y,Dt.Z));po("maoD",ANG(cD,0,0))
+	local pas=av>0 and av*1.5 or 0;po("pernaE",CF(0,max(0,c2)*.115*a*Sc,0)*ANG(-c*.86*a-pas+T.Z*0,0,T.Z*.35));po("pernaD",CF(0,max(0,-c2)*.115*a*Sc,0)*ANG(c*.86*a+pas*.6,0,T.Z*.35))
+	g.r2=(g.r2 or 0)+(g.rab-(g.r2 or 0))*min(1,d*9);g.r3=(g.r3 or 0)+(g.r2-(g.r3 or 0))*min(1,d*7);local on=sin(t*2.1)*.16;po("rabo1",ANG(.10*a+.07*sin(t*1.3),g.rab*.45,0));po("rabo2",ANG(.10*sin(t*1.7-.6),g.r2*.60+on*.6,0));po("rabo3",ANG(.16*sin(t*1.7-1.3)-.12*a,g.r3*.85+on,.12*sin(t*2.3)));po("capa",ANG(.10+.62*a+.05*sin(t*7)*a+.02*sin(t*2),0,.05*sin(t*3.2)*(.4+a)-g.in_.X*.6))
+	local h=(o.y or 0)+alto+.10*abs(c)*a+.16*abs(sin(t*9))*min(1,(o.festa or 0)*3)+.30*sin((1-(o.dor or 0))*PI)*((o.dor or 0)>0 and 1 or 0);local r=o.base and o.base or CF(p3(p,h));local ce=CF(0,.55*g.e*S,0);local gx=ANG(0,ang+volta_,0)*CF(0,0,av*S)
 	if o.rola then local u=sua(o.rola);h=.55*sin(o.rola*PI);local dl=o.bd;r=CF(p3(p,h))*ce*CFrame.fromAxisAngle(V3(dl.Y,0,-dl.X),TAU*u)*ce:Inverse() end
 	if (o.gir or 0)>0 then gx*=ANG(0,-TAU*(o.lado or 1)*sua((1-o.gir)/.62),0) end
 	if (o.morto or 0)>0 then local z=min(1,o.morto/.62);local q=math.clamp((o.morto-.62)/.26,0,1);r=CF(p3(p,.62*sin(z*PI)+.14*sin(q*PI)+.12*z));gx*=CF(0,0,-.85*z*S)*ce*ANG(-PI*.5*sua(z*1.05),0,0)*ce:Inverse() end
@@ -252,7 +276,7 @@ local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero
 function J.camera(d)
 	if J.camLivre then return end;local a=Vector3.zero;local g=J.G[1];if g then local f=max(0,J.X-4.6)/max(J.X,1);a=V3(g.p.X*(.22+f*.5),0,g.p.Y*.2) elseif J.fase=="livro" then a=V3(sin(J.tt*.12)*1.2,-.8,-.8) end
 	foco=(foco-a).Magnitude<6 and foco:Lerp(a,min(1,d*4)) or a;local v=cam.ViewportSize;local as=math.clamp(v.X/max(1,v.Y),1.2,2.4);cam.CameraType=Enum.CameraType.Scriptable;cam.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(20.8))*max(1,1.86/as)))
-	local s=V3(rng:NextNumber(-1,1)*J.tr*.13,rng:NextNumber(-1,1)*J.tr*.13,0);cam.CFrame=CFrame.lookAt((CP+foco)*S,(CA+foco)*S)*CF(s*S)
+	local s=V3(rng:NextNumber(-1,1)*J.tr*.13,rng:NextNumber(-1,1)*J.tr*.13,0);local cf=CFrame.lookAt((CP+foco)*S,(CA+foco)*S)*CF(s*S);local M=J.camMix;if M and M.k>0 then cf=cf:Lerp(M.cf*CF(s*S*.5),M.k);cam.FieldOfView+=(M.fov-cam.FieldOfView)*M.k end;cam.CFrame=cf
 end
 local COR_B=cor("#ff3a5a")
 function J.passo_morte(x,d) -- gata de sombra que flutua e abre os braços quando vai bater
@@ -272,7 +296,7 @@ function J.desenha(d)
 	for _,g in J.todos() do -- meu gato e os dos amigos
 		g.sq+=(1-g.sq)*min(1,d*9);g.dor=max(0,g.dor-d*2);g.gol=max(0,g.gol-d/(g.k=="barao" and .46 or .34));g.fst=max(0,g.fst-d);g.seg=max(0,g.seg-d);if g.gir>0 then g.gir=max(0,g.gir-d/.34) end
 		local ol=g.at~=Z0 and g.at or g.mv.Magnitude>.1 and g.mv or Z0;if ol~=Z0 then g.ang=lang(g.ang,math.atan2(ol.X,ol.Y),min(1,d*16)) end;if J.fase=="morte" or J.fase=="fim" then g.mt+=d/max(.05,J.escT) end
-		g.b:passo(d,g.p,g.ang,{v=J.fase=="jogo" and g.v or Z0,gol=g.gol,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2,g.fan)
+		g.b:passo(d,g.p,g.ang,{v=J.fase=="jogo" and g.v or Z0,gol=g.gol,carga=g.car,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2,g.fan)
 		if g.dor>0 then g.b:pisca(cor("#ff5a5a"),.75*g.dor^3) elseif g.car>0 then g.b:pisca(cor("#ffffd8"),.35*g.car*(.5+.5*sin(tt*22))) end
 		if J.fase~="morte" then local c=cor(Da.GATOS[g.k].c);if g.car>0 then local u=g.ua;poe(V3(g.p.X+u.X*.5,.6,g.p.Y+u.Y*.5),.4+1.1*g.car,c,.6*g.car+.2) end;if g.fan then fantasma(g) end;if J.bolha>0 and not g.am then poe(V3(g.p.X,.55,g.p.Y),1.7,cor("#a0e8ff"),.3) end;if not g.am and J.pl("furia")>0 and J.vidas<=2 then poe(V3(g.p.X,.5,g.p.Y),2.4,cor("#ff3a3a"),.35) end;if g.seg>0 then local u=math.clamp((1.1-g.seg)*5,0,1);poe(V3(g.p.X,1.75,g.p.Y),1.5*u+.2*sin(tt*12),cor("#ffe07a"),.49*min(1,g.seg*4));poe(V3(g.p.X,1.76,g.p.Y),.42*u,cor("#fff6d0"),1,9) end end
 	end

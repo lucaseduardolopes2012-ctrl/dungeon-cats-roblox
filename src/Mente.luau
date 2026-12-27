@@ -102,7 +102,7 @@ function B.puxa(x,i,fu) J.somm("dash",2,.35);local t=0;while t<1.7 do if not viv
 function B.paredao(x,i,fu) local s=sg(J.vit(x).p.X+.01);for j=0,1+(fu and 1 or 0) do if not viva(x,i) then return end;J.avisa(x,{c=false,p=V(s*J.X*.5,-J.Z),d=V(0,1),l=2*J.Z,w=J.X*.47},j==0 and 1.05 or .85,function(a) J.bate_zona(a,x.c,x.nm);J.somm("boom",-2,.7);J.tremem(.7) end);s=-s;espera(j==0 and 1.1 or .95) end end
 function B.teleporte(x,i,fu) for _=0,1+(fu and 1 or 0) do if not viva(x,i) then return end;local q=J.prende(J.vit(x).p+fa(R()*TAU)*1.6,x.r+.1);J.avisa(x,{c=true,p=q,r=x.r+.7},.75,function(a) J.pufm(x.p,x.c,26,5);x.p=a.p;J.bate_zona(a,x.c,x.nm);J.anel(x,9+(fu and 4 or 0),4.4,R(),.24);J.somm("boom",-4,1.1) end);J.somm("cura",-4,.45);espera(1.05) end end
 function J.boss_vive(x)
-	local i=J.id;espera(1.9)
+	local i=J.id;espera(3.1)
 	while i==J.id and x.hp>0 and J.fase~="fim" do
 		if x.tonto>0 then espera(.2);continue end
 		if x.hp<x.mx*.5 and not x.fu then x.fu=true;J.falam(x.p,"FÚRIA!",cor("#ff4a5a"),1.8);J.somm("chefe",-2,1.3);x.sq=1.4;J.tremem(.6) end

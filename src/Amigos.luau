@@ -73,7 +73,7 @@ local function poe_estado(g,s,b)
 local function entra_(f) J.bilhete=nil;J.pausado=false;if J.tela~="" then J.fecha() end;if J.cine and J.cine.ativo then J.cine.troca(f);return end;if J.fase=="espera" then f() else J.fase="vira";J.vira_sala(f,1.55) end end
 local function kit(c) J.zera();J.cap=c;for _=1,2*(c-1) do local q=J.sorteia_ad();if not J.ad[q] then table.insert(J.ordAd,q) end;J.ad[q]=(J.ad[q] or 0)+1;if q=="leite" then J.vmax=math.min(16,J.vmax+2);J.vidas=J.vmax end end;J.moedas=5+3*c end
 local function prepara(c,ru,mo) A.run=ru;local p=J.sv.pontom;if mo=="novo" then J.zera() elseif mo=="volta" then if p and p.run==ru and p.cap==c then J.restaura(p) else kit(c) end end;J.cap=c;if J.vidas<=0 then J.vidas=math.min(3,J.vmax) end;J.carga=math.max(J.carga,0) end
-local function novo_cap(m,c,ru,mo,s) A.ser_alvo=s;entra_(function() prepara(c,ru,mo);J.mapa=m;J.sl={};local k=next(m);if k and m[k].t=="morte" then J.aqui="0,0";J.vidas=J.vmax;J.carga=3;J.marca();J.sala("");J.anuncio("Dona Morte","Último capítulo") else J.chega() end end) end
+local function novo_cap(m,c,ru,mo,s) A.ser_alvo=s;entra_(function() prepara(c,ru,mo);J.mapa=m;J.sl={};local k=next(m);if k and m[k].t=="morte" then J.aqui="0,0";J.vidas=J.vmax;J.carga=3;J.marca();J.sala("") else J.chega() end end) end
 local CLI={}
 function CLI.cap(a) novo_cap(a[1],n_(a[2]),n_(a[3]),a[4],n_(a[5])) end
 function CLI.vai(a) A.ser_alvo=n_(a[3]);J.bilhete=nil;if J.fase=="jogo" and J.mapa[a[1]] then if J.tela~="" then J.fecha() end;J.passa(a[1],a[2]) end end
