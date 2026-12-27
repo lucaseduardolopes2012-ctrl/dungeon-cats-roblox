@@ -287,7 +287,7 @@ function J.camera(d)
 end
 local COR_B=cor("#ff3a5a")
 function J.passo_morte(x,d) -- gata de sombra que flutua e abre os braços quando vai bater
-	local tt=J.tt;local b=x.b;x.pi=max(0,x.pi-d*7);x.sq+=(1-x.sq)*min(1,d*8);local v=(x.p-(x.ult or x.p))/max(d,.001);x.ult=x.p;if v.Magnitude>14 then v=Z0 end;b.ang=lang(b.ang,math.atan2(x.dir.X,x.dir.Y),min(1,d*9))
+	local tt=J.tt;local b=x.b;x.pi=max(0,x.pi-d*7);x.sq+=(1-x.sq)*min(1,d*8);local v=(x.p-(x.ult or x.p))/max(d,.001);x.ult=x.p;if v.Magnitude>14 then v=Z0 end;b.ang=lang(b.ang,math.atan2((x.cdir or x.dir).X,(x.cdir or x.dir).Y),min(1,d*9))
 	b:passo(d,x.p,b.ang,{v=U.lim(v,3),y=x.y+.25+.10*sin(tt*2)+(x.nasc>0 and (x.nasc/1.6)^2*2.5 or 0),K=V3(0,.12*sin(tt*1.3),0),E=x.ocup and V3(-1.5,0,-.5) or nil,D=x.ocup and V3(-1.5,0,.5) or nil,dor=x.pi>.7 and .3 or 0})
 	if x.pi>.05 then b:pisca(W,x.pi*.55) elseif x.fu then b:pisca(cor("#ff3a6a"),.12+.08*sin(tt*7)) end
 	for j=0,5 do local u=(tt*.5+j/6)%1;poe(V3(x.p.X+sin(j*2.4+tt)*.7*(1-u*.5),.15+u*2.1,x.p.Y+cos(j*2.4+tt)*.45),.34*sin(u*PI)+.01,j%2==0 and cor("#c86aff") or cor("#6a2ab8"),.75) end;poe(V3(x.p.X,.9,x.p.Y-.2),3.4+.2*sin(tt*3),cor("#8a3ad8"),.36)
@@ -312,7 +312,7 @@ function J.desenha(d)
 	for _,q in J.cbr or {} do if q[3]>.004 then local v=cam.CFrame.LookVector*-.12;poe(q[1]+v,q[3]*(q[3]>.5 and 3 or 5),q[2],.45);poe(q[1]+v*1.1,q[3]*(q[3]>.5 and 1 or 1.9),q[2]:Lerp(W,q[3]>.5 and .5 or .15),q[3]>.5 and .3 or .97) end end
 	for _,x in J.mon do
 		if x.k=="morte" then J.passo_morte(x,d);continue end
-		local b=x.b;local ang=lang(b.ang,x.dis and 0 or math.atan2(x.dir.X,x.dir.Y),min(1,d*9));x.pi=max(0,x.pi-d*7);local pc,pa=W,x.pi*.8
+		local b=x.b;local ang=lang(b.ang,x.dis and 0 or math.atan2((x.cdir or x.dir).X,(x.cdir or x.dir).Y),min(1,d*9));x.pi=max(0,x.pi-d*7);local pc,pa=W,x.pi*.8
 		if x.dis then b:pose(x.p,0,0,nil,Vector3.one*(1+((tt+x.mx)%3.1<.25 and .05 or 0)*sin(tt*50)))
 		else
 			b.ang=ang;local rx,ry,rz,y,ex,ey,ez=corpo(x,d,tt);x.sq+=(1-x.sq)*min(1,d*8);local e=1;local cy,gx=0,0;ex*=1.5-x.sq*.5;ey*=x.sq;ez*=1.5-x.sq*.5
