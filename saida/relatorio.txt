@@ -1,9 +1,10 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok livro3d 137342448993879 Approved
-  ok logo 78066163644599 Reviewing
-nome: 200
-nome do jogo: 200 Meowgeon
+  ok logo 79405622384994 Reviewing
+  ok loja icone 129019558075452 Reviewing
+pagina do jogo, icon 200 b'{"path":"operations/e65c3547-ab8f-4ba3-856c-c72a45f9b1b6","operationId":"e65c3547-ab8f-4ba3-856c-c72a45f9b1b6","done":false}'
+  ok loja capa 87405216967019 Reviewing
+pagina do jogo, previews 200 b'{"path":"operations/4c23640d-fcb0-4bc3-b320-126f15ce798b","operationId":"4c23640d-fcb0-4bc3-b320-126f15ce798b","done":false}'
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":16}'
+publicar: 200 b'{"versionNumber":17}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
