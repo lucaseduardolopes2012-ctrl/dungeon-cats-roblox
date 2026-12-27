@@ -1,8 +1,1 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok extras 138160168905059 Approved
-  ok fx_zona 80746594436536 Reviewing
-na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
-licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":29}'
-  teste teste COMPLETE 
-LINK https://www.roblox.com/games/100604764349692
