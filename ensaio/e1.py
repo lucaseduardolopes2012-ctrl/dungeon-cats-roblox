@@ -1,4 +1,4 @@
-os.system('pip install -q numpy >/dev/null 2>&1');import numpy as np
+import subprocess;subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','--target','/tmp/pp','numpy']);sys.path.insert(0,'/tmp/pp');import numpy as np
 cod='''local m=game:GetService("InsertService"):LoadAsset(%s);local r={}
 for _,p in m:GetDescendants() do if p:IsA("MeshPart") then local q={n=p.Name,mesh=p.MeshId,tex=p.TextureID,s={p.Size.X,p.Size.Y,p.Size.Z},cf={p.CFrame:GetComponents()},b={}};for _,o in m:GetDescendants() do if o:IsA("Bone") and string.sub(o.Name,1,#p.Name+1)==p.Name.."_" then table.insert(q.b,{o.Name,o.Parent.Name,{o.WorldCFrame:GetComponents()}}) end end;table.insert(r,q) end end
 return r'''%140582626623843
