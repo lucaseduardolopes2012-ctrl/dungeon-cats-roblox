@@ -210,7 +210,6 @@ function J.monta(R)
 		if #vs>0 then for _=1,min(J.leve>0 and 6 or 16,q[2]) do local p;for _=1,6 do p=V(R.f(-X-1.2,X+1.2),R.f(-Z-.7,Z+1.3));if max(abs(p.X)/X,abs(p.Y)/Z)>.62 then break end end;if not (abs(p.X)<1.1 and p.Y<-Z+.5) then fixo(vs[1+math.floor(R.f(0,.999)*#vs)],V3(p.X,.01,p.Y),R.f(0,TAU),1) end end end end end
 	for _,q in R.M do fixo(q[1],V3(q[2].X,0,q[2].Y),q[3],q[4]);local L=LUZ[q[1]];if L then local v=ANG(0,q[3],0)*V3(L[1][1],L[1][2],L[1][3]);halo(V3(q[2].X,0,q[2].Y)+v*q[4],2.5*L[3]*q[4],cor(L[2]),.70);table.insert(lamp,{V3(q[2].X,0,q[2].Y)+v*q[4],cor(L[2]),L[3]*q[4]}) end end
 	for i=0,(A.lu or 0)-1 do local q=V3((i==0 and -1 or 1)*X*.52,2.75,-Z+.1);fixo("s_lustre",q,R.f(0,1),1.05);halo(q+V3(0,.2,.3),3.4,cor("#ffc060"),.62);table.insert(lamp,{q+V3(0,.2,.3),cor("#ffc060"),1.5}) end
-	for _,v in R.V do fixo("o_velaf",v,0,.9);halo(v+V3(0,.35,.1),1.3,cor("#ffb050"),.5) end
 	local fr=({[1]={"o_arbusto","s_flor"},[5]={"o_arbusto","s_barril"},[3]={"s_barril","o_cogumelo"},[8]={"o_nuvem","s_coluna"},[7]={"o_cristais2","o_cristais"}})[R.te] or {"o_vaso","o_livros"};for i,l in {-1,1} do fixo(fr[i],V3(l*(X+.55),-.25,Z+2.15),R.f(-.6,.6),1.25,true) end
 	local pal={lz,cor(A.bor),run,cor("#ffb060")};local z0=-Z-1;local P={-X-1.5,-X*.5,X*.5,X+1.5} -- varal de luzes
 	for i=1,3 do local a=V3(P[i],3.25+R.f(0,.3),z0);local b=V3(P[i+1],3.25+R.f(0,.3),z0);local ba=R.f(.45,.75);local ant=a;for k=1,10 do local u=k/10;local q=a:Lerp(b,u)-V3(0,4*ba*u*(1-u),0);local w=q-ant;parte(V3(.05,.05,w.Magnitude*S),CFrame.lookAt((ant+w/2)*S,q*S),fog:Lerp(Color3.new(),.75),sala);ant=q;if k<10 then local c=pal[(k+i)%4+1];if A.v=="bandeira" then local bd=MODELOS:FindFirstChild("extras");bd=bd and bd:FindFirstChild("bandeira");local f=bd and bd:Clone() or parte(V3(.28*S,.32*S,.05),CF(),W,sala);f.Color=Color3.fromHSV((k*.17+i*.3)%1,.55,.62);if bd then pcall(function() f.TextureID="" end);f.Material=Enum.Material.SmoothPlastic;f.CastShadow=false end;f.Size=V3(.3*S,.32*S,.12);f.CFrame=CF((q-V3(0,.16,0))*S);f.Parent=sala else local f=parte(V3(.15,.19,.15)*S,CF((q-V3(0,.13,0))*S),c:Lerp(W,.35),sala,Enum.Material.Neon,Enum.PartType.Ball);if k%3==0 then halo(q-V3(0,.13,0),.9,c,.6) end end end end end
@@ -234,11 +233,13 @@ function J.luz_sala(R)
 end
 function J.poe_porta(d,k)
 	local a=J.ponto(d);if d~="N" and d~="S" then a=V((d=="W" and -1 or 1)*J.R.X,-.2) else a=V(0,(d=="N" and -1 or 1)*J.R.Z) end;local v=J.DV[d];local c=cor(Da.SALA[k].c);if k=="boss" then c=cor("#ff2a4a") end;local o={p=a,d=d,k=k,c=c,ab=false}
-	if d=="S" then o.i,o.pt=tela(V(2.3,1.2)*S,CF(0,.14*S,(J.R.Z+.35)*S)*ANG(-PI/2,0,0),im("brilho"),c,sala)
+	if d=="S" then -- portal deitado no chão: em pé ele taparia a tela
+		local function ch(z,h,img,c_) return tela(V(z,z)*S,CF(0,h*S,(J.R.Z+.18)*S)*ANG(-PI/2,0,0),im(img),c_,sala) end
+		o.bs=ch(3.3,.05,"brilho",c);o.bs.ImageTransparency=.45;o.fd=parte(V3(.14,2.2,2.2)*S,CF(0,.05*S,(J.R.Z+.18)*S)*ANG(0,0,PI/2),cor("#0c0826"),sala,Enum.Material.SmoothPlastic,Enum.PartType.Cylinder);o.fd.CastShadow=false;o.i,o.pt=ch(2.15,.14,"espiral1",c);o.an=ch(2.7,.15,"fx_anel",c)
 	else local g=d=="N" and 0 or d=="W" and PI/2 or -PI/2;local p=V3(a.X+v.X*.85,0,a.Y+v.Y*.75);fixo("o_portal",p,g,1.05);local bx=CF(p*S)*ANG(0,g,0);o.fd=parte(V3(1.62*S,2.15*S,.05),bx*CF(0,1.02*S,-.12*S),cor("#0c0826"),sala);o.i,o.pt=tela(V(1.8,2.3)*S,bx*CF(0,1.05*S,.04*S),im("espiral1"),c,sala) end
 	table.insert(J.port,o);J.pinta(o,false)
 end
-function J.pinta(o,on) o.ab=on;local c=on and o.c or o.c:Lerp(Color3.new(),.75);o.i.ImageColor3=c;o.i.ImageTransparency=on and .05 or .45;if o.fd then o.fd.Color=c:Lerp(cor("#0c0826"),.7) end end
+function J.pinta(o,on) o.ab=on;local c=on and o.c or o.c:Lerp(Color3.new(),.75);o.i.ImageColor3=c;o.i.ImageTransparency=on and .05 or .45;if o.fd then o.fd.Color=c:Lerp(cor("#0c0826"),.7) end;if o.an then o.an.ImageColor3=c;o.an.ImageTransparency=on and 0 or .5;o.bs.ImageColor3=c;o.bs.ImageTransparency=on and .2 or .8 end end
 -- ---------- efeitos
 local N,K=NumberSequence.new,NumberSequenceKeypoint.new
 J.ar=parte(V3(40,12,20),CF(0,7,0));J.ar.Transparency=1;J.arE=novo("ParticleEmitter",{Texture=im("fx_ponto"),Rate=7,Lifetime=NumberRange.new(4,7),Speed=NumberRange.new(.2,.8),SpreadAngle=V(180,180),Size=N{K(0,0),K(.3,.55),K(.5,.3),K(.7,.55),K(1,0)},Transparency=N{K(0,1),K(.2,.25),K(.8,.25),K(1,1)},LightEmission=.3,LightInfluence=0},J.ar)
@@ -279,15 +280,15 @@ local function numero(q,s) if q.t==s then return end;q.t=s;local L={};local w=0;
 local CB=cor("#3a1d5a")
 local nu={};for i=1,14 do local p=parte(V3(.1,.1,.1),CF(0,-60,0));p.Transparency=1;local g=novo("BillboardGui",{Size=UDim2.fromScale(12,3),LightInfluence=0,AlwaysOnTop=true,Enabled=false},p);nu[i]={p=p,g=g,l={},t="",n=0} end
 -- ---------- câmera
-local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero;local zoom=.64;local alto=0
+local CP,CA=V3(0,7.2,7.65),V3(0,.35,-.62);local foco=Vector3.zero;local zoom=.76;local alto=0
 function J.camera(d)
 	if J.camLivre then return end;local a=Vector3.zero;local g=J.G[1];local zq=1;local aq=0
 	if g then -- segue o gato de perto; abre para caber quem está brigando com ele
 		local x,z=g.p.X,g.p.Y;local lx,lz,n,longe=0,0,0,0
 		for _,m in J.mon do if m.p then local dx,dz=m.p.X-x,m.p.Y-z;local w=math.max(math.abs(dx)/1.9,math.abs(dz)*(dz>0 and 1.15 or .8));longe=max(longe,w);lx+=dx;lz+=dz;n+=1 end end
-		zq=math.clamp(.62+(longe-1.6)*.13,.62,.86);local bo=J.boss;if bo and bo.p then zq=max(zq,.80);local dz=bo.p.Y-z;aq=math.clamp(1.5-math.abs(bo.p.X-x)*.75,0,1)*math.clamp(dz*2+.4,0,1)*math.clamp(4-dz,0,1);zq+=aq*.12 end -- chefe na frente do gato: olha mais de cima
+		zq=math.clamp(.76+(longe-2)*.10,.76,.92);local bo=J.boss;if bo and bo.p then zq=max(zq,.90);local dz=bo.p.Y-z;aq=math.clamp(1.5-math.abs(bo.p.X-x)*.75,0,1)*math.clamp(dz*2+.4,0,1)*math.clamp(4-dz,0,1);zq+=aq*.06 end -- chefe na frente do gato: olha mais de cima
 		if n>0 then lx=math.clamp(lx/n*.35,-1.5,1.5);lz=math.clamp(lz/n*.35,-1.1,1.1) end
-		local fx,fz=max(.8,J.X-2.1),max(.6,J.Z-1.0);a=V3(math.clamp(x+lx,-fx,fx),0,math.clamp(z+lz-.15,-fz,fz))
+		local fx,fz=max(.8,J.X-2.1),max(.6,J.Z-.7);a=V3(math.clamp(x+lx,-fx,fx),0,math.clamp(z+lz-.15,-fz,fz))
 	elseif J.fase=="livro" then a=V3(sin(J.tt*.12)*1.2,-.8,-.8) end
 	alto+=(aq-alto)*min(1,d*2.4);zoom+=(zq-zoom)*min(1,d*(zq>zoom and 2.6 or 1.1))
 	foco=(foco-a).Magnitude<4 and foco:Lerp(a,min(1,d*4.5)) or a;local v=cam.ViewportSize;local as=math.clamp(v.X/max(1,v.Y),1.2,2.4);cam.CameraType=Enum.CameraType.Scriptable;cam.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(20.8))*max(1,1.86/as)))
@@ -339,7 +340,7 @@ function J.desenha(d)
 	for _,q in J.itens do local b=q.b;if b.gira then b:pose(q.p);b.gira.CFrame=CF(p3(q.p,.08))*ANG(-PI/2,0,0)*ANG(0,0,tt*1.5) elseif q.k=="ped" then b:pose(q.p,0,0) elseif q.k=="bau" then b:pose(q.p,0,0,nil,V3(1,1+.04*sin(q.t*5),1)) else b:pose(q.p,.1+.09*sin(q.t*3),q.k~="bomba" and q.t*2.2 or sin(q.t*2)*.3) end
 		local c=({peixe="#ff9ac0",chave="#ffd84a",moeda="#ffcf4a",bomba="#a08aff",bau="#ffd07a",ped="#ffe07a",descer="#7ad8ff",pagina="#d08aff"})[q.k];poe(V3(q.p.X,.6,q.p.Y),((q.k=="ped" or q.k=="descer") and 3 or 1.5)+.15*sin(q.t*3),cor(c),.32);if q.k=="ped" or q.k=="descer" then for j=0,4 do local u=(q.t*.4+j*.2)%1;poe(V3(q.p.X+sin(j*2.4+q.t)*.6,.3+u*1.6,q.p.Y+cos(j*2.4+q.t)*.36),.16*sin(u*PI),cor(c):Lerp(W,.4),.9) end end end
 	for _,o in J.bom do o.b:pose(o.p,0,0,nil,Vector3.one*(1+.14*abs(sin(o.t*(o.t<.6 and 16 or 8)))));o.b:pisca(cor("#ff8050"),.6*abs(sin(o.t*12)));poe(V3(o.p.X+.1,.85,o.p.Y),.5+.2*sin(tt*40),cor("#ffb03a"),.9) end
-	for _,o in J.port do if o.ab then o.pt.CFrame=o.d=="S" and o.pt.CFrame or o.pt.CFrame;o.i.Rotation=o.d=="S" and 0 or tt*40%360;local v=J.DV[o.d];poe(V3(o.p.X+v.X*.3,o.d~="S" and .9 or .25,o.p.Y+v.Y*.3),2.6+.2*sin(tt*3),o.c,.32);for j=0,2 do local u=(tt*.8+j/3)%1;poe(V3(o.p.X-v.X*(.9-u*1.1),.12,o.p.Y-v.Y*(.9-u*1.1)),.34*sin(u*PI),o.c:Lerp(W,.5),.9) end end end
+	for _,o in J.port do if o.ab then o.pt.CFrame=o.d=="S" and o.pt.CFrame or o.pt.CFrame;o.i.Rotation=tt*40%360;local v=J.DV[o.d];poe(V3(o.p.X+v.X*.3,o.d~="S" and .9 or .25,o.p.Y+v.Y*.3),2.6+.2*sin(tt*3),o.c,.32);for j=0,2 do local u=(tt*.8+j/3)%1;poe(V3(o.p.X-v.X*(.9-u*1.1),.12,o.p.Y-v.Y*(.9-u*1.1)),.34*sin(u*PI),o.c:Lerp(W,.5),.9) end end end
 	for i=1,6 do local c=J.cortes[i];local q=c and arco(i) or ct[i];if c and q then c.t+=d;local u=min(1,c.t/.26);local an=math.atan2(cos(c.a),sin(c.a))-c.l*(-1.1+1.22*sua(u/.7));local e=c.r*(.92+.2*u)*2*S;q.m.Size=V3(e,e,.05);q.m.CFrame=CF(p3(c.p,.5))*ANG(0,an+PI,.10*c.l)*ANG(-PI/2,0,0);if q.l~=c.l then q.l=c.l;q.i.ImageRectOffset=V(c.l>0 and 0 or 512,0);q.i.ImageRectSize=V(c.l>0 and 512 or -512,512) end;q.i.ImageTransparency=1-min(1,sua(u/.12)*sua((1-u)/.5)*1.05)
 			local w=c.a+c.l*(-1+1.9*u);poe(V3(c.p.X+cos(w)*c.r*.8,.75,c.p.Y+sin(w)*c.r*.8),1.5,cor("#ffb050"),.34*(1-u)) elseif q and q.l then q.l=nil;q.m.CFrame=CF(0,-90,0) end end
 	for i=#J.cortes,1,-1 do if J.cortes[i].t>=.26 then table.remove(J.cortes,i) end end

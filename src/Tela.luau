@@ -49,6 +49,15 @@ local HU=D.livro.hud;local function hu(pai,n,o,cl) local q=HU[n];local p={Backgr
 local function hq(i,n) local q=HU[n];i.Image=im(q[1]);i.ImageRectOffset=V(q[2],q[3]);i.ImageRectSize=V(q[4],q[5]) end
 local MEIO=V(.5,.5);local C5=UDim2.fromScale(.5,.5)
 local function placa3(pai,n,x,y,w,h,zi) local f=F({Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundTransparency=1,ZIndex=zi or 1},pai);local e=HU[n.."_e"];local p=math.floor(h*e[4]/e[5]);hu(f,n.."_e",{Size=UDim2.fromOffset(p,h)});hu(f,n.."_m",{Position=UDim2.fromOffset(p-1,0),Size=UDim2.new(1,-2*p+2,0,h)});hu(f,n.."_d",{AnchorPoint=V(1,0),Position=UDim2.fromScale(1,0),Size=UDim2.fromOffset(p,h)});return f end
+-- porta aberta fora da vista: um portalzinho na borda da tela aponta para ela
+local st_={};for i=1,4 do local f=novo("Frame",{BackgroundTransparency=1,AnchorPoint=MEIO,Size=UDim2.fromOffset(74,74),Visible=false,ZIndex=3},J0);local pt=novo("Frame",{BorderSizePixel=0,AnchorPoint=MEIO,Size=UDim2.fromOffset(34,34),Rotation=45,ZIndex=1},f);novo("UICorner",{CornerRadius=UDim.new(0,5)},pt)
+	local b=novo("Frame",{BorderSizePixel=0,AnchorPoint=MEIO,Position=C5,Size=UDim2.fromScale(1,1),BackgroundColor3=cor("#160a30"),ZIndex=2},f);novo("UICorner",{CornerRadius=UDim.new(.5,0)},b);local tr=novo("UIStroke",{Thickness=5},b);local e=novo("ImageLabel",{BackgroundTransparency=1,AnchorPoint=MEIO,Position=C5,Size=UDim2.fromScale(.98,.98),Image=im("espiral1"),ZIndex=3},f);st_[i]={f=f,p=pt,t=tr,e=e} end
+local function setas(toque) local n=0;local v=cam.ViewportSize;local LG,AL=v.X/r,v.Y/r
+	if not J.camLivre then for _,o in J.port do if o.ab and n<4 then local q=cam:WorldToViewportPoint(Vector3.new(o.p.X,o.d=="S" and 0 or .8,o.p.Y)*J.C.S);local x,y=q.X/r-LG/2,q.Y/r-AL/2;if q.Z<=0 then x,y=-x,math.abs(y)+AL end
+		if math.abs(x)>LG/2-30 or y>AL/2-34 or y<-AL/2+10 then n+=1;local s_=st_[n];local lx,ly=LG/2-64,AL/2-60;local k=math.min(lx/math.max(1,math.abs(x)),ly/math.max(1,math.abs(y)),1);local a,b=x*k,y*k
+			if o.d=="S" then a=math.clamp(a,-LG*.22,LG*.22) elseif o.d=="N" then b=-AL/2+170;a=math.clamp(a,-LG*.2,LG*.2) else b=math.clamp(b,-60,20) end
+			local dx,dy=J.DV[o.d].X,J.DV[o.d].Y;local pu=math.sin(os.clock()*5)*5;s_.f.Position=UDim2.new(.5,a+dx*pu,.5,b+dy*pu);s_.p.Position=UDim2.new(.5,dx*36,.5,dy*36);s_.p.BackgroundColor3=o.c;s_.t.Color=o.c;s_.e.ImageColor3=o.c;s_.e.Rotation=os.clock()*60%360;s_.f.Visible=true end end end end
+	for i=n+1,4 do st_[i].f.Visible=false end end
 local canto=F({Position=UDim2.fromOffset(18,12),Size=UDim2.fromOffset(400,170),BackgroundTransparency=1},J0)
 local function foge() pcall(function() local q=GS.TopbarInset;if q.Min.X>40 then local a=q.Min.X/r+10;canto.Position=a<34 and UDim2.fromOffset(a,12) or UDim2.fromOffset(18,q.Max.Y/r+6) end end) end;foge();pcall(function() GS:GetPropertyChangedSignal("TopbarInset"):Connect(foge) end);cam:GetPropertyChangedSignal("ViewportSize"):Connect(function() task.defer(foge) end)
 local pat={};for i=0,15 do pat[i+1]=novo("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromOffset(40,40),Image=im("patinha"),ZIndex=3},canto) end
@@ -165,6 +174,7 @@ function J.painel(d)
 	if J.mapao then if not jogo then J.mapao=false;mg.Visible=false else local e=math.min(1,(os.clock()-mgT0)/.32);mge.Scale=1-.22*(1-e)^2+.05*math.sin(e*PI);mg.BackgroundTransparency=1-.62*e;anima_mapa(os.clock()) end end
 	if not jogo then return end;molas(d);up+=d;local cheio=up>=.09;if cheio then up=0 end;J.nome_t=math.max(0,(J.nome_t or 0)-d)
 	local tc=UI.TouchEnabled;local g=J.G[1];if jd then jk.Position=UDim2.fromScale(.5+J.jv.X*.31,.5+J.jv.Y*.31) end
+	setas(tc)
 	if cheio then turma() -- o painel só se refaz 11 vezes por segundo
 	for i,p in pat do p.Visible=i<=J.vmax;if not pm[i] then p.ImageColor3=i<=J.vidas and W or cor("#403059") end;p.ImageTransparency=i<=J.vidas and 0 or .5 end;local nl=math.min(8,J.vmax);J.troca(medg,"g_"..J.sv.gato);for i,b in bols do b.Visible=i<=J.bolha;b.Position=UDim2.fromOffset(130+nl*41+(i-1)*36,4) end
 	bolso.Position=UDim2.fromOffset(116,40*((J.vmax-1)//8)+54);local cp=canto.Position;for i,q in fi do q.f.Position=UDim2.fromOffset(18,cp.Y.Offset+(J.vmax>8 and 150 or 126)+(i-1)*52) end;bt[1]:set(tostring(J.moedas));bt[2]:set(tostring(J.chaves));bt[3]:set(tostring(J.bombas))
