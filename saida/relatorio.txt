@@ -1,9 +1,14 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok logo 79405622384994 Reviewing
-  ok loja icone 129019558075452 Reviewing
-pagina do jogo, icon 200 b'{"path":"operations/e65c3547-ab8f-4ba3-856c-c72a45f9b1b6","operationId":"e65c3547-ab8f-4ba3-856c-c72a45f9b1b6","done":false}'
-  ok loja capa 87405216967019 Reviewing
-pagina do jogo, previews 200 b'{"path":"operations/4c23640d-fcb0-4bc3-b320-126f15ce798b","operationId":"4c23640d-fcb0-4bc3-b320-126f15ce798b","done":false}'
+  ok loja capa_1 119209903203259 Reviewing
+  ok loja capa_2 134954948467089 Reviewing
+  ok loja capa_3 71228290409435 Approved
+  ok loja capa_4 100595489838270 Reviewing
+  ok loja capa_5 80521468447021 Reviewing
+  ok loja capa_6 72627359107990 Reviewing
+  ok loja icone 137584000396146 Approved
+pagina do jogo, icon 200 {"path": "operations/10d06ffd-5b30-4831-b805-2e5058c5c069", "operationId": "10d06ffd-5b30-4831-b805-2e5058c5c069", "done": true, "response": {"path": "assets/100604764349692", "revisionId": "17", "revisionCreateTime": "2026-12-27T03:05:34.358Z", "assetId": "100604764349692", "displayName": "Meowgeon", "description": "Gatos contra os inimigos dos gatos. Jogue com at\u00e9 4 amigos!", "assetType": "Place", "creationContext": {"creator": {"userId": "2215849124"}}, "moderationResult": {"moderationSt
+pagina do jogo, previews 200 {"path": "operations/94c2928a-56cf-4a1b-9929-828877e73664", "operationId": "94c2928a-56cf-4a1b-9929-828877e73664", "done": true, "response": {"path": "assets/100604764349692", "revisionId": "17", "revisionCreateTime": "2026-12-27T03:05:34.358Z", "assetId": "100604764349692", "displayName": "Meowgeon", "description": "Gatos contra os inimigos dos gatos. Jogue com at\u00e9 4 amigos!", "assetType": "Place", "creationContext": {"creator": {"userId": "2215849124"}}, "moderationResult": {"moderationSt
+na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
 publicar: 200 b'{"versionNumber":17}'
   teste teste COMPLETE 

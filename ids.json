@@ -173,6 +173,63 @@
   "s_unhas": 127923952585838,
   "sombra": 91332792094737
  },
+ "loja": {
+  "_icon": "assets/137584000396146",
+  "_previews": [
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/119209903203259"
+   },
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/134954948467089"
+   },
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/71228290409435"
+   },
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/100595489838270"
+   },
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/80521468447021"
+   },
+   {
+    "altText": "Meowgeon",
+    "asset": "assets/72627359107990"
+   }
+  ],
+  "capa_1.jpg": {
+   "id": 119209903203259,
+   "sha": "2829d6cc8ced9c59"
+  },
+  "capa_2.jpg": {
+   "id": 134954948467089,
+   "sha": "8155c32fce75f075"
+  },
+  "capa_3.jpg": {
+   "id": 71228290409435,
+   "sha": "7f86a72ccdb60fd4"
+  },
+  "capa_4.jpg": {
+   "id": 100595489838270,
+   "sha": "cfe3232250f1965a"
+  },
+  "capa_5.jpg": {
+   "id": 80521468447021,
+   "sha": "296474dba93525a6"
+  },
+  "capa_6.jpg": {
+   "id": 72627359107990,
+   "sha": "00c00fbbdc04c09e"
+  },
+  "icone.png": {
+   "id": 137584000396146,
+   "sha": "ccaa7e5aa20d1bf6"
+  }
+ },
  "lugar": 100604764349692,
  "modelos": {
   "bichos": 76425937396771,
