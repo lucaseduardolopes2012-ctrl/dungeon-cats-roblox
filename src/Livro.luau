@@ -143,7 +143,7 @@ function J.vira_sala(f,v) vs=0;J.folha=v<2 and 2 or 1;vsf=f;vsv=v;J.som("pagina"
 local tc=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-52),anc=V(.5,0),w=1200,z=128,c=TI,al=1,zi=9});tc:alfa(1);local tc2=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-128),anc=V(.5,0),w=700,z=58,c=J.CO.VE,al=1,zi=9});tc2:alfa(1)
 function J.clica(id)
 	local s=J.sv
-	if id=="capa" then J.abre("aventura") elseif id=="comecar" or id=="continua" then if J.am.cli then return end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
+	if id=="capa" then J.abre("aventura") elseif id=="comecar" or id=="continua" then if J.am.cli then return end;if id=="comecar" and not s.viu and not J.am.dentro() then s.viu=true;s.ini=true;J.salva();J.som("pagina");J.fecha();J.cine.comeca(J.cine.abertura(),"abre",function() J.clica("comecar") end);return end;if id=="comecar" and s.fim==1 then s.fim=0 end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
 	elseif id=="mp_entra" then J.som("ui");J.am.entra() elseif id=="mp_sai" then J.som("ui");J.am.sai()
 	elseif id=="mp_chama" then J.som("ui");task.spawn(function() local SO=game:GetService("SocialService");local p=game:GetService("Players").LocalPlayer;local ok,pode=pcall(function() return SO:CanSendGameInviteAsync(p) end);if ok and pode then pcall(function() SO:PromptGameInvite(p) end) else J.am.diz("O Roblox não deixou abrir o convite aqui.");if J.tela=="amigos" then monta() end end end)
 	elseif id=="mp_novo" or id=="mp_cont" then s.ini=true;J.am.comeca(id=="mp_cont")
@@ -165,13 +165,14 @@ UI.InputBegan:Connect(function(i) if J.tela=="" or not (i.UserInputType==Enum.Us
 local po_={};for i=1,12 do local p=J.parte(V3(.05,.05,.05),CF(),nil,pasta);p.Transparency=1;po_[i]={p=p,g=novo("BillboardGui",{Size=UDim2.fromScale(.1,.1),LightInfluence=0},p)};novo("ImageLabel",{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),Image=im("brilho"),ImageColor3=cor(i%3>0 and "#ffdf9a" or "#c8a0ff")},po_[i].g) end
 local function fr(x) return x-math.floor(x) end
 local function folha(TB,base,th,fim) local x0,y0=dobra(0,th);for i=0,L.nf-1 do local x1,y1=dobra((i+1)/L.nf,th);local a,b=fim(x0,y0),fim(x1,y1);x0,y0=x1,y1;local cf,z=base(a,b);for _,q in {"ff","fv"} do local o=TB[string.format("%s%02d",q,i)];if o then local gr=TB==LE;local w=(b-a).Magnitude*(gr and 1.004 or 1.03);if not o.w or math.abs(o.w-w)>(gr and .004 or .03) or o.z~=z then o.w=w;o.z=z;o.p.Size=V3(w,o.p.Size.Y,z) end;mv(o.p,cf) end end end end
+local function s_fim() return J.sv.fim or 0 end
 function J.quadro_livro(d)
 	d=math.min(d,.05);t+=d;local on=J.tela~="";vis=on and math.min(1,vis+d*2.6) or math.max(0,vis-d*4.5);local ve=vis>.01;local cf=cam.CFrame;local TAN=math.tan(math.rad(cam.FieldOfView/2));local v=cam.ViewportSize;local asp=v.X/math.max(1,v.Y)
 	if vs>=0 then
 		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .045 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q1=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or sm(0,1,math.clamp((vs-.55)*2.22,0,1))
 		local di=4;local hh=TAN*di*1.13;local ww=hh*asp*1.03;local sx=2*ww/W;local l=vs>=.5 and 1 or -1;pl.Parent=workspace;local cc=cam.CFrame
 		folha(LE,function(p,q2) local x=(q2-p).Unit;local zz=V3(0,-1,0);return cc*CFrame.fromMatrix((p+q2)/2,x,zz:Cross(x),zz),2*hh*B end,vs<.5 and PI*(1-q1) or PI*q1,function(x,y) return V3(x*sx*l-ww*l,0,-y*sx*.55-di)*B end)
-		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set("Capítulo "..J.cap);tc:set(J.titulo(J.cap)) end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
+		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set((J.cap<9 or s_fim()==2) and "Capítulo "..J.cap or "");tc:set((J.cap<9 or s_fim()==2) and J.titulo(J.cap) or "...") end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
 	pasta.Parent=ve and workspace or nil;for _,q in G do q.g.Enabled=ve end;if not ve then return end
 	if on then local m=J.tela=="capa" and 0 or 1;abr=abr<m and math.min(m,abr+d*1.15) or math.max(m,abr-d*1.15) end
 	if k<1 then k=math.min(1,k+d*1.5);if k>=1 then vira=false;monta() end end

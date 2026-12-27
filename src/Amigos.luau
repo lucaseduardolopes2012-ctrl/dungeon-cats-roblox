@@ -55,7 +55,7 @@ local function vira_fan(g) g.fan=true;g.rev=0;g.inv=99;g.dor=0;g.car=0;g.at=Z0;J
 local function desvira(g) g.fan=false;g.rev=0;g.inv=2;J.puf(g.p,cor("#fff0b0"),30,5,.7);J.onda(g.p,1.8,cor("#fff0b0"));J.som("cura",-2);J.fala(g.p,"LEVANTOU!",cor("#ffe08a"),1.3);g.fst=.75 end
 local function nasce_cli(a)
 	if M[a[5]] then return end;local x
-	if Da.MON[a[1]] then x=J.nasce(a[1],v_(a[2]),n_(a[3]),a[4]==true,a[5]);if x.dis and not a[9] then J.acorda(x) end elseif Da.BOSS[a[1]] then J.cria_boss(a[1],a[8],a[5]);x=J.boss else return end
+	if Da.MON[a[1]] then x=J.nasce(a[1],v_(a[2]),n_(a[3]),a[4]==true,a[5]);if x.dis and not a[9] then J.acorda(x) end elseif Da.BOSS[a[1]] then J.cria_boss(a[1],a[8],a[5]);x=J.boss elseif a[1]=="morte" then J.cria_morte(a[5]);x=J.boss else return end
 	x.hp=n_(a[6]);x.mx=math.max(1,n_(a[7])) end
 local function poe_foto(b)
 	for o=0,buffer.len(b)-TM,TM do local x=M[buffer.readu16(b,o)];if not x then continue end;local function h(i) return n_(buffer.readf32(b,o+2+i*4)) end
@@ -70,10 +70,10 @@ local function poe_estado(g,s,b)
 	if bit32.band(f,2)>0 and g.pul<=0 and g.id<.5 and not g.fp then g.pul=.26;g.bd=g.rv.Magnitude>.1 and g.rv.Unit or g.ua end;g.fp=bit32.band(f,2)>0;g.bote=bit32.band(f,4)>0 and .12 or 0;local fan=bit32.band(f,8)>0;g.livro=bit32.band(f,16)>0;g.porta=PORTAS[buffer.readu8(b,25)] or ""
 	local vi=buffer.readu8(b,26);if vi<g.vid and not fan and not g.novo_ then g.dor=1;g.sq=.6;if s==A.ser then J.som("dano",-9) end end;g.novo_=false;g.vid=vi;g.vmx=buffer.readu8(b,27);g.car=g.k=="pelado" and buffer.readu8(b,28)/255 or 0;g.rev=buffer.readu8(b,29)/255;g.id=0
 	if fan and not g.fan then vira_fan(g);A.diz(g.nome.." caiu! Fique perto para levantar");J.som("miau",-6,.7) elseif not fan and g.fan then desvira(g);A.diz(g.nome.." levantou") end end
-local function entra_(f) J.bilhete=nil;J.pausado=false;if J.tela~="" then J.fecha() end;if J.fase=="espera" then f() else J.fase="vira";J.vira_sala(f,1.55) end end
+local function entra_(f) J.bilhete=nil;J.pausado=false;if J.tela~="" then J.fecha() end;if J.cine and J.cine.ativo then J.cine.troca(f);return end;if J.fase=="espera" then f() else J.fase="vira";J.vira_sala(f,1.55) end end
 local function kit(c) J.zera();J.cap=c;for _=1,2*(c-1) do local q=J.sorteia_ad();if not J.ad[q] then table.insert(J.ordAd,q) end;J.ad[q]=(J.ad[q] or 0)+1;if q=="leite" then J.vmax=math.min(16,J.vmax+2);J.vidas=J.vmax end end;J.moedas=5+3*c end
 local function prepara(c,ru,mo) A.run=ru;local p=J.sv.pontom;if mo=="novo" then J.zera() elseif mo=="volta" then if p and p.run==ru and p.cap==c then J.restaura(p) else kit(c) end end;J.cap=c;if J.vidas<=0 then J.vidas=math.min(3,J.vmax) end;J.carga=math.max(J.carga,0) end
-local function novo_cap(m,c,ru,mo,s) A.ser_alvo=s;entra_(function() prepara(c,ru,mo);J.mapa=m;J.sl={};J.chega() end) end
+local function novo_cap(m,c,ru,mo,s) A.ser_alvo=s;entra_(function() prepara(c,ru,mo);J.mapa=m;J.sl={};local k=next(m);if k and m[k].t=="morte" then J.aqui="0,0";J.vidas=J.vmax;J.carga=3;J.marca();J.sala("");J.anuncio("Dona Morte","Último capítulo") else J.chega() end end) end
 local CLI={}
 function CLI.cap(a) novo_cap(a[1],n_(a[2]),n_(a[3]),a[4],n_(a[5])) end
 function CLI.vai(a) A.ser_alvo=n_(a[3]);J.bilhete=nil;if J.fase=="jogo" and J.mapa[a[1]] then if J.tela~="" then J.fecha() end;J.passa(a[1],a[2]) end end
@@ -115,7 +115,7 @@ function trata(i,a)
 	local velho=a[1]<A.ser;for _,e in a[3] do if velho and e[1]~="ad" then continue end;if A.on then local ok,er=xpcall(faz,function(x) return tostring(x).." "..debug.traceback() end,i,e[1],e[2]);if not ok then A.rx=false;J.Q=nil;J.erro("MP "..tostring(e[1]).." "..er) end end end
 	if not velho and A.cli and A.on and i==A.chefe and typeof(a[4])=="buffer" then poe_foto(a[4]) end end
 local function boas(a) liga(false);A.ser=n_(a[5])-1;A.ser_alvo=n_(a[5]);entra_(function() prepara(n_(a[2]),n_(a[3]),"volta");J.mapa=a[1];J.sl={};J.aqui=a[4];if J.pl("mapa")>0 then J.revela() end;J.sala("");J.marca();for _,q in a[6] do nasce_cli(q) end;if a[7] then J.poe_item("descer",V(0,-J.Z*.35)) end end) end
-local function limpo_mapa() local m={};for c,q0 in J.mapa do local q=table.clone(q0);q.itens=nil;q.obs=table.clone(q.obs);q.dir=table.clone(q.dir);if not (q.t=="luta" or q.t=="dura" or q.t=="boss") then q.limpa=false end;m[c]=q end;return m end
+local function limpo_mapa() local m={};for c,q0 in J.mapa do local q=table.clone(q0);q.itens=nil;q.obs=table.clone(q.obs);q.dir=table.clone(q.dir);if not (q.t=="luta" or q.t=="dura" or q.t=="boss" or q.t=="morte") then q.limpa=false end;m[c]=q end;return m end
 local function manda_boas(i) if not J.sl.t then return end;local L={};for _,x in J.mon do table.insert(L,conta(x)) end;manda(i,2,{limpo_mapa(),J.cap,A.run,J.aqui,A.ser,L,J.sl.t=="boss" and J.limpo});manda(i,1,{A.ser,false,{{"ad",{J.ad}}},false}) end
 RE.OnClientEvent:Connect(function(q,a,b,c)
 	if q=="jog" then
@@ -152,7 +152,8 @@ function A.portas(d) -- muda de sala quando todo mundo encosta na mesma porta, o
 function A.sala_ini() if not A.on then return end;if A.dono then tique();A.ser+=1 else A.ser=A.ser_alvo end;M={};ev_={};dm={};bb={};A.porta="";tp=0;A.ct.p="";tq=0;A.vl={} end
 function A.sala_fim() A.ev("ad",{J.ad}) end
 function A.capitulo() if not (A.on and A.dono) then return end;if A.modo=="novo" then A.run=rnd:NextInteger(1,10^9) elseif A.modo=="volta" then A.run=J.sv.pontom and J.sv.pontom.run or 0 end;table.insert(ev_,{"cap",{limpo_mapa(),J.cap,A.run,A.modo,A.ser+1}});A.modo="segue";RE:FireServer("cap",J.cap) end
-function A.desce() if A.dono then J.andar() else J.fase="espera" end end
+function A.desce() local function f() if not A.dono then J.fase="espera" elseif J.cap>=9 then J.morte() else J.andar() end end;local K=J.cine;if J.cap>=9 then K.comeca(K.volta(),"m3",f) else K.comeca(K.capitulo(J.cap),"m1",f) end end
+function A.acabou() if not table.find(J.sv.gatos,"cosmo") then table.insert(J.sv.gatos,"cosmo");J.resgate={k="cosmo",t=0} end;J.sv.pontom=nil;J.salva();J.cine.comeca(J.cine.final(),"abre",function() A.sai();J.toca("m1");J.fundo();J.abre("amigos") end) end
 function A.caiu(g) vira_fan(g);J.som("fim",-6,1.2);J.vibra() end
 function A.passo_fan(g,d)
 	g.v=g.v:Lerp(U.lim(g.mv,1)*3.8,math.min(1,d*6));g.p=J.prende(g.p+g.v*d,.4);if g.mv.Magnitude>.1 then g.ua=g.mv.Unit end;g.at=Z0;g.emp=Z0;local perto=false;for _,a in A.vl do if not a.fan and (a.p-g.p).Magnitude<1.55 then perto=true end end

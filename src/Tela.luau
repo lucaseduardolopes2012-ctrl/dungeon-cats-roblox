@@ -110,10 +110,10 @@ local function turma() -- amigos: vidas, avisos e contagem da porta
 local up=0
 local function chv(m) return m.t..tostring(m.vista)..tostring(m.sabe) end;local mk=""
 function J.painel(d)
-	local jogo=J.fase~="livro" and J.fase~="fim" and J.fase~="cine" and J.tela=="" and J.folha~=2;J0.Visible=jogo;J.dorT=math.max(0,(J.dorT or 0)-d*2);dor.ImageTransparency=1-J.dorT;local tt=J.tt
+	local jogo=J.fase~="livro" and J.fase~="fim" and J.fase~="cine" and J.fase~="fimfalso" and J.tela=="" and J.folha~=2;J0.Visible=jogo;J.dorT=math.max(0,(J.dorT or 0)-d*2);dor.ImageTransparency=1-J.dorT;local tt=J.tt
 	AN.t+=d;local a=math.clamp(math.min(AN.t*2.4,(2.55-AN.t)*2),0,1);an.BackgroundTransparency=1-a;an1:alfa(1-a);an2.TextTransparency=1-a;CA.t+=d;ca.Visible=CA.t<1.1;if ca.Visible then local k=1+math.max(0,.14-CA.t)*7;ca.Size=UDim2.fromOffset(460*k,110*k) end
 	local q=COL[1];co.Visible=q~=nil;if q then if q.t==0 then J.troca(coI,q.k);coN:set(Da.AD[q.k].n);coD.Text=Da.AD[q.k].d end;q.t+=d;local e=math.clamp(math.min(q.t*3,(2.2-q.t)*3),0,1);coI.Size=UDim2.fromOffset(210*(1.4-.4*e),210*(1.4-.4*e));coI.ImageTransparency=1-e;coN:alfa(1-e);coD.TextTransparency=1-e;coD.TextStrokeTransparency=1-e;if q.t>2.2 then table.remove(COL,1) end end
-	re.Visible=J.resgate~=nil and J.tela=="";if J.resgate then local s=J.resgate;if s.t==0 then J.troca(reI,"g_"..s.k);reN:cor(cor(Da.GATOS[s.k].c):Lerp(W,.3));reN:set(Da.GATOS[s.k].n);reD.Text=Da.GATOS[s.k].an..". Já está no livro, em Gatos." end;s.t+=d;if s.t>4.6 then J.resgate=nil end end
+	re.Visible=J.resgate~=nil and J.tela=="" and J.fase~="cine";if J.resgate and re.Visible then local s=J.resgate;if s.t==0 then J.troca(reI,"g_"..s.k);reN:cor(cor(Da.GATOS[s.k].c):Lerp(W,.3));reN:set(Da.GATOS[s.k].n);reD.Text=Da.GATOS[s.k].an..". Já está no livro, em Gatos." end;s.t+=d;if s.t>4.6 then J.resgate=nil end end
 	bl.Visible=J.bilhete~=nil;if J.bilhete then J.bil_t=(J.bil_t or 0)+d;bl1.Text="Página perdida "..J.bilhete.." de 8";bl2.Text=BIL[J.bilhete] or "" end
 	if not jogo then return end;up+=d;local cheio=up>=.09;if cheio then up=0 end;J.nome_t=math.max(0,(J.nome_t or 0)-d)
 	local tc=UI.TouchEnabled;local g=J.G[1];if jd then jk.Position=UDim2.fromScale(.5+J.jv.X*.31,.5+J.jv.Y*.31) end
