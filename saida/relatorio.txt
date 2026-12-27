@@ -1,2 +1,5 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-ensaio e1.py falhou ModuleNotFoundError("No module named 'numpy'")
+  teste e1 COMPLETE 
+  ok ensaio cena 133232382362339 Approved
+foto 200 b'{"data":[{"targetId":133232382362339,"state":"Pending","imageUrl":"https://tr.rbxcdn.com/180DAY-92f01c392ee9a79829852ac02d3fb15a/768/432/UnavailableImage/Png/noFilter","version":"TN3.5"}]}'
+foto ok 61203
