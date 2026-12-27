@@ -1,24 +1,57 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok pg_ajuda_e 94395584468472 Approved
-  ok pg_album_e 106274766152866 Approved
-  ok pg_amigos_e 115276773961474 Approved
-  ok pg_aventura_barao_e 129801312891549 Reviewing
-  ok pg_aventura_bolota_e 122758782182006 Reviewing
-  ok pg_aventura_brisa_e 105745672928509 Reviewing
-  ok pg_aventura_c_e 76281783047148 Reviewing
-  ok pg_aventura_caramelo_e 96384468305941 Reviewing
-  ok pg_aventura_cosmo_e 134801605802795 Reviewing
-  ok pg_aventura_faisca_e 98180119622241 Reviewing
-  ok pg_aventura_fraque_e 109853169492268 Reviewing
-  ok pg_aventura_mistica_e 133973804663670 Reviewing
-  ok pg_aventura_nuvem_e 85044334998291 Approved
-  ok pg_aventura_pelado_e 73614991629309 Reviewing
-  ok pg_aventura_pintado_e 137978222772805 Reviewing
-  ok pg_aventura_sombra_e 121802357828296 Reviewing
-  ok pg_gatos_barao_e 112962963558478 Approved
-  ok pg_nada_e 94164939388565 Approved
-  ok pg_roupas_e 131521022677953 Approved
+  ok livro3d 122707370576237 Approved
+  ok lm_borda 72336970715254 Reviewing
+  ok lm_cheia 83655462640738 Reviewing
+  ok logo 97513583793789 Reviewing
+  ok lt_borda 104732461402650 Reviewing
+  ok lt_cheia 78687242809369 Reviewing
+  ok pg_ajuda_d 124511443772454 Reviewing
+  ok pg_ajuda_e 93938974497795 Reviewing
+  ok pg_album_e 74668658961124 Reviewing
+  ok pg_amigos_d 76642215979274 Reviewing
+  ok pg_amigos_e 88148739604383 Reviewing
+  ok pg_aventura_barao_d 96024860510993 Reviewing
+  ok pg_aventura_barao_e 126560470452407 Reviewing
+  ok pg_aventura_bolota_d 112572556198181 Reviewing
+  ok pg_aventura_bolota_e 91708539777598 Reviewing
+  ok pg_aventura_brisa_d 111152281486717 Reviewing
+  ok pg_aventura_brisa_e 71986350697776 Reviewing
+  ok pg_aventura_c_d 88683117521694 Reviewing
+  ok pg_aventura_c_e 134959257363004 Reviewing
+  ok pg_aventura_caramelo_d 135659006642731 Reviewing
+  ok pg_aventura_caramelo_e 118290860070249 Reviewing
+  ok pg_aventura_cosmo_d 82833687981321 Reviewing
+  ok pg_aventura_cosmo_e 103154764047328 Reviewing
+  ok pg_aventura_faisca_d 107565444489776 Reviewing
+  ok pg_aventura_faisca_e 131384332498645 Reviewing
+  ok pg_aventura_fraque_d 129385195164220 Reviewing
+  ok pg_aventura_fraque_e 71821257161107 Reviewing
+  ok pg_aventura_mistica_d 131383952453534 Reviewing
+  ok pg_aventura_mistica_e 97885951515635 Reviewing
+  ok pg_aventura_nuvem_d 94448009141494 Reviewing
+  ok pg_aventura_nuvem_e 90476632324786 Reviewing
+  ok pg_aventura_pelado_d 84241774739235 Reviewing
+  ok pg_aventura_pelado_e 75322013218494 Reviewing
+  ok pg_aventura_pintado_d 128542497555621 Reviewing
+  ok pg_aventura_pintado_e 119606176376938 Reviewing
+  ok pg_aventura_sombra_d 112439176768441 Reviewing
+  ok pg_aventura_sombra_e 126146517064898 Reviewing
+  ok pg_gatos_barao_d 139022674813450 Reviewing
+  ok pg_gatos_barao_e 135922416400005 Reviewing
+  ok pg_gatos_bolota_d 135022477311919 Reviewing
+  ok pg_gatos_brisa_d 111147658241954 Reviewing
+  ok pg_gatos_caramelo_d 100866113947444 Reviewing
+  ok pg_gatos_cosmo_d 74704988023778 Reviewing
+  ok pg_gatos_faisca_d 113568791434173 Reviewing
+  ok pg_gatos_fraque_d 102159358928424 Reviewing
+  ok pg_gatos_mistica_d 113168609374474 Reviewing
+  ok pg_gatos_nuvem_d 74453153037184 Reviewing
+  ok pg_gatos_pelado_d 87203175525584 Reviewing
+  ok pg_gatos_pintado_d 91226236817558 Reviewing
+  ok pg_gatos_sombra_d 115047792847459 Reviewing
+  ok pg_gatos_x_d 102286520926077 Reviewing
+  ok pg_roupas_e 126731403462173 Reviewing
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":14}'
+publicar: 200 b'{"versionNumber":15}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
