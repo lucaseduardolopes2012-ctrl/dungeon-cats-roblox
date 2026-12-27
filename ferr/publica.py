@@ -101,11 +101,13 @@ def main():
     if not K:diz('FALTA A CHAVE: crie o segredo ROBLOX_KEY neste repositorio.');return 1
     s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'nome='+str(k.get('name')),'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '','permissoes',[ (x.get('name'),x.get('operations')) for x in k.get('scopes',[])])
     if not uid:diz('A chave nao foi aceita',b[:200]);return 1
-    if os.path.exists(R+'ensaio/osso.glb') and ids['sha'].get('ensaio')!=sha(R+'ensaio/osso.glb'): # experiencia: o Roblox aceita modelo com ossos?
-        a=sobe('ensaio_osso',R+'ensaio/osso.glb','Model','model/gltf-binary',uid)
-        if a:
-            ids['sha']['ensaio']=sha(R+'ensaio/osso.glb');grava(ids)
-            luau(ids,'local m=game:GetService("InsertService"):LoadAsset(%s);local r={};for _,o in m:GetDescendants() do local q={o.ClassName,o.Name,o.Parent.Name};if o:IsA("MeshPart") then q[4]={o.Size.X,o.Size.Y,o.Size.Z};q[5]={o.CFrame:GetComponents()};q[6]=o.HasSkinnedMesh elseif o:IsA("Bone") then q[4]={o.CFrame:GetComponents()};q[5]={o.WorldPosition.X,o.WorldPosition.Y,o.WorldPosition.Z} end;table.insert(r,q) end;return r'%a,'osso')
+    if os.path.isdir(R+'ensaio'): # experiencias: roda ensaio/*.py uma vez cada
+        for f in sorted(os.listdir(R+'ensaio')):
+            if f.endswith('.py') and ids['sha'].get('ensaio/'+f)!=sha(R+'ensaio/'+f):
+                ids['sha']['ensaio/'+f]=sha(R+'ensaio/'+f);grava(ids)
+                try:exec(open(R+'ensaio/'+f).read(),dict(globals(),ids=ids,uid=uid))
+                except Exception as e:diz('ensaio',f,'falhou',repr(e)[:500])
+        if '[so ensaio]' in os.popen('git log -2 --format=%s').read():return 0
     falta=0
     for pasta,gr,tipo,cts in (('modelos','modelos','Model',{'.glb':'model/gltf-binary'}),('imagens','imagens','Image',{'.png':'image/png','.jpg':'image/jpeg'}),('sons','sons','Audio',{'.ogg':'audio/ogg'})):
         if not os.path.isdir(R+pasta):continue
