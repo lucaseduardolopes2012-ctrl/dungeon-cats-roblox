@@ -94,7 +94,7 @@ def atlas(arq,z,alt,nomes,bord,C=C,luz=False):
     for n,a in zip(nomes,(a1,a2)):o=np.zeros((1024,1024,4),np.uint8);o[...,:3]=(255*(lu if n==nomes[0] else np.ones(1024)))[:,None,None];o[...,3]=np.array(a);cv2.imwrite(IM+n+'.png',o)
     return dict(l=E,z=z,h=alt,f=fol)
 AT=atlas('Bichana-Titulo.ttf',62,92,('lt_cheia','lt_borda'),6,C+FIN,True);AM=atlas('Bichana-Texto.ttf',54,82,('lm_cheia','lm_borda'),4);PAR=json.load(open(BI+'pares.json'))
-Image.open(BI+'logo.png').resize((1024,453),Image.LANCZOS).save(IM+'logo.png')
+Image.open(BI+'logo.png').resize((1024,276),Image.LANCZOS).save(IM+'logo.png')
 json.dump(dict(tel=T,gato=dict(aventura=B['gato_aventura'],gatos=B['gato_gatos']),nf=NF,ico=ICO,let=AT,mao=AM,par={k:round(v/1080,4) for k,v in PAR.items()}),open('/home/claude/gatos/roblox/fonte/livro.json','w'),separators=(',',':'))
 for g in glob.glob(IM+'l_g_*')+glob.glob(IM+'s_g_*'):os.remove(g)
 F=glob.glob(IM+'*');print(len(F),'imagens',sum(os.path.getsize(x) for x in F)//1024,'KB')

@@ -70,6 +70,20 @@ def fotos(ids):
         if u.get('imageUrl'):
             s,c=http('GET',u['imageUrl'],chave=False)
             if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
+def loja(ids,uid): # capa e icone da pagina do jogo
+    for f,masc in (('icone.png','icon'),('capa.jpg','previews')):
+        a=R+'loja/'+f
+        if not os.path.exists(a) or ids['sha'].get('loja/'+f)==sha(a):continue
+        i=sobe('loja '+f[:-4],a,'Image','image/png' if f.endswith('png') else 'image/jpeg',uid)
+        if not i:continue
+        q=dict(assetId=str(ids['lugar']));q[masc]='assets/%d'%i if masc=='icon' else [dict(asset='assets/%d'%i,altText='Meowgeon')]
+        lim=uuid.uuid4().hex;c=('--%s\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n%s\r\n--%s--\r\n'%(lim,json.dumps(q),lim)).encode()
+        for v in range(4):
+            s,b=http('PATCH','%s/assets/v1/assets/%s?updateMask=%s'%(API,ids['lugar'],masc),c,{'Content-Type':'multipart/form-data; boundary='+lim})
+            if s==200:break
+            time.sleep(15)
+        diz('pagina do jogo,',masc,s,b[:300])
+        if s==200:ids['sha']['loja/'+f]=sha(a);grava(ids)
 def main():
     try:ids=json.load(open(R+'ids.json'))
     except Exception:ids={}
@@ -100,6 +114,8 @@ def main():
         s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName='Meowgeon',description='Gatos contra os inimigos dos gatos. Jogue com até 4 amigos!',serverSize=4)).encode(),{'Content-Type':'application/json'});diz('nome:',s)
         diz('nome do jogo:',s,b[:200] if s!=200 else 'Meowgeon')
         if s==200:ids['nome']='Meowgeon';grava(ids)
+    try:loja(ids,uid)
+    except Exception as e:diz('loja falhou',str(e)[:200])
     if ids['sons']: # som so toca se o jogo tiver licenca para usar
         s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in ids['sons'].values()])).encode(),{'Content-Type':'application/json-patch+json'},vezes=2);diz('licenca dos sons:',s,b[:300])
     x=monta(ids);s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),x,{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300]);pub=s==200
