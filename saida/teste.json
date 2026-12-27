@@ -10,13 +10,13 @@
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x2b0afe7679e4c9cd",
-    "caramelo": "table: 0x98be7ac8139fa543",
-    "pelado": "table: 0xe5203f072b60200f",
-    "nuvem": "table: 0x37455c200686174a"
+    "mistica": "table: 0xe7142240433d3423",
+    "caramelo": "table: 0xb9d8fd987e3e2bfd",
+    "pelado": "table: 0xbc29deaa870672fb",
+    "nuvem": "table: 0xcd48be104b5eb148"
    },
    "atributos": {
-    "carregou": 0.11502285301685333,
+    "carregou": 0.11660828907042742,
     "ensaio": true,
     "servidor": true
    },
