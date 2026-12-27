@@ -1,37 +1,24 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok cap1 108292919267922 Approved
-  ok cap2 87619781163392 Approved
-  ok cap3 133568480643314 Approved
-  ok cap4 131573450759757 Approved
-  ok cap5 103684863775048 Approved
-  ok cap6 76352507477152 Approved
-  ok cap7 101830037978968 Approved
-  ok cap8 134335603377336 Approved
-  ok chao 87162238769531 Approved
-  ok chao2 78192314843229 Approved
-  ok chao3 76639780993562 Approved
-  ok chao4 91171371773734 Approved
-  ok chao5 87341649592240 Approved
-  ok chao6 90198226448049 Approved
-  ok chao7 76233418767284 Approved
-  ok chao8 98772040689718 Approved
-  ok g_barao 87072701093839 Approved
-  ok g_bigode 108040309206809 Approved
-  ok g_bolota 92782743051519 Approved
-  ok g_brisa 131884147778015 Approved
-  ok g_caramelo 116002616625800 Approved
-  ok g_cosmo 114485031981309 Approved
-  ok g_faisca 83038384944275 Approved
-  ok g_fraque 130817533321688 Approved
-  ok g_mistica 90712677495235 Approved
-  ok g_nuvem 88002048594858 Approved
-  ok g_pelado 109401317348964 Approved
-  ok g_pintado 90443340039089 Approved
-  ok g_sombra 82308234493916 Approved
-  ok itens 109280969168060 Approved
-  ok monstros 73968023254018 Approved
-  ok roupas 82168580698457 Approved
+  ok pg_ajuda_e 94395584468472 Approved
+  ok pg_album_e 106274766152866 Approved
+  ok pg_amigos_e 115276773961474 Approved
+  ok pg_aventura_barao_e 129801312891549 Reviewing
+  ok pg_aventura_bolota_e 122758782182006 Reviewing
+  ok pg_aventura_brisa_e 105745672928509 Reviewing
+  ok pg_aventura_c_e 76281783047148 Reviewing
+  ok pg_aventura_caramelo_e 96384468305941 Reviewing
+  ok pg_aventura_cosmo_e 134801605802795 Reviewing
+  ok pg_aventura_faisca_e 98180119622241 Reviewing
+  ok pg_aventura_fraque_e 109853169492268 Reviewing
+  ok pg_aventura_mistica_e 133973804663670 Reviewing
+  ok pg_aventura_nuvem_e 85044334998291 Approved
+  ok pg_aventura_pelado_e 73614991629309 Reviewing
+  ok pg_aventura_pintado_e 137978222772805 Reviewing
+  ok pg_aventura_sombra_e 121802357828296 Reviewing
+  ok pg_gatos_barao_e 112962963558478 Approved
+  ok pg_nada_e 94164939388565 Approved
+  ok pg_roupas_e 131521022677953 Approved
 licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":13}'
+publicar: 200 b'{"versionNumber":14}'
   teste teste COMPLETE 
 LINK https://www.roblox.com/games/100604764349692
