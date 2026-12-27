@@ -230,7 +230,7 @@ end
 local LI=game:GetService("Lighting");local FORCA={{.48,2.7},{.46,2.1},{.44,2.0},{.52,2.2},{.46,2.4},{.44,2.1},{.48,2.3},{.52,2.7}}
 function J.luz_sala(R)
 	local f=FORCA[R.te] or FORCA[1];local a=cor(R.A.amb):Lerp(W,.55);local m=max(a.R,a.G,a.B);a=Color3.new(a.R/m,a.G/m,a.B/m);local k,b=f[1],f[2];if R.dia then k,b=.58,3.0 end;local on=J.leve<1;if not on then k,b=min(1,k+.36),b*.3 end
-	J.lb={a=Color3.new(a.R*k,a.G*k,a.B*k),b=b};LI.GlobalShadows=on;LI.Ambient=J.lb.a;LI.OutdoorAmbient=J.lb.a;LI.Brightness=b;if J.tela and J.tela~="" and J.fase~="cine" then LI.Ambient=J.lb.a:Lerp(Color3.new(.92,.90,.90),.62);LI.OutdoorAmbient=LI.Ambient;LI.Brightness=b*.62 end
+	J.lb={a=Color3.new(a.R*k,a.G*k,a.B*k),b=b};LI.GlobalShadows=on;LI.Ambient=J.lb.a;LI.OutdoorAmbient=J.lb.a;LI.Brightness=b;if J.tela and J.tela~="" and J.fase~="cine" then LI.Ambient=J.lb.a:Lerp(Color3.new(1,.98,.95),.86);LI.OutdoorAmbient=LI.Ambient;LI.Brightness=b*.62 end
 end
 function J.poe_porta(d,k)
 	local a=J.ponto(d);if d~="N" and d~="S" then a=V((d=="W" and -1 or 1)*J.R.X,-.2) else a=V(0,(d=="N" and -1 or 1)*J.R.Z) end;local v=J.DV[d];local c=cor(Da.SALA[k].c);if k=="boss" then c=cor("#ff2a4a") end;local o={p=a,d=d,k=k,c=c,ab=false}

@@ -16,6 +16,8 @@ local function carrega(nome,id)
 		for k,q in D.mapa[nome] do if string.sub(k,1,1)=="_" then continue end;local p=r[k]
 			if p then ossos(m,p,k,q);p:SetAttribute("orig",p.Size);p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;if k=="capa" or k=="bigode" or string.sub(k,1,2)=="d_" then pcall(function() p.DoubleSided=true end) end;p.Size=Vector3.new(math.max(.02,q.s[1]*S),math.max(.02,q.s[2]*S),math.max(.02,q.s[3]*S));p.CFrame=CFrame.new(C.vec(q.c)*S);p.Parent=pasta
 			else table.insert(falta,k) end end
+		if string.sub(nome,1,5)=="livro" then for _,p in pasta:GetChildren() do pcall(function() -- o livro fica colado na câmera: malha sempre inteira, nunca a versão simplificada
+			local q=game:GetService("AssetService"):CreateMeshPartAsync(Content.fromUri(p.MeshId),{RenderFidelity=Enum.RenderFidelity.Precise,CollisionFidelity=Enum.CollisionFidelity.Box});q.TextureID=p.TextureID;q.Name=p.Name;q.Anchored=true;q.CanCollide=false;q.CanTouch=false;q.CanQuery=false;q.Size=p.Size;q.CFrame=p.CFrame;if q.HasSkinnedMesh~=p.HasSkinnedMesh then q:Destroy();return end;for _,c in p:GetChildren() do c.Parent=q end;q.Parent=pasta;p:Destroy() end) end end
 		if #falta>0 then warn("FALTOU",nome,table.concat(falta," ")) end;m:Destroy() end
 	pasta.Parent=MODELOS
 end
