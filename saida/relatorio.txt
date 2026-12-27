@@ -1,8 +1,11 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-  ok livro3d 79938707183922 Approved
-  ok livrofolha 133638181355096 Approved
-na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
-licenca dos sons: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-publicar: 200 b'{"versionNumber":31}'
-  teste teste COMPLETE 
-LINK https://www.roblox.com/games/100604764349692
+  teste e2 COMPLETE 
+lv_cp 99 pecas, faltou 0 81 KB
+  ok ensaio lv_cp 113860857849991 Approved
+foto ok lv_cp 515030
+lv_av 99 pecas, faltou 0 81 KB
+  ok ensaio lv_av 135961020762205 Approved
+foto ok lv_av 279762
+lv_v2 99 pecas, faltou 0 81 KB
+  ok ensaio lv_v2 109653260384614 Approved
+foto ok lv_v2 270296
