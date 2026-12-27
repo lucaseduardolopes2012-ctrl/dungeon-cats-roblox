@@ -3,20 +3,20 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 1.5352300480008125 de 35/35\nC esperou 7s itens 840/840\nC fps=57 pior=122ms leve=0 tela=732x360 cap=6 fase=livro pagina=album monstros=0 SceneDrawcallCount=130 SceneTriangleCount=320686 InstanceCount=51935 mem=986\nC fps=59 pior=53ms leve=0 tela=732x360 cap=6 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=133 SceneTriangleCount=320866 InstanceCount=52000 mem=967\nC fps=57 pior=135ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=143 SceneTriangleCount=321184 InstanceCount=52392 mem=994\nC fps=59 pior=110ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=143 SceneTriangleCount=321164 InstanceCount=52056 mem=995\nC fps=54 pior=223ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=474\nC fps=54 pior=0ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=273\nC fps=54 pior=0ms leve=0 tela=732x360 cap=6 fase=livro pagina=gatos monstros=0 SceneDrawcallCount=144 SceneTriangleCount=321158 InstanceCount=52018 mem=258",
+   "diario": "carga 1.4720544258598238 de 37/37\nC esperou 16s itens 860/860\nC fps=58 pior=156ms leve=0 tela=732x360 cap=6 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=138 SceneTriangleCount=235366 InstanceCount=53011 mem=805\nC fps=59 pior=3489ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=175 SceneTriangleCount=169653 InstanceCount=52863 mem=783\nC fps=50 pior=111ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=1 SceneDrawcallCount=165 SceneTriangleCount=175015 InstanceCount=53057 mem=727\nC fps=57 pior=126ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=191 SceneTriangleCount=297324 InstanceCount=53255 mem=757\nC fps=46 pior=83ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=2 SceneDrawcallCount=254 SceneTriangleCount=246624 InstanceCount=53443 mem=744\nC fps=59 pior=89ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=176 SceneTriangleCount=225560 InstanceCount=53426 mem=742\nC fps=43 pior=85ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=4 SceneDrawcallCount=259 SceneTriangleCount=269438 InstanceCount=53467 mem=731\nC fps=43 pior=97ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=309 SceneTriangleCount=230864 InstanceCount=53541 mem=736\nC fps=54 pior=197ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=179 SceneTriangleCount=235042 InstanceCount=53444 mem=693\nC fps=57 pior=100ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=0 SceneDrawcallCount=172 SceneTriangleCount=219596 InstanceCount=53443 mem=697\nC fps=38 pior=109ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=1 SceneDrawcallCount=210 SceneTriangleCount=178089 InstanceCount=53465 mem=647\nC fps=41 pior=83ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=6 SceneDrawcallCount=248 SceneTriangleCount=289059 InstanceCount=53519 mem=646\nC fps=59 pior=48ms leve=0 tela=732x360 cap=6 fase=jogo pagina= monstros=7 SceneDrawcallCount=111 SceneTriangleCount=28049 InstanceCount=53517 mem=664\nC fps=46 pior=117ms leve=0 tela=732x360 cap=6 fase=morte pagina= monstros=0 SceneDrawcallCount=241 SceneTriangleCount=370662 InstanceCount=53448 mem=701",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0xd88fe9dcc42b4369",
-    "caramelo": "table: 0xb29d9e2cabc6d543",
-    "pelado": "table: 0x714344d4fc32be38",
-    "nuvem": "table: 0xbf5dd6ddf1b59105"
+    "mistica": "table: 0x917c35f6909b706a",
+    "caramelo": "table: 0xaf6f723db3d9b2cc",
+    "pelado": "table: 0xa02ccb5db09ee06b",
+    "nuvem": "table: 0x9f5d5c4d35e1289e"
    },
    "atributos": {
-    "carregou": 0.21549285296350718,
+    "carregou": 0.23178182903211564,
     "ensaio": true,
     "servidor": true
    },
@@ -36,6 +36,12 @@
    "modelos": {
     "cap7": {
      "n": 34,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
+    "bichos": {
+     "n": 2,
      "pecas": [],
      "semtex": 0,
      "ok": true
@@ -665,6 +671,36 @@
      "semtex": 0,
      "ok": true
     },
+    "chao2": {
+     "n": 9,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
+    "cap6": {
+     "n": 46,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
+    "g_brisa": {
+     "n": 21,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
+    "chao4": {
+     "n": 9,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
+    "chao6": {
+     "n": 9,
+     "pecas": [],
+     "semtex": 0,
+     "ok": true
+    },
     "itens": {
      "pecas": [
       {
@@ -1084,42 +1120,6 @@
        ]
       }
      ],
-     "ok": true
-    },
-    "chao2": {
-     "n": 9,
-     "pecas": [],
-     "semtex": 0,
-     "ok": true
-    },
-    "cap6": {
-     "n": 46,
-     "pecas": [],
-     "semtex": 0,
-     "ok": true
-    },
-    "g_brisa": {
-     "n": 21,
-     "pecas": [],
-     "semtex": 0,
-     "ok": true
-    },
-    "chao4": {
-     "n": 9,
-     "pecas": [],
-     "semtex": 0,
-     "ok": true
-    },
-    "chao6": {
-     "n": 9,
-     "pecas": [],
-     "semtex": 0,
-     "ok": true
-    },
-    "bichos": {
-     "n": 2,
-     "pecas": [],
-     "semtex": 0,
      "ok": true
     },
     "g_bigode": {
@@ -3394,7 +3394,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://106735593857851",
+       "tex": "rbxassetid://135533759243399",
        "t": [
         19.170804977416992,
         0.35864192247390747,
@@ -3426,7 +3426,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://124898600540817",
+       "tex": "rbxassetid://138016306334686",
        "t": [
         19.15092658996582,
         0.4490851163864136,
@@ -3458,7 +3458,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://83660855179510",
+       "tex": "rbxassetid://93501397629332",
        "t": [
         19.372173309326172,
         0.6090177893638611,
@@ -3467,7 +3467,7 @@
        "c": [
         0.0033674240112304688,
         0.30450889468193054,
-        -0.6182615756988525
+        -0.6182618141174316
        ]
       },
       {
@@ -3490,7 +3490,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://123218597264297",
+       "tex": "rbxassetid://104605186310476",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3522,7 +3522,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://81125116087868",
+       "tex": "rbxassetid://109095775756272",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3554,7 +3554,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://97930167074711",
+       "tex": "rbxassetid://106613129340420",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3586,7 +3586,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://125871577243905",
+       "tex": "rbxassetid://77608160481354",
        "t": [
         0.42000001668930054,
         4.199999809265137,
@@ -3618,7 +3618,7 @@
         0
        ],
        "sa": false,
-       "tex": "rbxassetid://79223173474196",
+       "tex": "rbxassetid://84689697784502",
        "t": [
         0.30000001192092896,
         0.3199999928474426,
@@ -3628,6 +3628,38 @@
         0,
         -0.1599999964237213,
         0.01799999177455902
+       ]
+      },
+      {
+       "n": "s_lustre",
+       "esp": [
+        1.1607,
+        1.63742,
+        1.16059
+       ],
+       "pai": "s_lustre_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00029,
+        0.77829,
+        0.00025
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://93659353104999",
+       "t": [
+        1.160701870918274,
+        1.6374170780181885,
+        1.1605865955352783
+       ],
+       "c": [
+        -0.00028973817825317383,
+        0.7782914638519287,
+        0.00024959444999694824
        ]
       }
      ],
