@@ -2,7 +2,7 @@
 return function(J)
 local Da=J.Da;local V=Vector2.new;local Z0=Vector2.zero;local U=J.u;local cor=U.cor;local PI=math.pi;local rnd=J.rnd
 local TIQUE=1/15;local STS={"","pulo","acende","mira","corre","tonto","sopra","surge","varre","desliza","bum"};local PORTAS={"","N","S","W","E","P"}
-local A={on=false,dono=false,cli=false,rx=false,A={},vl={},porta="",run=0,modo="segue",ser=0,ser_alvo=0,jog={},eu=0,chefe=0,cap=0,ct={p="",s=0,t=0},aviso="",tav=0};J.am=A
+local A={on=false,dono=false,cli=false,rx=false,A={},vl={},porta="",run=0,modo="segue",ser=0,ser_alvo=0,jog={},eu=0,chefe=0,cap=0,ct={p="",s=0,t=0},aviso="",tav=0,tur={},tt0=0};J.am=A
 local RE=J.MP;local ev_={};local bb={};local dm={};local tk=0;local seg={};local nid=0;local M={};local nov={};local tp=0;local tq=0;local atras=0
 local NOMES={};for _,L in {Da.MON,Da.BOSS} do for _,q in L do NOMES[q.n]=true end end;for _,s in {"Uma explosão","Um monstro"} do NOMES[s]=true end
 local FALAS={};for _,s in {"SURPRESA!","CLANC","QUAC!","FÚRIA!","PUXOU!"} do FALAS[s]=true end
@@ -11,7 +11,8 @@ local function n_(x) return type(x)=="number" and x==x and math.abs(x)<1e6 and x
 local function v_(x) return typeof(x)=="Vector2" and x.X==x.X and x.Y==x.Y and x or Z0 end
 local function conta_(t) local n=0;for _ in t do n+=1 end;return n end
 function A.ficha() return {g=J.sv.gato,r=J.sv.roupa[J.sv.gato] or {}} end
-function A.diz_ficha() if A.eu>0 then RE:FireServer("ficha",A.ficha()) end end
+function A.diz_ficha() if A.eu>0 or J.pr then RE:FireServer("ficha",A.ficha()) end end
+function A.no_po(k) for _,q in A.tur do if q.po==k then return q,q.t>=0 and math.max(0,q.t-(os.clock()-A.tt0)) or -1 end end end -- turma que está no círculo k e quanto falta
 function A.np() return A.on and math.max(1,conta_(A.jog)) or 1 end
 function A.dentro() return A.eu>0 end
 function A.sou() return A.eu>0 and A.eu==A.chefe end
@@ -21,7 +22,7 @@ function A.espera_txt() if not A.on then return "" end;if J.fase=="espera" then 
 A.sem=0
 local function manda(p,t,a) RE:FireServer("m",p,t,a) end
 -- ---------- entrar e sair
-function A.entra() RE:FireServer("entra",A.ficha()) end
+function A.entra(id) RE:FireServer("entra",A.ficha(),id or 0) end
 function A.sai() RE:FireServer("sai");A.desliga() end
 local function some(i) local g=A.A[i];if not g then return end;A.A[i]=nil;for k=#A.vl,1,-1 do if A.vl[k]==g then table.remove(A.vl,k) end end;if J.Q==g then J.Q=nil end
 	for k=#J.tir,1,-1 do if J.tir[k].am==g then table.remove(J.tir,k) end end;for _,o in J.bom do if o.am==g then o.t=0;o.am={p=o.p,ad={}} end end;if g.perto then J.puf(g.p,cor(Da.GATOS[g.k].c),16,4) end;g.b:some() end
@@ -119,10 +120,13 @@ local function boas(a) liga(false);A.ser=n_(a[5])-1;A.ser_alvo=n_(a[5]);entra_(f
 local function limpo_mapa() local m={};for c,q0 in J.mapa do local q=table.clone(q0);q.itens=nil;q.obs=table.clone(q.obs);q.dir=table.clone(q.dir);if not (q.t=="luta" or q.t=="dura" or q.t=="boss" or q.t=="morte") then q.limpa=false end;m[c]=q end;return m end
 local function manda_boas(i) if not J.sl.t then return end;local L={};for _,x in J.mon do table.insert(L,conta(x)) end;manda(i,2,{limpo_mapa(),J.cap,A.run,J.aqui,A.ser,L,J.sl.t=="boss" and J.limpo});manda(i,1,{A.ser,false,{{"ad",{J.ad}}},false}) end
 RE.OnClientEvent:Connect(function(q,a,b,c)
+	if q=="tur" then A.tur=a;A.tt0=os.clock();if J.tela=="amigos" and not A.on and J.remonta then J.remonta() end;return end
+	if q=="prr" or q=="pp" then if J.pr_recebe then J.pr_recebe(q,a,b) end;return end
+	if q=="vai" then if A.sou() and not A.on then J.sv.ini=true;A.comeca(a==2 or a==0 and J.sv.pontom~=nil) end;return end
 	if q=="jog" then
 		local antes=A.jog;local era=A.chefe;local dentro=A.eu>0;A.jog={};for _,f in a do A.jog[f.i]=f end;A.eu=b.eu;A.chefe=b.chefe;A.cap=b.cap
 		if A.on then
-			if A.eu<=0 then A.para("Você saiu da turma.");return end;if era~=A.chefe then A.para("Quem comandava a turma saiu. O capítulo ficou guardado.");return end
+			if A.eu<=0 then A.para(b.mot and b.mot~="" and b.mot or "Você saiu da turma.");return end;if era~=A.chefe then A.para("Quem comandava a turma saiu. O capítulo ficou guardado.");return end
 			for i,f in antes do if not A.jog[i] then A.diz(f.n.." saiu");some(i) end end
 			for i,f in A.jog do if not antes[i] and i~=A.eu then A.diz(f.n.." entrou");cria(i);if A.dono then table.insert(nov,i) end end end
 		elseif J.tela=="amigos" and J.remonta then J.remonta() end;return end

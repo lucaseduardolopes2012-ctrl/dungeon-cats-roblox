@@ -33,22 +33,54 @@ game:GetService("LogService").MessageOut:Connect(function(m,t) if t==Enum.Messag
 task.spawn(function() while true do task.wait(12);if mudou and DD and not RUN:IsStudio() and not ensaio then mudou=false;pcall(function() DD:SetAsync("ultimo",table.concat(L,"\n")) end) end end end)
 local feito={};local function traz(c) if c<2 or c>8 or c%1~=0 or feito[c] then return end;feito[c]=true;for _,g in {"cap"..c,"chao"..c} do if D.ids.modelos[g] and not MODELOS:FindFirstChild(g) then task.spawn(carrega,g,D.ids.modelos[g]) end end end
 local vezes={};ev.OnServerEvent:Connect(function(p,n,a) if type(a)~="string" then return end;if n=="diario" then vezes[p]=(vezes[p] or 0)+1;if vezes[p]<60 then nota("C "..a) end elseif n=="cap" then traz(tonumber(a) or 0) elseif n=="salva" and #a<60000 then guarda[p]=a;suja[p]=true end end)
--- ---------- turma: até 4 gatos deste servidor jogam juntos. Aqui só se guarda quem está dentro e se repassam os recados.
-local T={};local chefe=0;local capt=0;local gasto={}
-local function slot(p) for i=1,4 do if T[i] and T[i].p==p then return i end end;return 0 end
-local function diz_turma(so) local L={};for i=1,4 do local q=T[i];if q then table.insert(L,{i=i,n=q.p.DisplayName,g=q.g,r=q.r}) end end;for _,p in so and {so} or PL:GetPlayers() do mp:FireClient(p,"jog",L,{eu=slot(p),chefe=chefe,cap=capt}) end end
-local function ficha(q,a) q.g="caramelo";q.r={};if type(a)=="table" then if type(a.g)=="string" and #a.g<20 then q.g=a.g end;if type(a.r)=="table" then local n=0;for k,v in a.r do n+=1;if n<8 and type(k)=="string" and type(v)=="string" and #k<12 and #v<24 then q.r[k]=v end end end end end
-local function sai(p) local i=slot(p);if i==0 then return end;T[i]=nil;if chefe==i then chefe=0;capt=0;for k=1,4 do if T[k] then chefe=k;break end end end;diz_turma() end
+-- ---------- turmas: várias por servidor, até 4 gatos em cada. Aqui só se guarda quem está dentro e se repassam os recados.
+local TS={};local TD={};local PO={};local conta_t=0;local gasto={};local PR={};local mexeu=false
+local function texto(x) return type(x)=="string" and #x<24 end
+local function ficha(q,a) q.g="caramelo";q.r={};if type(a)=="table" then if texto(a.g) then q.g=a.g end;if type(a.r)=="table" then local n=0;for k,v in a.r do n+=1;if n<8 and texto(k) and texto(v) then q.r[k]=v end end end end end
+local function slot(T,p) for i=1,4 do if T[i] and T[i].p==p then return i end end;return 0 end
+local function quantos(T) local n=0;for i=1,4 do if T[i] then n+=1 end end;return n end
+local function diz_turma(T) local L={};for i=1,4 do local q=T[i];if q then table.insert(L,{i=i,n=q.p.DisplayName,g=q.g,r=q.r}) end end;for i=1,4 do if T[i] then mp:FireClient(T[i].p,"jog",L,{eu=i,chefe=T.chefe,cap=T.cap}) end end end
+local function sem_turma(p,mot) mp:FireClient(p,"jog",{},{eu=0,chefe=0,cap=0,mot=mot or ""}) end
+local function diz_lista(so) local L={};local t=os.clock();for _,T in TS do local q=T[T.chefe];if q then table.insert(L,{id=T.id,n=q.p.DisplayName,q=quantos(T),cap=T.cap,po=T.po or 0,t=T.fim and math.max(0,T.fim-t) or -1}) end end;for _,p in so and {so} or PL:GetPlayers() do mp:FireClient(p,"tur",L) end end
+local function solta_po(T) if T.po then PO[T.po]=nil;T.po=nil end;T.fim=nil end
+local function acaba(T) solta_po(T);TS[T.id]=nil end
+local function sai(p)
+	local T=TD[p];if not T then return end;local i=slot(T,p);TD[p]=nil;T[i]=nil;if p.Parent then sem_turma(p) end
+	if quantos(T)==0 then acaba(T)
+	elseif T.chefe==i then
+		if T.st and not T.livro then for k=1,4 do local q=T[k];if q then TD[q.p]=nil;T[k]=nil;sem_turma(q.p,"Quem comandava a turma saiu. O capítulo ficou guardado.") end end;acaba(T) -- turma de círculo acaba junto com a partida
+		else for k=1,4 do if T[k] then T.chefe=k;break end end;T.cap=0;T.st=false;diz_turma(T) end
+	else diz_turma(T) end
+	diz_lista() end
+local function poe(T,p,a,cir) for i=1,4 do if not T[i] then T[i]={p=p,c=cir};ficha(T[i],a);TD[p]=T;if T.chefe==0 then T.chefe=i end;return true end end;return false end
+local function nova(p,a,cir) conta_t+=1;local T={id=conta_t,chefe=0,cap=0,st=false,livro=not cir};TS[T.id]=T;poe(T,p,a,cir);return T end
+local function pisa(p,k,a) -- círculos da praça: quem pisa entra, quem sai do círculo sai da turma
+	local T=TD[p];if k==0 then if not T or T.st or not T.po then return end;local i=slot(T,p);if T[i].c then sai(p) elseif i==T.chefe then solta_po(T);diz_lista() end;return end
+	if k~=1 and k~=2 and k~=3 then return end;local t=os.clock()
+	if T then if T.st or T.po or slot(T,p)~=T.chefe or PO[k] then return end;T.po=k;PO[k]=T;T.fim=t+15
+	elseif PO[k] then T=PO[k];if not poe(T,p,a,true) then return end;T.fim=quantos(T)==4 and math.min(T.fim,t+3) or math.max(T.fim,t+6)
+	else T=nova(p,a,true);T.po=k;PO[k]=T;T.fim=t+15 end
+	diz_turma(T);diz_lista() end
+-- praça: quem está nela e onde
+local function rol() local L={};for p,q in PR do table.insert(L,{i=q.i,n=p.DisplayName,g=q.g,r=q.r}) end;for p,q in PR do mp:FireClient(p,"prr",L,q.i) end end
+local function na_praca(p,on,a) if on then local q=PR[p];if not q then local us={};for _,o in PR do us[o.i]=true end;local i=1;while us[i] do i+=1 end;q={i=i};PR[p]=q end;ficha(q,a);rol() elseif PR[p] then PR[p]=nil;rol() end end
+task.spawn(function() while true do task.wait(.12);local t=os.clock()
+	for _,T in TS do if T.fim and t>=T.fim then solta_po(T);T.st=true;local q=T[T.chefe];if q then mp:FireClient(q.p,"vai",T.modo or 0) end;T.modo=0;diz_lista() end end
+	if mexeu then mexeu=false;local L={};for _,q in PR do if q.b then table.insert(L,q) end end;if #L>0 then local b=buffer.create(#L*9);for i,q in L do buffer.copy(b,(i-1)*9,q.b,0,9);buffer.writeu8(b,(i-1)*9,q.i) end;for p in PR do mp:FireClient(p,"pp",b) end end end end end)
 mp.OnServerEvent:Connect(function(p,q,a,b,c)
-	local g=gasto[p];local t=os.clock();if not g or t-g.t>1 then g={t=t,n=0};gasto[p]=g end;g.n+=1;if g.n>60 then return end
-	if q=="oi" then diz_turma(p)
-	elseif q=="entra" then if slot(p)>0 then return end;for i=1,4 do if not T[i] then T[i]={p=p};ficha(T[i],a);if chefe==0 then chefe=i;capt=0 end;diz_turma();return end end
+	local g=gasto[p];local t=os.clock();if not g or t-g.t>1 then g={t=t,n=0};gasto[p]=g end;g.n+=1;if g.n>60 then return end;local T=TD[p]
+	if q=="oi" then if T then diz_turma(T) else sem_turma(p) end;diz_lista(p)
+	elseif q=="entra" then if T then return end;if type(b)=="number" and b>0 then T=TS[b];if not T or not poe(T,p,a,false) then diz_lista(p);return end else T=nova(p,a,false) end;diz_turma(T);diz_lista()
 	elseif q=="sai" then sai(p)
-	elseif q=="ficha" then local i=slot(p);if i>0 then ficha(T[i],a);diz_turma() end
-	elseif q=="cap" then if slot(p)==chefe and chefe>0 and type(a)=="number" then capt=a;traz(a);diz_turma() end
-	elseif q=="m" then local i=slot(p);if i==0 or type(a)~="number" or type(b)~="number" or type(c)~="table" then return end;for k=1,4 do if T[k] and k~=i and (a==0 or a==k) then mp:FireClient(T[k].p,"m",i,b,c) end end end
+	elseif q=="pisa" then pisa(p,a,b)
+	elseif q=="ja" then if T and T.fim and slot(T,p)==T.chefe then T.modo=a==1 and 1 or a==2 and 2 or 0;T.fim=t end
+	elseif q=="praca" then na_praca(p,a==true,b)
+	elseif q=="pp" then local o=PR[p];if o and typeof(a)=="buffer" and buffer.len(a)==9 then o.b=a;mexeu=true end
+	elseif q=="ficha" then if PR[p] then ficha(PR[p],a);rol() end;if T then ficha(T[slot(T,p)],a);diz_turma(T) end
+	elseif q=="cap" then if T and slot(T,p)==T.chefe and type(a)=="number" then T.cap=a;T.st=true;solta_po(T);traz(a);diz_turma(T);diz_lista() end
+	elseif q=="m" then if not T or type(a)~="number" or type(b)~="number" or type(c)~="table" then return end;local i=slot(T,p);for k=1,4 do if T[k] and k~=i and (a==0 or a==k) then mp:FireClient(T[k].p,"m",i,b,c) end end end
 end)
-PL.PlayerRemoving:Connect(function(p) sai(p);gasto[p]=nil end)
+PL.PlayerRemoving:Connect(function(p) sai(p);na_praca(p,false);gasto[p]=nil end)
 -- ---------- modelos: primeiro o que a tela inicial e o capítulo 1 usam, depois o resto
 local n,tot=0,0;local t0=os.clock();for nome,id in D.ids.modelos do if not C.USA[nome] then continue end;tot+=1;task.spawn(function() carrega(nome,id);n+=1;MODELOS:SetAttribute("n",n) end) end
 MODELOS:SetAttribute("tot",tot);while n<tot and os.clock()-t0<150 do task.wait(.1) end;MODELOS:SetAttribute("pronto",true);workspace:SetAttribute("carregou",os.clock()-t0);nota("carga "..(os.clock()-t0).." de "..n.."/"..tot)

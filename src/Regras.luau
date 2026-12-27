@@ -31,7 +31,7 @@ local espera=J.espera
 local function pl(k) local q=J.Q;return (q and q.ad or J.ad)[k] or 0 end;J.pl=pl -- J.Q = de quem é o golpe que está sendo desenhado (nil = meu)
 local function som(n,v,p) if J.Q then v=(v or 0)-7 end;J.som(n,v,p) end
 local am=setmetatable({},{__index=function(_,k) return J.am[k] end,__newindex=function(_,k,v) J.am[k]=v end})
-function J.todos() if not am.on then return J.G end;local L=table.clone(J.G);for _,g in am.vl do table.insert(L,g) end;return L end
+function J.todos() if J.pr then local L=table.clone(J.G);for _,g in J.pr.vl do table.insert(L,g) end;return L end;if not am.on then return J.G end;local L=table.clone(J.G);for _,g in am.vl do table.insert(L,g) end;return L end
 function J.perto(p) local m;for _,g in J.todos() do if not g.fan and (not m or (g.p-p).Magnitude<(m.p-p).Magnitude) then m=g end end;return m or J.G[1] end -- gato de pé mais perto
 function J.vit(x) local v=x.vit;if v and not v.fan and table.find(J.todos(),v) then return v end;return J.perto(x.p) end
 function J.sopro(x,d) for _,g in J.G do local q=g.p-x.p;if q.Magnitude<5.5 and math.abs(math.atan2(x.dir.X*q.Y-x.dir.Y*q.X,x.dir:Dot(q)))<.5 then g.emp+=x.dir*d*14 end end end
@@ -53,7 +53,7 @@ function J.esc() local c=J.cap-1;return 1+.42*c+.07*c*c end
 local esc_=J.esc
 -- ---------- fluxo
 function J.limpa()
-	J.id+=1;J.escT=1
+	if J.pr then J.sai_praca() end;J.id+=1;J.escT=1
 	for _,n in {"G","mon","obs","itens","bom","aju"} do for _,x in J[n] do x.b:some() end;table.clear(J[n]) end
 	for _,o in J.avs do o.n:some() end;for _,o in J.poc do o.n:some() end;for _,o in J.mortos_ do o.b:some() end
 	if J.solto then J.solto.b:some();J.solto=nil end
@@ -550,6 +550,6 @@ function J.quadro(dr)
 		if J.fase=="jogo" then if am.cli then am.passo_mon(d) else passo_mon(d) end end;if J.fase=="jogo" then J.passo_golpes(d) end;if J.fase=="jogo" then passo_poc(d) end;if J.fase=="jogo" then am.passo(d) end;if J.fase=="jogo" then passo_tiros(d) end;if J.fase=="jogo" then passo_itens(d) end;if J.fase=="jogo" then passo_aju(d) end;if J.fase=="jogo" then am.portas(d) end
 	end
 	if J.fase=="jogo" then for i=#J.avs,1,-1 do local a=J.avs[i];if not a then continue end;a.t+=d;if a.x and a.x.k=="balao" then a.a.p=a.x.p end;a.n:quadro(math.min(1,a.t/a.T),a.a);if a.t>=a.T then a.n:some();tira(J.avs,a);a.f(a.a) end end end
-	J.passo_mortos(d);J.desenha(d)
+	if J.pr then J.passo_praca(d) end;J.passo_mortos(d);J.desenha(d)
 end
 end

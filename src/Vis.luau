@@ -168,8 +168,8 @@ function Ga:ver(on,fan) local z=on and (fan and .55 or 0) or 1;if z~=self.von th
 local FIMN=Da.FIM
 function J.gera(sem,cap,tipo,dirs)
 	local r=Random.new(sem);local function f(a,b) return r:NextNumber(a,b) end;local te=(cap-1)%8+1;if cap>9 and tipo~="cena" then te=r:NextInteger(1,8) end;if tipo=="morte" then te=7 end;local A=Da.TEMA[te];local R={te=te,tipo=tipo,X=f(5.5,6.3),Z=f(3,3.4),ab=A.muro<0,A=A}
-	if tipo=="peixes" or tipo=="premio" or tipo=="loja" or tipo=="segredo" or tipo=="inicio" then R.X=5.4;R.Z=3 elseif tipo=="boss" or tipo=="morte" then R.X=6.6;R.Z=3.5 end
-	R.nome=A.n.." "..FIMN[r:NextInteger(1,#FIMN)];R.rr=(tipo=="boss" or tipo=="morte") and 3.1 or tipo=="inicio" and 1.9 or f(0,1)<.5 and f(1.7,2.7) or 0
+	if tipo=="peixes" or tipo=="premio" or tipo=="loja" or tipo=="segredo" or tipo=="inicio" then R.X=5.4;R.Z=3 elseif tipo=="boss" or tipo=="morte" then R.X=6.6;R.Z=3.5 elseif tipo=="praca" then R.X=9.5;R.Z=5.6 end
+	R.nome=A.n.." "..FIMN[r:NextInteger(1,#FIMN)];R.rr=(tipo=="boss" or tipo=="morte") and 3.1 or tipo=="inicio" and 1.9 or tipo=="praca" and 2.5 or f(0,1)<.5 and f(1.7,2.7) or 0
 	local function pk(L) return L[r:NextInteger(1,#L)] end;local M={};local ult="";local X,Z=R.X,R.Z;local x=-X-.9
 	while x<X+1 do local ok=not dirs.N or abs(x)>=1.95
 		if ok and (f(0,1)<.9 or te==1) then local gd=f(0,1)<.78 or te==1;local L=gd and A.m or A.p;local k=pk(L);if k==ult then k=pk(L) end;ult=k;local arv=k=="s_arvore";table.insert(M,{k,V(x,-Z-(arv and 1.9 or .95)-f(0,.35)),f(-.18,.18)-x*.035,arv and f(.92,1.12) or f(.95,1.15)});x+=arv and f(2.6,3.3) or f(1.7,2.4) else x+=.4 end end
@@ -181,6 +181,7 @@ function J.gera(sem,cap,tipo,dirs)
 	R.O=O;local vl={};for _=1,r:NextInteger(2,5) do table.insert(vl,V3(f(-X,X),f(2.2,3),f(-Z-.9,-Z+.6))) end;R.V=vl;R.f=f;return R
 end
 local function fixo(n,pos,ry,e,escuro) local b=J.boneco("movel",n,e,sala,true);if not b then return end;b.m.Size=b.t*e*S;b.m.CFrame=CF(pos*S)*ANG(0,ry,0)*CF(b.c*e*S);if string.sub(n,1,2)=="d_" or n=="o_velaf" or escuro then b.m.CastShadow=false end;if escuro then b.m.Color=Color3.new(.42,.45,.5);b.m.Transparency=0 end;return b end
+function J.chao_(p,z,img,c,h) return (tela(V(z,z)*S,CF(p.X*S,h*S,p.Y*S)*ANG(-PI/2,0,0),im(img),c,sala)) end
 local LUZ=Da.LUZ;local halos={};local lamp={};local sign=U.sg
 local MOTE={[0]={"#ffe88a",nil,0,.2,.8},[1]={"#ffe88a",nil,0,.2,.8},[2]={"#ffffff","#ffffff",-.05,.2,.6},[3]={"#ffb0dc",nil,-.05,.2,.8},[4]={"#a8e8ff","#a8e8ff",.12,.1,.4},[5]={"#ffa04a",nil,.15,.1,.5},[6]={"#ffffff","#ffffff",0,.05,.2}} -- poeira, vaga-lumes, bolhas: por capítulo
 local function halo(p,t,c,tr) table.insert(halos,{p,t,c,tr}) end
@@ -286,7 +287,7 @@ function J.camera(d)
 	if g then -- segue o gato de perto; abre para caber quem está brigando com ele
 		local x,z=g.p.X,g.p.Y;local lx,lz,n,longe=0,0,0,0
 		for _,m in J.mon do if m.p then local dx,dz=m.p.X-x,m.p.Y-z;local w=math.max(math.abs(dx)/1.9,math.abs(dz)*(dz>0 and 1.15 or .8));longe=max(longe,w);lx+=dx;lz+=dz;n+=1 end end
-		zq=math.clamp(.76+(longe-2)*.10,.76,.92);local bo=J.boss;if bo and bo.p then zq=max(zq,.90);local dz=bo.p.Y-z;aq=math.clamp(1.5-math.abs(bo.p.X-x)*.75,0,1)*math.clamp(dz*2+.4,0,1)*math.clamp(4-dz,0,1);zq+=aq*.06 end -- chefe na frente do gato: olha mais de cima
+		zq=math.clamp(.76+(longe-2)*.10,.76,.92);if J.pr then zq=.94 end;local bo=J.boss;if bo and bo.p then zq=max(zq,.90);local dz=bo.p.Y-z;aq=math.clamp(1.5-math.abs(bo.p.X-x)*.75,0,1)*math.clamp(dz*2+.4,0,1)*math.clamp(4-dz,0,1);zq+=aq*.06 end -- chefe na frente do gato: olha mais de cima
 		if n>0 then lx=math.clamp(lx/n*.35,-1.5,1.5);lz=math.clamp(lz/n*.35,-1.1,1.1) end
 		local fx,fz=max(.8,J.X-2.1),max(.6,J.Z-.7);a=V3(math.clamp(x+lx,-fx,fx),0,math.clamp(z+lz-.15,-fz,fz))
 	elseif J.fase=="livro" then a=V3(sin(J.tt*.12)*1.2,-.8,-.8) end
@@ -312,7 +313,7 @@ function J.desenha(d)
 	for _,g in J.todos() do -- meu gato e os dos amigos
 		g.sq+=(1-g.sq)*min(1,d*9);g.dor=max(0,g.dor-d*2);g.gol=max(0,g.gol-d/(g.k=="barao" and .46 or .34));g.fst=max(0,g.fst-d);g.seg=max(0,g.seg-d);if g.gir>0 then g.gir=max(0,g.gir-d/.34) end
 		local ol=g.at~=Z0 and g.at or g.mv.Magnitude>.1 and g.mv or Z0;if ol~=Z0 then g.ang=lang(g.ang,math.atan2(ol.X,ol.Y),min(1,d*16)) end;if J.fase=="morte" or J.fase=="fim" then g.mt+=d/max(.05,J.escT) else g.mt=0 end
-		g.b:passo(d,g.p,g.ang,{v=J.fase=="jogo" and g.v or Z0,gol=g.gol,carga=g.car,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2,g.fan)
+		g.b:passo(d,g.p,g.ang,{v=(J.fase=="jogo" or J.fase=="praca") and g.v or Z0,gol=g.gol,carga=g.car,lado=g.lado,dor=g.dor,rola=g.pul>0 and 1-math.clamp(g.pul/.26,0,1) or nil,bd=g.bd,gir=g.gir,festa=g.fst,segura=g.seg,morto=g.mt});g.b:ver(J.fase~="jogo" or g.inv<=0 or g.dor>0 or g.inv%.16<.1 or g.inv>1.2,g.fan)
 		if g.dor>0 then g.b:pisca(cor("#ff5a5a"),.75*g.dor^3) elseif g.car>0 then g.b:pisca(cor("#ffffd8"),.35*g.car*(.5+.5*sin(tt*22))) end
 		if J.fase~="morte" then local c=cor(Da.GATOS[g.k].c);if g.car>0 then local u=g.ua;poe(V3(g.p.X+u.X*.5,.6,g.p.Y+u.Y*.5),.4+1.1*g.car,c,.6*g.car+.2) end;if g.fan then fantasma(g) end;if J.bolha>0 and not g.am then poe(V3(g.p.X,.55,g.p.Y),1.7,cor("#a0e8ff"),.3) end;if not g.am and J.pl("furia")>0 and J.vidas<=2 then poe(V3(g.p.X,.5,g.p.Y),2.4,cor("#ff3a3a"),.35) end;if g.seg>0 then local u=math.clamp((1.1-g.seg)*5,0,1);poe(V3(g.p.X,1.75,g.p.Y),1.5*u+.2*sin(tt*12),cor("#ffe07a"),.49*min(1,g.seg*4));poe(V3(g.p.X,1.76,g.p.Y),.42*u,cor("#fff6d0"),1,9) end end
 	end

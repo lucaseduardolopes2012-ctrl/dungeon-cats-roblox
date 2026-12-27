@@ -32,7 +32,7 @@ local ok,sv=pcall(function() return pede:InvokeServer("salvo") end);if ok and ty
 for _,k in J.Da.ORD_GATOS do local on=J.Da.GATOS[k].onde or 0;if on>0 and not table.find(J.sv.gatos,k) and on<9 and J.sv.cap>on then table.insert(J.sv.gatos,k) end end;if not J.Da.GATOS[J.sv.gato] then J.sv.gato="caramelo" end
 local sujo=false;function J.salva() sujo=true end
 task.spawn(function() while true do task.wait(4);if sujo then sujo=false;ev:FireServer("salva",H:JSONEncode(J.sv)) end end end)
-require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Golpes"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J);require(RS:WaitForChild("Cine"))(J)
+require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Golpes"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J);require(RS:WaitForChild("Cine"))(J);require(RS:WaitForChild("Praca"))(J)
 _G.DC=J
 function J.pedecap() end -- agora vem tudo na telinha de espera
 J.MP:FireServer("oi");J.fundo();pcall(J.enche_golpes);pcall(J.prepara_livro);J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)
