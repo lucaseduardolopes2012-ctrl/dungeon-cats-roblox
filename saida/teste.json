@@ -3,20 +3,20 @@
  "erro": null,
  "saida": [
   {
-   "diario": "carga 0.8852596279466525 de 37/37\nC esperou 2s itens 842/842\nC fps=59 pior=78ms leve=0 tela=750x390 cap=1 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=85 SceneTriangleCount=275634 InstanceCount=53670 FrameTime=0.0166 RenderCPUFrameTime=0.0125 RenderGPUFrameTime=0.0123 HeartbeatTime=0.0003 mem=1093\nC fps=59 pior=41ms leve=0 tela=750x390 cap=1 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=85 SceneTriangleCount=276030 InstanceCount=53645 FrameTime=0.0170 RenderCPUFrameTime=0.0097 RenderGPUFrameTime=0.0117 HeartbeatTime=0.0003 mem=1097\nC fps=59 pior=41ms leve=0 tela=750x390 cap=1 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=86 SceneTriangleCount=283908 InstanceCount=53637 FrameTime=0.0060 RenderCPUFrameTime=0.0053 RenderGPUFrameTime=0.0050 HeartbeatTime=0.0004 mem=1096\nC fps=60 pior=28ms leve=0 tela=750x390 cap=1 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=63 SceneTriangleCount=251155 InstanceCount=53555 FrameTime=0.0163 RenderCPUFrameTime=0.0153 RenderGPUFrameTime=0.0115 HeartbeatTime=0.0004 mem=1098\nC esperou 50s itens 832/842\nC fps=60 pior=67ms leve=0 tela=750x390 cap=1 fase=livro pagina=roupas monstros=0 SceneDrawcallCount=85 SceneTriangleCount=283134 InstanceCount=53691 FrameTime=0.0163 RenderCPUFrameTime=0.0151 RenderGPUFrameTime=0.0121 HeartbeatTime=0.0004 mem=1103\nC fps=60 pior=35ms leve=0 tela=750x390 cap=1 fase=livro pagina=aventura monstros=0 SceneDrawcallCount=86 SceneTriangleCount=276636 InstanceCount=53424 FrameTime=0.0163 RenderCPUFrameTime=0.0151 RenderGPUFrameTime=0.0121 HeartbeatTime=0.0004 mem=1101\nC fps=19 pior=230ms leve=0 tela=732x360 cap=2 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=89 SceneTriangleCount=342351 InstanceCount=53641 FrameTime=0.0669 RenderCPUFrameTime=0.0666 RenderGPUFrameTime=0.0567 HeartbeatTime=0.0042 mem=797\nC aliviou para 1 com fps 19\nC fps=59 pior=25ms leve=0 tela=750x390 cap=1 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=66 SceneTriangleCount=244677 InstanceCount=53571 FrameTime=0.0162 RenderCPUFrameTime=0.0148 RenderGPUFrameTime=0.0110 HeartbeatTime=0.0004 mem=1103\nC fps=19 pior=348ms leve=1 tela=732x360 cap=2 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=88 SceneTriangleCount=342349 InstanceCount=53604 FrameTime=0.0361 RenderCPUFrameTime=0.0229 RenderGPUFrameTime=0.0294 HeartbeatTime=0.0016 mem=514\nC fps=59 pior=33ms leve=0 tela=750x390 cap=1 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=87 SceneTriangleCount=283126 InstanceCount=53606 FrameTime=0.0169 RenderCPUFrameTime=0.0151 RenderGPUFrameTime=0.0138 HeartbeatTime=0.0003 mem=1118\nC fps=19 pior=0ms leve=1 tela=732x360 cap=2 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=88 SceneTriangleCount=342349 InstanceCount=53604 FrameTime=0.0361 RenderCPUFrameTime=0.0229 RenderGPUFrameTime=0.0294 HeartbeatTime=0.0023 mem=451\nC aliviou para 2 com fps 12\nC fps=59 pior=31ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=112 SceneTriangleCount=320341 InstanceCount=53574 FrameTime=0.0165 RenderCPUFrameTime=0.0141 RenderGPUFrameTime=0.0154 HeartbeatTime=0.0003 mem=1134\nC fps=30 pior=555ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=100 SceneTriangleCount=192520 InstanceCount=53568 FrameTime=0.0296 RenderCPUFrameTime=0.0290 RenderGPUFrameTime=0.0276 HeartbeatTime=0.0043 mem=598\nC fps=59 pior=51ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=99 SceneTriangleCount=338354 InstanceCount=53709 FrameTime=0.0159 RenderCPUFrameTime=0.0082 RenderGPUFrameTime=0.0156 HeartbeatTime=0.0004 mem=1136\nC fps=31 pior=117ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=85 SceneTriangleCount=221923 InstanceCount=53792 FrameTime=0.0281 RenderCPUFrameTime=0.0272 RenderGPUFrameTime=0.0285 HeartbeatTime=0.0014 mem=560\nC fps=59 pior=27ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=8 SceneDrawcallCount=156 SceneTriangleCount=430271 InstanceCount=53845 FrameTime=0.0173 RenderCPUFrameTime=0.0083 RenderGPUFrameTime=0.0152 HeartbeatTime=0.0001 mem=1138\nC fps=31 pior=134ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=3 SceneDrawcallCount=139 SceneTriangleCount=234850 InstanceCount=54012 FrameTime=0.0290 RenderCPUFrameTime=0.0285 RenderGPUFrameTime=0.0289 HeartbeatTime=0.0010 mem=534 lanca:134\nC fps=36 pior=94ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=10 SceneDrawcallCount=132 SceneTriangleCount=248606 InstanceCount=54119 FrameTime=0.0298 RenderCPUFrameTime=0.0293 RenderGPUFrameTime=0.0305 HeartbeatTime=0.0016 mem=564 lanca:41\nC fps=29 pior=97ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=3 SceneDrawcallCount=146 SceneTriangleCount=243183 InstanceCount=54211 FrameTime=0.0297 RenderCPUFrameTime=0.0269 RenderGPUFrameTime=0.0301 HeartbeatTime=0.0010 mem=569\nC fps=59 pior=29ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=125 SceneTriangleCount=356005 InstanceCount=54186 FrameTime=0.0169 RenderCPUFrameTime=0.0070 RenderGPUFrameTime=0.0148 HeartbeatTime=0.0002 mem=1142 lanca:17\nC fps=34 pior=42ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=121 SceneTriangleCount=224882 InstanceCount=54175 FrameTime=0.0295 RenderCPUFrameTime=0.0289 RenderGPUFrameTime=0.0292 HeartbeatTime=0.0011 mem=573\nC fps=34 pior=149ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=91 SceneTriangleCount=206038 InstanceCount=54191 FrameTime=0.0276 RenderCPUFrameTime=0.0271 RenderGPUFrameTime=0.0275 HeartbeatTime=0.0020 mem=589\nC fps=59 pior=79ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=7 SceneDrawcallCount=168 SceneTriangleCount=440590 InstanceCount=54274 FrameTime=0.0164 RenderCPUFrameTime=0.0142 RenderGPUFrameTime=0.0157 HeartbeatTime=0.0002 mem=1144\nC fps=34 pior=113ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=6 SceneDrawcallCount=159 SceneTriangleCount=240029 InstanceCount=54264 FrameTime=0.0437 RenderCPUFrameTime=0.0339 RenderGPUFrameTime=0.0302 HeartbeatTime=0.0009 mem=570\nC fps=60 pior=29ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=105 SceneTriangleCount=335763 InstanceCount=54216 FrameTime=0.0167 RenderCPUFrameTime=0.0141 RenderGPUFrameTime=0.0152 HeartbeatTime=0.0004 mem=1140\nC fps=35 pior=131ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=87 SceneTriangleCount=220158 InstanceCount=54212 FrameTime=0.0280 RenderCPUFrameTime=0.0277 RenderGPUFrameTime=0.0284 HeartbeatTime=0.0009 mem=588\nC fps=60 pior=44ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=158 SceneTriangleCount=320088 InstanceCount=54345 FrameTime=0.0169 RenderCPUFrameTime=0.0141 RenderGPUFrameTime=0.0148 HeartbeatTime=0.0003 mem=1142 cai:18 anelao:17 mordida:18 arco:17 monte:17\nC fps=32 pior=141ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=1 SceneDrawcallCount=117 SceneTriangleCount=233987 InstanceCount=54373 FrameTime=0.0376 RenderCPUFrameTime=0.0301 RenderGPUFrameTime=0.1359 HeartbeatTime=0.0021 mem=577 cai:46 anelao:141 mordida:141 arco:41 monte:124\nC fps=60 pior=19ms leve=0 tela=750x390 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=137 SceneTriangleCount=423604 InstanceCount=54423 FrameTime=0.0166 RenderCPUFrameTime=0.0114 RenderGPUFrameTime=0.0156 HeartbeatTime=0.0003 mem=1139 cai:19 anelao:19 monte:19 mordida:19\nC fps=33 pior=151ms leve=2 tela=732x360 cap=1 fase=jogo pagina= monstros=0 SceneDrawcallCount=99 SceneTriangleCount=220662 InstanceCount=54408 FrameTime=0.0273 RenderCPUFrameTime=0.0266 RenderGPUFrameTime=0.0277 HeartbeatTime=0.0009 mem=597 cai:100 anelao:151 monte:129 mordida:151\nC fps=59 pior=55ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=8 SceneDrawcallCount=197 SceneTriangleCount=227525 InstanceCount=54635 FrameTime=0.0163 RenderCPUFrameTime=0.0141 RenderGPUFrameTime=0.0147 HeartbeatTime=0.0002 mem=1140 arco:17\nC fps=36 pior=162ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=8 SceneDrawcallCount=174 SceneTriangleCount=201845 InstanceCount=54647 FrameTime=0.0304 RenderCPUFrameTime=0.0240 RenderGPUFrameTime=0.0298 HeartbeatTime=0.0010 mem=586 arco:44\nC fps=59 pior=76ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=5 SceneDrawcallCount=243 SceneTriangleCount=292290 InstanceCount=54658 FrameTime=0.0162 RenderCPUFrameTime=0.0135 RenderGPUFrameTime=0.0156 HeartbeatTime=0.0002 mem=1146 lanca:17 arco:17\nC fps=30 pior=105ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=2 SceneDrawcallCount=261 SceneTriangleCount=195537 InstanceCount=54650 FrameTime=0.0239 RenderCPUFrameTime=0.0164 RenderGPUFrameTime=0.0250 HeartbeatTime=0.0007 mem=592 lanca:37 arco:37\nC fps=60 pior=30ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=139 SceneTriangleCount=168357 InstanceCount=54697 FrameTime=0.0168 RenderCPUFrameTime=0.0137 RenderGPUFrameTime=0.0154 HeartbeatTime=0.0004 mem=1138 lanca:18 arco:17\nC fps=39 pior=98ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=124 SceneTriangleCount=165633 InstanceCount=54664 FrameTime=0.0231 RenderCPUFrameTime=0.0225 RenderGPUFrameTime=0.0228 HeartbeatTime=0.0010 mem=593 arco:85\nC fps=60 pior=37ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=141 SceneTriangleCount=225453 InstanceCount=54710 FrameTime=0.0164 RenderCPUFrameTime=0.0090 RenderGPUFrameTime=0.0153 HeartbeatTime=0.0002 mem=1137\nC fps=33 pior=87ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=146 SceneTriangleCount=294736 InstanceCount=54747 FrameTime=0.0273 RenderCPUFrameTime=0.0269 RenderGPUFrameTime=0.0273 HeartbeatTime=0.0007 mem=607\nC fps=59 pior=21ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=118 SceneTriangleCount=161169 InstanceCount=54682 FrameTime=0.0154 RenderCPUFrameTime=0.0055 RenderGPUFrameTime=0.0146 HeartbeatTime=0.0003 mem=1137\nC fps=35 pior=136ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=125 SceneTriangleCount=225592 InstanceCount=54778 FrameTime=0.0269 RenderCPUFrameTime=0.0254 RenderGPUFrameTime=0.0273 HeartbeatTime=0.0019 mem=627\nC fps=59 pior=48ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=85 SceneTriangleCount=86180 InstanceCount=54756 FrameTime=0.0162 RenderCPUFrameTime=0.0133 RenderGPUFrameTime=0.0153 HeartbeatTime=0.0003 mem=1137\nC fps=37 pior=236ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=124 SceneTriangleCount=241000 InstanceCount=54794 FrameTime=0.0251 RenderCPUFrameTime=0.0240 RenderGPUFrameTime=0.0256 HeartbeatTime=0.0011 mem=589\nC fps=60 pior=75ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=8 SceneDrawcallCount=213 SceneTriangleCount=296351 InstanceCount=54890 FrameTime=0.0177 RenderCPUFrameTime=0.0138 RenderGPUFrameTime=0.0160 HeartbeatTime=0.0001 mem=1144 mordida:17\nC fps=31 pior=170ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=1 SceneDrawcallCount=201 SceneTriangleCount=276986 InstanceCount=55001 FrameTime=0.0283 RenderCPUFrameTime=0.0232 RenderGPUFrameTime=0.0273 HeartbeatTime=0.0010 mem=572 mordida:40\nC fps=60 pior=31ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=7 SceneDrawcallCount=192 SceneTriangleCount=219615 InstanceCount=54887 FrameTime=0.0164 RenderCPUFrameTime=0.0075 RenderGPUFrameTime=0.0158 HeartbeatTime=0.0001 mem=1136 laser:17 arco:17\nC fps=34 pior=93ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=2 SceneDrawcallCount=167 SceneTriangleCount=251775 InstanceCount=54938 FrameTime=0.0289 RenderCPUFrameTime=0.0249 RenderGPUFrameTime=0.0254 HeartbeatTime=0.0008 mem=600 laser:36 arco:38\nC fps=60 pior=30ms leve=0 tela=750x390 cap=2 fase=jogo pagina= monstros=1 SceneDrawcallCount=183 SceneTriangleCount=185910 InstanceCount=54818 FrameTime=0.0162 RenderCPUFrameTime=0.0104 RenderGPUFrameTime=0.0157 HeartbeatTime=0.0003 mem=1138 laser:17 giro:22 arco:18\nC fps=36 pior=68ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=1 SceneDrawcallCount=150 SceneTriangleCount=244169 InstanceCount=54901 FrameTime=0.0231 RenderCPUFrameTime=0.0222 RenderGPUFrameTime=0.0252 HeartbeatTime=0.0008 mem=601 giro:43 arco:36\nC fps=60 pior=46ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=115 SceneTriangleCount=171824 InstanceCount=54867 FrameTime=0.0182 RenderCPUFrameTime=0.0142 RenderGPUFrameTime=0.0154 HeartbeatTime=0.0004 mem=1133 giro:18\nC fps=44 pior=139ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=112 SceneTriangleCount=224909 InstanceCount=54914 FrameTime=0.0240 RenderCPUFrameTime=0.0223 RenderGPUFrameTime=0.0230 HeartbeatTime=0.0010 mem=622 giro:53\nC fps=59 pior=45ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=150 SceneTriangleCount=174234 InstanceCount=54907 FrameTime=0.0147 RenderCPUFrameTime=0.0045 RenderGPUFrameTime=0.0146 HeartbeatTime=0.0003 mem=1134 estaca:17 lanca:17 mordida:17 arco:17\nC fps=34 pior=109ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=125 SceneTriangleCount=236617 InstanceCount=54923 FrameTime=0.0263 RenderCPUFrameTime=0.0257 RenderGPUFrameTime=0.0266 HeartbeatTime=0.0012 mem=610 estaca:45 lanca:49 mordida:49 arco:45\nC fps=60 pior=34ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=2 SceneDrawcallCount=140 SceneTriangleCount=85272 InstanceCount=54995 FrameTime=0.0171 RenderCPUFrameTime=0.0142 RenderGPUFrameTime=0.0151 HeartbeatTime=0.0002 mem=1135\nC fps=35 pior=146ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=2 SceneDrawcallCount=169 SceneTriangleCount=243179 InstanceCount=54980 FrameTime=0.0266 RenderCPUFrameTime=0.0252 RenderGPUFrameTime=0.0256 HeartbeatTime=0.0009 mem=609\nC fps=59 pior=36ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=143 SceneTriangleCount=159080 InstanceCount=54952 FrameTime=0.0171 RenderCPUFrameTime=0.0126 RenderGPUFrameTime=0.0096 HeartbeatTime=0.0003 mem=1133 arco:17\nC fps=36 pior=161ms leve=2 tela=732x360 cap=3 fase=vira pagina= monstros=0 SceneDrawcallCount=116 SceneTriangleCount=230125 InstanceCount=54954 FrameTime=0.0297 RenderCPUFrameTime=0.0281 RenderGPUFrameTime=0.0290 HeartbeatTime=0.0010 mem=599 arco:32\nC fps=60 pior=49ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=115 SceneTriangleCount=167174 InstanceCount=54984 FrameTime=0.0176 RenderCPUFrameTime=0.0134 RenderGPUFrameTime=0.0154 HeartbeatTime=0.0003 mem=1156 mordida:17 arco:18\nC fps=33 pior=176ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=127 SceneTriangleCount=241247 InstanceCount=54946 FrameTime=0.0298 RenderCPUFrameTime=0.0281 RenderGPUFrameTime=0.0287 HeartbeatTime=0.0015 mem=607 mordida:45 arco:105\nC fps=60 pior=51ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=126 SceneTriangleCount=163774 InstanceCount=54973 FrameTime=0.0172 RenderCPUFrameTime=0.0131 RenderGPUFrameTime=0.0099 HeartbeatTime=0.0003 mem=1157\nC fps=16 pior=1047ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=132 SceneTriangleCount=234388 InstanceCount=54960 FrameTime=0.0266 RenderCPUFrameTime=0.0253 RenderGPUFrameTime=0.0272 HeartbeatTime=0.0011 mem=542\nC fps=60 pior=48ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=131 SceneTriangleCount=177529 InstanceCount=55121 FrameTime=0.0171 RenderCPUFrameTime=0.0054 RenderGPUFrameTime=0.0155 HeartbeatTime=0.0003 mem=1156 estaca:17 mordida:17\nC fps=39 pior=112ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=0 SceneDrawcallCount=136 SceneTriangleCount=230495 InstanceCount=55086 FrameTime=0.0257 RenderCPUFrameTime=0.0248 RenderGPUFrameTime=0.0253 HeartbeatTime=0.0010 mem=577 estaca:112 mordida:97\nC fps=60 pior=32ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=1 SceneDrawcallCount=157 SceneTriangleCount=197499 InstanceCount=55152 FrameTime=0.0159 RenderCPUFrameTime=0.0123 RenderGPUFrameTime=0.0156 HeartbeatTime=0.0003 mem=1153 mordida:18 arco:19\nC fps=36 pior=141ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=1 SceneDrawcallCount=216 SceneTriangleCount=257147 InstanceCount=55088 FrameTime=0.0280 RenderCPUFrameTime=0.0215 RenderGPUFrameTime=0.0281 HeartbeatTime=0.0013 mem=573 mordida:33 arco:141 onda:68\nC fps=59 pior=18ms leve=0 tela=750x390 cap=3 fase=jogo pagina= monstros=1 SceneDrawcallCount=185 SceneTriangleCount=250554 InstanceCount=55158 FrameTime=0.0159 RenderCPUFrameTime=0.0109 RenderGPUFrameTime=0.0153 HeartbeatTime=0.0003 mem=1153 joga:18 arco:17 onda:18\nC fps=41 pior=44ms leve=2 tela=732x360 cap=3 fase=jogo pagina= monstros=1 SceneDrawcallCount=176 SceneTriangleCount=233848 InstanceCount=55094 FrameTime=0.0261 RenderCPUFrameTime=0.0254 RenderGPUFrameTime=0.0267 HeartbeatTime=0.0009 mem=574 joga:31 arco:44 onda:41\nC fps=59 pior=36ms leve=0 tela=750x390 cap=1 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=88 SceneTriangleCount=281079 InstanceCount=55230 FrameTime=0.0152 RenderCPUFrameTime=0.0059 RenderGPUFrameTime=0.0130 HeartbeatTime=0.0004 mem=1152 arco:17\nC fps=35 pior=125ms leve=2 tela=732x360 cap=2 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=49 SceneTriangleCount=125773 InstanceCount=55342 FrameTime=0.0243 RenderCPUFrameTime=0.0227 RenderGPUFrameTime=0.0231 HeartbeatTime=0.0015 mem=582 arco:27\nC fps=59 pior=213ms leve=0 tela=750x390 cap=1 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=88 SceneTriangleCount=280279 InstanceCount=55192 FrameTime=0.0159 RenderCPUFrameTime=0.0120 RenderGPUFrameTime=0.0113 HeartbeatTime=0.0019 mem=887\nC fps=41 pior=223ms leve=2 tela=732x360 cap=2 fase=livro pagina=amigos monstros=0 SceneDrawcallCount=47 SceneTriangleCount=124375 InstanceCount=55304 FrameTime=0.0392 RenderCPUFrameTime=0.0383 RenderGPUFrameTime=0.2218 HeartbeatTime=0.0017 mem=293",
+   "diario": "carga 1.2720291260629892 de 37/37\nC esperou 51s itens 812/842\nC aliviou para 1 com fps 11\nC fps=11 pior=253ms leve=1 tela=732x360 cap=1 fase=praca pagina= monstros=0 SceneDrawcallCount=116 SceneTriangleCount=414596 InstanceCount=53794 FrameTime=0.0791 RenderCPUFrameTime=0.0784 RenderGPUFrameTime=0.0785 HeartbeatTime=0.0036 mem=900\nC aliviou para 2 com fps 13\nC fps=14 pior=220ms leve=2 tela=732x360 cap=1 fase=praca pagina= monstros=0 SceneDrawcallCount=123 SceneTriangleCount=425817 InstanceCount=53838 FrameTime=0.0812 RenderCPUFrameTime=0.0807 RenderGPUFrameTime=0.0790 HeartbeatTime=0.0012 mem=842\nC fps=19 pior=99ms leve=2 tela=732x360 cap=1 fase=praca pagina= monstros=0 SceneDrawcallCount=107 SceneTriangleCount=409804 InstanceCount=53879 FrameTime=0.0744 RenderCPUFrameTime=0.0739 RenderGPUFrameTime=0.0739 HeartbeatTime=0.0012 mem=847\nC fps=41 pior=106ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=100 SceneTriangleCount=114822 InstanceCount=53803 FrameTime=0.0236 RenderCPUFrameTime=0.0223 RenderGPUFrameTime=0.0239 HeartbeatTime=0.0014 mem=817\nC fps=29 pior=267ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=102 SceneTriangleCount=115474 InstanceCount=53803 FrameTime=0.0484 RenderCPUFrameTime=0.0478 RenderGPUFrameTime=0.0247 HeartbeatTime=0.0011 mem=766\nC fps=40 pior=57ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=102 SceneTriangleCount=116400 InstanceCount=53765 FrameTime=0.0296 RenderCPUFrameTime=0.0278 RenderGPUFrameTime=0.0246 HeartbeatTime=0.0022 mem=551\nC fps=40 pior=0ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=102 SceneTriangleCount=116400 InstanceCount=53765 FrameTime=0.0296 RenderCPUFrameTime=0.0278 RenderGPUFrameTime=0.0246 HeartbeatTime=0.0018 mem=516\nC fps=40 pior=0ms leve=2 tela=732x360 cap=2 fase=jogo pagina= monstros=0 SceneDrawcallCount=102 SceneTriangleCount=116400 InstanceCount=53765 FrameTime=0.0296 RenderCPUFrameTime=0.0278 RenderGPUFrameTime=0.0246 HeartbeatTime=0.0013 mem=490",
    "ensaio": {
     "erro": "nil",
     "ok": true
    },
    "mensagens": [],
    "monta": {
-    "mistica": "table: 0x3ab652ec8f0b4efe",
-    "caramelo": "table: 0xd582ebbefc1c13ea",
-    "pelado": "table: 0xe8e6b267cf1f9e90",
-    "nuvem": "table: 0x9b84cfb5dc6999f3"
+    "mistica": "table: 0xff7199287702f83b",
+    "caramelo": "table: 0x476944c22faf1fed",
+    "pelado": "table: 0x8c96721aed38cd8a",
+    "nuvem": "table: 0xf54a0ca86a3b7fba"
    },
    "atributos": {
-    "carregou": 0.9113245269982144,
+    "carregou": 0.44773190887644887,
     "ensaio": true,
     "servidor": true
    },
@@ -659,14 +659,14 @@
      ],
      "ok": true
     },
-    "chao7": {
-     "n": 6,
+    "g_cosmo": {
+     "n": 21,
      "pecas": [],
      "semtex": 0,
      "ok": true
     },
-    "g_cosmo": {
-     "n": 21,
+    "chao7": {
+     "n": 6,
      "pecas": [],
      "semtex": 0,
      "ok": true
@@ -689,13 +689,13 @@
      "semtex": 0,
      "ok": true
     },
-    "chao4": {
+    "chao6": {
      "n": 9,
      "pecas": [],
      "semtex": 0,
      "ok": true
     },
-    "chao6": {
+    "chao4": {
      "n": 9,
      "pecas": [],
      "semtex": 0,
@@ -3852,6 +3852,875 @@
         0.0006283819675445557,
         0.2428707778453827,
         0.0002091526985168457
+       ]
+      }
+     ],
+     "ok": true
+    },
+    "filhotes": {
+     "pecas": [
+      {
+       "n": "laranjinha",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "laranjinha_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://104833030470721",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "frajola",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "frajola_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://89369062725795",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "fumaca",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "fumaca_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://108339867345436",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "malhada",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "malhada_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://136907199214982",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "branquelo",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "branquelo_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://137037587005246",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "biscoito",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "biscoito_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://114271708190631",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "pao",
+       "esp": [
+        0.66923,
+        1.02124,
+        0.76404
+       ],
+       "pai": "pao_Node",
+       "dupla": false,
+       "cesp": [
+        0.00013,
+        0.50839,
+        0.00208
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://84587654035287",
+       "t": [
+        0.6692312955856323,
+        1.0212411880493164,
+        0.7640368342399597
+       ],
+       "c": [
+        0.0001310408115386963,
+        0.5083924531936646,
+        0.0020752251148223877
+       ]
+      },
+      {
+       "n": "sushi",
+       "esp": [
+        0.67144,
+        1.02313,
+        0.82484
+       ],
+       "pai": "sushi_Node",
+       "dupla": false,
+       "cesp": [
+        -0.0005,
+        0.50635,
+        -0.02833
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://87506522059706",
+       "t": [
+        0.6714410185813904,
+        1.023132562637329,
+        0.8248429298400879
+       ],
+       "c": [
+        -0.0005027949810028076,
+        0.5063503980636597,
+        -0.028327837586402893
+       ]
+      },
+      {
+       "n": "caixinha",
+       "esp": [
+        0.98451,
+        1.14844,
+        0.70866
+       ],
+       "pai": "caixinha_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00015,
+        0.57422,
+        0.03433
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://104959330763617",
+       "t": [
+        0.984510064125061,
+        1.148444652557373,
+        0.7086597681045532
+       ],
+       "c": [
+        -0.00014604628086090088,
+        0.5742223262786865,
+        0.03432983160018921
+       ]
+      },
+      {
+       "n": "lixeirinha",
+       "esp": [
+        0.70694,
+        1.24029,
+        0.73982
+       ],
+       "pai": "lixeirinha_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00043,
+        0.62013,
+        0.01634
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://111499686190003",
+       "t": [
+        0.7069408893585205,
+        1.2402899265289307,
+        0.7398239970207214
+       ],
+       "c": [
+        -0.00043457746505737305,
+        0.6201316118240356,
+        0.016344070434570312
+       ]
+      },
+      {
+       "n": "melancia",
+       "esp": [
+        0.79311,
+        1.03796,
+        0.7033
+       ],
+       "pai": "melancia_Node",
+       "dupla": false,
+       "cesp": [
+        0.06207,
+        0.49894,
+        0.03244
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://107273861431456",
+       "t": [
+        0.7931121587753296,
+        1.0379619598388672,
+        0.7033025026321411
+       ],
+       "c": [
+        0.06207144260406494,
+        0.4989357590675354,
+        0.032442376017570496
+       ]
+      },
+      {
+       "n": "abelhinha",
+       "esp": [
+        0.85593,
+        1.13096,
+        0.72932
+       ],
+       "pai": "abelhinha_Node",
+       "dupla": false,
+       "cesp": [
+        0.00014,
+        0.54543,
+        0.01943
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://82741760662796",
+       "t": [
+        0.8559281229972839,
+        1.1309561729431152,
+        0.729318380355835
+       ],
+       "c": [
+        0.00013938546180725098,
+        0.5454328060150146,
+        0.019434452056884766
+       ]
+      },
+      {
+       "n": "cacto",
+       "esp": [
+        0.87063,
+        1.15743,
+        0.70765
+       ],
+       "pai": "cacto_Node",
+       "dupla": false,
+       "cesp": [
+        0.00024,
+        0.55871,
+        0.02895
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://128529224179623",
+       "t": [
+        0.8706289529800415,
+        1.1574289798736572,
+        0.707647442817688
+       ],
+       "c": [
+        0.00024175643920898438,
+        0.5587145090103149,
+        0.028946131467819214
+       ]
+      },
+      {
+       "n": "bruxinho",
+       "esp": [
+        0.8261,
+        1.27409,
+        0.73857
+       ],
+       "pai": "bruxinho_Node",
+       "dupla": false,
+       "cesp": [
+        0.04449,
+        0.61714,
+        0.02053
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://72089199886835",
+       "t": [
+        0.8260980844497681,
+        1.274091362953186,
+        0.7385693192481995
+       ],
+       "c": [
+        0.04448923468589783,
+        0.617137610912323,
+        0.020527571439743042
+       ]
+      },
+      {
+       "n": "astronauta",
+       "esp": [
+        0.91714,
+        1.13545,
+        0.81882
+       ],
+       "pai": "astronauta_Node",
+       "dupla": false,
+       "cesp": [
+        0.00232,
+        0.54748,
+        -0.02493
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://79487425127869",
+       "t": [
+        0.9171437621116638,
+        1.1354539394378662,
+        0.8188192844390869
+       ],
+       "c": [
+        0.0023157894611358643,
+        0.5474817752838135,
+        -0.02493387460708618
+       ]
+      },
+      {
+       "n": "dragaozinho",
+       "esp": [
+        0.92299,
+        1.11348,
+        0.80046
+       ],
+       "pai": "dragaozinho_Node",
+       "dupla": false,
+       "cesp": [
+        4e-05,
+        0.5365,
+        -0.01577
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://81506585982350",
+       "t": [
+        0.9229937195777893,
+        1.1134812831878662,
+        0.8004580736160278
+       ],
+       "c": [
+        4.050135612487793e-05,
+        0.5365031957626343,
+        -0.015766575932502747
+       ]
+      },
+      {
+       "n": "unicornio",
+       "esp": [
+        0.79499,
+        1.15622,
+        0.83326
+       ],
+       "pai": "unicornio_Node",
+       "dupla": false,
+       "cesp": [
+        0.06113,
+        0.55806,
+        -0.03254
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://79663460984545",
+       "t": [
+        0.7949855923652649,
+        1.1562180519104004,
+        0.83326256275177
+       ],
+       "c": [
+        0.06113472580909729,
+        0.5580638647079468,
+        -0.03253753483295441
+       ]
+      },
+      {
+       "n": "fantasminha",
+       "esp": [
+        0.79137,
+        1.00902,
+        0.74485
+       ],
+       "pai": "fantasminha_Node",
+       "dupla": false,
+       "cesp": [
+        -0.00034,
+        0.51341,
+        -0.01403
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://83219082190462",
+       "t": [
+        0.791374683380127,
+        1.009015440940857,
+        0.7448480725288391
+       ],
+       "c": [
+        -0.0003420412540435791,
+        0.5134089589118958,
+        -0.01403471827507019
+       ]
+      },
+      {
+       "n": "galaxia",
+       "esp": [
+        1.02867,
+        1.04409,
+        0.9673
+       ],
+       "pai": "galaxia_Node",
+       "dupla": false,
+       "cesp": [
+        0.00037,
+        0.50191,
+        0.02045
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://76924828957816",
+       "t": [
+        1.0286709070205688,
+        1.0440949201583862,
+        0.9673013687133789
+       ],
+       "c": [
+        0.00037485361099243164,
+        0.5019116997718811,
+        0.020448029041290283
+       ]
+      },
+      {
+       "n": "aspiradorzinho",
+       "esp": [
+        0.89983,
+        1.01703,
+        0.8941
+       ],
+       "pai": "aspiradorzinho_Node",
+       "dupla": false,
+       "cesp": [
+        0.0697,
+        0.50781,
+        -0.06253
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://91978280528015",
+       "t": [
+        0.8998270034790039,
+        1.0170340538024902,
+        0.8940958380699158
+       ],
+       "c": [
+        0.06970059871673584,
+        0.507810115814209,
+        -0.0625295341014862
+       ]
+      },
+      {
+       "n": "cx_simples",
+       "esp": [
+        0.78422,
+        0.87531,
+        0.724
+       ],
+       "pai": "cx_simples_Node",
+       "dupla": false,
+       "cesp": [
+        -7e-05,
+        0.43765,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://140106813890934",
+       "t": [
+        0.7842239141464233,
+        0.8753058910369873,
+        0.7239999771118164
+       ],
+       "c": [
+        -7.036328315734863e-05,
+        0.43765294551849365,
+        0
+       ]
+      },
+      {
+       "n": "cx_boa",
+       "esp": [
+        0.78422,
+        0.87531,
+        0.724
+       ],
+       "pai": "cx_boa_Node",
+       "dupla": false,
+       "cesp": [
+        -7e-05,
+        0.43765,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://81149713421018",
+       "t": [
+        0.7842239141464233,
+        0.8753058910369873,
+        0.7239999771118164
+       ],
+       "c": [
+        -7.036328315734863e-05,
+        0.43765294551849365,
+        0
+       ]
+      },
+      {
+       "n": "cx_ouro",
+       "esp": [
+        0.78422,
+        0.87531,
+        0.724
+       ],
+       "pai": "cx_ouro_Node",
+       "dupla": false,
+       "cesp": [
+        -7e-05,
+        0.43765,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://102540448047582",
+       "t": [
+        0.7842239141464233,
+        0.8753058910369873,
+        0.7239999771118164
+       ],
+       "c": [
+        -7.036328315734863e-05,
+        0.43765294551849365,
+        0
+       ]
+      },
+      {
+       "n": "casa",
+       "esp": [
+        1.95912,
+        1.88742,
+        1.8419
+       ],
+       "pai": "casa_Node",
+       "dupla": false,
+       "cesp": [
+        8e-05,
+        0.92985,
+        0.15969
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://92559877090290",
+       "t": [
+        1.959120273590088,
+        1.8874201774597168,
+        1.8418962955474854
+       ],
+       "c": [
+        8.362531661987305e-05,
+        0.9298460483551025,
+        0.15969407558441162
+       ]
+      },
+      {
+       "n": "lote",
+       "esp": [
+        3.77321,
+        0.22864,
+        3.29835
+       ],
+       "pai": "lote_Node",
+       "dupla": false,
+       "cesp": [
+        -0.0038,
+        0.02992,
+        -0.00013
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://107840573105784",
+       "t": [
+        3.7732067108154297,
+        0.22864283621311188,
+        3.298346996307373
+       ],
+       "c": [
+        -0.0037987828254699707,
+        0.029921598732471466,
+        -0.00013190507888793945
+       ]
+      },
+      {
+       "n": "pote",
+       "esp": [
+        0.75116,
+        0.40366,
+        0.75011
+       ],
+       "pai": "pote_Node",
+       "dupla": false,
+       "cesp": [
+        0.00011,
+        0.18771,
+        0.00048
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://78018354487803",
+       "t": [
+        0.7511566877365112,
+        0.4036586582660675,
+        0.7501102089881897
+       ],
+       "c": [
+        0.00010961294174194336,
+        0.18771140277385712,
+        0.0004776418209075928
+       ]
+      },
+      {
+       "n": "rua",
+       "esp": [
+        3.99195,
+        0.10812,
+        3.22351
+       ],
+       "pai": "rua_Node",
+       "dupla": false,
+       "cesp": [
+        0.00487,
+        0.00406,
+        0.00367
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "sa": false,
+       "tex": "rbxassetid://111488557612235",
+       "t": [
+        3.9919466972351074,
+        0.10811512917280197,
+        3.2235121726989746
+       ],
+       "c": [
+        0.004866659641265869,
+        0.004057563841342926,
+        0.0036739706993103027
        ]
       }
      ],

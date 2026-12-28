@@ -1,9 +1,32 @@
 chave: 200 nome=Dungeon cats ativa  permissoes [('asset-permissions', ['write']), ('asset.audio', ['read']), ('asset', ['read', 'write']), ('universe-places', ['write']), ('universe.access-restriction', ['read']), ('universe.audience-restriction', ['read', 'write']), ('universe.commerce-product', ['read', 'write']), ('universe.content-maturity', ['read']), ('universe.content-quality', ['read']), ('universe.fee-deposit', ['read', 'write']), ('universe.fiat-paid-access', ['read']), ('universe.following', ['write']), ('universe.place.luau-execution-session', ['read', 'write']), ('universe.place', ['read', 'write']), ('universe.preset-chat', ['write']), ('universe.publish-eligibility', ['read']), ('universe.shop', ['read']), ('universe', ['publish', 'read', 'write'])]
-tamanho do servidor: 200 b'{"path":"universes/10795268996/places/100604764349692","createTime":"2026-12-26T21:21:18.858Z","updateTime":"2026-12-27T10:51:00.898Z","displayName":"Meowgeon","description":"Gatos contra os inimigos dos gatos. Jogue com at\xc3\xa9 4 amigos!","serverSize":16,"root":true,"universeRuntimeCreation":false,"templatePlace":""}'
+  ok filhotes 125310409357085 Approved
+  ok fo_abelhinha 91596475274053 Reviewing
+  ok fo_aspiradorzinho 125249530410471 Reviewing
+  ok fo_astronauta 81525040268817 Reviewing
+  ok fo_biscoito 136057214552267 Reviewing
+  ok fo_branquelo 113880124576734 Reviewing
+  ok fo_bruxinho 140051390204851 Reviewing
+  ok fo_cacto 113894461011346 Reviewing
+  ok fo_caixinha 137791725889783 Reviewing
+  ok fo_dragaozinho 124164591768907 Reviewing
+  ok fo_fantasminha 138665684788338 Reviewing
+  ok fo_frajola 109701071483978 Reviewing
+  ok fo_fumaca 128684860210612 Reviewing
+  ok fo_galaxia 88688378886274 Reviewing
+  ok fo_laranjinha 93613622345427 Reviewing
+  ok fo_lixeirinha 91673632056463 Reviewing
+  ok fo_malhada 140573040595191 Reviewing
+  ok fo_melancia 113578868978639 Reviewing
+  ok fo_pao 93041563774887 Reviewing
+  ok fo_sushi 108420112635152 Reviewing
+  ok fo_unicornio 132116328507843 Reviewing
+  ok ic_filho0 93593971396732 Reviewing
+  ok ic_filho1 136241475741344 Reviewing
+  ok ic_filho2 115150233978881 Reviewing
 licenca dos sons: 200 b'{"successAssetIds":[71961282450045,73060000133774,73790757842419,76331220707500,79536345155710,85652109369867,85876305131440,86570456190127,88390448244403,91928436979357,96677065901043,104707586562113,109139945881800,109186949985859,109191646612976,113805421930462,115000622398660,117009337653182,118884665584971,118986443418376],"errors":[]}'
 licenca dos sons: 200 b'{"successAssetIds":[119159010187674,121202967744679,130314281907069,132491305151526,133467910599344,135060044657061,135793232004533,136883008066414,137267450016292,137374118693104,137842918069251],"errors":[]}'
 sons liberados: 31 de 31
-publicar: 200 b'{"versionNumber":36}'
+publicar: 200 b'{"versionNumber":37}'
   teste teste COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/137584000396146","previews":[{"asset":"assets/119209903203259","altText":"Meowgeon"},{"asset":"assets/134954948467089","altText":"Meowgeon"},{"asset":"assets/71228290409435","altText":"Meowgeon"},{"asset":"assets/100595489838270","altText":"Meowgeon"},{"asset":"assets/80521468447021","altText":"Meowgeon"},{"asset":"assets/72627359107990","altText":"Meowgeon"}]}'
 LINK https://www.roblox.com/games/100604764349692
