@@ -11,14 +11,14 @@ for i=1,3 do local b=novo("ImageButton",{Name="ADESIVO"..i,BackgroundTransparenc
 	b.Activated:Connect(function() if E.L and E.t>.75 then E.pega(i) end end) end
 local function sorteia() local L={};for _=1,40 do local k=J.sorteia_ad();if not table.find(L,k) then table.insert(L,k);if #L==3 then break end end end;return L end
 function E.abre() if E.L then return end;local L=sorteia();if #L<3 then return end;E.L=L;E.t=0;E.vis=false;E.id=J.id;if J.solta_dedos and not J.am.on then J.solta_dedos() end end
-function E.some() E.L=nil;gui.Enabled=false end
+function E.some() E.L=nil;E.txt=nil;gui.Enabled=false end
 function E.pega(i) local k=E.L and E.L[i];if not k then return end;E.some();local g=J.G[1];if g then g.seg=1.1 end;J.ganha(k,g and g.p or Vector2.zero) end
 function E.trava() return E.L~=nil and not J.am.on end
 function E.passo(d) if not E.L then return end;if E.id~=J.id or J.fase~="jogo" then E.some();return end;E.t+=d;local t=E.t-.45;if t<0 then return end
 	if not E.vis then E.vis=true;for i,q in K do local k=E.L[i];local n=J.pl(k);J.troca(q.ic,k);q.n:set(Da.AD[k].n..(n>0 and " "..(n+1) or ""));q.d.Text=Da.AD[k].d end;J.som("pagina",-3,1.2) end
 	local v=cam.ViewportSize;es.Scale=math.max(.2,math.min(v.X/1400,v.Y/720));gui.Enabled=J.tela=="" and not J.mapao;fu.BackgroundTransparency=1-.45*math.min(1,t*4)
 	for i,q in K do local u=math.clamp((t-i*.07)*4,0,1);q.s.Scale=u<=0 and .01 or 1+.28*math.sin(u*math.pi)*(1-u)+(u-1)*.9;q.b.Rotation=(i-2)*1.6+math.sin(J.tt*2+i)*.7;q.ic.Rotation=4*math.sin(J.tt*2.4+i) end
-	re.Text=J.am.on and "Seus amigos estão esperando: "..math.max(0,math.ceil(10-t)).." s" or "";if J.robo and t>.6 or J.am.on and t>10 then E.pega(rnd:NextInteger(1,3)) end end
+	re.Text=E.txt or J.am.on and "Seus amigos estão esperando: "..math.max(0,math.ceil(10-t)).." s" or "";if J.robo and t>.6 or J.am.on and t>10 then E.pega(rnd:NextInteger(1,3)) end end
 local TC={[Enum.KeyCode.One]=1,[Enum.KeyCode.Two]=2,[Enum.KeyCode.Three]=3,[Enum.KeyCode.DPadLeft]=1,[Enum.KeyCode.DPadUp]=2,[Enum.KeyCode.DPadRight]=3}
 game:GetService("UserInputService").InputBegan:Connect(function(i) local n=TC[i.KeyCode];if n and E.L and E.t>.75 then E.pega(n) end end)
 end

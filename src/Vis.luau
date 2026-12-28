@@ -168,8 +168,8 @@ function Ga:ver(on,fan) local z=on and (fan and .55 or 0) or 1;if z~=self.von th
 local FIMN=Da.FIM
 function J.gera(sem,cap,tipo,dirs)
 	local r=Random.new(sem);local function f(a,b) return r:NextNumber(a,b) end;local te=(cap-1)%8+1;if cap>9 and tipo~="cena" then te=r:NextInteger(1,8) end;if tipo=="morte" then te=7 end;local A=Da.TEMA[te];local R={te=te,tipo=tipo,X=f(5.5,6.3),Z=f(3,3.4),ab=A.muro<0,A=A}
-	if tipo=="peixes" or tipo=="premio" or tipo=="loja" or tipo=="segredo" or tipo=="inicio" then R.X=5.4;R.Z=3 elseif tipo=="boss" or tipo=="morte" then R.X=6.6;R.Z=3.5 elseif tipo=="praca" then R.X=27.6;R.Z=5.6 elseif tipo=="fuga" then R.X=9.2;R.Z=5.2 end
-	R.nome=A.n.." "..FIMN[r:NextInteger(1,#FIMN)];R.rr=(tipo=="boss" or tipo=="morte" or tipo=="fuga") and 3.1 or tipo=="inicio" and 1.9 or tipo=="praca" and 2.5 or f(0,1)<.5 and f(1.7,2.7) or 0
+	if tipo=="peixes" or tipo=="premio" or tipo=="loja" or tipo=="segredo" or tipo=="inicio" or tipo=="tutor" then R.X=5.4;R.Z=3 elseif tipo=="boss" or tipo=="morte" then R.X=6.6;R.Z=3.5 elseif tipo=="praca" then R.X=27.6;R.Z=5.6 elseif tipo=="fuga" then R.X=9.2;R.Z=5.2 end
+	R.nome=A.n.." "..FIMN[r:NextInteger(1,#FIMN)];R.rr=(tipo=="boss" or tipo=="morte" or tipo=="fuga") and 3.1 or (tipo=="inicio" or tipo=="tutor") and 1.9 or tipo=="praca" and 2.5 or f(0,1)<.5 and f(1.7,2.7) or 0
 	local function pk(L) return L[r:NextInteger(1,#L)] end;local M={};local ult="";local X,Z=R.X,R.Z;local x=-X-.9
 	while x<X+1 do local ok=not dirs.N or abs(x)>=1.95
 		if ok and (f(0,1)<.9 or te==1) then local gd=f(0,1)<.78 or te==1;local L=gd and A.m or A.p;local k=pk(L);if k==ult then k=pk(L) end;ult=k;local arv=k=="s_arvore";table.insert(M,{k,V(x,-Z-(arv and 1.9 or .95)-f(0,.35)),f(-.18,.18)-x*.035,arv and f(.92,1.12) or f(.95,1.15)});x+=arv and f(2.6,3.3) or f(1.7,2.4) else x+=.4 end end
@@ -182,7 +182,7 @@ function J.gera(sem,cap,tipo,dirs)
 	R.O=O;local vl={};for _=1,r:NextInteger(2,5) do table.insert(vl,V3(f(-X,X),f(2.2,3),f(-Z-.9,-Z+.6))) end;R.V=vl;R.f=f;return R
 end
 local function fixo(n,pos,ry,e,escuro) local b=J.boneco("movel",n,e,sala,true);if not b then return end;b.m.Size=b.t*e*S;b.m.CFrame=CF(pos*S)*ANG(0,ry,0)*CF(b.c*e*S);if string.sub(n,1,2)=="d_" or n=="o_velaf" or escuro then b.m.CastShadow=false end;if escuro then b.m.Color=Color3.new(.42,.45,.5);b.m.Transparency=0 end;return b end
-function J.chao_(p,z,img,c,h) return (tela(V(z,z)*S,CF(p.X*S,h*S,p.Y*S)*ANG(-PI/2,0,0),im(img),c,sala)) end
+function J.chao_(p,z,img,c,h) local i,m=tela(V(z,z)*S,CF(p.X*S,h*S,p.Y*S)*ANG(-PI/2,0,0),im(img),c,sala);J.chao_ult=m;return i end
 local LUZ=Da.LUZ;local halos={};local lamp={};local sign=U.sg
 local MOTE={[0]={"#ffe88a",nil,0,.2,.8},[1]={"#ffe88a",nil,0,.2,.8},[2]={"#ffffff","#ffffff",-.05,.2,.6},[3]={"#ffb0dc",nil,-.05,.2,.8},[4]={"#a8e8ff","#a8e8ff",.12,.1,.4},[5]={"#ffa04a",nil,.15,.1,.5},[6]={"#ffffff","#ffffff",0,.05,.2}} -- poeira, vaga-lumes, bolhas: por capítulo
 local function halo(p,t,c,tr) table.insert(halos,{p,t,c,tr}) end

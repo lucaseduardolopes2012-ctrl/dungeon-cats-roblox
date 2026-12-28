@@ -8,7 +8,7 @@ function F.eh() local m=J.mapa["0,0"];return m~=nil and m.t=="fuga" end
 function F.hora(t) t=math.floor(t);return string.format("%d:%02d",t//60,t%60) end
 function F.novo() -- só quem comanda a turma
 	J.zera();J.cap=2;J.mapa={["0,0"]={p=Z0,t="fuga",sem=rnd:NextInteger(1,2^30),limpa=false,vista=false,sabe=true,obs={},dir={}}};A.modo="novo";A.capitulo();J.chega() end
-function F.comeca() F.on=true;F.t=0;F.nv=1;F.tm=3;F.tp=9;F.ta=0;F.pre=nil;J.nome_t=0;if not A.cli then J.cria_boss("aspirador",1) end end
+function F.comeca() F.on=true;F.dk=nil;F.t=0;F.nv=1;F.tm=3;F.tp=9;F.ta=0;F.pre=nil;J.nome_t=0;if not A.cli then J.cria_boss("aspirador",1) end end
 function F.para() F.on=false end
 function F.vel() return min(3.3,1.45+.17*F.nv) end
 function F.sug(x) return x.puxa or (x.ocup and x.ug=="puxa") end
@@ -50,6 +50,7 @@ function F.vive(x) local i=J.id;espera(3.0);local ult="corrida";local n0=0
 function F.sobe() J.carimba("Nível "..F.nv.."!");J.som("chefe",-4,1.2);local x=J.boss;if x then J.puf(x.p,x.c,26,6,.6);J.onda(x.p,3,x.c) end
 	local q=J.lugar(.5);if q then J.poe_item("ped",q,J.sorteia_ad()) end end
 function F.passo(d) local x=J.boss;if not x or J.entr then return end
+	if not J.sv.tf then local k=F.t<1 and 0 or F.t<8 and 1 or F.t<16 and 2 or 3;if k~=F.dk then F.dk=k;local tx=k==1 and "Ele suga quem fica na frente do bocal. Corra para os lados!" or k==2 and "Bata nele! Quando a barra zerar, ele engasga e solta moedas." or k==3 and (A.np()>1 and "Um amigo entalou? Chegue bem perto para puxar ele." or "Se entalar, aperte o ataque sem parar para sair!");if tx then J.tut.dica(tx,6) end;if k==3 then J.sv.tf=true;J.salva() end end end
 	F.t+=d;local n=1+F.t//PASSO;if n~=F.nv then local s=n>F.nv;F.nv=n;if s then F.sobe() end end
 	if not x.e0 then x.e0=x.b.e;x.h0=x.b.h;x.r0=x.r;x.rs0=x.b.rs;x.cr=1 end;local al=min(1.85,1+.11*(F.nv-1));if math.abs(al-x.cr)>.004 then x.cr+=(al-x.cr)*min(1,d*2.5);x.b.e=x.e0*x.cr;x.e=x.b.e;x.b.h=x.h0*x.cr;x.r=x.r0*x.cr;if x.rs0 then x.b.rs=x.rs0*x.cr end end
 	if A.dono then F.tz=(F.tz or 0)-d;if F.tz<=0 then F.tz=1;A.ev_d("fg",{F.t}) end;for _,o in table.clone(J.obs) do if not o.fixo and x.y<1 and (o.p-x.p).Magnitude<x.r+o.r*.45 then J.quebra(o) end end end

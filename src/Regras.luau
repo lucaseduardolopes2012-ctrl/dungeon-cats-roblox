@@ -47,21 +47,21 @@ function J.pufm(p,c,n,v,t) if (n or 10)>3 then am.ev_d("pf",{p,c,n or 10,v or 4,
 local DV={N=V(0,-1),S=V(0,1),W=V(-1,0),E=V(1,0)};local OP={N="S",S="N",W="E",E="W"};local LD={"N","S","W","E"};J.DV=DV;J.OP=OP
 local ORD={"cachorro","aspirador","lavadora","agulha","banheira","trovao","porta","caixa"}
 local TIT={"O Quintal","A Casa","O Porão","A Clínica","A Rua Alagada","O Sótão","As Oito Portas","O Último Degrau"}
-function J.nome_cap() return J.fug.eh() and "Aguente o máximo que der" or "Capítulo "..J.cap end
-function J.titulo(c) if J.fug.eh() then return "Fuja do Aspirador" end;return c<=8 and TIT[c] or ({"O Sonho Fundo","A Casa de Novo","O Fundo do Fundo","O Avesso"})[(c-9)%4+1] end
+function J.nome_cap() if J.tut.eh() then return "Com o Seu Bigode" end;return J.fug.eh() and "Aguente o máximo que der" or "Capítulo "..J.cap end
+function J.titulo(c) if J.tut.eh() then return "Primeiros passos" end;if J.fug.eh() then return "Fuja do Aspirador" end;return c<=8 and TIT[c] or ({"O Sonho Fundo","A Casa de Novo","O Fundo do Fundo","O Avesso"})[(c-9)%4+1] end
 local function K(p) return p.X..","..p.Y end
 function J.esc() local c=J.cap-1;return 1+.47*c+.09*c*c end
 local esc_=J.esc
 -- ---------- fluxo
 function J.limpa()
-	if J.pr then J.sai_praca() end;J.id+=1;J.escT=1;if J.fug then J.fug.para() end
+	if J.pr then J.sai_praca() end;J.id+=1;J.escT=1;if J.fug then J.fug.para();J.tut.para() end
 	for _,n in {"G","mon","obs","itens","bom","aju"} do for _,x in J[n] do x.b:some() end;table.clear(J[n]) end
 	for _,o in J.avs do o.n:some() end;for _,o in J.poc do o.n:some() end;for _,o in J.mortos_ do o.b:some() end
 	if J.solto then J.solto.b:some();J.solto=nil end
 	for _,n in {"avs","poc","mortos_","tir","bal","num","raios","cortes","ecos"} do table.clear(J[n]) end
 	J.boss=nil;if J.limpa_golpes then J.limpa_golpes() end
 end
-function J.marca() if J.fug.eh() then return end;local q={cap=J.cap,ad=cop(J.ad),ordAd=cop(J.ordAd),vmax=J.vmax,vidas=J.vidas,moedas=J.moedas,chaves=J.chaves,bombas=J.bombas,salas=J.salas,mortos=J.mortos,tempo=J.tempo,gato=J.sv.gato};if am.on then q.run=am.run;J.sv.pontom=q else J.sv.ponto=q end;J.salva() end
+function J.marca() if J.fug.eh() or J.tut.eh() then return end;local q={cap=J.cap,ad=cop(J.ad),ordAd=cop(J.ordAd),vmax=J.vmax,vidas=J.vidas,moedas=J.moedas,chaves=J.chaves,bombas=J.bombas,salas=J.salas,mortos=J.mortos,tempo=J.tempo,gato=J.sv.gato};if am.on then q.run=am.run;J.sv.pontom=q else J.sv.ponto=q end;J.salva() end
 function J.zera() J.sv.mortes=0;J.lut=0;local D=Da.GATOS[J.sv.gato];J.cap=1;J.salas=0;J.mortos=0;J.ad={};J.ordAd={};J.vidas=D.vid;J.vmax=D.vid;J.moedas=0;J.chaves=1;J.bombas=1;J.carga=3;J.bolha=0;J.tempo=0;J.fim_por="" end
 function J.novo() am.modo="novo";J.zera();J.andar() end
 function J.continua(ja) -- volta ao começo do capítulo, com um presente do Seu Bigode
@@ -156,7 +156,7 @@ function J.sala(de)
 	if pl("sino")>0 then for _,x in J.mon do J.ef(x,{tonto=x.boss and .8 or 1.2+.6*pl("sino")}) end end
 	if nova and S.t~="inicio" then J.salas+=1 end
 	J.limpo=S.limpa;if am.on and J.vidas<=0 then am.vira_fan(J.G[1]) end;J.arruma_ajudantes();J.toca(((S.t=="boss" or S.t=="morte" or S.t=="fuga") and not J.limpo) and "m3" or (S.t=="loja" or S.t=="peixes" or S.t=="premio" or S.t=="segredo") and "m1" or "m2")
-	if nova and S.t~="boss" and S.t~="morte" and S.t~="fuga" and S.t~="inicio" then J.nome_t=2.2 end
+	if nova and S.t~="boss" and S.t~="morte" and S.t~="fuga" and S.t~="tutor" and S.t~="inicio" then J.nome_t=2.2 end;if S.t=="tutor" then J.tut.comeca() end
 end
 function J.portas(ab) for _,o in J.port do local q=J.sl.dir[o.d];J.pinta(o,ab and not q.tranca) end;if J.sl.t=="loja" and not J.lojista_ then J.lojista() end end
 function J.faz_gato(k,p,ro) local D=Da.GATOS[k];return {b=J.gato(k,.94,ro),k=k,p=p,v=Z0,r=D.r,sq=1,ang=PI,cd=0,inv=.6,dor=0,mv=Z0,at=Z0,ua=V(0,1),car=0,n=0,bote=0,bd=Z0,emp=Z0,pul=0,pcd=0,gir=0,fst=0,seg=0,gol=0,lado=1,mt=0,cai=0,fan=false,rev=0} end
@@ -556,7 +556,7 @@ function J.quadro(dr)
 		J.tempo+=d;J.manda();am.porta="";for _,g in J.G do if am.on and J.tela~="" then g.mv=Z0;g.at=Z0 end;passo_gato(g,d) end
 		if J.fase=="jogo" then if am.cli then am.passo_mon(d) else passo_mon(d) end end;if J.fase=="jogo" then J.passo_golpes(d) end;if J.fase=="jogo" then passo_poc(d) end;if J.fase=="jogo" then am.passo(d) end;if J.fase=="jogo" then passo_tiros(d) end;if J.fase=="jogo" then passo_itens(d) end;if J.fase=="jogo" then passo_aju(d) end;if J.fase=="jogo" then am.portas(d) end
 	end
-	if J.fase=="jogo" and J.fug.on then J.fug.passo(d) end;J.esco.passo(d)
+	if J.fase=="jogo" and J.fug.on then J.fug.passo(d) end;J.esco.passo(d);J.tut.passo(d)
 	if J.fase=="jogo" then for i=#J.avs,1,-1 do local a=J.avs[i];if not a then continue end;a.t+=d;if a.x and a.x.k=="balao" then a.a.p=a.x.p end;a.n:quadro(math.min(1,a.t/a.T),a.a);if a.t>=a.T then a.n:some();tira(J.avs,a);a.f(a.a) end end end
 	if J.pr then J.passo_praca(d) end;J.passo_mortos(d);J.desenha(d);J.fil.passo(d)
 end

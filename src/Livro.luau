@@ -74,7 +74,7 @@ function PG.aventura()
 end
 local function item(x,y,ic,z,rot,t,c,d) ade(ic,px(x+.11),py(y+.06),z,rot);tt_(px(x+.25),py(y+.035),t,29,c);mao(px(x+.25),py(y+.085),d,23,TI,WP*.74,0,110*R) end
 function PG.ajuda()
-	cv=-1;titulo(.11,"Como joga");for _,q in {{.18,"Polegar esquerdo anda","Encoste em qualquer lugar da metade esquerda e arraste.","erva"},{.38,"Botão de ataque","Segure para continuar batendo. O gato mira sozinho no monstro mais perto.","unhas"},{.58,"Bomba","Machuca todo mundo por perto e abre paredes suspeitas.","bomba"},{.78,"Truque","Golpe especial. Recarrega limpando salas.","truque"}} do item(0,q[1],q[4],104,-.05,q[2],VE,q[3]) end
+	cv=-1;titulo(.11,"Como joga");for _,q in {{.18,"Polegar esquerdo anda","Encoste em qualquer lugar da metade esquerda e arraste.","erva"},{.38,"Botão de ataque","Segure para continuar batendo. O gato mira sozinho no monstro mais perto.","unhas"},{.58,"Bomba","Machuca todo mundo por perto e abre paredes suspeitas.","bomba"},{.78,"Truque","Golpe especial. Recarrega limpando salas.","truque"}} do item(0,q[1],q[4],104,-.05,q[2],VE,q[3]) end;carimbo("tutorial","Fazer o tutorial",px(.5),py(.965),290,66,26,.01)
 	cv=1;for _,q in {{.02,"Limpe a sala","As portas só abrem quando não sobra monstro.","caveira"},{.22,"Tesouro e adesivos","Cada adesivo muda seu gato, e eles se somam.","coroa"},{.42,"Loja","Custa uma chave para entrar. Encoste no que quiser comprar.","loja"},{.62,"Sala secreta","Todo andar tem uma escondida. Exploda a parede certa.","segredo"},{.82,"Chefe","Vença e desça para o próximo capítulo.","coracao"}} do item(0,q[1],q[4],98,.05,q[2],cor("#2a7ab8"),q[3]) end
 end
 local function ficha_gato(D_,q)
@@ -148,7 +148,7 @@ function PG.amigos()
 	carimbo("mp_chama","Chamar amigos",px(.27),py(.93),250,66,23,.015,AZ);carimbo("mp_sai","Sair da turma",px(.75),py(.93),230,66,23,-.015,cor("#b39ed9"))
 end
 function PG.pausa()
-	cv=-1;titulo(.11,J.fug.eh() and "Fuga" or "Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
+	cv=-1;titulo(.11,J.fug.eh() and "Fuga" or J.tut.eh() and "Tutorial" or "Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
 	carimbo("segue","Continuar",px(.5),py(.70),320,108,46);carimbo("larga","Voltar para a praça",px(.5),py(.86),270,76,28,.02,cor("#b39ed9"));mao(px(0),py(.985),"Som: "..(J.sv.som and "sim" or "não").." (toque para mudar)",24,T2,WP,1);bot("som",px(.1),py(.94),WP*.8,50*R);cv=1;lista_ad("Você ainda não tem nenhum. Ache a sala do tesouro!")
 end
 function PG.fim()
@@ -182,11 +182,12 @@ function J.vira_sala(f,v) vs=0;J.folha=v<2 and 2 or 1;vsf=f;vsv=v;J.som("pagina"
 local tc=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-52),anc=V(.5,0),w=1200,z=128,c=TI,al=1,zi=9});tc:alfa(1);local tc2=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-128),anc=V(.5,0),w=700,z=58,c=J.CO.VE,al=1,zi=9});tc2:alfa(1)
 function J.clica(id)
 	local s=J.sv
-	if id=="capa" then J.som("pagina",-2);J.fecha();if J.fil.caixas()>0 then J.am.diz("Você tem uma caixinha para abrir! Procure o Seu Bigode.") end elseif id=="praca" then J.som("ui");J.fecha() elseif id=="comecar" or id=="continua" then if J.am.cli then return end;if id=="comecar" and s.fim==1 then s.fim=0 end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
+	if id=="capa" then J.som("pagina",-2);J.fecha();if J.fil.caixas()>0 and not J.tut.precisa() then J.am.diz("Você tem uma caixinha para abrir! Procure o Seu Bigode.") end elseif id=="praca" then J.som("ui");J.fecha() elseif id=="comecar" or id=="continua" then if J.am.cli then return end;if id=="comecar" and s.fim==1 then s.fim=0 end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;local tu=id=="comecar" and J.tut.precisa();if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(tu and J.tut.novo or id=="comecar" and J.novo or J.continua,1.55)
 	elseif id=="mp_entra" then J.som("ui");J.am.entra() elseif string.sub(id,1,5)=="mp_e_" then J.som("ui");J.am.entra(tonumber(string.sub(id,6))) elseif id=="mp_sai" then J.som("ui");J.am.sai()
 	elseif J.fil.clica(id) then return
 	elseif id=="mp_chama" then J.som("ui");task.spawn(function() local SO=game:GetService("SocialService");local p=game:GetService("Players").LocalPlayer;local ok,pode=pcall(function() return SO:CanSendGameInviteAsync(p) end);if ok and pode then pcall(function() SO:PromptGameInvite(p) end) else J.am.diz("O Roblox não deixou abrir o convite aqui.");if J.tela=="amigos" then monta() end end end)
 	elseif id=="mp_novo" or id=="mp_cont" then s.ini=true;J.am.comeca(id=="mp_cont")
+	elseif id=="tutorial" then if J.am.on or J.am.dentro() or J.fase~="praca" then J.som("aviso",-6,.7);J.am.diz("Volte para a praça e saia da turma para fazer o tutorial");J.fecha();return end;J.som("miau",-2);J.fecha();J.tut.volta=true;J.fase="vira";J.vira_sala(J.tut.novo,1.55)
 	elseif id=="segue" then J.fecha();J.som("ui") elseif id=="larga" or id=="casa" then J.casa()
 	elseif id=="som" then s.som=not s.som;J.salva();J.toca(J.fase=="praca" and "m1" or "m2");J.som("ui");monta() elseif id=="vib" then s.vib=not s.vib;J.salva();J.som("ui");monta()
 	elseif id=="eq" then s.gato=J.ver;J.salva();J.am.diz_ficha();J.som("miau",-2);J.abre(J.am.dentro() and "amigos" or "aventura")

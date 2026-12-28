@@ -58,14 +58,14 @@ function J.passo_praca(d)
 	-- letreiros
 	P.rot[6].s=J.fil.caixas()>0 and "você tem "..J.fil.caixas().." para abrir" or "do Seu Bigode"
 	for i=3,5 do local q=A.no_po(PT[i].k);local _,t=A.no_po(PT[i].k);P.rot[i].s=q and q.q.." de 4, sai em "..math.ceil(t) or PT[i].k==2 and (J.sv.fug and "recorde "..J.fug.hora(J.sv.fug) or "1 a 4 gatos") or "pise para juntar";P.rot[i].y=q and 2.9 or .1 end
-	local po=J.sv.ponto;for i,q in PT do P.rot[i].some=P.em_==q.k end;P.av.s=po and "continuar, capítulo "..po.cap or "sozinho"
+	local po=J.sv.ponto;for i,q in PT do P.rot[i].some=P.em_==q.k end;P.av.s=po and "continuar, capítulo "..po.cap or J.tut.precisa() and "comece por aqui" or "sozinho"
 	if J.fase~="praca" then return end
 	-- pisou em quê?
 	local em;for _,q in PT do if (g.p-q.p).Magnitude<q.r*(q.k==P.em_ and 1.1 or .92) then em=q.k end end
 	if em~=P.em_ and anda then local ant=P.em_;P.em_=em
 		if type(ant)=="number" then RE:FireServer("pisa",0) end
 		if type(em)=="number" then RE:FireServer("pisa",em,A.ficha());J.som("ui",-3) elseif em then J.clica(em) end end
-	local t=type(P.em_)=="number" and P.em_ or nil;local q=t and A.no_po(t);P.bot=anda and q~=nil and A.sou() and A.dentro();P.dica=""
+	local t=type(P.em_)=="number" and P.em_ or nil;local q=t and A.no_po(t);P.bot=anda and q~=nil and A.sou() and A.dentro();P.dica=anda and J.tut.precisa() and "Ande até o portal lá em cima para começar" or ""
 	if t and anda then if q and A.dentro() then P.dica=q.q.." de 4 gatos. Sai em "..math.ceil(select(2,A.no_po(t))).."!"..(A.sou() and "" or " Fique no círculo.") elseif q and q.q>=4 then P.dica="Esta turma está cheia" elseif A.dentro() then P.dica="Você já está em outra turma. Saia dela no livro, em Amigos" end end
 	if anda and g.p.Y<-J.Z+.75 and math.abs(g.p.X)<.95 and g.mv.Y<-.25 then J.clica(J.sv.ponto and "continua" or "comecar") end
 end
