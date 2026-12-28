@@ -5,7 +5,7 @@ local TIQUE=1/15;local STS={"","pulo","acende","mira","corre","tonto","sopra","s
 local A={on=false,dono=false,cli=false,rx=false,A={},vl={},porta="",run=0,modo="segue",ser=0,ser_alvo=0,jog={},eu=0,chefe=0,cap=0,ct={p="",s=0,t=0},aviso="",tav=0,tur={},tt0=0};J.am=A
 local RE=J.MP;local ev_={};local bb={};local dm={};local tk=0;local seg={};local nid=0;local M={};local nov={};local tp=0;local tq=0;local atras=0
 local NOMES={};for _,L in {Da.MON,Da.BOSS} do for _,q in L do NOMES[q.n]=true end end;for _,s in {"Uma explosão","Um monstro"} do NOMES[s]=true end
-local FALAS={};for _,s in {"SURPRESA!","CLANC","QUAC!","FÚRIA!","PUXOU!"} do FALAS[s]=true end
+local FALAS={};for _,s in {"SURPRESA!","CLANC","QUAC!","FÚRIA!","PUXOU!","PUXA!","ENGASGOU!"} do FALAS[s]=true end
 local function nome_ok(s) if type(s)~="string" then return "Um monstro" end;if NOMES[s] then return s end;for n in NOMES do if string.sub(s,1,#n)==n then return n end end;return "Um monstro" end
 local function n_(x) return type(x)=="number" and x==x and math.abs(x)<1e6 and x or 0 end
 local function v_(x) return typeof(x)=="Vector2" and x.X==x.X and x.Y==x.Y and x or Z0 end
@@ -32,7 +32,7 @@ local function cria(i)
 local function liga(d) A.on=true;A.dono=d;A.cli=not d;A.ser=d and 0 or -1;A.ser_alvo=0;seg={};nov={};ev_={};dm={};bb={};M={};A.sem=0;tp=0;tq=0;atras=0;A.modo="segue";A.ct.p="";J.pausado=false;for i in A.jog do if i~=A.eu then cria(i) end end end
 function A.desliga() A.on=false;A.dono=false;A.cli=false;A.rx=false;seg={};nov={};ev_={};dm={};bb={};M={};J.Q=nil;for i in table.clone(A.A) do some(i) end;A.vl={};J.escT=1 end
 function A.para(msg) A.diz(msg);A.tav=6;A.desliga();J.pausado=false;J.fundo();J.toca("m1");J.abre("amigos") end
-function A.comeca(cont) if not A.sou() then return end;liga(true);J.fecha();J.rec_novo=false;J.fase="vira";J.vira_sala(cont and J.continua or J.novo,1.55) end
+function A.comeca(cont) if not A.sou() then return end;liga(true);J.fecha();J.rec_novo=false;J.fase="vira";J.vira_sala(cont=="fuga" and J.fug.novo or cont and J.continua or J.novo,1.55) end
 -- ---------- recados que saem
 function A.ev(n,a) if A.on and not A.rx then table.insert(ev_,{n,a}) end end
 function A.ev_d(n,a) if A.dono and A.on then table.insert(ev_,{n,a}) end end
@@ -47,7 +47,7 @@ local function foto() local b=buffer.create(#J.mon*TM);local o=0
 	for _,x in J.mon do buffer.writeu16(b,o,x.nid or 0);local i=o+2;for _,v in {x.p.X,x.p.Y,x.dir.X,x.dir.Y,x.y,math.clamp(x.hp/math.max(1,x.mx),0,1),math.max(x.sqm or 0,x.sq),x.t,x.pu or 0} do buffer.writef32(b,i,v);i+=4 end
 		buffer.writeu8(b,i,table.find(STS,x.st) or 1);buffer.writeu8(b,i+1,(x.ocup and 1 or 0)+(x.som_ and 2 or 0)+(x.dis and 4 or 0)+(x.fu and 8 or 0)+((x.ocup and x.ug=="puxa") and 16 or 0)+(x.lento>0 and 32 or 0)+(x.tonto>0 and 64 or 0));buffer.writeu8(b,i+2,x.fo>0 and (x.fci or 1)+1 or 0);buffer.writeu8(b,i+3,math.floor(math.clamp(x.nasc,0,2)*100));x.sqm=0;o+=TM end;return b end
 local function estado() local g=J.G[1];if not g or (J.fase~="jogo" and J.fase~="morte") then return false end;local b=buffer.create(30);for i,v in {g.p.X,g.p.Y,g.v.X,g.v.Y,g.ua.X,g.ua.Y} do buffer.writef32(b,(i-1)*4,v) end
-	buffer.writeu8(b,24,(g.at~=Z0 and 1 or 0)+(g.pul>0 and 2 or 0)+(g.bote>0 and 4 or 0)+(g.fan and 8 or 0)+(J.tela~="" and 16 or 0));buffer.writeu8(b,25,table.find(PORTAS,A.porta) or 1);buffer.writeu8(b,26,math.clamp(J.vidas,0,99));buffer.writeu8(b,27,math.clamp(J.vmax,0,99));buffer.writeu8(b,28,math.floor(math.clamp(g.car,0,1)*255));buffer.writeu8(b,29,math.floor(math.clamp(g.rev or 0,0,1)*255));return b end
+	buffer.writeu8(b,24,(g.at~=Z0 and 1 or 0)+(g.pul>0 and 2 or 0)+(g.bote>0 and 4 or 0)+(g.fan and 8 or 0)+(J.tela~="" and 16 or 0)+(g.preso and 32 or 0));buffer.writeu8(b,25,table.find(PORTAS,A.porta) or 1);buffer.writeu8(b,26,math.clamp(J.vidas,0,99));buffer.writeu8(b,27,math.clamp(J.vmax,0,99));buffer.writeu8(b,28,math.floor(math.clamp(g.car,0,1)*255));buffer.writeu8(b,29,math.floor(math.clamp(g.rev or 0,0,1)*255));return b end
 local function tique() tk=0;if #bb>0 then table.insert(ev_,1,{"ba",{bb}});bb={} end;if next(dm) then local L={};for _,q in dm do table.insert(L,q) end;table.insert(ev_,{"da",{L}});dm={} end
 	manda(0,1,{A.ser,estado(),ev_,(A.dono and J.fase=="jogo") and foto() or false});ev_={} end
 -- ---------- recados que chegam
@@ -68,7 +68,7 @@ local function poe_foto(b)
 local function poe_estado(g,s,b)
 	local function h(i) return n_(buffer.readf32(b,i*4)) end;local p=V(h(0),h(1));local f=buffer.readu8(b,24);if s~=g.ser or (p-g.p).Magnitude>4 then g.p=p end
 	g.ser=s;g.rp=p;g.rv=V(h(2),h(3));g.ua=V(h(4),h(5));g.at=bit32.band(f,1)>0 and g.ua or Z0
-	if bit32.band(f,2)>0 and g.pul<=0 and g.id<.5 and not g.fp then g.pul=.26;g.bd=g.rv.Magnitude>.1 and g.rv.Unit or g.ua end;g.fp=bit32.band(f,2)>0;g.bote=bit32.band(f,4)>0 and .12 or 0;local fan=bit32.band(f,8)>0;g.livro=bit32.band(f,16)>0;g.porta=PORTAS[buffer.readu8(b,25)] or ""
+	if bit32.band(f,2)>0 and g.pul<=0 and g.id<.5 and not g.fp then g.pul=.26;g.bd=g.rv.Magnitude>.1 and g.rv.Unit or g.ua end;g.fp=bit32.band(f,2)>0;g.bote=bit32.band(f,4)>0 and .12 or 0;local fan=bit32.band(f,8)>0;g.livro=bit32.band(f,16)>0;local pr_=bit32.band(f,32)>0;if pr_ and not g.preso then A.diz(g.nome.." entalou! Chegue perto para puxar") end;g.preso=pr_ or nil;g.porta=PORTAS[buffer.readu8(b,25)] or ""
 	local vi=buffer.readu8(b,26);if vi<g.vid and not fan and not g.novo_ then g.dor=1;g.sq=.6;if s==A.ser then J.som("dano",-9) end end;g.novo_=false;g.vid=vi;g.vmx=buffer.readu8(b,27);g.car=g.k=="pelado" and buffer.readu8(b,28)/255 or 0;g.rev=buffer.readu8(b,29)/255;g.id=0
 	if fan and not g.fan then vira_fan(g);A.diz(g.nome.." caiu! Fique perto para levantar");J.som("miau",-6,.7) elseif not fan and g.fan then desvira(g);A.diz(g.nome.." levantou") end end
 local function entra_(f) J.bilhete=nil;J.pausado=false;if J.tela~="" then J.fecha() end;if J.cine and J.cine.ativo then J.cine.troca(f);return end;if J.fase=="espera" then f() else J.fase="vira";J.vira_sala(f,1.55) end end
@@ -96,6 +96,8 @@ function CLI.ex(a) J.explode(v_(a[1]),n_(a[2]),0,a[3],a[4],nome_ok(a[5])) end
 function CLI.so(a) J.som(a[1],n_(a[2]),n_(a[3])) end
 function CLI.fa(a) if FALAS[a[2]] then J.fala(v_(a[1]),a[2],a[3],n_(a[4])) end end
 function CLI.ra(a) local o=a[1];J.raio{a=v_(o.a),b=v_(o.b),t=n_(o.t),c=o.c,z=o.z} end
+function CLI.fg(a) if J.fug.on then J.fug.recebe(a[1]) end end
+function CLI.fe(a) if J.fug.on then J.fug.moedas(v_(a[1]),5) end end
 function CLI.tr(a) J.treme(n_(a[1])) end
 function CLI.pf(a) J.puf(v_(a[1]),a[2],math.min(60,n_(a[3])),n_(a[4]),n_(a[5])) end
 function CLI.ct(a) A.ct={p=a[1],s=n_(a[2]),t=1.4} end
@@ -123,7 +125,7 @@ RE.OnClientEvent:Connect(function(q,a,b,c)
 	if q=="tur" then A.tur=a;A.tt0=os.clock();if J.tela=="amigos" and not A.on and J.remonta then J.remonta() end;return end
 	if q=="cas" then if J.fil then J.fil.recebe(a,b) end;return end
 	if q=="prr" or q=="pp" then if J.pr_recebe then J.pr_recebe(q,a,b) end;return end
-	if q=="vai" then if A.sou() and not A.on then J.sv.ini=true;A.comeca(a==2 or a==0 and J.sv.pontom~=nil) end;return end
+	if q=="vai" then if A.sou() and not A.on then J.sv.ini=true;if a==3 then A.comeca("fuga") else A.comeca(a==2 or a==0 and J.sv.pontom~=nil) end end;return end
 	if q=="jog" then
 		local antes=A.jog;local era=A.chefe;local dentro=A.eu>0;A.jog={};for _,f in a do A.jog[f.i]=f end;A.eu=b.eu;A.chefe=b.chefe;A.cap=b.cap
 		if A.on then
@@ -158,7 +160,7 @@ function A.portas(d) -- muda de sala quando todo mundo encosta na mesma porta, o
 function A.sala_ini() if not A.on then return end;if A.dono then tique();A.ser+=1 else A.ser=A.ser_alvo end;M={};ev_={};dm={};bb={};A.porta="";tp=0;A.ct.p="";tq=0;A.vl={} end
 function A.sala_fim() A.ev("ad",{J.ad}) end
 function A.capitulo() if not (A.on and A.dono) then return end;if A.modo=="novo" then A.run=rnd:NextInteger(1,10^9) elseif A.modo=="volta" then A.run=J.sv.pontom and J.sv.pontom.run or 0 end;table.insert(ev_,{"cap",{limpo_mapa(),J.cap,A.run,A.modo,A.ser+1}});A.modo="segue";RE:FireServer("cap",J.cap) end
-function A.desce() local function f() if not A.dono then J.fase="espera" elseif J.cap>=9 then J.morte() else J.andar() end end;local K=J.cine;if J.cap>=9 then K.comeca(K.volta(),"m3",f) else K.comeca(K.capitulo(J.cap),"m1",f) end end
+function A.desce() local function f() if not A.dono then J.fase="espera" elseif J.cap>=9 then J.morte() else J.andar() end end;local K=J.cine;if J.cap>=9 then K.comeca(K.volta(),"m3",f) else f() end end
 function A.acabou() if not table.find(J.sv.gatos,"cosmo") then table.insert(J.sv.gatos,"cosmo");J.resgate={k="cosmo",t=0} end;J.sv.pontom=nil;J.salva();J.cine.comeca(J.cine.final(),"abre",function() A.sai();J.toca("m1");J.fundo();J.abre("amigos") end) end
 function A.caiu(g) vira_fan(g);J.som("fim",-6,1.2);J.vibra() end
 function A.passo_fan(g,d)

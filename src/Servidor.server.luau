@@ -58,9 +58,9 @@ local function nova(p,a,cir) conta_t+=1;local T={id=conta_t,chefe=0,cap=0,st=fal
 local function pisa(p,k,a) -- círculos da praça: quem pisa entra, quem sai do círculo sai da turma
 	local T=TD[p];if k==0 then if not T or T.st or not T.po then return end;local i=slot(T,p);if T[i].c then sai(p) elseif i==T.chefe then solta_po(T);diz_lista() end;return end
 	if k~=1 and k~=2 and k~=3 then return end;local t=os.clock()
-	if T then if T.st or T.po or slot(T,p)~=T.chefe or PO[k] then return end;T.po=k;PO[k]=T;T.fim=t+15
+	if T then if T.st or T.po or slot(T,p)~=T.chefe or PO[k] then return end;T.po=k;T.fuga=k==2;PO[k]=T;T.fim=t+15
 	elseif PO[k] then T=PO[k];if not poe(T,p,a,true) then return end;T.fim=quantos(T)==4 and math.min(T.fim,t+3) or math.max(T.fim,t+6)
-	else T=nova(p,a,true);T.po=k;PO[k]=T;T.fim=t+15 end
+	else T=nova(p,a,true);T.po=k;T.fuga=k==2;PO[k]=T;T.fim=t+15 end
 	diz_turma(T);diz_lista() end
 -- praça: quem está nela e onde
 local CS={} -- casinha de cada um: fica na rua enquanto a pessoa estiver no servidor
@@ -69,7 +69,7 @@ local function minha(p,c) local q=CS[p];if not q then local us={};for _,o in CS 
 local function rol() local L={};for p,q in PR do table.insert(L,{i=q.i,n=p.DisplayName,g=q.g,r=q.r,f=q.f}) end;for p,q in PR do mp:FireClient(p,"prr",L,q.i) end end
 local function na_praca(p,on,a) if on then local q=PR[p];if not q then local us={};for _,o in PR do us[o.i]=true end;local i=1;while us[i] do i+=1 end;q={i=i};PR[p]=q end;ficha(q,a);minha(p,q.c);rol();casas() elseif PR[p] then PR[p]=nil;rol() end end
 task.spawn(function() while true do task.wait(.12);local t=os.clock()
-	for _,T in TS do if T.fim and t>=T.fim then solta_po(T);T.st=true;local q=T[T.chefe];if q then mp:FireClient(q.p,"vai",T.modo or 0) end;T.modo=0;diz_lista() end end
+	for _,T in TS do if T.fim and t>=T.fim then solta_po(T);T.st=true;local q=T[T.chefe];if q then mp:FireClient(q.p,"vai",T.fuga and 3 or T.modo or 0) end;T.modo=0;diz_lista() end end
 	if mexeu then mexeu=false;local L={};for _,q in PR do if q.b then table.insert(L,q) end end;if #L>0 then local b=buffer.create(#L*9);for i,q in L do buffer.copy(b,(i-1)*9,q.b,0,9);buffer.writeu8(b,(i-1)*9,q.i) end;for p in PR do mp:FireClient(p,"pp",b) end end end end end)
 mp.OnServerEvent:Connect(function(p,q,a,b,c)
 	local g=gasto[p];local t=os.clock();if not g or t-g.t>1 then g={t=t,n=0};gasto[p]=g end;g.n+=1;if g.n>60 then return end;local T=TD[p]

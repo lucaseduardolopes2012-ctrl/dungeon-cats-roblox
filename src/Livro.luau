@@ -148,10 +148,12 @@ function PG.amigos()
 	carimbo("mp_chama","Chamar amigos",px(.27),py(.93),250,66,23,.015,AZ);carimbo("mp_sai","Sair da turma",px(.75),py(.93),230,66,23,-.015,cor("#b39ed9"))
 end
 function PG.pausa()
-	cv=-1;titulo(.11,"Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
+	cv=-1;titulo(.11,J.fug.eh() and "Fuga" or "Capítulo "..J.cap);mao(px(0),py(.21),J.R and J.R.nome or "",26,T2,WP,1);local w,h=WP*.84,PY/.859*.29;local m=novo("Frame",{BackgroundTransparency=1,Position=UDim2.fromOffset(px(.08),py(.25)),Size=UDim2.fromOffset(w,h)},gu());J.mapa_ui(m,w,h,44*R,true)
 	carimbo("segue","Continuar",px(.5),py(.70),320,108,46);carimbo("larga","Voltar para a praça",px(.5),py(.86),270,76,28,.02,cor("#b39ed9"));mao(px(0),py(.985),"Som: "..(J.sv.som and "sim" or "não").." (toque para mudar)",24,T2,WP,1);bot("som",px(.1),py(.94),WP*.8,50*R);cv=1;lista_ad("Você ainda não tem nenhum. Ache a sala do tesouro!")
 end
 function PG.fim()
+	if J.fug.eh() and J.fug.pre then local q=J.fug.pre;cv=-1;titulo(.14,"O Aspirador venceu");tt_(px(0),py(.33),J.fug.hora(q.t),100,VE,1,WP);mao(px(0),py(.43),q.novo and "NOVO RECORDE!" or "Recorde: "..J.fug.hora(J.sv.fug or 0),32,OU,WP,1);mao(px(.08),py(.52),"Ele chegou no nível "..q.nv..". Você ganhou "..q.m.." moedas"..(q.cx and " e uma caixinha!" or ". Aguente 50 segundos para ganhar uma caixinha."),28,TI,WP*.84,1,130*R)
+		if J.am.cli then mao(px(.08),py(.77),"Esperando "..J.am.nome().." começar de novo...",30,TI,WP*.84,1,120*R) else carimbo("continua","De novo!",px(.5),py(.77),340,120,54) end;mao(px(0),py(.965),"voltar para a praça",27,T2,WP,1);bot("casa",px(.1),py(.915),WP*.8,56*R);cv=1;lista_ad("Nenhum adesivo ainda.");return end
 	cv=-1;titulo(.14,"Você caiu...");tt_(px(0),py(.33),"Capítulo "..J.cap,78,VE,1,WP);mao(px(0),py(.42),J.rec_novo and "NOVO RECORDE!" or "mas gato cai de pé",30,OU,WP,1);mao(px(.08),py(.51),string.format("Quem estragou tudo: %s.\n%d monstros em %d salas, %d min %02d s.",J.fim_por,J.mortos,J.salas,J.tempo//60,J.tempo%60),27,TI,WP*.84,1,130*R)
 	if J.am.cli then mao(px(.08),py(.77),"Todos caíram. Esperando "..J.am.nome().." levantar a turma...",30,TI,WP*.84,1,120*R) else carimbo("continua","Levantar",px(.5),py(.77),340,120,54) end;mao(px(0),py(.965),"voltar para a praça",27,T2,WP,1);bot("casa",px(.1),py(.915),WP*.8,56*R);cv=1;lista_ad("Nenhum adesivo ainda.");if J.presente then mao(px(0),py(1.03),"Presente do Seu Bigode: "..Da.AD[J.presente].n,25,VE,WP,1) end
 end
@@ -173,12 +175,14 @@ function J.abre(n)
 	sen=(table.find(ORD,n) or 1)>=(table.find(ORD,J.tela) or 1) and 1 or -1;J.tela=n;if velha then larga_pg(velha) end;velha=pag;pag=nil;local p=faz_pg(n);if p==velha then velha=nil end;pag=p;bots=p.b;mostra_pg(p,false,false);k=0;vira=true
 end
 function J.fecha() J.tela="";J.pausado=false;limpa_pg() end
-function J.casa() if J.am.on then J.am.sai() end;J.pausado=false;J.fecha();J.fundo();J.toca("m1") end
+function J.casa() if J.am.on then J.am.sai() end;J.pausado=false;J.fecha();J.fundo();J.toca("m1");J.conta() end
+local BG={"Já voltou? O chá nem esfriou.","Gato que cai de pé também cansa. Senta um pouco.","Tem uma porta lá embaixo que ninguém abre. Eu não abriria.","Você lembra de como chegou aqui? Pois é. Ninguém lembra.","Todo mundo aqui está esperando alguém. Até eu.","Cuidado com o Aspirador. Ele nunca está cheio.","Ontem ouvi uma menina chamar um nome lá em cima. Era o seu?","Nove vidas parece muito, até você começar a contar.","A dona da casa de baixo usa preto e não gosta de visita.","Se achar uma página rasgada, guarda. Eu não consigo mais ler.","Um dia eu desci também. Foi por isso que fiquei velho.","Ela disse que já vinha. Faz tempo. Mas ela disse."}
+function J.conta() local s=J.sv;s.bg=(s.bg or 0)%#BG+1;J.am.diz("Seu Bigode: "..BG[s.bg]);J.am.tav=8;J.salva() end
 function J.vira_sala(f,v) vs=0;J.folha=v<2 and 2 or 1;vsf=f;vsv=v;J.som("pagina",-6) end
 local tc=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-52),anc=V(.5,0),w=1200,z=128,c=TI,al=1,zi=9});tc:alfa(1);local tc2=J.letra(J.gui,{pos=UDim2.new(.5,0,.5,-128),anc=V(.5,0),w=700,z=58,c=J.CO.VE,al=1,zi=9});tc2:alfa(1)
 function J.clica(id)
 	local s=J.sv
-	if id=="capa" then J.som("pagina",-2);J.fecha();if J.fil.caixas()>0 then J.am.diz("Você tem uma caixinha para abrir! Procure o Seu Bigode.") end elseif id=="praca" then J.som("ui");J.fecha() elseif id=="comecar" or id=="continua" then if J.am.cli then return end;if id=="comecar" and not s.viu and not J.am.dentro() then s.viu=true;s.ini=true;J.salva();J.som("pagina");J.fecha();J.cine.comeca(J.cine.abertura(),"abre",function() J.clica("comecar") end);return end;if id=="comecar" and s.fim==1 then s.fim=0 end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
+	if id=="capa" then J.som("pagina",-2);J.fecha();if J.fil.caixas()>0 then J.am.diz("Você tem uma caixinha para abrir! Procure o Seu Bigode.") end elseif id=="praca" then J.som("ui");J.fecha() elseif id=="comecar" or id=="continua" then if J.am.cli then return end;if id=="comecar" and s.fim==1 then s.fim=0 end;J.som("miau",-2);J.fecha();J.rec_novo=false;s.ini=true;if J.am.on then J.fase="vira";J.vira_sala(J.continua,1.55);return end;if J.am.dentro() then J.am.sai() end;if id=="comecar" then s.ponto=nil end;J.fase="vira";J.vira_sala(id=="comecar" and J.novo or J.continua,1.55)
 	elseif id=="mp_entra" then J.som("ui");J.am.entra() elseif string.sub(id,1,5)=="mp_e_" then J.som("ui");J.am.entra(tonumber(string.sub(id,6))) elseif id=="mp_sai" then J.som("ui");J.am.sai()
 	elseif J.fil.clica(id) then return
 	elseif id=="mp_chama" then J.som("ui");task.spawn(function() local SO=game:GetService("SocialService");local p=game:GetService("Players").LocalPlayer;local ok,pode=pcall(function() return SO:CanSendGameInviteAsync(p) end);if ok and pode then pcall(function() SO:PromptGameInvite(p) end) else J.am.diz("O Roblox não deixou abrir o convite aqui.");if J.tela=="amigos" then monta() end end end)
@@ -210,7 +214,7 @@ function J.quadro_livro(d)
 		local a0=vs;local seg=vsv<2 and vs>=.5 and vs<.56;vs+=d*(seg and .045 or vsv);if a0<.5 and vs>=.5 then local f=vsf;vsf=nil;if f then f() end end;local q1=vs<.5 and sm(0,1,math.clamp(vs*2.2,0,1)) or sm(0,1,math.clamp((vs-.55)*2.22,0,1))
 		local di=4;local hh=TAN*di*1.13;local ww=hh*asp*1.03;local sx=2*ww/W;local l=vs>=.5 and 1 or -1;pl.Parent=workspace;local cc=cam.CFrame
 		gigante(cc*CFrame.fromMatrix(V3(-ww*l,0,-di)*B,V3(l,0,0),V3(0,0,l),V3(0,-1,0)),sx*B,-l*sx*.55*B,hh*B,vs<.5 and PI*(1-q1) or PI*q1)
-		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set((J.cap<9 or s_fim()==2) and "Capítulo "..J.cap or "");tc:set((J.cap<9 or s_fim()==2) and J.titulo(J.cap) or "...") end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
+		solta();if vsv<2 then if vs>=.5 then local a=1-sm(.502,.512,vs)*(1-sm(.556,.60,vs));if a<1 then tc2:set((J.cap<9 or s_fim()==2) and J.nome_cap() or "");tc:set((J.cap<9 or s_fim()==2) and J.titulo(J.cap) or "...") end;tc:alfa(a);tc2:alfa(a) end end;if vs>=1 then vs=-1;guarda_folha();tc:alfa(1);tc2:alfa(1);J.folha=nil end end
 	pasta.Parent=ve and workspace or nil;if not ve then if tl.Enabled then tl.Enabled=false end;gato_vivo(0,false) end;if not ve then return end
 	if on then local m=J.tela=="capa" and 0 or 1;abr=abr<m and math.min(m,abr+d*1.15) or math.max(m,abr-d*1.15) end
 	if k<1 then k=math.min(1,k+d*1.5);if k>=1 then vira=false;monta() end end

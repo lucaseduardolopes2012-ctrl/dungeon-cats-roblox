@@ -6,7 +6,7 @@ local COR_T={cor("#ff8ac0"),cor("#7ad8ff"),cor("#a8f07a")}
 local MOV={{"s_fonte",0,-.9,0,1.35,1.35},{"s_lampiao",-3.1,-3.3,0,1.05,.35},{"s_lampiao",6.0,-3.1,0,1.05,.35},{"s_lampiao",-8.7,1.2,.4,1.05,.35},{"s_lampiao",8.7,1.2,-.4,1.05,.35},
 	{"s_banco",-3.3,-.7,1.1,1,.6},{"s_banco",3.3,-.7,-1.1,1,.6},{"o_armario",-8.4,-3.9,.45,.95,.95},{"o_espelho",-6.4,-4.5,.2,1,.6},{"o_arranhador",8.3,-3.7,-.4,1.05,.75},{"o_novelo",6.5,-4.5,.3,.9,.7},{"o_ursinho",8.9,-1.8,-.9,.8,.5},
 	{"s_flor",-1.7,-4.9,0,1,.4},{"s_flor",1.75,-4.9,.6,1,.4},{"o_vaso",-9,-1.4,.6,.9,.5}}
-local PT={{k="roupas",p=V(-6.6,-2.5),r=.95,t="Roupas",c=cor("#d08aff")},{k="gatos",p=V(6.6,-2.5),r=.95,t="Gatos",c=cor("#ffb04a")},{k=1,p=V(-5.4,2.9),r=1.45,t="Turma 1",c=COR_T[1]},{k=2,p=V(0,3.5),r=1.45,t="Turma 2",c=COR_T[2]},{k=3,p=V(5.4,2.9),r=1.45,t="Turma 3",c=COR_T[3]},{k="caixas",p=V(3.6,-3.55),r=.85,t="Caixinhas",c=cor("#ff8ac0")}}
+local PT={{k="roupas",p=V(-6.6,-2.5),r=.95,t="Roupas",c=cor("#d08aff")},{k="gatos",p=V(6.6,-2.5),r=.95,t="Gatos",c=cor("#ffb04a")},{k=1,p=V(-5.4,2.9),r=1.45,t="Turma 1",c=COR_T[1]},{k=2,p=V(0,3.5),r=1.6,t="Fuja do Aspirador",c=cor("#ff5a4a")},{k=3,p=V(5.4,2.9),r=1.45,t="Turma 2",c=COR_T[2]},{k="caixas",p=V(3.6,-3.55),r=.85,t="Caixinhas",c=cor("#ff8ac0")}}
 local rol={};local eu=0 -- quem está na praça, segundo o servidor
 local function roupa_ok(r) local o={};if type(r)=="table" then for l,q in r do if Da.ROUPA[q] and Da.ROUPA[q].s==l then o[l]=q end end end;return o end
 local function assina(g,r) local s=g;for _,l in {"cab","ros","pes","cos"} do s..="/"..(r[l] or "") end;return s end
@@ -21,10 +21,11 @@ function J.fundo()
 	P.av={p=V(0,-J.Z+.1),y=.75,t="Aventura",s="",c=cor("#ffe08a")};table.insert(P.rot,P.av);J.fil.praca(P)
 	local bp=V(2.5,-4.6);local b=J.gato("bigode",.95);table.insert(J.obs,{b=b,p=bp,r=.75,cx=false,sq=1,i=-1,fixo=true})
 	local k,ro=meu();P.as=assina(k,ro);table.insert(J.G,J.faz_gato(k,V(rnd:NextNumber(-2,2),1.5+rnd:NextNumber(0,.5)),ro));J.G[1].inv=0
+	local ab=J.boneco("mon","aspirador",.42);if ab then local p=V(-2.15,2.75);P.ab=ab;P.abp=p;ab:pose(p,0,.35);table.insert(P.obs,{p=p,r=.5}) end
 	RE:FireServer("praca",true,A.ficha())
 end
 local function larga(q) if q.b then q.b:some();q.b=nil end end
-function J.sai_praca() local P=J.pr;if not P then return end;J.pr=nil;for _,g in P.v do larga(g) end;J.fil.larga();RE:FireServer("praca",false) end
+function J.sai_praca() local P=J.pr;if not P then return end;J.pr=nil;if P.ab then P.ab:some() end;for _,g in P.v do larga(g) end;J.fil.larga();RE:FireServer("praca",false) end
 -- ---------- os outros
 local function falta(P,f) return f and P.v[f.i]==nil end
 function J.pr_recebe(q,a,b)
@@ -51,11 +52,12 @@ function J.passo_praca(d)
 	if anda then J.manda();if g.at~=Z0 then emote() end else g.mv=Z0 end;g.at=Z0;g.car=0
 	g.v=g.v:Lerp(U.lim(g.mv,1)*5.4,math.min(1,d*13));g.p+=g.v*d;if g.mv.Magnitude>.1 then g.ua=g.mv.Unit end
 	for _,o in P.obs do local w=g.p-o.p;local m=o.r+.38;if w.Magnitude<m then g.p=o.p+(w.Magnitude>.01 and w.Unit or V(0,1))*m end end;g.p=J.prende(J.empurra(g.p,.38),.35)
+	if P.ab then local w=g.p-P.abp;local a=math.atan2(w.X,w.Y);P.aa=U.lang(P.aa or .35,a,math.min(1,d*3));P.ab:pose(P.abp,.03*math.abs(math.sin(J.tt*3)),P.aa,nil,Vector3.new(1,1+.04*math.sin(J.tt*5),1)) end
 	outros(P,d);P.ta-=d;if P.ta<=0 then P.ta=.13;manda_pos(P,g) end
 	for i,q in PT do local dentro=(g.p-q.p).Magnitude<q.r;q.a.Rotation=J.tt*(dentro and 60 or 18)%360;q.u.Rotation=-J.tt*12%360;q.i.ImageTransparency=(dentro and .35 or .72)+.06*math.sin(J.tt*3+i) end
 	-- letreiros
 	P.rot[6].s=J.fil.caixas()>0 and "você tem "..J.fil.caixas().." para abrir" or "do Seu Bigode"
-	for i=3,5 do local q=A.no_po(PT[i].k);local _,t=A.no_po(PT[i].k);P.rot[i].s=q and q.q.." de 4, sai em "..math.ceil(t) or "pise para juntar";P.rot[i].y=q and 2.9 or .1 end
+	for i=3,5 do local q=A.no_po(PT[i].k);local _,t=A.no_po(PT[i].k);P.rot[i].s=q and q.q.." de 4, sai em "..math.ceil(t) or PT[i].k==2 and (J.sv.fug and "recorde "..J.fug.hora(J.sv.fug) or "1 a 4 gatos") or "pise para juntar";P.rot[i].y=q and 2.9 or .1 end
 	local po=J.sv.ponto;for i,q in PT do P.rot[i].some=P.em_==q.k end;P.av.s=po and "continuar, capítulo "..po.cap or "sozinho"
 	if J.fase~="praca" then return end
 	-- pisou em quê?
