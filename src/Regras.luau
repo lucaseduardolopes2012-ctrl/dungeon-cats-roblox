@@ -372,7 +372,7 @@ function J.estoura(o)
 end
 function J.abre_segredo(l) local q=J.sl.dir[l];q.oculta=false;J.poe_porta(l,J.mapa[q.c].t);J.portas(J.limpo);J.mapa[q.c].sabe=true;J.carimba("SEGREDO!");som("combo",0);J.puf(ponto(l),cor("#d8b0ff"),40,7,.8) end
 -- ---------- coisas no chão
-local EI={moeda=1.25,peixe=.7,chave=.5,bomba=.62,bau=.62,ped=.8,descer=1,pagina=.6};local RI={bau=.5,ped=.55,descer=.75}
+local EI={cx_simples=.62,cx_boa=.62,cx_ouro=.62,moeda=1.25,peixe=.7,chave=.5,bomba=.62,bau=.62,ped=.8,descer=1,pagina=.6};local RI={bau=.5,ped=.55,descer=.75}
 function J.poe_item(k,p,a,preco)
 	if k~="descer" and k~="ped" then p=prende(J.empurra(p,.32),.35) end;p=prende(p,.45);local b=J.boneco("item",k,EI[k]);b:pose(p,0,0)
 	table.insert(J.itens,{b=b,k=k,p=p,r=RI[k] or .36,t=rnd:NextNumber()*6,ad=(a and a~="") and a or nil,preco=preco or 0,esp=.35});J.puf(p,cor("#ffe07a"),6,2.5)
@@ -383,6 +383,7 @@ function J.pega(q)
 	if k=="moeda" then J.moedas+=1;J.sv.cofre+=1;som("moeda",-6) elseif k=="chave" then J.chaves+=1;som("moeda",-4,.8) elseif k=="bomba" then J.bombas+=1;som("moeda",-4,.6)
 	elseif k=="peixe" then if J.vidas>=J.vmax then return end;J.vidas=math.min(J.vmax,J.vidas+2);som("cura",-2,1.2);J.fala(q.p,"+2",cor("#ff9ac0"),1.2)
 	elseif k=="bau" then som("poder",-4);J.puf(q.p,cor("#ffe07a"),30,5);tira(J.itens,q);q.b:some();if rnd:NextNumber()<.22+.06*pl("sorte") then J.poe_item("ped",q.p,J.sorteia_ad()) else for _=1,ri(3,5) do J.poe_item(pega_{"moeda","moeda","moeda","chave","bomba","peixe"},q.p+fa(rnd:NextNumber()*TAU)*rr(.7,1.2)) end end;return
+	elseif string.sub(k,1,3)=="cx_" then J.fil.ganha_caixa(k);som("poder",-4,1.2);J.fala(q.p,"Caixinha!",cor("#ffe08a"),1.4);J.vibra()
 	elseif k=="ped" then g.seg=1.1;J.ganha(q.ad,q.p)
 	elseif k=="pagina" then J.sv.pag+=1;J.salva();som("pagina");som("poder",-6,.7);J.bilhete=J.sv.pag;J.bil_t=0
 	elseif k=="descer" then J.desceu();return end
@@ -414,8 +415,9 @@ function J.fim_sala()
 	if pl("almofada")>0 and J.vidas>0 and rnd:NextNumber()<.22*pl("almofada") and J.vidas<J.vmax then J.vidas+=1;som("cura",-4);J.fala(J.G[1].p,"+1",cor("#ff9ac0"),1.2) end
 	if J.sl.t=="boss" then
 		J.poe_item("descer",V(0,-J.Z*.35));J.poe_item("ped",V(-2.6,.2),J.sorteia_ad());J.poe_item("ped",V(2.6,.2),J.sorteia_ad());for i=0,1 do J.poe_item("peixe",V(i*1.6-.8,1.4)) end;for i=0,5 do J.poe_item("moeda",V(math.cos(i*1.05)*3.4,math.sin(i*1.05)*1.6)) end
-		J.sv.cofre+=8+2*math.min(J.cap,8);J.toca("m1");J.carimba("CAPÍTULO LIMPO!");J.vai(J.resgata);J.salva();return
+		J.poe_item(J.cap<4 and "cx_simples" or J.cap<7 and "cx_boa" or "cx_ouro",V(0,2.1));J.sv.cofre+=8+2*math.min(J.cap,8);J.toca("m1");J.carimba("CAPÍTULO LIMPO!");J.vai(J.resgata);J.salva();return
 	end
+	if rnd:NextNumber()<(J.sl.t=="dura" and .40 or .10) then J.poe_item(J.cap>=5 and rnd:NextNumber()<.35 and "cx_boa" or "cx_simples",p+V(-1.2,.5)) end
 	if J.sl.t=="dura" then J.poe_item("bau",p);J.poe_item("bau",p+V(1.3,0));return end
 	local u=rnd:NextNumber()-.04*pl("sorte");if u<.34 then for i=0,ri(1,3)-1 do J.poe_item("moeda",p+V(i*.55-.5,0)) end elseif u<.5 then J.poe_item("peixe",p) elseif u<.63 then J.poe_item("chave",p) elseif u<.76 then J.poe_item("bomba",p) elseif u<.85 then J.poe_item("bau",p) end
 end
@@ -550,6 +552,6 @@ function J.quadro(dr)
 		if J.fase=="jogo" then if am.cli then am.passo_mon(d) else passo_mon(d) end end;if J.fase=="jogo" then J.passo_golpes(d) end;if J.fase=="jogo" then passo_poc(d) end;if J.fase=="jogo" then am.passo(d) end;if J.fase=="jogo" then passo_tiros(d) end;if J.fase=="jogo" then passo_itens(d) end;if J.fase=="jogo" then passo_aju(d) end;if J.fase=="jogo" then am.portas(d) end
 	end
 	if J.fase=="jogo" then for i=#J.avs,1,-1 do local a=J.avs[i];if not a then continue end;a.t+=d;if a.x and a.x.k=="balao" then a.a.p=a.x.p end;a.n:quadro(math.min(1,a.t/a.T),a.a);if a.t>=a.T then a.n:some();tira(J.avs,a);a.f(a.a) end end end
-	if J.pr then J.passo_praca(d) end;J.passo_mortos(d);J.desenha(d)
+	if J.pr then J.passo_praca(d) end;J.passo_mortos(d);J.desenha(d);J.fil.passo(d)
 end
 end

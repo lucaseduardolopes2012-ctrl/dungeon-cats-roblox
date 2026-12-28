@@ -13,7 +13,7 @@ for g in C.USA do local n=0;for k in C.D.mapa[g] or {} do if string.sub(k,1,1)~=
 do
 	local fila,vi={},{};local function poe(x) if x and x~="" and not vi[x] then vi[x]=true;table.insert(fila,x) end end
 	local gb=MODELOS:FindFirstChild("g_bigode");if gb and gb:FindFirstChild("torso") then for n,id in IMG do if string.sub(n,1,2)=="v_" and C.D.vivas[n] then poe("rbxassetid://"..id) end end end
-	for n,id in IMG do if C.D.vivas[n] then poe("rbxassetid://"..id) end end
+	for n,id in IMG do if C.D.vivas[n] and string.sub(n,1,3)~="fo_" then poe("rbxassetid://"..id) end end
 	for _,n in {"chao","cap1","itens","objetos","g_caramelo","livro3d"} do local p=MODELOS:FindFirstChild(n);for _,o in p and p:GetChildren() or {} do vi[o]=true;table.insert(fila,o) end end
 	for _,p in MODELOS:GetChildren() do for _,o in p:GetChildren() do if not vi[o] then vi[o]=true;table.insert(fila,o) end end end
 	local tot=#fila;local feito,ativo=0,0;local i=1;local limite=os.clock()+150;local cam=workspace.CurrentCamera
@@ -32,7 +32,7 @@ local ok,sv=pcall(function() return pede:InvokeServer("salvo") end);if ok and ty
 for _,k in J.Da.ORD_GATOS do local on=J.Da.GATOS[k].onde or 0;if on>0 and not table.find(J.sv.gatos,k) and on<9 and J.sv.cap>on then table.insert(J.sv.gatos,k) end end;if not J.Da.GATOS[J.sv.gato] then J.sv.gato="caramelo" end
 local sujo=false;function J.salva() sujo=true end
 task.spawn(function() while true do task.wait(4);if sujo then sujo=false;ev:FireServer("salva",H:JSONEncode(J.sv)) end end end)
-require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Golpes"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J);require(RS:WaitForChild("Cine"))(J);require(RS:WaitForChild("Praca"))(J)
+require(RS:WaitForChild("Mente"))(J);require(RS:WaitForChild("Amigos"))(J);require(RS:WaitForChild("Vis"))(J);require(RS:WaitForChild("Golpes"))(J);require(RS:WaitForChild("Tela"))(J);require(RS:WaitForChild("Livro"))(J);require(RS:WaitForChild("Cine"))(J);require(RS:WaitForChild("Filhotes"))(J);require(RS:WaitForChild("Praca"))(J)
 _G.DC=J
 function J.pedecap() end -- agora vem tudo na telinha de espera
 J.MP:FireServer("oi");J.fundo();pcall(J.enche_golpes);pcall(J.prepara_livro);J.toca("m1");J.abre("capa");eu:SetAttribute("prog",1);task.delay(.5,function() eu:SetAttribute("carregou",true) end)

@@ -10,7 +10,7 @@ local function nome_ok(s) if type(s)~="string" then return "Um monstro" end;if N
 local function n_(x) return type(x)=="number" and x==x and math.abs(x)<1e6 and x or 0 end
 local function v_(x) return typeof(x)=="Vector2" and x.X==x.X and x.Y==x.Y and x or Z0 end
 local function conta_(t) local n=0;for _ in t do n+=1 end;return n end
-function A.ficha() return {g=J.sv.gato,r=J.sv.roupa[J.sv.gato] or {}} end
+function A.ficha() return {g=J.sv.gato,r=J.sv.roupa[J.sv.gato] or {},f=J.sv.seg or {},c=J.sv.mora or {}} end
 function A.diz_ficha() if A.eu>0 or J.pr then RE:FireServer("ficha",A.ficha()) end end
 function A.no_po(k) for _,q in A.tur do if q.po==k then return q,q.t>=0 and math.max(0,q.t-(os.clock()-A.tt0)) or -1 end end end -- turma que está no círculo k e quanto falta
 function A.np() return A.on and math.max(1,conta_(A.jog)) or 1 end
@@ -121,6 +121,7 @@ local function limpo_mapa() local m={};for c,q0 in J.mapa do local q=table.clone
 local function manda_boas(i) if not J.sl.t then return end;local L={};for _,x in J.mon do table.insert(L,conta(x)) end;manda(i,2,{limpo_mapa(),J.cap,A.run,J.aqui,A.ser,L,J.sl.t=="boss" and J.limpo});manda(i,1,{A.ser,false,{{"ad",{J.ad}}},false}) end
 RE.OnClientEvent:Connect(function(q,a,b,c)
 	if q=="tur" then A.tur=a;A.tt0=os.clock();if J.tela=="amigos" and not A.on and J.remonta then J.remonta() end;return end
+	if q=="cas" then if J.fil then J.fil.recebe(a,b) end;return end
 	if q=="prr" or q=="pp" then if J.pr_recebe then J.pr_recebe(q,a,b) end;return end
 	if q=="vai" then if A.sou() and not A.on then J.sv.ini=true;A.comeca(a==2 or a==0 and J.sv.pontom~=nil) end;return end
 	if q=="jog" then
