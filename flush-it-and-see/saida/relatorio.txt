@@ -1,11 +1,42 @@
 chave: 200 ativa 
+  ok sala_esgoto 129102195888675 Approved
+  ok sala_posto 135140080303232 Approved
+  ok sala_vovo 90629251336731 Approved
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":4}'
+publicar: 200 b'{"versionNumber":5}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-abrir ao publico: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
-visibilidade depois: PRIVATE
+cena vovo 140 pecas 128 KB
+  ERRO subir foto vovo 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto vovo 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto vovo 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ok foto vovo 95199907309784 Approved
+foto da cena vovo 95199907309784 418993
+cena posto 138 pecas 125 KB
+  ERRO subir foto posto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto posto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto posto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ok foto posto 87624123223228 Approved
+foto da cena posto 87624123223228 499131
+cena esgoto 168 pecas 145 KB
+  ERRO subir foto esgoto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto esgoto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto esgoto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ok foto esgoto 70776138069939 Approved
+foto da cena esgoto 70776138069939 526866
+cena vovo_canto 140 pecas 128 KB
+  ERRO subir foto vovo_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto vovo_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto vovo_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ok foto vovo_canto 140330453716987 Approved
+foto da cena vovo_canto 140330453716987 425373
+cena posto_canto 138 pecas 125 KB
+  ERRO subir foto posto_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto posto_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ERRO subir foto posto_canto 400 b'{\n  "code": "INVALID_ARGUMENT",\n  "message": "Creating Model from a model/x-rbxmx file is not supported yet."\n}'
+  ok foto posto_canto 85558609862192 Approved
+foto da cena posto_canto 85558609862192 606930
 LINK https://www.roblox.com/games/105464613238433

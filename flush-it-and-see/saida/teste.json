@@ -3,18 +3,21 @@
  "erro": null,
  "saida": [
   {
+   "sala_esgoto": "29/29 e_costela tam 113.4 62.7 7.4 quer 113.4 62.7 7.4 rot -0, -0, -1 sa sim tex nao",
    "nucleo": "ligou",
-   "objetos": 59,
-   "mapa": 268,
-   "privadas": "14/14 vovo tam 3.6 6.3 5.6 quer 3.6 6.3 5.6 rot -0, -0, -1 sa sim tex nao",
-   "renda": 9600000,
    "casa": "5/5 alavanca tam 1.1 0.5 0.6 quer 1.1 0.5 0.6 rot -0, -0, -1 sa sim tex nao",
-   "modelos": "feios 13 falta 0, privadas 14 falta 0, casa 5 falta 0, objetos 11 falta 0, itens 14 falta 0",
-   "espera": 1,
    "sala": "Trono Real",
-   "itens": "14/14 pedralava tam 2.3 2.2 2.4 quer 2.3 2.2 2.4 rot -0, -0, -1 sa sim tex nao",
+   "mapa": 166,
+   "objetos": 0,
    "feios": "13/13 pombo tam 3.0 5.0 4.6 quer 3.0 5.0 4.6 rot -0, -0, -1 sa sim tex nao",
-   "ok": true
+   "renda": 9600000,
+   "privadas": "14/14 vovo tam 3.6 6.3 5.6 quer 3.6 6.3 5.6 rot -0, -0, -1 sa sim tex nao",
+   "itens": "14/14 pedralava tam 2.3 2.2 2.4 quer 2.3 2.2 2.4 rot -0, -0, -1 sa sim tex nao",
+   "espera": 1,
+   "modelos": "privadas 14 falta 0, itens 14 falta 0, casa 5 falta 0, sala_vovo 24 falta 0, sala_posto 34 falta 0, feios 13 falta 0, sala_esgoto 29 falta 0",
+   "ok": true,
+   "sala_posto": "34/34 p_janela tam 16.0 12.8 3.2 quer 16.0 12.8 3.2 rot -0, -0, -1 sa sim tex nao",
+   "sala_vovo": "24/24 v_parede tam 20.8 46.0 4.0 quer 20.8 46.0 4.0 rot -0, -0, -1 sa sim tex nao"
   }
  ],
  "log": []

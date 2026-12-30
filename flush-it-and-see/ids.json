@@ -73,8 +73,10 @@
   "casa": 88940522763009,
   "feios": 112972786540221,
   "itens": 92029888873941,
-  "objetos": 87256769428855,
-  "privadas": 131174991448342
+  "privadas": 131174991448342,
+  "sala_esgoto": 129102195888675,
+  "sala_posto": 135140080303232,
+  "sala_vovo": 90629251336731
  },
  "nome": "Flush It and See",
  "sha": {
@@ -115,8 +117,10 @@
   "modelos/casa.glb": "201d10059d66aa96",
   "modelos/feios.glb": "14f1b4c28e47fdbb",
   "modelos/itens.glb": "d42e07f558bb94f3",
-  "modelos/objetos.glb": "86531e74ef742892",
   "modelos/privadas.glb": "474538783b2ab1a4",
+  "modelos/sala_esgoto.glb": "9b7199d4db12d7ce",
+  "modelos/sala_posto.glb": "107e3b934909035e",
+  "modelos/sala_vovo.glb": "82a70e1c520bcd12",
   "sons/baque.ogg": "501e355f20da0d9a",
   "sons/clique.ogg": "9b4e393eb5df8665",
   "sons/compra.ogg": "79f7fd2d0f6f3212",
