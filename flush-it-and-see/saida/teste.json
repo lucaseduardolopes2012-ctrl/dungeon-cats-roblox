@@ -23,7 +23,7 @@
    "extras": "4/4 x_presente tam 13.6 9.9 13.6 quer 13.6 9.9 13.6 rot -0, -0, -1 sa sim tex nao",
    "sala_casa": "18/18 c_grama tam 40.0 1.0 34.0 quer 40.0 1.0 34.0 rot -0, -0, -1 sa sim tex nao",
    "espera": 1,
-   "modelos": "sala_casa 18 falta 0, sala_vovo 24 falta 0, itens 14 falta 0, privadas 14 falta 0, sala_lava 32 falta 0, sala_rei 24 falta 0, casa 5 falta 0, sala_esgoto 29 falta 0, feios 13 falta 0, sala_gelo 15 falta 0, sala_espaco 56 falta 0, extras 4 falta 0, sala_posto 34 falta 0"
+   "modelos": "sala_vovo 24 falta 0, sala_esgoto 29 falta 0, casa 5 falta 0, sala_lava 32 falta 0, sala_espaco 56 falta 0, sala_posto 34 falta 0, extras 4 falta 0, sala_gelo 15 falta 0, feios 13 falta 0, sala_casa 18 falta 0, privadas 14 falta 0, itens 14 falta 0, sala_rei 24 falta 0"
   }
  ],
  "log": []

@@ -1,38 +1,10 @@
 chave: 200 ativa 
-  ok extras 122251720490989 Approved
-  ok ic_cadeado 82581755397568 Reviewing
-  ok ic_casinha 115397107053828 Reviewing
-  ok ic_missoes 91231556537515 Reviewing
-  ok ic_moeda 90920523422805 Reviewing
-  ok ic_porta_i 121236143874627 Reviewing
-  ok ic_presente 120707398996996 Reviewing
-  ok ic_privada_i 99697525887598 Reviewing
-  ok ic_sacola 100975643081062 Reviewing
-  ok sala_esgoto 104497059266687 Reviewing
-  ok sala_espaco 138509772572831 Reviewing
-  ok sala_gelo 107822210396853 Reviewing
-  ok sala_lava 95968833458839 Reviewing
-  ok sala_posto 126293645426405 Reviewing
-  ok sala_rei 85004791364641 Reviewing
-  ok sala_vovo 85157762434492 Reviewing
 licenca: 200 
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":10}'
+publicar: 200 b'{"versionNumber":11}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-cena vila 244 pecas 234 KB
-  ok foto vila 76777507354397 Approved
-foto da cena vila 76777507354397 454078
-cena vila_cima 244 pecas 234 KB
-  ok foto vila_cima 70896210870731 Approved
-foto da cena vila_cima 70896210870731 689217
-cena vila_casa 244 pecas 234 KB
-  ok foto vila_casa 138611155697868 Approved
-foto da cena vila_casa 138611155697868 517538
-cena vila_uso 244 pecas 234 KB
-  ok foto vila_uso 110215162024834 Approved
-foto da cena vila_uso 110215162024834 429877
 LINK https://www.roblox.com/games/105464613238433
