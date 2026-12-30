@@ -1,0 +1,26 @@
+name: Publicar Microwave a God
+on:
+  push:
+    branches: [microwave-a-god]
+    paths: ['microwave-a-god/**','.github/workflows/microwave-a-god.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: microwave-a-god
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY1 || secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
+        run: python3 microwave-a-god/publica.py
+      - name: Guardar relatorio
+        if: always()
+        run: |
+          git config user.name "microwave-a-god"; git config user.email "actions@users.noreply.github.com"
+          git add microwave-a-god/saida; [ -f microwave-a-god/ids.json ] && git add microwave-a-god/ids.json
+          git commit -m "relatorio da publicacao" || exit 0
+          git pull --rebase && git push
