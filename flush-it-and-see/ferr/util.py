@@ -22,3 +22,10 @@ def rosto(p,x,y,z,r,iris='k#3aa0ff',boca=True,bz=None,by=None,ang=16,larg=.20,bo
         bola(p,V3(s*(x+r*.95),y+r*.12,z-r*1.02),(r*.42,r*.16,r*.27),boch,eul(0,0,s*(ang+22)),2)
     if boca:
         bz=z-r*.85 if bz is None else bz;by=y-r*.22 if by is None else by;tubo(p,[(-larg,by+.05,bz+.06),(-larg*.5,by,bz-.05),(0,by-.01,bz+.02),(larg*.5,by,bz-.05),(larg,by+.05,bz+.06)],.032,'k#17122a',seg=6,n=15,rug=0)
+
+def cx(p,c,s,m,b=.12,M=None):caixa(p,c,s,m,M,b,meio=False)
+def moldura(p,z,h,prof,m,w,x0=0):cx(p,(x0,-prof/2,z),(w,prof,h),m,min(.25,h*.35))
+def portais(poe,arco,parede,porta): # saida no fundo com portas, entrada na frente. sala de 160, vao de 30
+    [poe(parede,x,160,0,0) for x in(-48,-28,28,48)];[poe(parede,x,0,0,180) for x in(-48,-28,28,48)];poe(arco,0,157.4);poe(arco,0,2.6,0,180);poe(porta,-15,160,0,0);poe(porta,15,160,0,180)
+def tira(p,C,larg,mat,esp=.12):tubo(p,C,larg,mat,seg=6,n=max(6,len(C)*3),rug=0,ach=esp)
+def estrela(p,c,r,mat,M,n=5,esp=.2):placa(p,[(math.cos(i*math.pi/n+1.5708)*(r if i%2==0 else r*.45),math.sin(i*math.pi/n+1.5708)*(r if i%2==0 else r*.45)) for i in range(2*n)],esp,c,M,mat)

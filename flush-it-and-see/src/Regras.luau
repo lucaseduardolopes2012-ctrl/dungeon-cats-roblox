@@ -29,7 +29,9 @@ M.SALAS={ -- hp, dano, ouro por derrota, sorte dos itens, nível de força recom
 }
 M.IT={papel={"Papel Higiênico","Toilet Paper"},dentadura={"Dentadura","Dentures"},lata={"Lata de Óleo","Oil Can"},pneu={"Pneu Velho","Old Tire"},espinha={"Espinha de Peixe","Fish Bone"},bota={"Bota Furada","Holey Boot"},picole={"Picolé Triste","Sad Popsicle"},patogelo={"Patinho Congelado","Frozen Ducky"},pimenta={"Pimenta Brava","Angry Pepper"},pedralava={"Pedra de Lava","Lava Rock"},meteoro={"Meteorito","Meteorite"},ovoalien={"Ovo Alien","Alien Egg"},coroa={"Coroa Perdida","Lost Crown"},papelouro={"Papel de Ouro","Golden Paper"}}
 M.ITS={};for i,s in M.SALAS do for j,k in s.it do M.ITS[k]={sala=i,m=j==1 and 1 or 1.5} end end
-M.L=172;M.W=116;M.CASA=136;M.VAGAS=8;M.OFF=8*3600;M.CHEFE=70 -- medidas do mapa e tempos
+M.L=168;M.W=112;M.CASA=136;M.VAGAS=8;M.OFF=8*3600;M.CHEFE=70 -- medidas do mapa e tempos
+function M.zs(i,y) return -(i-1)*M.L-8-y end -- profundidade dentro da sala i
+function M.alt(x,z) local y=-z-6*M.L-8;if y<112 then return 0 end;for k=2,0,-1 do if math.abs(x)<26-k*3 and math.abs(y-136-k*2.2)<20-k*2.5 then return k+1 end end;return 0 end -- degraus do trono
 -- vagas da estante: duas fileiras no lote (s = lado, x para dentro)
 function M.vaga(l,v) local s=l%2==1 and -1 or 1;local z=20+math.floor((l-1)/2)*31;local c=math.floor((v-1)/2);return s*(22+c*6.4),z+(v%2==1 and -9.6 or 9.6) end
 local function roda(L,u) local t=0;for _,x in L do t+=x.p end;u*=t;for i,x in L do u-=x.p;if u<=0 then return i end end;return #L end

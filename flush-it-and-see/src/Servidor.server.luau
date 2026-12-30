@@ -4,43 +4,30 @@ PL.CharacterAutoLoads=false
 local R=require(RS:WaitForChild("Regras"));local D=HS:JSONDecode(require(RS:WaitForChild("Dados")));local rn=math.random
 local function cria(cl,n) local e=Instance.new(cl);e.Name=n;e.Parent=RS;return e end
 local toque=cria("RemoteEvent","Toque");local aviso=cria("RemoteEvent","Aviso");local estado=cria("UnreliableRemoteEvent","Estado");local MOD=cria("Folder","Modelos")
-local Cu,Ci=Enum.PartType.Block,Enum.PartType.Cylinder;local rgb=Color3.fromRGB;local V=Vector3.new;local SP=Enum.Material.SmoothPlastic
--- ---------- mapa: chão e paredes em peças simples
+local rgb=Color3.fromRGB;local V=Vector3.new;local SP=Enum.Material.SmoothPlastic
+-- ---------- mapa: aqui só o que segura o jogador (invisível). O cenário é montado no cliente, sala por sala.
 local MAPA=Instance.new("Folder");MAPA.Name="Mapa";MAPA.Parent=workspace
-local function bloco(n,t,c,cor,mat,col) local p=Instance.new("Part");p.Name=n;p.Anchored=true;p.Size=t;p.CFrame=c;p.Color=cor;p.Material=mat or SP;p.TopSurface=Enum.SurfaceType.Smooth;p.BottomSurface=Enum.SurfaceType.Smooth;p.CanCollide=col~=false;p.CastShadow=false;p.Parent=MAPA;return p end
-local function azulejo(p,face,img,tam,cor) local id=D.ids.imagens[img];if not id then return end;local t=Instance.new("Texture");t.Texture="rbxassetid://"..id;t.Face=face;t.StudsPerTileU=tam;t.StudsPerTileV=tam;t.Color3=cor or rgb(255,255,255);t.Parent=p end
-local N=Enum.NormalId
-local TEMA={ -- chão, parede, topo, imagem do chão, da parede
-	casa={rgb(150,226,255),rgb(255,255,255),rgb(80,190,255),"piso","azulejo"},vovo={rgb(255,190,220),rgb(255,226,238),rgb(255,110,170),"piso","azulejo"},posto={rgb(196,180,140),rgb(228,206,150),rgb(230,70,60),"piso","azulejo"},
-	esgoto={rgb(96,120,80),rgb(104,128,86),rgb(120,220,60),"pedra","tijolo"},gelo={rgb(190,232,255),rgb(214,242,255),rgb(120,190,255),"gelo","azulejo"},lava={rgb(74,52,58),rgb(92,62,66),rgb(255,120,30),"pedra","tijolo"},
-	espaco={rgb(84,66,160),rgb(66,50,130),rgb(80,255,200),"piso","painel"},rei={rgb(255,220,120),rgb(200,40,70),rgb(255,200,50),"piso","azulejo"}}
-local W=R.W;local function sala(nome,z0,z1) -- z0 maior que z1
-	local T=TEMA[nome];local c=(z0+z1)/2;local l=z0-z1;local ch=bloco("Chao_"..nome,V(W,4,l),CFrame.new(0,-2,c),T[1]);azulejo(ch,N.Top,T[4],16)
-	for _,s in {-1,1} do local p=bloco("Parede",V(4,36,l),CFrame.new(s*(W/2+2),14,c),T[2]);azulejo(p,s<0 and N.Right or N.Left,T[5],18);bloco("Topo",V(6,2,l),CFrame.new(s*(W/2+2),33,c),T[3]);bloco("Rodape",V(1.2,2.4,l),CFrame.new(s*(W/2-.6),1.2,c),T[3],nil,false) end
-end
-sala("casa",R.CASA,0);do local T=TEMA.casa;local p=bloco("Fundo",V(W+8,36,4),CFrame.new(0,14,R.CASA+2),T[2]);azulejo(p,N.Front,T[5],18);bloco("Topo",V(W+8,2,6),CFrame.new(0,33,R.CASA+2),T[3]) end
-bloco("Linha",V(W,.3,1.6),CFrame.new(0,.1,0),rgb(255,60,80),Enum.Material.Neon,false)
-local ORD={};for i,S in R.SALAS do ORD[S.k]=i;local z0=-(i-1)*R.L;sala(S.k,z0,z0-R.L)
-	local T=TEMA[S.k];for _,s in {-1,1} do local p=bloco("Portal",V(W/2-17,36,4),CFrame.new(s*(W/4+8.5),14,z0),T[2]);azulejo(p,N.Back,T[5],18);azulejo(p,N.Front,T[5],18);bloco("Batente",V(3,24,6),CFrame.new(s*18.5,12,z0),T[3]) end
-	local a=bloco("Placa",V(40,9,5),CFrame.new(0,26.5,z0),T[3]);a:SetAttribute("sala",i);bloco("Cima",V(34,8,4),CFrame.new(0,34.5,z0),T[2]);bloco("Ninho",V(.4,34,34),CFrame.new(0,.12,z0-R.L+34)*CFrame.Angles(0,0,math.pi/2),T[3],nil,false).Shape=Ci end
-do local z=-7*R.L;bloco("Fim",V(W+8,36,4),CFrame.new(0,14,z-2),TEMA.rei[2]);bloco("Topo",V(W+8,2,6),CFrame.new(0,33,z-2),TEMA.rei[3]) end
-for _,s in {-1,1} do bloco("Teto",V(4,140,R.CASA+7*R.L+20),CFrame.new(s*(W/2+4),104,(R.CASA-7*R.L)/2),rgb(255,255,255)).Transparency=1 end;bloco("Tapa",V(W+8,140,4),CFrame.new(0,104,R.CASA+4),rgb(255,255,255)).Transparency=1
--- lotes: 4 de cada lado
-local LOTE={};for i=1,8 do local s=i%2==1 and -1 or 1;local z=20+math.floor((i-1)/2)*31;LOTE[i]={s=s,x=s*44,z=z};local b=bloco("Lote",V(38,.5,28),CFrame.new(s*37,.1,z),rgb(255,255,255));azulejo(b,N.Top,"piso",7,rgb(255,255,255));b:SetAttribute("lote",i);bloco("Borda",V(.8,1,28),CFrame.new(s*18,.5,z),rgb(255,200,60),nil,false);for _,q in {-14,14} do bloco("Borda",V(38,1,.8),CFrame.new(s*37,.5,z+q),rgb(255,200,60),nil,false) end
-	for v=1,R.VAGAS do local x,zz=R.vaga(i,v);bloco("Vaga",V(.7,4.4,4.4),CFrame.new(x,.6,zz)*CFrame.Angles(0,0,math.pi/2),rgb(90,200,255),nil,false).Shape=Ci end end
+local function bloco(n,t,c,cor,col) local p=Instance.new("Part");p.Name=n;p.Anchored=true;p.Size=t;p.CFrame=c;p.Color=cor or rgb(255,255,255);p.Material=SP;p.Transparency=cor and 0 or 1;p.TopSurface=Enum.SurfaceType.Smooth;p.BottomSurface=Enum.SurfaceType.Smooth;p.CanCollide=col~=false;p.CastShadow=false;p.Parent=MAPA;return p end
+local W=R.W;local TUN={casa=rgb(120,196,240),vovo=rgb(255,176,206),posto=rgb(196,120,76),esgoto=rgb(74,98,82),gelo=rgb(110,176,236),lava=rgb(74,60,96),espaco=rgb(78,70,140),rei=rgb(150,34,66)}
+local function caixas(L,z0) for _,q in L do bloco("Solido",V(q[6],q[8],q[7]),CFrame.new(q[1],0,z0-q[2])*CFrame.Angles(0,math.rad(q[3]),0)*CFrame.new(q[4],q[8]/2,-q[5])) end end
+local ant="casa";for i,S in R.SALAS do local g=-(i-1)*R.L;local lg=D.lug[S.k];local b=lg.b
+	bloco("Chao",V(W+8,4,R.L),CFrame.new(0,-1.85,g-R.L/2));for _,s in {-1,1} do bloco("Lado",V(4,170,R.L),CFrame.new(s*(b+2),80,g-R.L/2));bloco("Portao",V(W/2-15,60,13),CFrame.new(s*(W/4+7.5),30,g-4));bloco("Tunel",V(1,36,8),CFrame.new(s*15.5,18,g-4),TUN[ant]) end
+	bloco("Alto",V(W+8,120,13),CFrame.new(0,96,g-4));bloco("Tunel",V(32,1,8),CFrame.new(0,36.4,g-4),TUN[ant]);bloco("Tunel",V(31,.3,9),CFrame.new(0,.04,g-4),TUN[ant]);bloco("Tunel",V(W+6,1,8.6),CFrame.new(0,45.3,g-4),TUN[ant],false);caixas(lg.c,R.zs(i,0));ant=S.k end
+bloco("Fim",V(W+8,170,4),CFrame.new(0,80,-7*R.L-2));for k=0,2 do bloco("Degrau",V(52-k*6,1+k,40-k*5),CFrame.new(0,(1+k)/2+.02,R.zs(7,136+k*2.2))) end
+bloco("Chao",V(W+8,4,R.CASA+6),CFrame.new(0,-1.85,R.CASA/2+3));bloco("Fundo",V(W+8,170,4),CFrame.new(0,80,R.CASA+1));for _,s in {-1,1} do bloco("Lado",V(4,170,R.CASA+8),CFrame.new(s*(W/2+2),80,R.CASA/2)) end;caixas(D.lug.casa.c,R.CASA)
+local LOTE={};for i=1,8 do local s=i%2==1 and -1 or 1;local z=20+math.floor((i-1)/2)*31;LOTE[i]={s=s,x=s*44,z=z};local c=CFrame.new(s*38,0,z)*CFrame.Angles(0,math.rad(-s*90),0)
+	bloco("Lote",V(28,.7,38),c*CFrame.new(0,.28,1));bloco("Fundo",V(28,21,1.6),c*CFrame.new(0,10.5,-17));for _,q in {-1,1} do bloco("Lado",V(1.6,10.8,16.5),c*CFrame.new(q*13.6,5.4,-8.6));bloco("Lado",V(1.6,5,20.5),c*CFrame.new(q*13.6,2.5,9.4)) end;bloco("Vaso",V(5.4,7,7),c*CFrame.new(0,3.5,-6.6)) end
 -- ---------- modelos (o importador às vezes muda o nome: aceita o nome do pai também)
+local function limpo(n) return (string.gsub(string.gsub(n,"_Node.*$",""),"%.%d+$","")) end
 local function carrega(nome,id)
 	local m;for t=1,6 do local ok,e=pcall(function() m=IS:LoadAsset(id) end);if ok and m then break end;warn("CARGA",nome,t,e);task.wait(t) end
 	local pasta=Instance.new("Folder");pasta.Name=nome;local falta={}
-	if m then local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=string.gsub(string.gsub(n,"_Node.*$",""),"%.%d+$","");if D.mapa[nome].partes[k] and not r[k] then r[k]=p;break end end end end
-		for k,q in D.mapa[nome].partes do local p=r[k];if p then p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=nome~="objetos";p.Size=V(math.max(.05,q.s[1]),math.max(.05,q.s[3]),math.max(.05,q.s[2]));p.CFrame=CFrame.new(q.c[1],q.c[3],-q.c[2]);p.Parent=pasta else table.insert(falta,k) end end;m:Destroy() end
+	if m then local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=limpo(n);if D.mapa[nome].partes[k] and not r[k] then r[k]=p;break end end end end
+		for k,q in D.mapa[nome].partes do local p=r[k];if p then p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=not q.luz;p.Size=V(math.max(.05,q.s[1]),math.max(.05,q.s[3]),math.max(.05,q.s[2]));p.CFrame=CFrame.new(q.c[1],q.c[3],-q.c[2])
+			if q.luz then for _,x in p:GetChildren() do if x:IsA("SurfaceAppearance") then x:Destroy() end end;p.TextureID="";p.Material=Enum.Material.Neon;p.Color=Color3.fromHex(q.luz) end;p.Parent=pasta else table.insert(falta,k) end end;m:Destroy() end
 	if #falta>0 then warn("FALTOU",nome,table.concat(falta," ")) end;pasta:SetAttribute("falta",#falta);pasta.Parent=MOD
 end
-local function objeto(n,x,z,g,e) local o=MOD:FindFirstChild("objetos");local p=o and o:FindFirstChild(n);if not p then return end;local c=p:Clone();c.Size=p.Size*e;c.CFrame=CFrame.new(x,0,z)*CFrame.Angles(0,math.rad(g),0)*CFrame.new(p.Position*e);c.Parent=MAPA end
-local ENF={vovo={"banheira","pia","patao"},posto={"bomba","barril","bomba"},esgoto={"curva","cogumelao","barril"},gelo={"gelao","patao","gelao"},lava={"vulcaozinho","gelao","vulcaozinho"},espaco={"foguete","cogumelao","foguete"},rei={"pilar","pilar","banheira"}}
-task.spawn(function() local n,tot=0,0;for nome in D.mapa do tot+=1;task.spawn(function() if D.ids.modelos[nome] then carrega(nome,D.ids.modelos[nome]) else warn("SEM ID",nome) end;n+=1 end) end;while n<tot do task.wait(.1) end;MOD:SetAttribute("pronto",true)
-	local g=Random.new(5);for i,S in R.SALAS do local E=ENF[S.k];for q=1,8 do local s=q%2==1 and -1 or 1;local z=-(i-1)*R.L-14-math.floor((q-1)/2)*38-g:NextNumber(0,8);local k=E[(q-1)%3+1];if S.k=="lava" and k=="gelao" then k="vulcaozinho" end;objeto(k,s*(W/2-(k=="banheira" and 9 or 7)),z,-s*(90-g:NextNumber(-20,20)),g:NextNumber(1.1,1.7)) end end
-	objeto("patao",0,R.CASA-9,180,1.9);objeto("pia",-20,R.CASA-6,180,1.6);objeto("pia",20,R.CASA-6,180,1.6) end)
+task.spawn(function() local n,tot=0,0;for nome in D.mapa do tot+=1;task.spawn(function() if D.ids.modelos[nome] then local ok,e=pcall(carrega,nome,D.ids.modelos[nome]);if not ok then warn("CARGA",nome,e) end else warn("SEM ID",nome) end;n+=1 end) end;while n<tot do task.wait(.1) end;MOD:SetAttribute("pronto",true) end)
 -- ---------- jogadores
 local J={};local vagas={};local DS;pcall(function() DS=DSS:GetDataStore("descarga1") end)
 local function manda(p,k,...) aviso:FireClient(p,k,...) end;local function todos(k,...) aviso:FireAllClients(k,...) end
@@ -63,8 +50,8 @@ game:BindToClose(function() local n=0;for p in J do n+=1;task.spawn(function() s
 task.spawn(function() while true do task.wait(1);for p,j in J do local g=R.total(j.s);if g>0 then j.s.g+=g end;ficha(p);conta(p);j.sv=(j.sv or 0)+1;if j.sv>=90 then j.sv=0;task.spawn(salva,p) end end end end)
 -- ---------- privadas mutantes. est: 0 parada, 1 anda, 2 mira, 3 pula, 4 tonta
 local E={};local nid=0;local renasce={}
-local function lugar(i) return (rn()-.5)*(W-44),-(i-1)*R.L-26-rn()*(R.L-74) end
-local function poe(i,chefe,slot) local S=R.SALAS[i];nid+=1;local t=chefe and 6 or R.roda(R.TAM,rn());local e=chefe and 2.7 or R.TAM[t].e*1.05;local x,z=lugar(i);if chefe then x,z=0,-i*R.L+34 end;local hp=S.hp*(chefe and 16 or e);E[nid]={id=nid,i=i,t=t,e=e,x=x,z=z,hx=x,hz=z,hp=hp,max=hp,est=0,tm=rn()*2,quem={},chefe=chefe,slot=slot,av=0} end
+local function lugar(i) return (rn()-.5)*58,R.zs(i,26+rn()*88) end
+local function poe(i,chefe,slot) local S=R.SALAS[i];nid+=1;local t=chefe and 6 or R.roda(R.TAM,rn());local e=chefe and 2.7 or R.TAM[t].e*1.05;local x,z=lugar(i);if chefe then x,z=0,R.zs(i,134) end;local hp=S.hp*(chefe and 16 or e);E[nid]={id=nid,i=i,t=t,e=e,x=x,z=z,hx=x,hz=z,hp=hp,max=hp,est=0,tm=rn()*2,quem={},chefe=chefe,slot=slot,av=0} end
 for i in R.SALAS do for s=1,7 do poe(i,false,s) end;poe(i,true,0) end
 local function raiz(p) local c=p.Character;local r=c and c:FindFirstChild("HumanoidRootPart");local h=c and c:FindFirstChildOfClass("Humanoid");if r and h and h.Health>0 then return r,h end end
 local function salaDe(z) if z>=0 then return 0 end;return math.clamp(math.floor(-z/R.L)+1,1,7) end
@@ -80,15 +67,15 @@ local function golpe(p) local j=J[p];local t=os.clock();if t-j.bat<.26 then retu
 -- cérebro: só salas com gente
 local tick=0;RUN.Heartbeat:Connect(function(dt) tick+=dt;if tick<.1 then return end;dt=math.min(tick,.25);tick=0;local t=os.clock();local G={};local perto={}
 	for p,j in J do local r,h=raiz(p);if r then local z=r.Position.Z;local i=salaDe(z);if r.Position.Y<-25 then p.Character:PivotTo(CFrame.new(LOTE[j.v].s*12,5,LOTE[j.v].z)) end;table.insert(G,{p=p,r=r,h=h,x=r.Position.X,z=z,y=r.Position.Y,i=i});perto[p]=i;for q=math.max(1,i-1),math.min(7,i+1) do perto[q]=true end
-		if i>0 and not j.cine[i] then j.cine[i]=true;if i>j.s.sala then j.s.sala=i;j.imune=t+4.6;manda(p,"sala",i,true) else manda(p,"sala",i,false) end end end end
+		if i>0 and not j.cine[i] then j.cine[i]=true;if i>j.s.sala then j.s.sala=i;j.imune=t+2;manda(p,"sala",i,true) else manda(p,"sala",i,false) end end end end
 	for q=#renasce,1,-1 do local x=renasce[q];if t>=x.t then table.remove(renasce,q);poe(x.i,x.c,x.s) end end
 	for _,e in E do if perto[e.i] then local a,ad;for _,g in G do if g.i==e.i then local d=math.sqrt((g.x-e.x)^2+(g.z-e.z)^2);if not ad or d<ad then a,ad=g,d end end end;e.tm-=dt;local ve=(e.chefe and 9 or 13-2.2*e.e)
 		if e.est==4 then if e.tm<=0 then e.est=1;e.tm=.3 end
-		elseif e.est==3 then if e.tm<=0 then e.x,e.z=e.tx,e.tz;local raio=4.2+2.6*e.e;for _,g in G do if (g.x-e.x)^2+(g.z-e.z)^2<raio*raio and g.y<9 then machuca(g.p,g.h,e.i) end end;e.est=1;e.tm=e.chefe and .75 or 1.5 end
+		elseif e.est==3 then if e.tm<=0 then e.x,e.z=e.tx,e.tz;local raio=4.2+2.6*e.e;for _,g in G do if (g.x-e.x)^2+(g.z-e.z)^2<raio*raio and g.y<R.alt(g.x,g.z)+8.5 then machuca(g.p,g.h,e.i) end end;e.est=1;e.tm=e.chefe and .75 or 1.5 end
 		elseif e.est==2 then if e.tm<=0 then e.est=3;e.tm=.4 end
 		elseif a and ad<(e.chefe and 48 or 40) then e.est=1;local dx,dz=(a.x-e.x)/math.max(ad,.1),(a.z-e.z)/math.max(ad,.1);local alc=e.chefe and 26 or 13;if ad<alc and e.tm<=0 then e.est=2;e.tm=e.chefe and .85 or .7;local k=math.min(1,alc/math.max(ad,.1));e.tx,e.tz=e.x+(a.x-e.x)*k,e.z+(a.z-e.z)*k elseif ad>4+e.e*2 then e.x+=dx*ve*dt;e.z+=dz*ve*dt end
 		else e.est=0;local dx,dz=e.hx-e.x,e.hz-e.z;local m=math.sqrt(dx*dx+dz*dz);if m>4 then e.x+=dx/m*ve*.7*dt;e.z+=dz/m*ve*.7*dt;e.est=1 elseif e.tm<=0 and not e.chefe then e.tm=3+rn()*4;e.hx,e.hz=lugar(e.i) end end
-		local z0=-(e.i-1)*R.L;e.x=math.clamp(e.x,-W/2+8,W/2-8);e.z=math.clamp(e.z,z0-R.L+8,z0-10);if e.tx then e.tx=math.clamp(e.tx,-W/2+8,W/2-8);e.tz=math.clamp(e.tz,z0-R.L+8,z0-10) end end end
+		local za,zb=R.zs(e.i,148),R.zs(e.i,14);e.x=math.clamp(e.x,-32,32);e.z=math.clamp(e.z,za,zb);if e.tx then e.tx=math.clamp(e.tx,-32,32);e.tz=math.clamp(e.tz,za,zb) end end end
 	local f=function(x) return math.floor(x*10+.5)/10 end;local C={};for p in J do local i=perto[p];if i then for q=math.max(1,i-1),math.min(7,i+1) do if not C[q] then local L={};for _,e in E do if e.i==q then table.insert(L,{e.id,f(e.x),f(e.z),e.est,math.ceil(e.hp/e.max*100),f(e.e),e.chefe and 1 or 0,e.est>=2 and e.est<=3 and f(e.tx) or 0,e.est>=2 and e.est<=3 and f(e.tz) or 0}) end end;C[q]=L end;estado:FireClient(p,q,C[q]) end end end end)
 -- ---------- pedidos do jogador
 local function naCasa(p) local r=raiz(p);local j=J[p];if not r then return false end;local L=LOTE[j.v];return math.abs(r.Position.X-L.x)<34 and math.abs(r.Position.Z-L.z)<22 end
@@ -96,6 +83,6 @@ local P={};function P.bate(p) golpe(p) end
 function P.descarga(p) local j=J[p];local t=os.clock();if t-j.desc<4 or #j.mo==0 or not naCasa(p) then return end;j.desc=t;local L=j.mo;j.mo={};local b=R.bicho(R.sorte(L,j.s),rn);local novo=not j.s.D[b.k];local f,g=R.guarda(j.s,b);manda(p,"descarga",L,b,novo,R.renda(b),f,g);task.delay(4.4,function() if J[p]==j then mostra(p) end;local r=R.B[b.k].r;if r>=6 or b.t==5 or b.m==4 then todos("raro",p.DisplayName,b) end end);p:SetAttribute("mochila","");for o in J do if o~=p then manda(o,"outro",j.v,R.B[b.k].r) end end end
 function P.compra(p,q) if type(q)~="string" or not R.UP[q] then return end;local j=J[p];if R.compra(j.s,q) then if q=="ve" then local _,h=raiz(p);if h then h.WalkSpeed=R.veloc(j.s) end elseif q=="es" then mostra(p) end;manda(p,"comprou",q);conta(p) end end
 function P.casa(p) local j=J[p];local r=raiz(p);local t=os.clock();if not r or t-j.casa<1.5 then return end;if t-j.dano<3 then manda(p,"nao") return end;j.casa=t;local L=LOTE[j.v];p.Character:PivotTo(CFrame.new(L.s*14,4,L.z)*CFrame.Angles(0,-L.s*math.pi/2,0)) end
-function P.sala(p,i) local j=J[p];local r=raiz(p);local t=os.clock();if not r or type(i)~="number" or i~=i or t-j.casa<1.5 then return end;i=math.floor(i);if i<1 or i>math.max(1,j.s.sala) or r.Position.Z<0 then return end;j.casa=t;j.imune=t+2;p.Character:PivotTo(CFrame.new(0,4,-(i-1)*R.L-9)) end
-function P.pronto(p) local j=J[p];if j.pronto then return end;j.pronto=true;for _=1,60 do if raiz(p) then break end;task.wait(.25) end;if J[p]~=j then return end;conta(p);if not j.s.int then j.s.int=true;j.imune=os.clock()+14;manda(p,"abertura") elseif j.off then manda(p,"offline",j.off);j.off=nil end end
+function P.sala(p,i) local j=J[p];local r=raiz(p);local t=os.clock();if not r or type(i)~="number" or i~=i or t-j.casa<1.5 then return end;i=math.floor(i);if i<1 or i>math.max(1,j.s.sala) or r.Position.Z<0 then return end;j.casa=t;j.imune=t+2;p.Character:PivotTo(CFrame.new(0,4,R.zs(i,14))) end
+function P.pronto(p) local j=J[p];if j.pronto then return end;j.pronto=true;for _=1,60 do if raiz(p) then break end;task.wait(.25) end;if J[p]~=j then return end;conta(p);if not j.s.int then j.s.int=true;manda(p,"bemvindo") elseif j.off then manda(p,"offline",j.off);j.off=nil end end
 local cota={};toque.OnServerEvent:Connect(function(p,k,a) local t=os.clock();local c=cota[p];if not c or t-c[1]>1 then c={t,0};cota[p]=c end;c[2]+=1;if c[2]>25 or not J[p] or type(k)~="string" or not P[k] then return end;P[k](p,a) end);PL.PlayerRemoving:Connect(function(p) cota[p]=nil end)

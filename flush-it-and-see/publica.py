@@ -43,7 +43,7 @@ def monta(ids):
     def co(k,h):r=[int(h[i:i+2],16)/255 for i in (1,3,5)];return '<Color3 name="%s"><R>%f</R><G>%f</G><B>%f</B></Color3>'%(k,*r)
     cod=lambda s:'<ProtectedString name="Source"><![CDATA[%s]]></ProtectedString>'%s.replace(']]>',']] >');src=lambda f:cod(open(R+'src/'+f).read())
     mapa={f[:-5]:json.load(open(R+'modelos/'+f)) for f in sorted(os.listdir(R+'modelos')) if f.endswith('.json')}
-    dj=json.dumps(dict(mapa=mapa,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']=]' not in dj
+    dj=json.dumps(dict(lug=json.load(open(R+'lugares.json')),mapa=mapa,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']=]' not in dj
     L=it('Sky',st('Name','Ceu')+bo('CelestialBodiesShown',True)+'<int name="StarCount">3000</int>')+it('Atmosphere',st('Name','Ar')+fl('Density',.2)+fl('Offset',.2)+co('Color','#c8e6ff')+co('Decay','#ffe0b8')+fl('Glare',.1)+fl('Haze',.8))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.35)+fl('Size',22)+fl('Threshold',1.3))+it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',.18)+fl('Contrast',.08)+fl('Brightness',.02))
     x='<roblox version="4">'+it('Workspace',st('Name','Workspace')+bo('StreamingEnabled',False)+fl('Gravity',196.2)+fl('FallenPartsDestroyHeight',-200))+it('Lighting',st('Name','Lighting')+bo('GlobalShadows',True)+fl('ShadowSoftness',.3)+fl('Brightness',2.6)+fl('ExposureCompensation',.1)+fl('EnvironmentDiffuseScale',.5)+fl('EnvironmentSpecularScale',.4)+fl('GeographicLatitude',28)+st('TimeOfDay','14:00:00')+co('Ambient','#8a8aa8')+co('OutdoorAmbient','#9c9cb8'),L)
     x+=it('Players',st('Name','Players')+bo('CharacterAutoLoads',False)+'<int name="MaxPlayers">8</int>')+it('ReplicatedStorage',st('Name','ReplicatedStorage'),it('ModuleScript',st('Name','Dados')+cod('return [=[%s]=]'%dj))+''.join(it('ModuleScript',st('Name',q)+src(q+'.luau')) for q in MODS))
@@ -58,6 +58,10 @@ def teste(ids):
         if o.get('state') in ('COMPLETE','FAILED','CANCELLED'):break
     s,b=http('GET',API+'/cloud/v2/'+p+'/logs?maxPageSize=200');lg=[]
     for l in J(b).get('luauExecutionSessionTaskLogs',[]):lg+=l.get('messages',[])
+    rs=((o.get('output') or {}).get('results') or [{}])[0]
+    if isinstance(rs,dict) and rs.get('pecas'):
+        try:json.dump(json.loads(rs.pop('pecas')),open(R+'saida/pecas.json','w'))
+        except Exception as e:diz('pecas',repr(e))
     json.dump(dict(estado=o.get('state'),erro=o.get('error'),saida=(o.get('output') or {}).get('results'),log=lg),open(R+'saida/teste.json','w'),indent=1,ensure_ascii=False);diz('teste no Roblox:',o.get('state'),json.dumps(o.get('error'))[:400] if o.get('error') else '')
 def loja(ids,uid): # capas (na ordem) e icone da pagina do jogo
     if not os.path.isdir(R+'loja'):return
@@ -90,6 +94,7 @@ def main():
     try:ids=json.load(open(R+'ids.json'))
     except Exception:ids={}
     for k in ('modelos','imagens','sons','sha'):ids.setdefault(k,{})
+    for n in [n for n in ids['modelos'] if not os.path.exists(R+'modelos/'+n+'.glb')]:ids['modelos'].pop(n);ids['sha'].pop('modelos/'+n+'.glb',None)
     if SECO:ids['modelos']={f[:-5]:1 for f in os.listdir(R+'modelos') if f.endswith('.json')};print(len(monta(ids)),'bytes');return 0
     if not K:diz('FALTA A CHAVE no segredo ROBLOX_KEY');return 1
     s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '')
@@ -118,7 +123,7 @@ def main():
     if ids['sons'] or ids['imagens']:
         L=sorted(list(ids['sons'].values())+list(ids['imagens'].values()))
         for q in range(0,len(L),20):s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in L[q:q+20]])).encode(),{'Content-Type':'application/json-patch+json'});diz('licenca:',s,'' if s==200 else b[:200])
-    s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=Published'%(API,ids['universo'],ids['lugar']),monta(ids),{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300])
+    s,b=http('POST','%s/universes/v1/%s/places/%s/versions?versionType=%s'%(API,ids['universo'],ids['lugar'],'Saved' if os.path.exists(R+'rascunho.txt') else 'Published'),monta(ids),{'Content-Type':'application/xml'},t=300);diz('publicar:',s,b[:300])
     if s!=200:return 1
     teste(ids)
     for n,i in ids['modelos'].items():
@@ -127,6 +132,9 @@ def main():
             s,c=http('GET',u,chave=False)
             if s==200:open(R+'saida/foto_%s.png'%n,'wb').write(c)
     loja(ids,uid);abre(ids)
+    try:
+        import foto_cena;foto_cena.fotos(ids,R,uid,sobe,http,J,diz,API)
+    except Exception as e:diz('foto da cena falhou',repr(e)[:300])
     diz('LINK https://www.roblox.com/games/%s'%ids['lugar']);return 0
 if __name__=='__main__':
     r=1

@@ -6,7 +6,7 @@ def cx(p,c,s,m,b=.12,M=None):caixa(p,c,s,m,M,b,meio=False)
 def moldura(p,z,h,prof,m,w,x0=0): # friso corrido
     cx(p,(x0,-prof/2,z),(w,prof,h),m,min(.25,h*.35))
 def parede(): # modulo de 20: rodape, azulejo em relevo, friso, papel de parede, coroa
-    p=nova('v_parede');W=20.;cx(p,(0,.5,23),(W,1,46),CRE,.02);moldura(p,1.2,2.4,.9,BRC,W);moldura(p,2.7,.5,1.2,ROSE,W)
+    p=nova('v_parede');W=20.8;cx(p,(0,.5,23),(20.,1,46),CRE,.02);moldura(p,1.2,2.4,.9,BRC,W);moldura(p,2.7,.5,1.2,ROSE,W)
     for j in range(4):
         for i in range(5):
             x=-8+i*4;z=5.+j*3.9;cor=ROSA if (i+j)%2 else BRC;cx(p,(x,-.14,z),(3.78,.5,3.68),cor,.22)
@@ -33,8 +33,10 @@ def coluna():
 def arco(): # porta de entrada: arco com cortina de tampa e placa
     p=nova('v_arco');cx(p,(0,0,41),(60,3,10),CRE,.1)
     for s in(-1,1):cx(p,(s*17.5,0,18),(5,4.6,36),'madeira_v',.35);cx(p,(s*17.5,0,1.8),(6.2,5.8,3.6),'madeira_e',.4);cx(p,(s*17.5,-2.5,19),(2.6,.5,26),'madeira_e',.2);cx(p,(s*17.5,0,35.6),(6.4,6.0,1.6),DOU,.3)
-    for q in(-1,1):cx(p,(q*7.6,1.2,17.6),(14.8,1.2,35.2),'k#ffb6d0',.3);[cx(p,(q*7.6,.5,z),(10.6,.6,h),'k#ffd6e4',.4) for z,h in((9.5,13),(25.5,15))];bola(p,(q*1.6,-.2,17.5),(.95,.95,.95),DOU,None,2);[bola(p,(q*7.6,.2,z),(1.8,.3,2.2),ROSE,None,2) for z in(9.5,25.5)]
     cx(p,(0,0,38.6),(43,5.4,5.0),'madeira_v',.5);cx(p,(0,-2.9,38.6),(33,.7,3.4),'madeira_e',.3);tubo(p,[(-21,-.0,41.6),(-10,0,43.6),(0,0,47.2),(10,0,43.6),(21,0,41.6)],[.9,1.2,1.7,1.2,.9],'madeira_v',seg=10,n=24,rug=0);tor_=[(.001,.9),(1.6,.8),(2.6,.3),(2.9,-.2)];torno(p,(0,-1.2,45.0),tor_,DOU,eul(90),26);bola(p,(0,-2.0,45.0),(1.5,.7,1.5),'k#ff4a7a',None,2)
+def porta(): # uma folha, dobradica em x=0, igual dos dois lados
+    p=nova('v_porta');cx(p,(7.4,0,17.6),(14.8,1.2,35.2),'k#ffb6d0',.3)
+    for y in(-1,1):[cx(p,(7.4,y*.7,z),(10.6,.6,h),'k#ffd6e4',.4) for z,h in((9.5,13),(25.5,15))];bola(p,(13.4,y*1.4,17.5),(.95,.95,.95),DOU,None,2);[bola(p,(7.4,y*1.0,z),(1.8,.3,2.2),ROSE,None,2) for z in(9.5,25.5)]
 def penteadeira():
     p=nova('v_pente');cx(p,(0,0,10.6),(26,9.5,1.3),BRC,.4);cx(p,(0,0,9.7),(25,9,.7),DOU,.2)
     for s in(-1,1):
@@ -104,7 +106,20 @@ def piso():
         for j in range(3):
             x,y=(i-1)*L,(j-1)*L;q=L/2-.12;c=1.55;placa(p,[(q-c,-q),(q,-q+c),(q,q-c),(q-c,q),(-q+c,q),(-q,q-c),(-q,-q+c),(-q+c,-q)],.30,(x,y,.0),None or np.eye(3),BRC if (i+j)%2 else 'k#ffe2ec')
             r=1.52;placa(p,[(r,0),(0,r),(-r,0),(0,-r)],.30,(x+L/2-L*(i==2)*3 if 0 else x-L/2,y-L/2,.0),np.eye(3),ROSE)
-KIT=(parede,janela,coluna,arco,penteadeira,banheira_,armario,la,tapete,varal,lustre,quadro,gosma,rolo,piso)
+KIT=(parede,janela,coluna,arco,porta,penteadeira,banheira_,armario,la,tapete,varal,lustre,quadro,gosma,rolo,piso)
 def tudo():
     for f in KIT:f()
     return P
+
+def lugares():
+    L=[];poe=lambda n,x,y,z=0,g=0,e=1.:L.append([n,x,y,z,g,e]);W=112
+    [poe('v_piso',-48+i*24,12+j*24) for i in range(5) for j in range(7)]
+    for s in(-1,1):
+        for k in range(8):y=10+k*20;poe('v_parede',s*W/2,y,0,-s*90);(k%4==1) and poe('v_janela',s*(W/2-.1),y,0,-s*90)
+        [poe('v_coluna',s*(W/2-1.6),k*40,0,-s*90) for k in range(5)]
+        [poe('v_quadro',s*(W/2-1),y,31,-s*90,1.15) for y in((70,50.5,130) if s<0 else(70,130,10.5))]
+    portais(poe,'v_arco','v_parede','v_porta');[poe('v_coluna',s*30,158.4) for s in(-1,1)]
+    poe('v_pente',-49,72,0,90,1.12);poe('v_banco',-39,70,0,20,1.15);poe('v_banheira',42,66,0,-74,1.2);poe('v_estante',-51,112,0,90,1.15);poe('v_estante',51.5,28,0,-90,1.1);poe('v_la',-44,24,0,40,1.05);poe('v_rolo',47,103);poe('v_rolo',39,107,0,30);poe('v_rolo',43.5,104.5,6.9,12)
+    poe('v_tapete',0,60,.35,0,1.15);poe('v_tapete',0,132,.35,15,.9);poe('v_varal',0,62);poe('v_varal',0,112,0,180);[poe('v_lustre',x,y,5) for x,y in((-24,40),(24,40),(-24,92),(24,92))]
+    poe('v_gosma',-28,157,0,0,1.3);poe('v_gosma',30,157,0,0,1.2);poe('v_gosma',W/2-3,122,0,-90,1.1);return L
+SOLIDO=('v_pente','v_banheira','v_estante','v_la','v_rolo','v_banco');LUZ=[[x,33,y,'#ffbf7a',60,1.1] for x in(-24,24) for y in(40,92)]+[[s*49,27,y,'#ffc890',36,.8] for s in(-1,1) for y in(40,80,120)]+[[0,8,150,'#8affd0',40,1.2]]
