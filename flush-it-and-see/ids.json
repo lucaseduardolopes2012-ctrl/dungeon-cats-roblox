@@ -35,6 +35,39 @@
   "piso": 112437152218510,
   "tijolo": 121159961035963
  },
+ "loja": {
+  "_icon": "assets/115800983689020",
+  "_previews": [
+   {
+    "altText": "Flush It and See",
+    "asset": "assets/101288373133350"
+   },
+   {
+    "altText": "Flush It and See",
+    "asset": "assets/103164028733143"
+   },
+   {
+    "altText": "Flush It and See",
+    "asset": "assets/124990983388211"
+   }
+  ],
+  "capa1_fuga.jpg": {
+   "id": 101288373133350,
+   "sha": "dc840edb3b971e44"
+  },
+  "capa2_descarga.jpg": {
+   "id": 103164028733143,
+   "sha": "4ee75f5704b7acd8"
+  },
+  "capa3_chefe.jpg": {
+   "id": 124990983388211,
+   "sha": "5e2f076d43e90962"
+  },
+  "icone.png": {
+   "id": 115800983689020,
+   "sha": "3ab8b89fa07b5d53"
+  }
+ },
  "lugar": 105464613238433,
  "modelos": {
   "casa": 88940522763009,

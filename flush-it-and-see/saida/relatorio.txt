@@ -1,69 +1,17 @@
 chave: 200 ativa 
-  ok casa 88940522763009 Approved
-  ok feios 112972786540221 Approved
-  ok itens 92029888873941 Approved
-  ok objetos 87256769428855 Approved
-  ok privadas 131174991448342 Approved
-  ok azulejo 122824461399097 Reviewing
-  ok gelo 102836791140518 Reviewing
-  ok ic_bafao 137538465736485 Reviewing
-  ok ic_barata 129270722348531 Reviewing
-  ok ic_bota 108854416125075 Reviewing
-  ok ic_cano 125247364655721 Reviewing
-  ok ic_coco 73091554969034 Reviewing
-  ok ic_coroa 110160094557779 Reviewing
-  ok ic_dentadura 97463707185060 Reviewing
-  ok ic_desentupidor 113940011194136 Reviewing
-  ok ic_espinha 124308073871034 Reviewing
-  ok ic_lata 135324079651229 Reviewing
-  ok ic_lingua 103703252860325 Reviewing
-  ok ic_meleco 125981965977373 Reviewing
-  ok ic_meteoro 73897468818400 Reviewing
-  ok ic_mumia 134968216351095 Reviewing
-  ok ic_narigudo 138730217274345 Reviewing
-  ok ic_ovoalien 92746346112028 Reviewing
-  ok ic_papel 91787402188418 Reviewing
-  ok ic_papelouro 109189780419802 Reviewing
-  ok ic_patogelo 83960892161902 Reviewing
-  ok ic_pedralava 91032331723072 Reviewing
-  ok ic_peixe 103827674803788 Reviewing
-  ok ic_pezao 130943409050836 Reviewing
-  ok ic_picole 109732059894711 Reviewing
-  ok ic_pimenta 118156280138513 Reviewing
-  ok ic_pneu 103831775234733 Reviewing
-  ok ic_pombo 81891283914471 Reviewing
-  ok ic_ratao 108509177989967 Reviewing
-  ok ic_sapao 132792230126043 Reviewing
-  ok painel 95698921162020 Reviewing
-  ok pedra 71999895273567 Reviewing
-  ok piso 112437152218510 Reviewing
-  ok tijolo 121159961035963 Reviewing
-  ok baque 136049584320470 Reviewing
-  ok clique 114795339741569 Reviewing
-  ok compra 79458552308960 Reviewing
-  ok descarga 140316489980421 Reviewing
-  ok dor 97430909927906 Reviewing
-  ok estouro 114049791724866 Reviewing
-  ok gongo 126126900384469 Reviewing
-  ok moeda 94881998855151 Reviewing
-  ok morte 78293260910262 Reviewing
-  ok musica 128133159874143 Reviewing
-  ok nojo 88159564205295 Reviewing
-  ok pancada 86019141501112 Reviewing
-  ok plim 74094695922584 Reviewing
-  ok pulo 117296015501656 Reviewing
-  ok range 105765301754501 Reviewing
-  ok raro 140052457914729 Reviewing
-  ok rugido 98860857848569 Reviewing
-  ok secreto 108605366950393 Reviewing
-  ok soco 75356887792734 Reviewing
-  ok vento 84475088049714 Reviewing
-jogo novo 10797359992 105464613238433
-nome: 200 Flush It and See
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":2}'
+publicar: 200 b'{"versionNumber":3}'
 teste no Roblox: COMPLETE 
+  ok loja capa1_fuga 101288373133350 Reviewing
+  ok loja capa2_descarga 103164028733143 Reviewing
+  ok loja capa3_chefe 124990983388211 Reviewing
+  ok loja icone 115800983689020 Reviewing
+pagina do jogo, icon 200 {"path": "operations/e257f6fd-480c-4ebe-a2f3-4b1020863735", "operationId": "e257f6fd-480c-4ebe-a2f3-4b1020863735", "done": true, "response": {"path": "assets/105464613238433", "revisionId": "3", "revisionCreateTime": "2026-12-30T09:21:58.123Z", "assetId": "105464613238433", "displayName": "Flush It and See", "description": "The toilets went MUTANT! Grab your plunger, smash them, take what they drop, throw it in your toilet and FLUSH. Something ugly is coming out...\n\n- 7 rooms, from Grandma's B
+pagina do jogo, previews 200 {"path": "operations/09324179-51b9-49a6-bef0-445da94cd751", "operationId": "09324179-51b9-49a6-bef0-445da94cd751", "done": true, "response": {"path": "assets/105464613238433", "revisionId": "3", "revisionCreateTime": "2026-12-30T09:21:58.123Z", "assetId": "105464613238433", "displayName": "Flush It and See", "description": "The toilets went MUTANT! Grab your plunger, smash them, take what they drop, throw it in your toilet and FLUSH. Something ugly is coming out...\n\n- 7 rooms, from Grandma's B
+na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+abrir ao publico: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
+visibilidade depois: PRIVATE
 LINK https://www.roblox.com/games/105464613238433
