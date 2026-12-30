@@ -1,32 +1,35 @@
 chave: 200 ativa 
-  ok casa 129567814895780 Approved
-  ok feios 85705858984668 Approved
-  ok itens 120359706702944 Approved
-  ok privadas 78615299646292 Approved
-  ok sala_casa 121547986317181 Approved
-  ok sala_gelo 136510760973356 Approved
-  ok sala_posto 122909500731327 Approved
-  ok sala_vovo 97726334056905 Approved
+  ok sala_esgoto 106103246459121 Approved
+  ok sala_espaco 127850838569964 Approved
+  ok sala_gelo 129745942312949 Approved
+  ok sala_lava 112635378500719 Approved
+  ok sala_rei 129752782509423 Approved
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":7}'
+publicar: 200 b'{"versionNumber":8}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-cena vovo 140 pecas 129 KB
-  ok foto vovo 116388363373376 Approved
-foto da cena vovo 116388363373376 472700
-cena vila 240 pecas 231 KB
-  ok foto vila 80633444731217 Approved
-foto da cena vila 80633444731217 449768
-cena vila_cima 240 pecas 231 KB
-  ok foto vila_cima 135755883353244 Approved
-foto da cena vila_cima 135755883353244 687258
-cena vovo_canto 140 pecas 129 KB
-  ok foto vovo_canto 76233396335494 Approved
-foto da cena vovo_canto 76233396335494 544073
-cena vila_casa 240 pecas 231 KB
-  ok foto vila_casa 116401754486883 Approved
-foto da cena vila_casa 116401754486883 516014
+cena posto 138 pecas 125 KB
+  ok foto posto 75440884165949 Approved
+foto da cena posto 75440884165949 547884
+cena esgoto 168 pecas 145 KB
+  ok foto esgoto 123773853360455 Approved
+foto da cena esgoto 123773853360455 591996
+cena gelo 94 pecas 91 KB
+  ok foto gelo 98002153424199 Approved
+foto da cena gelo 98002153424199 483196
+cena lava 227 pecas 186 KB
+  ok foto lava 100829723244896 Approved
+foto da cena lava 100829723244896 467423
+cena espaco 282 pecas 221 KB
+  ok foto espaco 122044853954387 Approved
+foto da cena espaco 122044853954387 479367
+cena rei 186 pecas 160 KB
+  ok foto rei 86420822544482 Approved
+foto da cena rei 86420822544482 646536
+cena posto_canto 138 pecas 125 KB
+  ok foto posto_canto 72965688552424 Approved
+foto da cena posto_canto 72965688552424 694664
 LINK https://www.roblox.com/games/105464613238433

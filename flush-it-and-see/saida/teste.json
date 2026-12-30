@@ -3,14 +3,17 @@
  "erro": null,
  "saida": [
   {
-   "casa": "5/5 alavanca tam 1.1 0.5 0.6 quer 1.1 0.5 0.6 rot -0, -0, -1 sa sim tex nao",
-   "mapa": 179,
-   "objetos": 0,
    "sala": "Trono Real",
+   "sala_espaco": "56/56 s_parede_z3 tam 20.1 33.1 1.8 quer 20.1 33.1 1.8 rot -0, -0, -1 sa nao tex nao",
+   "nucleo": "ligou",
+   "sala_rei": "24/24 r_vitral_z3 tam 10.4 19.6 0.2 quer 10.4 19.6 0.2 rot -0, -0, -1 sa nao tex nao",
+   "sala_lava": "32/32 l_piso_z2 tam 24.0 0.9 24.0 quer 24.0 0.9 24.0 rot -0, -0, -1 sa nao tex nao",
+   "objetos": 0,
+   "mapa": 210,
    "sala_esgoto": "29/29 e_costela tam 113.4 62.7 7.4 quer 113.4 62.7 7.4 rot -0, -0, -1 sa sim tex nao",
    "sala_posto": "34/34 p_janela tam 16.0 12.8 3.2 quer 16.0 12.8 3.2 rot -0, -0, -1 sa sim tex nao",
    "ok": true,
-   "nucleo": "ligou",
+   "casa": "5/5 alavanca tam 1.1 0.5 0.6 quer 1.1 0.5 0.6 rot -0, -0, -1 sa sim tex nao",
    "feios": "13/13 pombo tam 3.0 5.0 4.6 quer 3.0 5.0 4.6 rot -0, -0, -1 sa sim tex nao",
    "privadas": "14/14 vovo tam 3.6 6.3 5.6 quer 3.6 6.3 5.6 rot -0, -0, -1 sa sim tex nao",
    "renda": 9600000,
@@ -19,7 +22,7 @@
    "sala_casa": "18/18 c_grama tam 40.0 1.0 34.0 quer 40.0 1.0 34.0 rot -0, -0, -1 sa sim tex nao",
    "itens": "14/14 pedralava tam 2.3 2.2 2.4 quer 2.3 2.2 2.4 rot -0, -0, -1 sa sim tex nao",
    "espera": 1,
-   "modelos": "sala_vovo 24 falta 0, sala_esgoto 29 falta 0, casa 5 falta 0, sala_gelo 15 falta 0, sala_posto 34 falta 0, itens 14 falta 0, privadas 14 falta 0, sala_casa 18 falta 0, feios 13 falta 0"
+   "modelos": "privadas 14 falta 0, sala_vovo 24 falta 0, itens 14 falta 0, feios 13 falta 0, sala_rei 24 falta 0, sala_posto 34 falta 0, sala_lava 32 falta 0, sala_casa 18 falta 0, sala_esgoto 29 falta 0, sala_espaco 56 falta 0, casa 5 falta 0, sala_gelo 15 falta 0"
   }
  ],
  "log": []
