@@ -9,9 +9,10 @@
    "sala_rei": "24/24 r_vitral_z3 tam 10.4 19.6 0.2 quer 10.4 19.6 0.2 rot -0, -0, -1 sa nao tex nao",
    "sala_lava": "32/32 l_piso_z2 tam 24.0 0.9 24.0 quer 24.0 0.9 24.0 rot -0, -0, -1 sa nao tex nao",
    "objetos": 0,
-   "mapa": 213,
+   "mapa": 217,
    "sala_esgoto": "29/29 e_costela tam 113.4 62.7 7.4 quer 113.4 62.7 7.4 rot -0, -0, -1 sa sim tex nao",
    "itens": "14/14 pedralava tam 2.3 2.2 2.4 quer 2.3 2.2 2.4 rot -0, -0, -1 sa sim tex nao",
+   "sala_vovo": "24/24 v_parede tam 20.8 46.0 4.0 quer 20.8 46.0 4.0 rot -0, -0, -1 sa sim tex nao",
    "sala_posto": "34/34 p_janela tam 16.0 12.8 3.2 quer 16.0 12.8 3.2 rot -0, -0, -1 sa sim tex nao",
    "ok": true,
    "casa": "5/5 alavanca tam 1.1 0.5 0.6 quer 1.1 0.5 0.6 rot -0, -0, -1 sa sim tex nao",
@@ -19,11 +20,11 @@
    "privadas": "14/14 vovo tam 3.6 6.3 5.6 quer 3.6 6.3 5.6 rot -0, -0, -1 sa sim tex nao",
    "renda": 9600000,
    "sala_gelo": "15/15 g_lustre_z2 tam 9.8 8.1 9.8 quer 9.8 8.1 9.8 rot -0, -0, -1 sa nao tex nao",
-   "sala_vovo": "24/24 v_parede tam 20.8 46.0 4.0 quer 20.8 46.0 4.0 rot -0, -0, -1 sa sim tex nao",
    "extras": "4/4 x_presente tam 13.6 9.9 13.6 quer 13.6 9.9 13.6 rot -0, -0, -1 sa sim tex nao",
    "sala_casa": "18/18 c_grama tam 40.0 1.0 34.0 quer 40.0 1.0 34.0 rot -0, -0, -1 sa sim tex nao",
+   "armas": "20/20 x_treino2 tam 9.9 11.8 7.3 quer 9.9 11.8 7.3 rot -0, -0, -1 sa sim tex nao",
    "espera": 1,
-   "modelos": "sala_vovo 24 falta 0, sala_esgoto 29 falta 0, casa 5 falta 0, sala_lava 32 falta 0, sala_espaco 56 falta 0, sala_posto 34 falta 0, extras 4 falta 0, sala_gelo 15 falta 0, feios 13 falta 0, sala_casa 18 falta 0, privadas 14 falta 0, itens 14 falta 0, sala_rei 24 falta 0"
+   "modelos": "privadas 14 falta 0, sala_rei 24 falta 0, sala_gelo 15 falta 0, sala_espaco 56 falta 0, sala_esgoto 29 falta 0, extras 4 falta 0, casa 5 falta 0, itens 14 falta 0, armas 20 falta 0, sala_casa 18 falta 0, sala_lava 32 falta 0, feios 13 falta 0, sala_vovo 24 falta 0, sala_posto 34 falta 0"
   }
  ],
  "log": []

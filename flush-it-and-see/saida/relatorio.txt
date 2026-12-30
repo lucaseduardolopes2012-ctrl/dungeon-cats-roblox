@@ -1,10 +1,34 @@
 chave: 200 ativa 
+  ok armas 129516429315540 Approved
+  ok ic_d1 95923024862812 Reviewing
+  ok ic_d2 108592305734093 Reviewing
+  ok ic_d3 120447313173888 Reviewing
+  ok ic_d4 115441574213084 Reviewing
+  ok ic_d5 107292546957155 Reviewing
+  ok ic_d6 86991211873117 Reviewing
+  ok ic_d7 93171239130659 Reviewing
+  ok ic_d8 76274522984282 Reviewing
 licenca: 200 
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":11}'
+publicar: 200 b'{"versionNumber":12}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+cena vila 248 pecas 238 KB
+  ok foto vila 114810394684008 Approved
+foto da cena vila 114810394684008 469070
+cena vila_cima 248 pecas 238 KB
+  ok foto vila_cima 119458267190004 Approved
+foto da cena vila_cima 119458267190004 696935
+cena vila_casa 248 pecas 238 KB
+  ok foto vila_casa 94737949596613 Approved
+foto da cena vila_casa 94737949596613 517548
+cena vila_uso 248 pecas 238 KB
+  ok foto vila_uso 77257661822193 Approved
+foto da cena vila_uso 77257661822193 429965
+cena vila_treino 264 pecas 251 KB
+  ok foto vila_treino 100333922732992 Approved
+foto da cena vila_treino 100333922732992 509249
 LINK https://www.roblox.com/games/105464613238433
