@@ -21,7 +21,7 @@ def desenha(guis,fundo,arq):
                 g=filho(n,'UIGradient');o=int(255*(1-bt));bx=[xx,yy,xx+ww,yy+hh]
                 if st and st['v'].get('ApplyStrokeMode')=='Border':t=st['v']['Thickness']*e2;d.rounded_rectangle([xx-t,yy-t,xx+ww+t,yy+hh+t],r+t,cor(st['v']['Color'])+(o,))
                 if g:
-                    A,B=g['v']['Color'];m=Image.new('L',im.size,0);ImageDraw.Draw(m).rounded_rectangle(bx,r,fill=o);gr=Image.new('RGBA',im.size)
+                    A,B=(g['v']['Color']+[[.4,.8,1]]*2)[:2] if g['v']['Color'][0] else ([.4,.8,1],[.9,.4,1]);m=Image.new('L',im.size,0);ImageDraw.Draw(m).rounded_rectangle(bx,r,fill=o);gr=Image.new('RGBA',im.size)
                     gd=ImageDraw.Draw(gr)
                     for i in range(int(hh)+1):t=i/max(hh,1);gd.line([(xx,yy+i),(xx+ww,yy+i)],fill=cor([A[k]+(B[k]-A[k])*t for k in range(3)])+(255,))
                     la.paste(gr,(0,0),m)
@@ -52,15 +52,19 @@ def desenha(guis,fundo,arq):
         u=filho(g,'UIScale');e=(u['v'].get('Scale',1) if u else 1)*Z
         for q in sorted(g['f'],key=lambda q:q['v'].get('ZIndex',1)):no(q,0,0,W,H,e)
     im.convert('RGB').save(arq,quality=90)
-def painel(guis,w):
+def painel(guis,w,h=0,tab=0):
     for g in guis:
         for q in g['f']:
             z=q['v'].get('Size');
-            if z and abs(z[1]-w)<1 and q['v'].get('ZIndex')==5:q['v']['Visible']=True
+            if z and abs(z[1]-w)<1 and (not h or abs(z[3]-h)<1) and q['v'].get('ZIndex')==5:
+                q['v']['Visible']=True
+                if tab:
+                    for i,a in enumerate([k for k in q['f'] if k['c']=='Frame' and k['v'].get('Size')==[1.0,0.0,1.0,-100.0]]):a['v']['Visible']=i==tab-1
     return guis
 if __name__=='__main__':
     T={}
     for l in open('/tmp/gui.txt'):_,n,j=l.split(' ',2);T.setdefault(n,[]).append(json.loads(j))
     for n,g in T.items():desenha(g,sys.argv[1] if len(sys.argv)>1 else None,'/tmp/tela_%s.jpg'%n);print(n)
     import copy
-    for w,n in((540,'loja'),(566,'bichos'),(576,'salas'),(520,'missoes'),(560,'premio')):desenha(painel(copy.deepcopy(T['e']),w),sys.argv[1] if len(sys.argv)>1 else None,'/tmp/tela_%s.jpg'%n)
+    F=sys.argv[1] if len(sys.argv)>1 else None
+    for n,a in dict(loja1=(560,314,1),loja2=(560,314,2),loja3=(560,314,3),bichos=(566,),salas=(576,),missoes=(520,),premio=(560,250)).items():desenha(painel(copy.deepcopy(T['d']),*a),F,'/tmp/tela_%s.jpg'%n)
