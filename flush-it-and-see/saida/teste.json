@@ -1,0 +1,17 @@
+{
+ "estado": "COMPLETE",
+ "erro": null,
+ "saida": [
+  {
+   "renda": 9600000,
+   "casa": "5/5 alavanca tam 1.1 0.5 0.6 quer 1.1 0.5 0.6 rot -0, -0, -1 sa sim tex nao",
+   "feios": "13/13 pombo tam 3.0 5.0 4.6 quer 3.0 5.0 4.6 rot -0, -0, -1 sa sim tex nao",
+   "objetos": "11/11 pilar tam 4.0 13.5 4.0 quer 4.0 13.5 4.0 rot -0, -0, -1 sa sim tex nao",
+   "ok": true,
+   "sala": "Trono Real",
+   "itens": "14/14 pedralava tam 2.3 2.2 2.4 quer 2.3 2.2 2.4 rot -0, -0, -1 sa sim tex nao",
+   "privadas": "14/14 vovo tam 3.6 6.3 5.6 quer 3.6 6.3 5.6 rot -0, -0, -1 sa sim tex nao"
+  }
+ ],
+ "log": []
+}
