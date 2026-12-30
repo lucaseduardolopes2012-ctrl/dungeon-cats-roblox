@@ -2,14 +2,8 @@ chave: 200 ativa
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":3}'
+publicar: 200 b'{"versionNumber":4}'
 teste no Roblox: COMPLETE 
-  ok loja capa1_fuga 101288373133350 Reviewing
-  ok loja capa2_descarga 103164028733143 Reviewing
-  ok loja capa3_chefe 124990983388211 Reviewing
-  ok loja icone 115800983689020 Reviewing
-pagina do jogo, icon 200 {"path": "operations/e257f6fd-480c-4ebe-a2f3-4b1020863735", "operationId": "e257f6fd-480c-4ebe-a2f3-4b1020863735", "done": true, "response": {"path": "assets/105464613238433", "revisionId": "3", "revisionCreateTime": "2026-12-30T09:21:58.123Z", "assetId": "105464613238433", "displayName": "Flush It and See", "description": "The toilets went MUTANT! Grab your plunger, smash them, take what they drop, throw it in your toilet and FLUSH. Something ugly is coming out...\n\n- 7 rooms, from Grandma's B
-pagina do jogo, previews 200 {"path": "operations/09324179-51b9-49a6-bef0-445da94cd751", "operationId": "09324179-51b9-49a6-bef0-445da94cd751", "done": true, "response": {"path": "assets/105464613238433", "revisionId": "3", "revisionCreateTime": "2026-12-30T09:21:58.123Z", "assetId": "105464613238433", "displayName": "Flush It and See", "description": "The toilets went MUTANT! Grab your plunger, smash them, take what they drop, throw it in your toilet and FLUSH. Something ugly is coming out...\n\n- 7 rooms, from Grandma's B
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 abrir ao publico: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
