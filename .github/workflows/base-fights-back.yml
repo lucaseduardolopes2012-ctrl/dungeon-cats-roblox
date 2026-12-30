@@ -1,0 +1,26 @@
+name: Publicar Our Base Fights Back
+on:
+  push:
+    branches: [our-base-fights-back]
+    paths: ['base-fights-back/**','.github/workflows/base-fights-back.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: base-fights-back
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
+        run: python3 base-fights-back/publica.py
+      - name: Guardar relatorio
+        if: always()
+        run: |
+          git config user.name "base-fights-back"; git config user.email "actions@users.noreply.github.com"
+          git add base-fights-back/saida; [ -f base-fights-back/ids.json ] && git add base-fights-back/ids.json
+          git commit -m "relatorio da publicacao" || exit 0
+          git pull --rebase && git push

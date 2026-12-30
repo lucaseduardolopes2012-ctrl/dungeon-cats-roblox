@@ -1,0 +1,6 @@
+-- solta as poses em texto, para filmar no Blender
+local P=require("../src/Poses");local function jn(v) local s={};for i,x in v do s[i]=string.format("%.4f",x) end;return "["..table.concat(s,",").."]" end
+local function sai(n,J) local s={};for k,v in J do table.insert(s,'"'..k..'":'..jn(v)) end;print('{"n":"'..n..'","J":{'..table.concat(s,",").."}}") end
+local B={fase="luta",est="livre",soco=""};local function g(n,t,x) local E=table.clone(B);for k,v in x do E[k]=v end;sai(n,P.gigante(E,t)) end;local function c(n,t,x) local E={fase="luta"};for k,v in x do E[k]=v end;sai(n,P.caranguejo(E,t)) end
+g("g_guarda",0,{});g("g_intro0",0,{fase="intro",ft=0});g("g_intro3",3,{fase="intro",ft=3});g("g_soco",1,{soco="rapido",st=.17});g("g_forte0",1,{carga=.8});g("g_forte",1,{soco="forte",st=.29});g("g_escudo",1,{def=1});g("g_fogo",1,{fogo=1});g("g_queda",1,{est="queda",et=.5,dur=1.45});g("g_esquiva",1,{est="esquiva",et=.3,dur=.62,dx=1,dz=0});g("g_anda",1,{vel=6,passo=1.2});g("g_casa",1,{est="casa",et=.85,dur=1.35})
+c("c_parado",0,{});c("c_martelo",1,{atq="martelo",fz="aviso",at=1.2,av=1.65});c("c_preso",1,{preso=1});c("c_investida",1,{atq="investida",fz="corre",at=.3,vel=9,passo=1});c("c_cracas",1,{atq="cracas",fz="solta",at=.1});c("c_tonto",1,{tonto=2})
