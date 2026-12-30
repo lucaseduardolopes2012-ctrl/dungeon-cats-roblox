@@ -26,6 +26,12 @@ def cena(M,MP,lug,de,para,fov):
 MT=lambda k,z=.35:[[k,12,2.6,45,-16,1.35],[k+'_t',12,2.6,45,-16,1.35],[k,-15,z,56,20,1.75],[k+'_t',-15,z,56,20,1.75],[k,0,z,136,0,2.9],[k+'_t',0,z,136,0,2.9]]
 FOTOS={k:dict(sala=k,de=[2.6,9.6,-8.5],para=[-.6,14,-60],fov=62,mais=MT(k,3.3 if k=='rei' else .35)) for k in('vovo','posto','esgoto','gelo','lava','espaco','rei')};FOTOS['vila']=dict(sala='casa',de=[7,16,-20],para=[-2,11,-90],fov=66);FOTOS['vila_cima']=dict(sala='casa',de=[-30,58,20],para=[2,0,-70],fov=62)
 for k,f in(('vovo',(-49,14,-82)),('posto',(49,14,-84))):FOTOS[k+'_canto']=dict(sala=k,de=[14 if f[0]<0 else -14,12,-44],para=list(f),fov=64,mais=MT(k))
+VAG=[]
+for i in range(8):
+    sd=-1 if i%2==0 else 1;y=136-(20+(i//2)*31);VAG+=[[n,sd*44,.72,y,-sd*90,1.72] for n in('casa','casa_t','alavanca','agua_c')]
+    for v in range(8):VAG.append(['c_vaga',sd*(22+(v//2)*6.4),.66,y+(-9.6 if v%2==0 else 9.6),0,1])
+    for v in range(5):VAG.append([('meleco','barata','ratao','pombo','peixe','sapao','pezao','lingua','narigudo','mumia','bafao','cano','coco')[(i*5+v)%13],sd*(22+(v//2)*6.4),2.32,y+(-9.6 if v%2==0 else 9.6),-sd*90,.9+.3*(v%3)])
+FOTOS['vila']['mais']=VAG;FOTOS['vila_cima']['mais']=VAG;FOTOS['vila_casa']=dict(sala='casa',de=[2,11,-83],para=[-44,4,-85.5],fov=62,mais=VAG)
 def fotos(ids,R,uid,sobe,http,J,diz,API):
     if not os.path.exists(R+'fotos.txt') or not os.path.exists(R+'saida/pecas.json'):return
     M=json.load(open(R+'saida/pecas.json'));MP={}

@@ -40,7 +40,7 @@
     5.6676
    ],
    "tri": 3568,
-   "tex": 512
+   "tex": 1024
   },
   "casa_t": {
    "de": "casa_t",
@@ -85,7 +85,7 @@
     0.1276
    ],
    "tri": 478,
-   "tex": 256
+   "tex": 512
   },
   "desentupidor": {
    "de": "desentupidor",

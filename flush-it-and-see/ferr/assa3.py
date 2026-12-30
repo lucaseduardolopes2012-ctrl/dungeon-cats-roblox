@@ -6,6 +6,7 @@ from mathutils import Vector
 mod,nome=sys.argv[1],sys.argv[2];M=importlib.import_module(mod);O=os.path.abspath(os.path.dirname(__file__)+'/..')+'/modelos/';os.makedirs(O,exist_ok=True);LIM=19000
 P=M.tudo();cena.limpa()
 class Q:pass
+PANO=('v_varal','r_bandeira','p_bandeiras')
 def corta(p): # tira o que nunca aparece; separa luz; divide se passar do limite
     V=np.vstack(p.V);b=BVHTree.FromPolygons(V.tolist(),p.F,epsilon=0);r=np.random.RandomState(1);D=r.normal(size=(18,3));D/=np.linalg.norm(D,axis=1)[:,None];ok=[];dup=[]
     for fi in range(len(p.F)): # olha dos dois lados: vira a face que ficou do avesso e dobra os panos finos
@@ -18,8 +19,8 @@ def corta(p): # tira o que nunca aparece; separa luz; divide se passar do limite
                     if d@m<0:d=-d
                     if d@m<.08:continue
                     if b.ray_cast(Vector(pt+m*.004),Vector(d),40.)[0] is None:v[sd]+=1
-        ok.append(max(v)>0)
-        if v[1]>v[0]*1.15:p.F[fi]=f[::-1]
+        ok.append(max(v)>0 or l>4. or p.nome in PANO) # face grande nunca some: pode estar so meio coberta
+        if v[1]>v[0]*1.15+2 and p.nome not in PANO:p.F[fi]=f[::-1]
         if min(v)>0 and p.mats[p.M[fi]] in ('pano','vela','alga','folha') and not getattr(p,'dobrado',0):dup.append(fi)
     if dup:
         o=p.n;V0=V;G0=np.vstack(p.G);T0=np.vstack(p.T);k=0;NV=[];NG=[];NT=[]
