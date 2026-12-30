@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Publicar
         env:
-          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY1 || secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
         run: python3 base-fights-back/publica.py
       - name: Guardar relatorio
         if: always()
