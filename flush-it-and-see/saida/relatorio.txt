@@ -1,31 +1,32 @@
 chave: 200 ativa 
-  ok casa 90931507195901 Approved
-  ok feios 123559062942733 Approved
-  ok itens 70924032590253 Approved
-  ok privadas 99275131626069 Approved
-  ok sala_esgoto 100700157054688 Approved
-  ok sala_posto 129527245426120 Approved
-  ok sala_vovo 125839526433766 Approved
+  ok casa 129567814895780 Approved
+  ok feios 85705858984668 Approved
+  ok itens 120359706702944 Approved
+  ok privadas 78615299646292 Approved
+  ok sala_casa 121547986317181 Approved
+  ok sala_gelo 136510760973356 Approved
+  ok sala_posto 122909500731327 Approved
+  ok sala_vovo 97726334056905 Approved
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":6}'
+publicar: 200 b'{"versionNumber":7}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/115800983689020","previews":[{"asset":"assets/101288373133350","altText":"Flush It and See"},{"asset":"assets/103164028733143","altText":"Flush It and See"},{"asset":"assets/124990983388211","altText":"Flush It and See"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 cena vovo 140 pecas 129 KB
-  ok foto vovo 95591638416740 Approved
-foto da cena vovo 95591638416740 483460
-cena posto 138 pecas 125 KB
-  ok foto posto 130733139312177 Approved
-foto da cena posto 130733139312177 555920
-cena esgoto 168 pecas 145 KB
-  ok foto esgoto 134140847180156 Approved
-foto da cena esgoto 134140847180156 594931
+  ok foto vovo 116388363373376 Approved
+foto da cena vovo 116388363373376 472700
+cena vila 240 pecas 231 KB
+  ok foto vila 80633444731217 Approved
+foto da cena vila 80633444731217 449768
+cena vila_cima 240 pecas 231 KB
+  ok foto vila_cima 135755883353244 Approved
+foto da cena vila_cima 135755883353244 687258
 cena vovo_canto 140 pecas 129 KB
-  ok foto vovo_canto 128459354376614 Approved
-foto da cena vovo_canto 128459354376614 554984
-cena posto_canto 138 pecas 125 KB
-  ok foto posto_canto 75572660368536 Approved
-foto da cena posto_canto 75572660368536 702572
+  ok foto vovo_canto 76233396335494 Approved
+foto da cena vovo_canto 76233396335494 544073
+cena vila_casa 240 pecas 231 KB
+  ok foto vila_casa 116401754486883 Approved
+foto da cena vila_casa 116401754486883 516014
 LINK https://www.roblox.com/games/105464613238433
