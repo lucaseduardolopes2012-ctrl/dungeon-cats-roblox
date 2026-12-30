@@ -1,0 +1,33 @@
+{
+ "estado": "COMPLETE",
+ "erro": null,
+ "saida": [
+  {
+   "luta": [
+    "vitoria",
+    62.13333333333237
+   ],
+   "gigante": {
+    "altura": 44.31403350830078,
+    "tem": 22,
+    "falta": [],
+    "proporcao_errada": 0,
+    "superficie": 22
+   },
+   "costa": {
+    "superficie": 19,
+    "tem": 19,
+    "falta": [],
+    "proporcao_errada": 0
+   },
+   "caranguejo": {
+    "altura": 44.98623275756836,
+    "tem": 32,
+    "falta": [],
+    "proporcao_errada": 0,
+    "superficie": 32
+   }
+  }
+ ],
+ "log": []
+}

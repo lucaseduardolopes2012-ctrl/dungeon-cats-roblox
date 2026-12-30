@@ -1,2 +1,49 @@
-chave: 401 None 
-A chave nao foi aceita
+chave: 200 ativa 
+  ok caranguejo 73735041248425 Approved
+  ok costa 108000905528126 Approved
+  ok gigante 125416749500780 Approved
+  ok cabeca 123074035787598 Reviewing
+  ok chefe 82896637509962 Reviewing
+  ok empurrao 117941609523519 Reviewing
+  ok escudo 80023944359583 Reviewing
+  ok esquiva 87502465906074 Reviewing
+  ok fogo 118798588366897 Reviewing
+  ok peca_casco 138174995242298 Reviewing
+  ok peca_garra 74752122874713 Reviewing
+  ok peca_lampada 123157471651458 Reviewing
+  ok pernas 138647839947055 Reviewing
+  ok punho 121896742763807 Reviewing
+  ok rosto 93919999352292 Reviewing
+  ok rugido 132662201776011 Reviewing
+  ok av_amarelo 105420133344167 Reviewing
+  ok av_azul 139536351218785 Reviewing
+  ok av_roxo 115207733420843 Reviewing
+  ok av_vermelho 101026669879338 Reviewing
+  ok cheia 120880068025292 Reviewing
+  ok clique 91222703303242 Reviewing
+  ok corrida 136491290215565 Reviewing
+  ok defesa 109573376791327 Reviewing
+  ok derrota 97840235856163 Reviewing
+  ok facho 139623623360046 Reviewing
+  ok fogo 116539481224490 Reviewing
+  ok gongo 98617712947353 Reviewing
+  ok madeira 105280558276360 Reviewing
+  ok noite 112691512424781 Reviewing
+  ok ops 89380721267425 Reviewing
+  ok pancada 121133458932540 Reviewing
+  ok passo 101897497452720 Reviewing
+  ok range 126384808157205 Reviewing
+  ok rugido 72767638868995 Reviewing
+  ok soco 136159438676126 Reviewing
+  ok terra 101862299886875 Reviewing
+  ok tiro 87122530797299 Reviewing
+  ok tonto 95786440792593 Reviewing
+  ok vento 99290093650433 Reviewing
+  ok vitoria 77290285324966 Reviewing
+jogo novo 10797297876 136507339412156
+nome: 200 Our Base Fights Back
+licenca dos sons: 200 
+licenca dos sons: 200 
+publicar: 200 b'{"versionNumber":2}'
+teste no Roblox: COMPLETE 
+LINK https://www.roblox.com/games/136507339412156
