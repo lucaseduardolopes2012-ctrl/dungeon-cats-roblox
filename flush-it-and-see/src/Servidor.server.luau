@@ -1,6 +1,6 @@
 -- servidor: dono de tudo. Mapa, privadas mutantes, golpes, drops, descarga, dinheiro e salvamento.
 local RS=game:GetService("ReplicatedStorage");local PL=game:GetService("Players");local IS=game:GetService("InsertService");local RUN=game:GetService("RunService");local HS=game:GetService("HttpService");local DSS=game:GetService("DataStoreService")
-PL.CharacterAutoLoads=false
+PL.CharacterAutoLoads=false;pcall(function() game:GetService("Lighting").LightingStyle=Enum.LightingStyle.Realistic end)
 local R=require(RS:WaitForChild("Regras"));local D=HS:JSONDecode(require(RS:WaitForChild("Dados")));local rn=math.random
 local function cria(cl,n) local e=Instance.new(cl);e.Name=n;e.Parent=RS;return e end
 local toque=cria("RemoteEvent","Toque");local aviso=cria("RemoteEvent","Aviso");local estado=cria("UnreliableRemoteEvent","Estado");local MOD=cria("Folder","Modelos")
@@ -19,12 +19,13 @@ local LOTE={};for i=1,8 do local s=i%2==1 and -1 or 1;local z=20+math.floor((i-1
 	bloco("Lote",V(28,.7,38),c*CFrame.new(0,.28,1));bloco("Fundo",V(28,21,1.6),c*CFrame.new(0,10.5,-17));for _,q in {-1,1} do bloco("Lado",V(1.6,10.8,16.5),c*CFrame.new(q*13.6,5.4,-8.6));bloco("Lado",V(1.6,5,20.5),c*CFrame.new(q*13.6,2.5,9.4)) end;bloco("Vaso",V(5.4,7,7),c*CFrame.new(0,3.5,-6.6)) end
 -- ---------- modelos (o importador às vezes muda o nome: aceita o nome do pai também)
 local function limpo(n) return (string.gsub(string.gsub(n,"_Node.*$",""),"%.%d+$","")) end
+local PANO={v_varal=1,v_janela=1,v_banheira=1,e_boca=1,l_cascata=1,r_bandeira=1,p_bandeiras=1}
 local function carrega(nome,id)
 	local m;for t=1,6 do local ok,e=pcall(function() m=IS:LoadAsset(id) end);if ok and m then break end;warn("CARGA",nome,t,e);task.wait(t) end
 	local pasta=Instance.new("Folder");pasta.Name=nome;local falta={}
 	if m then local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=limpo(n);if D.mapa[nome].partes[k] and not r[k] then r[k]=p;break end end end end
 		for k,q in D.mapa[nome].partes do local p=r[k];if p then p.Name=k;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=not q.luz;p.Size=V(math.max(.05,q.s[1]),math.max(.05,q.s[3]),math.max(.05,q.s[2]));p.CFrame=CFrame.new(q.c[1],q.c[3],-q.c[2])
-			if q.luz then for _,x in p:GetChildren() do if x:IsA("SurfaceAppearance") then x:Destroy() end end;p.TextureID="";p.Material=Enum.Material.Neon;p.Color=Color3.fromHex(q.luz) end;p.Parent=pasta else table.insert(falta,k) end end;m:Destroy() end
+			if q.luz then for _,x in p:GetChildren() do if x:IsA("SurfaceAppearance") then x:Destroy() end end;p.TextureID="";p.Material=Enum.Material.Neon;local c=Color3.fromHex(q.luz);p.Color=Color3.new(c.R^1.6*.95,c.G^1.6*.95,c.B^1.6*.95) end;if PANO[q.de] then p.DoubleSided=true end;p.Parent=pasta else table.insert(falta,k) end end;m:Destroy() end
 	if #falta>0 then warn("FALTOU",nome,table.concat(falta," ")) end;pasta:SetAttribute("falta",#falta);pasta.Parent=MOD
 end
 task.spawn(function() local n,tot=0,0;for nome in D.mapa do tot+=1;task.spawn(function() if D.ids.modelos[nome] then local ok,e=pcall(carrega,nome,D.ids.modelos[nome]);if not ok then warn("CARGA",nome,e) end else warn("SEM ID",nome) end;n+=1 end) end;while n<tot do task.wait(.1) end;MOD:SetAttribute("pronto",true) end)

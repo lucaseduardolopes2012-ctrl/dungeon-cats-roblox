@@ -1,5 +1,6 @@
 # fotos pelo olho do Roblox: monta a cena com as pecas ja enviadas, sobe como modelo com uma camera e pega a miniatura
 import json,math,os,time,uuid
+PANO=('v_varal','v_janela','v_banheira','e_boca','l_cascata','r_bandeira','p_bandeiras')
 def mul(a,b):return [[sum(a[i][k]*b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
 def ry(g):c,s=math.cos(g),math.sin(g);return [[c,0,s],[0,1,0],[-s,0,c]]
 def rx(g):c,s=math.cos(g),math.sin(g);return [[1,0,0],[0,c,-s],[0,s,c]]
@@ -15,7 +16,7 @@ def cena(M,MP,lug,de,para,fov):
         q=MP[k];m=M.get(k)
         if not m:return
         c=[q['c'][0]*e,q['c'][2]*e,-q['c'][1]*e];s=[max(.05,q['s'][0]),max(.05,q['s'][2]),max(.05,q['s'][1])];w=ap(r,c);n[0]+=2;lz=q.get('luz')
-        ex='<token name="Material">288</token><Color3uint8 name="Color3uint8">%d</Color3uint8>'%(0xFF000000+int(lz[1:],16)) if lz else ''
+        ex=('<token name="Material">288</token><Color3uint8 name="Color3uint8">%d</Color3uint8>'%(0xFF000000+sum(int(255*.95*(int(lz[i:i+2],16)/255)**1.6)<<(16-4*(i-1)) for i in(1,3,5))) if lz else '')+('<bool name="DoubleSided">true</bool>' if q['de'] in PANO else '')
         sa='' if lz else '<Item class="SurfaceAppearance" referent="P%d"><Properties>%s%s%s%s</Properties></Item>'%(n[0]+1,ct('ColorMap',m['c']),ct('NormalMap',m['n']),ct('RoughnessMap',m.get('r')),ct('MetalnessMap',m.get('t')))
         o.append('<Item class="MeshPart" referent="P%d"><Properties><string name="Name">%s</string><bool name="Anchored">true</bool>%s%s%s%s%s</Properties>%s</Item>'%(n[0],k,ex,cf('CFrame',[a+b for a,b in zip(p,w)],r),v3('size',[x*e for x in s]),v3('InitialSize',m['i']),ct('MeshId',m['m']),sa))
     for q in lug:
@@ -35,7 +36,7 @@ def fotos(ids,R,uid,sobe,http,J,diz,API):
         if q['sala'] not in open(R+'fotos.txt').read().split():continue
         if q['sala'] not in lug or not any(p.startswith(lug[q['sala']]['l'][0][0]) for p in M):continue
         x,n=cena(M,MP,lug[q['sala']]['l']+q.get('mais',[]),q['de'],q['para'],q['fov']);p=R+'saida/cena.rbxmx';open(p,'w').write(x);diz('cena',nome,n,'pecas',len(x)//1024,'KB')
-        i=sobe('foto '+nome,p,'Model','model/x-rbxmx',uid) or sobe('foto '+nome,p,'Model','model/x-rbxm',uid)
+        i=sobe('foto '+nome,p,'Model','model/x-rbxm',uid)
         if not i:continue
         for t in range(14):
             time.sleep(6);s,b=http('GET','https://thumbnails.roblox.com/v1/assets?assetIds=%s&returnPolicy=PlaceHolder&size=700x700&format=Png'%i,chave=False);d=(J(b).get('data') or [{}])[0]
