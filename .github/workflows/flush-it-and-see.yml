@@ -1,0 +1,26 @@
+name: Publicar Flush It and See
+on:
+  push:
+    branches: [flush-it-and-see]
+    paths: ['flush-it-and-see/**','.github/workflows/flush-it-and-see.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: flush-it-and-see
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY1 || secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
+        run: python3 flush-it-and-see/publica.py
+      - name: Guardar relatorio
+        if: always()
+        run: |
+          git config user.name "flush-it-and-see"; git config user.email "actions@users.noreply.github.com"
+          git add flush-it-and-see/saida; [ -f flush-it-and-see/ids.json ] && git add flush-it-and-see/ids.json
+          git commit -m "relatorio da publicacao" || exit 0
+          git pull --rebase && git push

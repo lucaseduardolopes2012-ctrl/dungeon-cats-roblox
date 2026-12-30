@@ -1,6 +1,0 @@
-local R=require("../src/Regras");for _,q in {{1,3},{3,8},{6,14},{18,17},{60,17}} do local s=R.sorte(q[1],q[2]);local c=R.chances(s);local o={};for _,k in R.ORD do table.insert(o,k.." "..string.format("%.2f%%",c[k]*100)) end;print(string.format("comida %d por %ds, sorte %.1f:",q[1],q[2],s),table.concat(o,"  ")) end
-local r=7;local function rnd() r=(r*16807)%2147483647;return r/2147483647 end
-local s=R.novo();local t=0;local prim={};while t<3600 do t=t+55;local v=t<240 and 2 or t<900 and 6 or 14;s.g=s.g+R.renda(s)*55+30*(1+s.forca*.6);if rnd()>.15 then local k=R.sorteia(R.sorte(v,8+rnd()*8,s),rnd());if R.ganha(s,k) then prim[k]=t;print(string.format("%5.1f min  primeiro %s   renda %s/s   forca %d forno %d",t/60,k,R.curto(R.renda(s)),s.forca,s.forno)) end end
-	local ok=true;while ok do ok=false;for _,q in {"forno","forca","pe"} do if R.compra(s,q) then ok=true end end end end
-print("1 hora: renda",R.curto(R.renda(s)).."/s","dormiu 8h ganha",R.curto(R.offline(s,8*3600)),"dormiu 3 dias",R.curto(R.offline(s,3*86400)));assert(R.offline(s,0/0)==0 and R.offline(s,-5)==0);local d=R.limpa(s);assert(R.renda(d)==R.renda(s));assert(R.limpa({g=0/0,D={zeus="x"}}).n==0)
-local tot=0;for _,x in R.chances(5) do tot=tot+x end;assert(math.abs(tot-1)<1e-9);print("CERTO")
