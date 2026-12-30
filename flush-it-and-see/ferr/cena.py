@@ -5,10 +5,11 @@ import colorsys
 class _C(dict):
     def __missing__(s,k): # material 'k#rrggbb': plastico colorido e brilhante
         if k[:2]=='s#':s[k]=(k[1:],k[1:],k[1:],(1,1),0,.6,0,0,0);return s[k] # 's#': cor lisa de anime
-        r,g,b=[int(k[i:i+2],16)/255 for i in (2,4,6)];h,l,v=colorsys.rgb_to_hls(r,g,b);f=lambda dl,ds,dh=0:'#%02x%02x%02x'%tuple(int(255*min(max(q,0),1)) for q in colorsys.hls_to_rgb((h+dh)%1,min(max(l*dl[0]+dl[1],0),1),min(v*ds,1)));s[k]=(f((.80,0),1.,-.015),k[1:],f((1.,.09),1.,.015),(1.2,1.2),.05,.35,.55,0,0);return s[k]
+        r,g,b=[int(k[i:i+2],16)/255 for i in (2,4,6)];h,l,v=colorsys.rgb_to_hls(r,g,b);f=lambda dl,ds,dh=0:'#%02x%02x%02x'%tuple(int(255*min(max(q,0),1)) for q in colorsys.hls_to_rgb((h+dh)%1,min(max(l*dl[0]+dl[1],0),1),min(v*ds,1)));s[k]=(f((.955,0),1.),k[1:],f((1.,.025),1.),(.5,.5),.02,.35,.45,0,0);return s[k]
 hx=lambda h:tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 if int(h[i:i+2],16)>10 else int(h[i:i+2],16)/255/12.92 for i in (1,3,5))+(1,)
 # nome: (escuro, medio, claro, veio(x,y), relevo, rugosidade, brilho do fio, musgo, emissao)
 CFG=_C(
+ madeira_v=('#7a4426','#a8683c','#cf9460',(.9,.10),.25,.5,.6,0,0),madeira_e=('#4a2618','#6e3c26','#96603e',(.9,.10),.25,.45,.6,0,0),croche=('#d8b8c8','#fff2f6','#ffffff',(5,5),.5,.9,.3,0,0),la_r=('#c02a5a','#f0508a','#ff9abc',(9,1.5),.7,.9,.3,0,0),la_a=('#2a6ab8','#58a4f0','#a8d4ff',(9,1.5),.7,.9,.3,0,0),luz_q=('#ffd89a','#ffeec4','#fffaf0',(1,1),0,.5,0,0,1.5),luz_j=('#a8dcff','#d8f2ff','#ffffff',(.3,.3),0,.5,0,0,1.5),
  luz_l=('#ff4a0a','#ff9a1e','#ffe06a',(1.2,1.2),0,.4,0,0,1.2),luz_v=('#1affb0','#7affd8','#e0fff6',(1,1),0,.3,0,0,1.2),
  luz_b=('#ffffff','#ffffff','#ffffff',(1,1),0,.3,0,0,1.1),luz_o=('#ffc42e','#ffe07a','#fff6c8',(1,1),0,.3,0,0,1.2),
  pele_z=('#b5714a','#d99a70','#f2c49c',(1.2,1.2),.10,.50,.25,0,0),cabelo_z=('#a9adbd','#e6e7ee','#ffffff',(12,1.2),.35,.55,.35,0,0),luz_raio=('#ffd23a','#fff3a8','#ffffff',(2,2),0,.2,0,0,2.6),
