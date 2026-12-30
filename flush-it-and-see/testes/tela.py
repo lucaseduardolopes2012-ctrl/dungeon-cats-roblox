@@ -63,4 +63,4 @@ if __name__=='__main__':
     for l in open('/tmp/gui.txt'):_,n,j=l.split(' ',2);T.setdefault(n,[]).append(json.loads(j))
     for n,g in T.items():desenha(g,sys.argv[1] if len(sys.argv)>1 else None,'/tmp/tela_%s.jpg'%n);print(n)
     import copy
-    for w,n in((500,'loja'),(560,'bichos')):desenha(painel(copy.deepcopy(T['e']),w),sys.argv[1] if len(sys.argv)>1 else None,'/tmp/tela_%s.jpg'%n)
+    for w,n in((540,'loja'),(566,'bichos'),(576,'salas'),(520,'missoes'),(560,'premio')):desenha(painel(copy.deepcopy(T['e']),w),sys.argv[1] if len(sys.argv)>1 else None,'/tmp/tela_%s.jpg'%n)

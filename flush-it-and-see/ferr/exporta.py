@@ -5,7 +5,7 @@ for k,m in S.items():
     M=importlib.import_module(m);L=[q for q in M.lugares() if not q[0].endswith('_porta') and q[0] not in('c_vaga',)];C=[];f=R+'modelos/sala_%s.json'%k
     if os.path.exists(f):
         P={}
-        for q in json.load(open(f))['partes'].values():
+        for q in list(json.load(open(f))['partes'].values())+(list(json.load(open(R+'modelos/extras.json'))['partes'].values()) if k=='casa' else []):
             a=[q['c'][i]-q['s'][i]/2 for i in range(3)];b=[q['c'][i]+q['s'][i]/2 for i in range(3)];o=P.setdefault(q['de'],[a,b]);o[0]=[min(x,y) for x,y in zip(o[0],a)];o[1]=[max(x,y) for x,y in zip(o[1],b)]
         for n,x,y,z,g,e in L:
             if n in M.SOLIDO:a,b=P[n];C.append([x,y,g]+[round(v,2) for v in((a[0]+b[0])/2*e,(a[1]+b[1])/2*e,(b[0]-a[0])*e*.86,(b[1]-a[1])*e*.86,b[2]*e)])

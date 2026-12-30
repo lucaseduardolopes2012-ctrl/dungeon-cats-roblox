@@ -32,6 +32,7 @@ for i in range(8):
     for v in range(8):VAG.append(['c_vaga',sd*(22+(v//2)*6.4),.66,y+(-9.6 if v%2==0 else 9.6),0,1])
     for v in range(5):VAG.append([('meleco','barata','ratao','pombo','peixe','sapao','pezao','lingua','narigudo','mumia','bafao','cano','coco')[(i*5+v)%13],sd*(22+(v//2)*6.4),2.32,y+(-9.6 if v%2==0 else 9.6),-sd*90,.9+.3*(v%3)])
 FOTOS['vila']['mais']=VAG;FOTOS['vila_cima']['mais']=VAG;FOTOS['vila_casa']=dict(sala='casa',de=[2,11,-83],para=[-44,4,-85.5],fov=62,mais=VAG)
+FOTOS['vila_uso']=dict(sala='casa',de=[3,13,-66],para=[-1,6,-100],fov=68,mais=VAG)
 def fotos(ids,R,uid,sobe,http,J,diz,API):
     if not os.path.exists(R+'fotos.txt') or not os.path.exists(R+'saida/pecas.json'):return
     M=json.load(open(R+'saida/pecas.json'));MP={}

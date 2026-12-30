@@ -43,16 +43,23 @@ function M.chances(q) local L,t={},0;for i,p in M.PESO do local w=p*q^((i-1)*M.E
 function M.bicho(q,rn) local C=M.chances(q);local u=rn();local r=#C;for i,c in C do u-=c;if u<=0 then r=i;break end end;local O={};for _,b in M.BICHOS do if b.r==r then table.insert(O,b.k) end end;return {k=O[math.min(#O,1+math.floor(rn()*#O))],t=roda(M.TAM,rn()),m=roda(M.MUT,rn())} end
 function M.renda(b) return M.B[b.k].g*M.TAM[b.t].m*M.MUT[b.m].m end
 function M.total(s) local r=0;for _,b in s.B do r+=M.renda(b) end;return r end
-function M.novo() return {g=0,fo=0,mo=0,ve=0,so=0,es=0,B={},D={},sala=0,n=0,int=false} end
+function M.novo() return {g=0,fo=0,mo=0,ve=0,so=0,es=0,B={},D={},sala=0,n=0,int=false,Q={},di=0,sq=0} end
 M.UP={fo={max=60,p=function(n) return math.floor(14*1.62^n) end},mo={max=7,p=function(n) return math.floor(60*5.2^n) end},ve={max=10,p=function(n) return math.floor(45*3.6^n) end},so={max=30,p=function(n) return math.floor(90*2.5^n) end},es={max=4,p=function(n) return math.floor(150*14^n) end}}
 function M.preco(q,s) local u=M.UP[q];if not u or s[q]>=u.max then return nil end;return u.p(s[q]) end
 function M.compra(s,q) local p=M.preco(q,s);if not p or s.g<p then return false end;s.g-=p;s[q]+=1;return true end
 function M.forca(n) return 9*1.225^n end;function M.cabe(s) return 3+s.mo end;function M.veloc(s) return 21+2*s.ve end;function M.lugares(s) return 4+s.es end
+function M.preco_v(b) return math.max(5,math.floor(M.renda(b)*60))+math.floor(b.a or 0) end -- venda: 1 minuto de renda + o que estava guardado
+-- missões: derrotar, chefe, descarga, item raro, bicho raro
+M.QS={{k="bate",a={12,20,30}},{k="desc",a={3,5,8}},{k="chefe",a={1,1,2}},{k="item",a={2,3,4}},{k="feio",a={1,2,3}}}
+function M.missao(s,rn) local tem={};for _,q in s.Q do tem[q.k]=true end;local L={};for i,q in M.QS do if not tem[q.k] and not (q.k=="chefe" and s.fo<4) then table.insert(L,q) end end;local q=L[math.min(#L,1+math.floor(rn()*#L))];local d=math.min(3,1+math.floor(rn()*3));local base=M.SALAS[math.clamp(s.sala,1,7)].ouro*22+M.total(s)*75;return {k=q.k,n=0,a=q.a[d],p=math.floor(base*(.8+.4*d)*(q.k=="chefe" and 1.6 or 1))+20} end
+function M.faz(s,k,x) for _,q in s.Q do if q.k==k and q.n<q.a then q.n=math.min(q.a,q.n+(x or 1)) end end end
+function M.diario(s,dia) return dia>s.di and (dia==s.di+1 and s.sq%7+1 or 1) or nil end -- qual dia da sequência pode pegar agora
+function M.premio(s,d) return math.floor((120+M.total(s)*240)*d) end
 -- guarda o bicho: se não cabe, o mais fraco é vendido (1 minuto de renda)
-function M.guarda(s,b) s.D[b.k]=(s.D[b.k] or 0)+1;s.n+=1;table.insert(s.B,b);table.sort(s.B,function(x,y) return M.renda(x)>M.renda(y) end);if #s.B>M.lugares(s) then local f=table.remove(s.B);local g=math.max(5,math.floor(M.renda(f)*60));s.g+=g;return f,g end;return nil,0 end
+function M.guarda(s,b) s.D[b.k]=(s.D[b.k] or 0)+1;s.n+=1;table.insert(s.B,b);table.sort(s.B,function(x,y) return M.renda(x)>M.renda(y) end);if #s.B>M.lugares(s) then local f=table.remove(s.B);local g=M.preco_v(f);s.g+=g;return f,g end;return nil,0 end
 function M.offline(s,seg) if type(seg)~="number" or seg~=seg or seg<60 then return 0 end;return math.floor(M.total(s)*math.min(seg,M.OFF)*.5) end
-function M.limpa(d) local s=M.novo();if type(d)~="table" then return s end;local function n(x,b) return type(x)=="number" and x==x and math.clamp(math.floor(x),0,b) or 0 end;s.g=n(d.g,1e15);for q,u in M.UP do s[q]=n(d[q],u.max) end;s.sala=n(d.sala,7);s.int=d.int==true
+function M.limpa(d) local s=M.novo();if type(d)~="table" then return s end;local function n(x,b) return type(x)=="number" and x==x and math.clamp(math.floor(x),0,b) or 0 end;s.g=n(d.g,1e15);for q,u in M.UP do s[q]=n(d[q],u.max) end;s.sala=n(d.sala,7);s.int=d.int==true;s.di=n(d.di,1e6);s.sq=n(d.sq,7);if type(d.Q)=="table" then for _,q in d.Q do local ok=false;if type(q)=="table" then for _,x in M.QS do ok=ok or x.k==q.k end end;if ok and #s.Q<3 then local a=math.max(1,n(q.a,50));table.insert(s.Q,{k=q.k,n=math.min(a,n(q.n,50)),a=a,p=n(q.p,1e14)}) end end end
 	if type(d.D)=="table" then for _,b in M.BICHOS do local q=n(d.D[b.k],1e6);if q>0 then s.D[b.k]=q;s.n+=q end end end
-	if type(d.B)=="table" then for _,b in d.B do if type(b)=="table" and M.B[b.k] and M.TAM[b.t] and M.MUT[b.m] and #s.B<M.lugares(s) then table.insert(s.B,{k=b.k,t=b.t,m=b.m}) end end end;return s end
+	if type(d.B)=="table" then for _,b in d.B do if type(b)=="table" and M.B[b.k] and M.TAM[b.t] and M.MUT[b.m] and #s.B<M.lugares(s) then table.insert(s.B,{k=b.k,t=b.t,m=b.m,a=n(b.a,1e15)}) end end end;return s end
 function M.curto(n) local L={"","K","M","B","T"};local i=1;while n>=1000 and i<5 do n/=1000;i+=1 end;if i==1 then return tostring(math.floor(n)) end;return string.format(n<10 and "%.2f" or n<100 and "%.1f" or "%.0f",n)..L[i] end
 return M

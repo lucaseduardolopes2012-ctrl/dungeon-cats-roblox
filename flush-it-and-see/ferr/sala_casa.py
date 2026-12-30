@@ -87,9 +87,10 @@ def lugares(): # no jogo z = 136 - y
         s=-1 if i%2==0 else 1;y=136-(20+(i//2)*31);poe('c_lote',s*38,y,.1,-s*90);poe('c_toldo',s*38,y,.1,-s*90);poe('c_placa',s*38,y,.1,-s*90)
         for v in range(8):poe('c_vaga',s*(22+(v//2)*6.4),y+(-9.6 if v%2==0 else 9.6),.6)
     poe('c_loja',0,-4,0,180);poe('c_album',-26,4.5,0,125,.72);poe('c_fonte',0,52,0,0,.72);[poe('c_poste',s*16.6,y,0,s*-90) for s in(-1,1) for y in(28,68,98,124)]
+    poe('x_missoes',-11.5,100.5,.1,62);poe('x_ranking',11.5,100.5,.1,-62);poe('x_presente',0,82,.1,0,.8)
     [poe('c_muro',s*57.5,10+k*20,0,-s*90) for s in(-1,1) for k in range(7)];[poe('c_muro',x,-1,0,180) for x in(-47,-27,27,47)];poe('c_portal',0,138);[poe('c_muro',s*x,137.4) for s in(-1,1) for x in(34,54)]
     for x,y,e in((-66,10,1.2),(68,30,1.4),(-70,58,1.5),(66,76,1.2),(-68,104,1.3),(70,122,1.5),(-36,-10,1.1),(38,-12,1.3)):poe('c_arvore',x,y,0,x*3,e)
     [poe('c_casinha',x,y,0,g_,1.4) for x,y,g_ in((-84,34,90),(86,54,-90),(-86,84,90),(86,100,-90),(-30,-30,180),(34,-32,180))];[poe('c_morro',x,y,-6,g_,1.2) for x,y,g_ in((-124,30,90),(-124,100,90),(126,40,-90),(126,110,-90),(-50,-74,180),(50,-74,180))];return L
-SOLIDO=('c_fonte','c_loja','c_album')
+SOLIDO=('x_missoes','x_ranking','x_presente','c_fonte','c_loja','c_album')
 LUZ=[];CEU=('#9ad4ff',.75,4.6,'#fff0cc')
 CAM=dict(jogo=((3,28,11),(-2,90,14),22),cima=((-40,-26,64),(2,70,0),28),canto=((8,100,11),(-40,78,8),24),outro=((4,86,11),(-6,10,13),22))

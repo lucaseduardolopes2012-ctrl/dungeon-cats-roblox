@@ -1,7 +1,11 @@
 import sys,math,bpy,cena,numpy as np
 from mathutils import Matrix,Vector
-cena.limpa();import coisas,feios,util
-for f in coisas.ITENS+(coisas.desentupidor,)+feios.LISTA:f()
+cena.limpa()
+import coisas,feios,util
+NOVO='menu' in sys.argv
+if NOVO:import extras;extras.icones()
+else:
+    for f in coisas.ITENS+(coisas.desentupidor,)+feios.LISTA:f()
 O=cena.monta(util.P);cena.estudio(chao=False,forca=1.);S=bpy.context.scene;S.render.film_transparent=True;S.view_settings.exposure=.15;S.world.node_tree.nodes['Background'].inputs[0].default_value=cena.hx('#e4ecff')
 for o in bpy.data.objects:
     if o.type=='LIGHT':o.data.energy*=.10;o.location*=.38
