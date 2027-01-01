@@ -16,14 +16,15 @@ R.COR={
 }
 -- o que sai de dentro das pecas que VOCE corta
 R.REC={
- {n={"Gelatina","Jelly"},p=0,c={"#7fe9ff","#c8f7ff","#39c6ff"}},
+ {n={"Carne","Flesh"},p=0,c={"#c40d26","#e8243c","#8f0717"}},
  {n={"Morango","Strawberry"},p=150,c={"#ff4f7b","#ff9db8","#ffd6e2"}},
  {n={"Slime","Slime"},p=300,c={"#8cff3a","#d0ff8a","#46d61c"},m="Neon"},
  {n={"Chocolate","Chocolate"},p=500,c={"#6b3a1c","#a8683a","#f4e0c4"}},
  {n={"Arco-íris","Rainbow"},p=900,c={"#ff4f5e","#ffb52e","#fff04a","#5ee04a","#4ab6ff","#b46bff"}},
  {n={"Lava","Lava"},p=1400,c={"#ff7a1a","#ffd23a","#ff3b1a"},m="Neon"},
+ {n={"Gelatina","Jelly"},p=150,c={"#7fe9ff","#c8f7ff","#39c6ff"}},
  {n={"Galáxia","Galaxy"},p=2200,c={"#5a2bff","#ff4ad8","#2bd4ff","#ffffff"},m="Neon"},
 }
-function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#7fe9ff");return o end
+function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#c40d26");return o end
 function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false} end
 return R
