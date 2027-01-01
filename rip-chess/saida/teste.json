@@ -3,14 +3,14 @@
  "erro": null,
  "saida": [
   {
-   "mapa": 1133,
+   "mapa": 1118,
    "cenas": [
-    "b x p quadros 267 ms/quadro 0.24 pecas 212 erro nil",
-    "r x n quadros 282 ms/quadro 0.24 pecas 209 erro nil",
-    "p x r quadros 245 ms/quadro 0.25 pecas 205 erro nil",
-    "k x q quadros 274 ms/quadro 0.24 pecas 217 erro nil",
-    "n x b quadros 275 ms/quadro 0.24 pecas 227 erro nil",
-    "q x k quadros 317 ms/quadro 0.20 pecas 221 erro nil"
+    "b x p quadros 267 ms/quadro 0.20 pecas 212 erro nil",
+    "r x n quadros 282 ms/quadro 0.20 pecas 209 erro nil",
+    "p x r quadros 245 ms/quadro 0.19 pecas 205 erro nil",
+    "k x q quadros 274 ms/quadro 0.19 pecas 217 erro nil",
+    "n x b quadros 275 ms/quadro 0.19 pecas 227 erro nil",
+    "q x k quadros 317 ms/quadro 0.17 pecas 221 erro nil"
    ],
    "ok": true,
    "nucleo": "ligou",
@@ -19,19 +19,20 @@
     "fecha ok",
     "robo ok",
     "moedas ok",
-    "estado ok minha true jg b cine false ocup true lado w stat Sua vez! Toca numa peça sua",
+    "palco 890",
+    "estado ok minha true jg b cine false ocup true lado w stat ",
     "camera ok -27.0 14.1 23.2 fov 48",
     "toque ok",
     "seleciona ok",
-    "depois ok minha true jg b cine true ocup true lado w stat ",
-    "cenas 7 ok",
+    "depois ok minha true jg b cine false ocup true lado w stat Vez do rival",
+    "cenas 4 ok",
     "fim ok",
-    "pedidos 43 ok",
+    "pedidos 32 ok",
     "tela com 313 ok"
    ],
    "bot": "Bot sentado true y 3.7",
-   "espera": 8,
-   "modelos": "mundo 39 falta 0, praca 31 falta 0, magia 14 falta 0, p_p 22 falta 0, p_n 20 falta 0, p_r 22 falta 0, p_q 25 falta 0, y_r 26 falta 0, p_b 25 falta 0, x_r 32 falta 0, p_k 22 falta 0, y_k 30 falta 0, uso 27 falta 0, y_b 30 falta 0, y_p 28 falta 0, x_p 34 falta 0, y_q 33 falta 0, x_n 35 falta 0, y_n 30 falta 0, x_q 38 falta 0, x_k 34 falta 0, x_b 36 falta 0",
+   "espera": 7,
+   "modelos": "mundo 39 falta 0, praca 31 falta 0, magia 14 falta 0, p_n 20 falta 0, p_p 22 falta 0, p_q 25 falta 0, p_r 22 falta 0, y_r 26 falta 0, p_k 22 falta 0, x_r 32 falta 0, y_n 30 falta 0, p_b 25 falta 0, y_k 30 falta 0, y_p 28 falta 0, x_p 34 falta 0, uso 27 falta 0, x_n 35 falta 0, x_k 34 falta 0, y_b 30 falta 0, y_q 33 falta 0, x_q 38 falta 0, x_b 36 falta 0",
    "robos": "mesa1 jogo 64 lances, mesa2 jogo 65 lances"
   }
  ],
