@@ -111,7 +111,7 @@ function C.novo(W)
 		local function trava() B.med=1;B.boca=2;B.tr=0;B.vesgo=1;B.olx=0;B.oly=.4;B.sy=1;B.pisca=false end
 		-- sofrimento: olho esbugalha, espreme, procura ajuda, chora e grita
 		local dorX;local function olhoP(i) local o=B.ol.L[i];local F=B.ol.F;if dorX then for _,g in dorX.G do for _,q in g.olho do if q==o and g.on then return (dorX.cf(g)*CF(F.dx*o.s,F.y,F.z+F.r*.4)).Position end end end;return nil end;return B.vivo and B.pt(V3(F.dx*o.s,F.y-B.cy,F.z+F.r*.4)) or nil end
-		local LAG=cor("#45b4ff");local function lagrima(f) for i=1,2 do local p=olhoP(i);if p then local v=V3((i==1 and -1 or 1)*rnd(1.5,5),rnd(3,7),rnd(2,5))*(f or 1);local z=rnd(.16,.32);magia("bola",LAG,.6,function(k) local t=k*.6;return CF(p+v*t-V3(0,15*t*t,0)),V3(z,z*1.7,z),.05+k*k*.5 end) end end end
+		local LAG=cor("#45b4ff");local function lagrima(f) for i=1,2 do local p=olhoP(i);if p then local v=V3((i==1 and -1 or 1)*rnd(1.5,5),rnd(3,7),rnd(2,5))*(f or 1);local z=rnd(.16,.32);magia("bola",LAG,.6,function(k) local t=k*.6;return CF(p+v*t-V3(0,15*t*t,0)),V3(z,z*1.7,z),.05+k*k*.5 end,"j") end end end
 		local tl,tg,fim_=0,0,false;cada[#cada+1]=function(dt) if fim_ then return end;local D=dorX and dorX.dor or B.pav or 0;if D<=0 then return end;local t=S.agora;tl-=dt;tg-=dt;if tl<=0 then tl=dorX and .07 or .16;lagrima(D) end
 			if dorX then B.med=1;B.raiva=-.6;B.olx=math.sin(t*5.1)*.8;B.oly=math.sin(t*3.3)*.55;B.vesgo=math.sin(t*2.2)>.3 and -.8 or .5;B.pi=math.sin(t*3.9)>.62 and .8 or 0;if tg<=0 then tg=rnd(.55,.95);W.som("grito",.55,GR*rnd(.85,1.3)) end
 			else B.med=.45+.3*math.sin(t*4);B.raiva=-.5;B.olx=math.sin(t*3.4)*.7;B.oly=.55+.3*math.sin(t*2.1);if tg<=0 then tg=rnd(.6,.9);W.som("susto",.35,GR*rnd(1,1.3)) end end end
