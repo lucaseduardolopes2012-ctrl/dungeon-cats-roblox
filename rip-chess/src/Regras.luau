@@ -1,5 +1,6 @@
 local R={}
-R.MESAS={{x=-34,z=30},{x=34,z=30},{x=-34,z=-30},{x=34,z=-30}};R.ALT=3.2;R.TEMPO=75
+R.E=.28;R.ALT=3 -- escala do tabuleiro e altura do tampo
+R.MESAS={{x=-27,z=14},{x=27,z=14},{x=-27,z=-20},{x=27,z=-20},{x=-20,z=44},{x=20,z=44}};R.CAD=7.1;R.TEMPO=75
 R.VAL={p=5,n=12,b=12,r=20,q=40,k=0};R.GANHA={[1]=40,[2]=90,[3]=180,pvp=200};R.EMPATE=25
 R.NIVEL={{"Fácil","Easy"},{"Médio","Medium"},{"Difícil","Hard"}}
 -- a corpo, b base, c detalhe, o enfeite, g pedra
