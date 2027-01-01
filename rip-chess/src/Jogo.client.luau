@@ -42,7 +42,6 @@ local pFim=painel(560,330,"");local fSub=texto("",26,hx"#5a3a8a",{Size=UO(520,36
 -- cinema
 local bar={};for i=1,2 do bar[i]=N("Frame",{BackgroundColor3=Color3.new(),AnchorPoint=Vector2.new(0,i==1 and 0 or 1),Position=US(0,i==1 and 0 or 1),Size=U2(1,0,0,0),ZIndex=5},RAIZ) end;local cl=N("Frame",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Size=US(1,1),ZIndex=6},RAIZ);local nomeG=texto("",64,LAR,{AnchorPoint=Vector2.new(.5,.5),Position=US(.5,.8),Size=US(.9,.14),TextScaled=true,ZIndex=7,TextTransparency=1});N("UIStroke",{Color=ROXO,Thickness=5,Transparency=1,Name="S"},nomeG);nomeG.Parent=RAIZ;
 local GOLPE={p={"Faca na Cara","Face Carver"},n={"Casco Esmagador","Hoof Crusher"},b={"Lâmina Sagrada","Holy Blade"},r={"Serra de Canhão","Saw Cannon"},q={"Mil Cortes","Thousand Cuts"},k={"Tesoura Real","Royal Scissors"}}
-local CCf=N("ColorCorrectionEffect",{Name="Corte",Enabled=true},LI)
 -- ---------- pecas do tabuleiro
 local function q3(t) return V3(t[1],t[2],t[3]) end;local PECA={};for no,mp in D.mapa do for k,q in mp do PECA[k]={de=no,c=q3(q.c),s=q3(q.s)} end end
 local function molde(k) local q=PECA[k];local g=q and MOD:FindFirstChild(q.de);return g and g:FindFirstChild(k) end
@@ -99,10 +98,9 @@ local pronto_=false;local function estoca() local NM={};for n,q in PECA do local
 	for i,q in NM do local n=q[2];local p=novaPeca(n);if p then ESTQ[n]=ESTQ[n] or {};local t=p.Size;p.Size=t*.004;p.CFrame=cam.CFrame*CF((i%20-10)*.5,(i%7-3)*.5,-28);lote[#lote+1]={p,t,n} end;if i%10==0 then esfria(lote);lote={};RUN.Heartbeat:Wait() end end;esfria(lote)
 	for _,k in {"faisca","gota","po","fumaca","estouro","brilho"} do Ef.emite(k,(cam.CFrame*CF(0,0,-28)).Position,1,Color3.new(1,1,1),.01) end
 	local L={};for _,x in Ef.sons do L[#L+1]=x end;pcall(function() game:GetService("ContentProvider"):PreloadAsync(L) end);pronto_=true end
-local function tela(t,a,b,c) if t=="barras" then for i=1,2 do TS:Create(bar[i],TweenInfo.new(.15),{Size=U2(1,0,a and .05 or 0,0)}):Play() end;TS:Create(CCf,TweenInfo.new(.15),{Brightness=a and -.05 or 0,Contrast=a and .12 or 0,TintColor=a and hx"#d9ccff" or Color3.new(1,1,1)}):Play()
+local function tela(t,a,b,c) if t=="barras" then for i=1,2 do TS:Create(bar[i],TweenInfo.new(.15),{Size=U2(1,0,a and .05 or 0,0)}):Play() end
 	elseif t=="nome" then nomeG.Text=li(GOLPE[a]);nomeG.TextTransparency=0;nomeG.S.Transparency=0;nomeG.Position=US(.35,.86);TS:Create(nomeG,TweenInfo.new(.16,Enum.EasingStyle.Back),{Position=US(.5,.86)}):Play();task.delay(1,function() TS:Create(nomeG,TweenInfo.new(.2),{TextTransparency=1}):Play();TS:Create(nomeG.S,TweenInfo.new(.2),{Transparency=1}):Play() end)
-	elseif t=="flash" then cl.BackgroundColor3=a;cl.BackgroundTransparency=1-b;TS:Create(cl,TweenInfo.new(c+.06),{BackgroundTransparency=1}):Play()
-	elseif t=="pb" then CCf.Saturation=a==1 and -1 or 0 end end
+	elseif t=="flash" then cl.BackgroundColor3=a;cl.BackgroundTransparency=1-b*.35;TS:Create(cl,TweenInfo.new(c+.06),{BackgroundTransparency=1}):Play() end end
 local WM={};for k,q in PECA do WM[k]={c={q.c.X,q.c.Y,q.c.Z},s={q.s.X,q.s.Y,q.s.Z}} end
 -- ataque em cima do tabuleiro: zoom na casa da vitima, sempre visto do lado de quem joga
 local function cena(m,q,v,c1,c2,op)
@@ -112,8 +110,8 @@ local function cena(m,q,v,c1,c2,op)
 	local function mostraP(x,t) for _,y in x.L do y.p.LocalTransparencyModifier=t end end;for _,x in some do mostraP(x,1) end;for _,x in vira_ do local d=v.pos-x.pos;bota(x,CF(x.pos)*ANG(0,math.atan2(d.X,d.Z),0)) end;mostraP(q,1);mostraP(v,1)
 	local W={mapa=WM,info=D.info,base=base,e=ES,longe=LONGE,aspecto=cam.ViewportSize.X/cam.ViewportSize.Y,cubos=60,peca=pegaE,solta=soltaE,emite=Ef.emite,som=som,tela=tela};function W.material(p,k) Vis.material(p,k,rec.m) end;function W.move(a,b) workspace:BulkMoveTo(a,b,Enum.BulkMoveMode.FireCFrameChanged) end;function W.cam(c,f) cam.CameraType=Enum.CameraType.Scriptable;cam.CFrame=c;cam.FieldOfView=f end
 	local pa,pb=table.clone(PAL[c1]),table.clone(PAL[c2]);pa.j=cores[1];pb.j=cores[1];local S=Cine.novo(W);S_=S;S.daCamera(casaCam());local ok,e=pcall(S.comeca,q.t,pa,v.t,pb,{recheio=cores,mate=op.mate,de=loc(q.pos),ro1=olha(m,q)-by,ro2=olha(m,v)-by});if not ok then warn("CENA",e) end
-	local t0=os.clock();while ok and not S.fim and os.clock()-t0<12 do local dt=RUN.RenderStepped:Wait();S.rapido=(op.curta and 1.7 or 1)*(segura and 1.8 or 1);local a,er=pcall(S.passo,dt);if not a then warn("CENA",er);break end end;if S.erro then warn("CENA",S.erro) end
-	S.limpa();tela("barras",false);CCf.Saturation=0;nomeG.TextTransparency=1;nomeG.S.Transparency=1;for _,x in some do mostraP(x,0) end;mostraP(q,0);mostraP(v,0);for _,x in vira_ do bota(x,CF(x.pos)*ANG(0,olha(m,x),0)) end;HUD.Visible=true;cineOn=false;camK=1;if not minha then soltaCam() end end
+	local t0=os.clock();while ok and not S.fim and os.clock()-t0<32 do local dt=RUN.RenderStepped:Wait();S.rapido=(op.curta and 2.4 or 1)*(segura and 1.8 or 1);local a,er=pcall(S.passo,dt);if not a then warn("CENA",er);break end end;if S.erro then warn("CENA",S.erro) end
+	S.limpa();tela("barras",false);nomeG.TextTransparency=1;nomeG.S.Transparency=1;for _,x in some do mostraP(x,0) end;mostraP(q,0);mostraP(v,0);for _,x in vira_ do bota(x,CF(x.pos)*ANG(0,olha(m,x),0)) end;HUD.Visible=true;cineOn=false;camK=1;if not minha then soltaCam() end end
 -- ---------- lances
 local function pula(m,q,s,d) local a=q.pos;local b=casa(m,s);local t=0;while t<d and not q.morta do t+=RUN.RenderStepped:Wait();local k=math.min(1,t/d);local e=k<.5 and 2*k*k or 1-(-2*k+2)^2/2;bota(q,CF(a:Lerp(b,e)+V3(0,math.sin(k*math.pi)*3.4*ES,0))*ANG(0,olha(m,q),0)) end;q.pos=b;if not q.morta then bota(q,CF(b)*ANG(0,olha(m,q),0)) end end
 local function atualiza() if not minha then return end;local e=minha.est;local est=e:GetAttribute("est");local ele=lado=="w" and "b" or "w";local vez=e:GetAttribute("vez");for k,c in {eu=lado,ele=ele} do local q=CART[k];q.n.Text=e:GetAttribute(c) or "";if q.n.Text=="" then q.n.Text="..." end;q.c.BackgroundColor3=PAL[e:GetAttribute(c=="w" and "cw" or "cb") or 1].a;q.b.Transparency=(est=="jogo" and vez==c) and 0 or 1;q.p.Text=c==lado and tx("Você","You") or (e:GetAttribute("nivel") or 0)>0 and li(R.NIVEL[e:GetAttribute("nivel")]) or tx("Rival","Rival") end
@@ -159,13 +157,24 @@ for i,q in {{"c",tx("Cor das peças","Piece color")},{"r",tx("Recheio do corte",
 _G.ripLoja=function() if pLoj.Visible then desenha() end end;bLoj.Activated:Connect(function() desenha();abre(pLoj) end);veu.Activated:Connect(function() if aberto~=pFim then fecha() end end)
 -- ---------- letreiros do mundo
 local function placa(pos,s,f) local p=N("Part",{Size=V3(s.X,s.Y,.4),CFrame=pos,Anchored=true,CanCollide=false,CanQuery=false,Color=hx"#3a1c66",Material=Enum.Material.SmoothPlastic},PAST);local g=N("SurfaceGui",{Face=Enum.NormalId.Front,SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud,PixelsPerStud=30,LightInfluence=0},p);f(g);return p end
-local top=placa(CF(-13,6.2,62)*ANG(0,math.pi+.45,0),Vector2.new(9,9.6),function(g) texto(tx("Mais vitórias","Most wins"),44,LAR,{Size=US(1,.16),TextScaled=true}).Parent=g;topoL=texto("",28,Color3.new(1,1,1),{Size=US(.92,.8),Position=US(.04,.18),TextYAlignment=Enum.TextYAlignment.Top,TextXAlignment=Enum.TextXAlignment.Left});topoL.Parent=g end)
-for _,x in {-3.6,3.6} do N("Part",{Size=V3(.5,11,.5),CFrame=top.CFrame*CF(x,-.8,.3),Color=hx"#7a4a2a",Material=Enum.Material.Wood,Anchored=true},PAST) end
-placa(CF(0,15.6,0),Vector2.new(.2,.2),function() end):Destroy()
-do local p=N("Part",{Size=V3(.2,.2,.2),Transparency=1,Anchored=true,CanCollide=false,CanQuery=false,Position=V3(0,19,0)},PAST);local b=N("BillboardGui",{Size=U2(26,0,5,0),MaxDistance=260,LightInfluence=0},p);local t=texto("RIP CHESS",80,LAR,{Size=US(1,1),TextScaled=true});N("UIStroke",{Color=ROXO,Thickness=6},t);t.Parent=b end
+placa(CF(0,15.5,-45)*ANG(0,math.pi,0),Vector2.new(19,12),function(g) texto(tx("Mais vitórias","Most wins"),60,LAR,{Size=US(1,.18),Position=US(0,.03),TextScaled=true}).Parent=g;topoL=texto("",40,Color3.new(1,1,1),{Size=US(.9,.74),Position=US(.05,.23),TextYAlignment=Enum.TextYAlignment.Top,TextXAlignment=Enum.TextXAlignment.Left});topoL.Parent=g end)
+for _,x in {-9.9,9.9} do N("Part",{Size=V3(.9,21.5,.9),CFrame=CF(x,10.75,-45.2),Color=hx"#ffc23e",Anchored=true},PAST) end
+placa(CF(0,14.4,58.42)*ANG(0,math.pi,0),Vector2.new(13.4,3),function(g) local t=texto("RIP CHESS",90,LAR,{Size=US(1,1),TextScaled=true});t.Parent=g end);placa(CF(0,14.4,57.58),Vector2.new(13.4,3),function(g) local t=texto("RIP CHESS",90,LAR,{Size=US(1,1),TextScaled=true});t.Parent=g end)
+-- barracas que funcionam: chega perto e toca
+local function barraca(n,sg,nome_,ac,cor,f) task.spawn(function() local p=workspace:WaitForChild("Mapa"):WaitForChild(n,90);if not p then return end;local y=sg<0 and 2.3 or -2.3;local b=CF(sg*29,0,64)*ANG(0,y,0);placa(b*CF(0,11.6,4.2)*ANG(0,math.pi,0),Vector2.new(9,2.8),function(g) texto(nome_,80,Color3.new(1,1,1),{Size=US(.94,.9),Position=US(.03,.05),TextScaled=true}).Parent=g end).Color=cor
+	local q=N("ProximityPrompt",{ActionText=ac,ObjectText=nome_,HoldDuration=0,MaxActivationDistance=12,RequiresLineOfSight=false},p);q.Triggered:Connect(function() if not minha then f() end end) end) end
+barraca("Loja",-1,tx("Loja","Shop"),tx("Abrir","Open"),hx"#d42c7c",function() desenha();abre(pLoj) end);barraca("Robos",1,tx("Robôs","Bots"),tx("Jogar","Play"),hx"#2f6fc0",function() abre(pRob) end)
 local function topo() local t=EST:GetAttribute("topo") or "";local L={};if t~="" then for i,q in string.split(t,";") do local a=string.split(q,":");L[#L+1]=i..". "..a[1].."   "..(a[2] or "") end end;topoL.Text=#L>0 and table.concat(L,"\n") or tx("Ninguém ainda.\nSeja o primeiro!","Nobody yet.\nBe the first!") end;topo();EST:GetAttributeChangedSignal("topo"):Connect(topo)
 -- ---------- liga
 local car=N("Frame",{BackgroundColor3=ROXO,Size=US(1,1),ZIndex=50},RAIZ);texto("RIP CHESS",80,LAR,{Size=US(1,.2),Position=US(0,.36),ZIndex=51}).Parent=car;local cT=texto(tx("Afiando as lâminas...","Sharpening the blades..."),30,Color3.new(1,1,1),{Size=US(1,.1),Position=US(0,.54),ZIndex=51});cT.Parent=car
 local t0=os.clock();while not MOD:GetAttribute("pronto") and os.clock()-t0<60 do task.wait(.2) end;task.wait(.3);for i,m in MES do pcall(refaz,m) end;confere();TS:Create(car,TweenInfo.new(.4),{BackgroundTransparency=1}):Play();for _,x in car:GetChildren() do x:Destroy() end;task.delay(.5,function() car:Destroy() end);pede:FireServer("oi")
 local mu=Ef.sons.musica;if mu then mu.Looped=true;mu.Volume=.16;mu:Play() end
 task.spawn(estoca)
+-- ---------- palco da praca: pecas gigantes se cortando ao vivo, enquanto voce esta no lobby
+task.spawn(function() while not pronto_ do task.wait(.3) end;local T_={"p","n","b","r","q","k"};local ult_;while true do task.wait(1)
+	if minha or cineOn or (cam.CFrame.Position).Magnitude>150 then continue end
+	local a=T_[math.random(6)];if a==ult_ then continue end;ult_=a;local b=T_[math.random(6)];local c1=math.random(#R.COR);local c2=(c1+math.random(#R.COR-1)-1)%#R.COR+1;local rec=R.REC[math.random(#R.REC)];local cores={};for _,h in rec.c do cores[#cores+1]=hx(h) end
+	local function vol() return math.clamp(1-((cam.CFrame.Position).Magnitude-14)/60,0,1)*.45 end
+	local W={mapa=WM,info=D.info,base=CF(0,2.4,0),e=1.05,longe=LONGE,aspecto=1,cubos=40,peca=pegaE,solta=soltaE,emite=Ef.emite,tela=function() end,cam=function() end};function W.som(n,v,t,d) local k=vol();if k>.03 then som(n,(v or .6)*k,t,d) end end;function W.material(p,k) Vis.material(p,k,rec.m) end;function W.move(x,y) workspace:BulkMoveTo(x,y,Enum.BulkMoveMode.FireCFrameChanged) end
+	local pa,pb=table.clone(PAL[c1]),table.clone(PAL[c2]);pa.j=cores[1];pb.j=cores[1];local S=Cine.novo(W);local ok,e=pcall(S.comeca,a,pa,b,pb,{recheio=cores,de=V3(-8,0,0)});if not ok then warn("PALCO",e) end;local t0=os.clock()
+	while ok and not S.fim and not minha and not cineOn and os.clock()-t0<40 do local dt=RUN.RenderStepped:Wait();local x,er=pcall(S.passo,dt);if not x then warn("PALCO",er);break end end;if S.erro then warn("PALCO",S.erro) end;if not minha then task.wait(.8) end;S.limpa() end end)

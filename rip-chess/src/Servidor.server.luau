@@ -9,7 +9,7 @@ local function carrega(nome,id)
 	local m;for t=1,6 do local ok,e=pcall(function() m=IS:LoadAsset(id) end);if ok and m then break end;warn("CARGA",nome,t,e);task.wait(t) end
 	local pasta=Instance.new("Folder");pasta.Name=nome;local falta=0
 	if m then local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=limpo(n);if D.mapa[nome][k] and not r[k] then r[k]=p;break end end end end
-		for k,q in D.mapa[nome] do local p=r[k];if p and nome~="mundo" then local ok,n=pcall(function() return game:GetService("AssetService"):CreateMeshPartAsync(Content.fromUri(p.MeshId),{RenderFidelity=Enum.RenderFidelity.Precise,CollisionFidelity=Enum.CollisionFidelity.Box}) end);if ok and n then p=n end end;if p then for _,x in p:GetChildren() do x:Destroy() end;p.Name=k;p.TextureID="";p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Size=V(q.s[1],q.s[2],q.s[3]):Max(V(.02,.02,.02));p.CFrame=CF(q.c[1],q.c[2],q.c[3]);p.Material=Enum.Material.SmoothPlastic;p.Parent=pasta else falta+=1;warn("FALTOU",nome,k) end end;m:Destroy() else falta=-1 end
+		for k,q in D.mapa[nome] do local p=r[k];if p and nome~="mundo" and nome~="praca" then local ok,n=pcall(function() return game:GetService("AssetService"):CreateMeshPartAsync(Content.fromUri(p.MeshId),{RenderFidelity=Enum.RenderFidelity.Precise,CollisionFidelity=Enum.CollisionFidelity.Box}) end);if ok and n then p=n end end;if p then for _,x in p:GetChildren() do x:Destroy() end;p.Name=k;p.TextureID="";p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Size=V(q.s[1],q.s[2],q.s[3]):Max(V(.02,.02,.02));p.CFrame=CF(q.c[1],q.c[2],q.c[3]);p.Material=Enum.Material.SmoothPlastic;p.Parent=pasta else falta+=1;warn("FALTOU",nome,k) end end;m:Destroy() else falta=-1 end
 	pasta:SetAttribute("falta",falta);pasta.Parent=MOD
 end
 -- ---------- mundo
@@ -20,30 +20,38 @@ local function luz(p,cor,r,b) local l=Instance.new("PointLight");l.Color=Color3.
 local LAR={a="#ff6d10",b="#d94308",c="#ffe3b8",o="#ffb52e",g="#ffcf3a",j="#7fe9ff"};local AZU={a="#1f6bff",b="#1238c8",c="#dbe7ff",o="#a9c0f5",g="#3fd0ff",j="#ff8fc0"}
 local function piso()
 	local CY=function(p) p.Shape=Enum.PartType.Cylinder end;local de=ANG(0,0,math.pi/2);local MT=Enum.Material
-	bloco("Grama",V(4,420,420),CF(0,-2.3,0)*de,"#6fbf4a",MT.Grass,CY);bloco("Calcada",V(4,164,164),CF(0,-2.12,0)*de,"#d8c7a8",MT.Cobblestone,CY);bloco("Aro",V(4,112,112),CF(0,-2.08,0)*de,"#b98f6a",MT.Brick,CY);bloco("Praca",V(4,106,106),CF(0,-2.04,0)*de,"#ead9bb",MT.Cobblestone,CY);bloco("Aro",V(4,34,34),CF(0,-2,0)*de,"#b98f6a",MT.Brick,CY)
-	bloco("Rua",V(18,4,80),CF(0,-2.1,110),"#d8c7a8",MT.Cobblestone)
+	bloco("Grama",V(4,460,460),CF(0,-2.3,0)*de,"#7fce52",nil,CY);bloco("Calcada",V(4,168,168),CF(0,-2.2,0)*de,"#6fbf45",nil,CY);bloco("Aro",V(4,128,128),CF(0,-2.14,0)*de,"#e0b988",nil,CY);bloco("Aro",V(4,124,124),CF(0,-2.1,0)*de,"#fbefd9",nil,CY);bloco("Aro",V(4,100,100),CF(0,-2.06,0)*de,"#e0b988",nil,CY)
+	bloco("Rua",V(20,4,80),CF(0,-2.12,100),"#fbefd9")
 	for i=1,40 do local a=i/40*math.pi*2;bloco("Muro",V(14,60,2),CF(math.sin(a)*84,28,math.cos(a)*84)*ANG(0,a,0),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end) end
 	local s=Instance.new("SpawnLocation");s.Size=V(16,1,12);s.CFrame=CF(0,-.5,66);s.Transparency=1;s.Anchored=true;s.CanCollide=true;s.Neutral=true;s.Duration=0;s.Parent=MAPA;for _,x in s:GetChildren() do x:Destroy() end
-	bloco("Fonte",V(4.4,27,27),CF(0,0,0)*de,"#ffffff",nil,function(p) CY(p);p.Transparency=1 end)
+	bloco("Palco",V(4.6,29,29),CF(0,0,0)*de,"#ffffff",nil,function(p) CY(p);p.Transparency=1;p.CastShadow=false end);bloco("Degrau",V(2.3,33,33),CF(0,0,0)*de,"#ffffff",nil,function(p) CY(p);p.Transparency=1;p.CastShadow=false end)
 end
 piso()
 local PADS={};for i,m in R.MESAS do PADS[i]={};bloco("Mesa",V(11.2,R.ALT,11.2),CF(m.x,R.ALT/2-.1,m.z),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end)
 	for _,c in {"w","b"} do local s=c=="w" and 1 or -1;local b=Instance.new("Seat");b.Name="Assento";b.Size=V(2.6,.3,2.4);b.CFrame=CF(m.x,2.02,m.z+s*R.CAD)*ANG(0,c=="w" and 0 or math.pi,0);b.Transparency=1;b.Anchored=true;b.CanTouch=false;b.Parent=MAPA;local pr=Instance.new("ProximityPrompt");pr.ActionText="Jogar / Play";pr.ObjectText=c=="w" and "Brancas / White" or "Pretas / Black";pr.HoldDuration=0;pr.MaxActivationDistance=7;pr.RequiresLineOfSight=false;pr.Parent=b;PADS[i][c]=b end end
 local function enfeita()
-	local E=R.E;for i,m in R.MESAS do objeto("mesap",CF(m.x,R.ALT-3,m.z),1,{c="#efe3cf",b="#7a4a2a"});for c=0,7 do for l=0,7 do bloco("Casa",V(4*E,.12,4*E),CF(m.x+(c*4-14)*E,R.ALT-.06+.02,m.z+(14-l*4)*E),(c+l)%2==0 and "#8a5a34" or "#fbeccb",Enum.Material.SmoothPlastic) end end
+	local E=R.E;for i,m in R.MESAS do objeto("mesap",CF(m.x,R.ALT-3,m.z),1,{c="#efe3cf",b="#8a4fd0"});for c=0,7 do for l=0,7 do bloco("Casa",V(4*E,.12,4*E),CF(m.x+(c*4-14)*E,R.ALT-.06+.02,m.z+(14-l*4)*E),(c+l)%2==0 and "#8a5a34" or "#fbeccb",Enum.Material.SmoothPlastic) end end
 		for s=-1,1,2 do objeto("cadeira",CF(m.x,0,m.z+s*R.CAD)*ANG(0,s==1 and math.pi or 0,0),1,{m="#a8622c"}) end end
-	-- arvores, bancos, postes e canteiros em volta
-	for i=0,15 do local a=(i+.5)/16*math.pi*2;local r=68+(i*7)%8;if math.abs(math.sin(a)*r)<27 and math.cos(a)>0 then continue end;local t=objeto("arvore",CF(math.sin(a)*r,-.2,math.cos(a)*r)*ANG(0,i*1.7,0),.95+(i%4)*.16,{a=({"#5fb83c","#7bcf45","#f39ac0","#58a83a"})[i%4+1],b=({"#3f8f2c","#4fa832","#d96a9c","#3b7f2a"})[i%4+1],m="#7a4a2a"});bloco("Tronco",V(2,14,2),CF(math.sin(a)*r,7,math.cos(a)*r),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end) end
-	for i=0,7 do local a=(i+.5)/8*math.pi*2;objeto("banco",CF(math.sin(a)*58,0,math.cos(a)*58)*ANG(0,a+math.pi,0),.9,{m="#b06a30"},true);local b=i/8*math.pi*2;if i~=0 then objeto("canteiro",CF(math.sin(b)*60,0,math.cos(b)*60)*ANG(0,b,0),1,{c="#c9a27c",a="#5fb83c",b="#46962e",o=i%2==0 and "#ff5f8f" or "#ffd23a",g="#ffffff"},true) end;local c=(i+.25)/8*math.pi*2;local p=objeto("poste",CF(math.sin(c)*50,0,math.cos(c)*50)*ANG(0,c,0),1.05,{d="#2b2a33",g="#ffe2a0"});for _,x in p do if x.Material==Enum.Material.Neon then luz(x,"#ffd890",24,.9) end end end
-	local CS={{"#ff8f6b","#8a3b2a","#fff3e0","#ffd23a"},{"#7cc8ff","#2f5f9a","#ffffff","#ff6b7d"},{"#ffd76b","#a8622c","#fff8e6","#4ab6a0"},{"#b79cff","#5a3a9a","#fff3ff","#ffb03a"},{"#8fe0a8","#2f7f55","#ffffff","#ff8f6b"},{"#ffa8c8","#9a3a6a","#fff6fa","#7cc8ff"}}
-	for i=0,17 do local a=(i+.5)/18*math.pi*2;if math.cos(a)>.94 then continue end;local q=CS[i%6+1];local n=i%3==1 and "casinha" or "predio";objeto(n,CF(math.sin(a)*100,-.3,math.cos(a)*100)*ANG(0,a+math.pi,0),1.32,{a=q[1],b=q[2],c=q[3],o=q[4],g="#ffe9a8",m="#7a3f1c"}) end
+	-- chao de xadrez gigante, redondo
+	local cs=MOD.mundo:FindFirstChild("casa_c");for x=-6,6 do for z=-6,6 do if math.sqrt(x*x+z*z)*7.6<46 then local p=cs:Clone();p.Name="Piso";p.Size=V(7.5,.3,7.5);p.CFrame=CF(x*7.6,-.13,z*7.6);p.Color=Color3.fromHex((x+z)%2==0 and "#fff6e6" or "#f2b866");p.CastShadow=false;p.Parent=MAPA end end end
+	local function fosco(L,cor) for _,p in L do if p.Material==Enum.Material.Neon then p.Material=Enum.Material.SmoothPlastic;if cor then p.Color=Color3.fromHex(cor) end end end;return L end
+	local function rot(i,n,r,g) local a=i/n*math.pi*2;return CF(math.sin(a)*r,0,math.cos(a)*r)*ANG(0,a+(g or 0),0) end
+	fosco(objeto("palcao",CF(0,0,0),1,{c="#fff6e6",o="#ffc23e",a="#8a4fd0",g="#ff5f7a"}),"#ff5f7a")
+	objeto("portico",CF(0,0,58),1,{a="#ff7a1f",b="#3a1c66",c="#fff6e6",o="#ffc23e",d="#3a1c66"});for _,x in {-10.5,10.5} do bloco("Torre",V(5,16,5),CF(x,8,58),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end) end
+	-- os dois exercitos em volta da praca, olhando pro palco
+	for lado=-1,1,2 do local pal=lado<0 and LAR or AZU;for i,t in {"r","n","b","q","k","p"} do local a=lado*math.rad(44+(i-1)*19);local b=CF(math.sin(a)*52,0,math.cos(a)*52)*ANG(0,a+math.pi,0);objeto("pedra",b,1,{c="#fff6e6",o="#ffc23e",a=pal.a},true);fosco(objeto(t.."_m",b*CF(0,3.4,0),1.25,pal)) end end
+	-- barracas: loja e robos, com atendente
+	for _,q in {{-1,"q",{a="#ff5fa8",b="#8a2c6c",c="#fff6e6",o="#ff5fa8",g="#ffd23a"},"Loja","Loja / Shop"},{1,"r",{a="#4aa8ff",b="#234a9a",c="#fff6e6",o="#4aa8ff",g="#ffd23a"},"Robos","Jogar com robo / Play a bot"}} do local b=CF(q[1]*29,0,64)*ANG(0,q[1]<0 and 2.3 or -2.3,0);fosco(objeto("tenda",b,1,q[3],true));fosco(objeto(q[2].."_m",b*CF(0,.7,-.6),.95,q[1]<0 and LAR or AZU));bloco(q[4],V(2,2,2),b*CF(0,4,5),"#ffffff",nil,function(p) p.Transparency=1;p.CanCollide=false;p.CastShadow=false end) end
+	-- podio dos campeoes, atras do palco
+	local pd=CF(0,0,-44);objeto("podio",pd,1.1,{c="#fff6e6",o="#ffc23e",a="#8a4fd0"},true);local OURO={a="#ffc23e",b="#e09a1a",c="#fff0b8",o="#ffe27a",g="#ff5f7a"};for _,q in {{"k",0,5.3},{"q",-6.2,3.7},{"n",6.2,2.6}} do for _,p in fosco(objeto(q[1].."_m",pd*CF(q[2]*1.1,q[3]*1.1,0),.85,OURO)) do p.Reflectance=.12 end end
+	-- verde: arbustos-peao, arvores, canteiros
+	for i=0,7 do objeto("topia",rot(i+.5,8,20.5),.85,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g=i%2==0 and "#ff5f8f" or "#ffd23a"},true) end;for _,x in {-5.5,5.5} do for z=72,96,12 do objeto("topia",CF(x*1.5,0,z),1.1,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g="#ff5f8f"},true) end end
+	for i=0,23 do local a=(i+.5)/24*math.pi*2;local r=70+(i*7)%9;if math.cos(a)>.72 then continue end;objeto("arvore",CF(math.sin(a)*r,-.2,math.cos(a)*r)*ANG(0,i*1.7,0),.85+(i%4)*.16,{a=({"#6ed046","#8ee05c","#ff9ec8","#5fc23c"})[i%4+1],b=({"#4fae30","#63c23e","#f57cb0","#479f2a"})[i%4+1],m="#8a5a34"}) end
+	for i=0,7 do local b=rot(i,8,61,0);if i~=0 then objeto("canteiro",b,1,{c="#fff6e6",a="#6ed046",b="#4fae30",o=i%2==0 and "#ff5f8f" or "#ffd23a",g="#ffffff"},true) end;local c=rot(i+.5,8,60);if i~=0 and i~=7 then objeto("banco",c*ANG(0,math.pi,0),.9,{m="#c98244",d="#3a1c66"},true) end
+		fosco(objeto("poste",rot(i+.25,8,57),1.05,{d="#3a1c66",g="#fff0c0"}));local m=(i+.75)/8*math.pi*2;objeto("bandeira",CF(math.sin(m)*57*.924,13,math.cos(m)*57*.924)*ANG(0,m,0),1,{c="#ffffff",a="#ff7a1f",b="#8a4fd0",o="#ffd23a",g="#4aa8ff"}) end
+	local CS={{"#ff8f6b","#c0452f","#fff3e0","#ffd23a"},{"#7cc8ff","#2f6fc0","#ffffff","#ff6b7d"},{"#ffd76b","#d0782c","#fff8e6","#4ab6a0"},{"#b79cff","#6a45c0","#fff3ff","#ffb03a"},{"#8fe0a8","#2f9f65","#ffffff","#ff8f6b"},{"#ffa8c8","#c0457a","#fff6fa","#7cc8ff"}}
+	for i=0,17 do local a=(i+.5)/18*math.pi*2;if math.cos(a)>.94 then continue end;local q=CS[i%6+1];local n=i%3==1 and "casinha" or "predio";fosco(objeto(n,CF(math.sin(a)*100,-.3,math.cos(a)*100)*ANG(0,a+math.pi,0),1.32,{a=q[1],b=q[2],c=q[3],o=q[4],g="#ffe9a8",m="#8a5a34"}),"#bfe6ff") end
 	for i=1,12 do local a=i/12*math.pi*2+i;local r=220+(i*37)%120;for _,p in objeto("nuvem",CF(math.sin(a)*r,90+(i*23)%50,math.cos(a)*r)*ANG(0,a,0),2+(i%3)*.7) do p.Color=Color3.fromHex("#ffffff");p.CastShadow=false end end
-	-- fonte com o rei partido: a cara do jogo
-	for _,p in objeto("fonte",CF(0,0,0),1,{c="#efe3cf",g="#4fc8ff"}) do if p.Material==Enum.Material.Neon then p.Material=Enum.Material.SmoothPlastic;p.Transparency=.25;p.Reflectance=.2 end end;local b=CF(0,3.8,0);local e=1.55
-	for _,q in {{"k_v1",1},{"k_v2",-1}} do objeto(q[1],b*CF(q[2]*1.2,0,0)*ANG(0,0,-q[2]*.13),e,{a="#1f6bff",b="#1238c8",c="#dbe7ff",o="#a9c0f5",g="#3fd0ff",j="#7fe9ff"}) end
-	for s=-1,1,2 do local o=b*CF(s*1.2,0,0)*ANG(0,0,-s*.13);local I=D.info.k.F;local z=o*CF(s*I.dx*e,I.y*e,I.z*e)*ANG(0,s*.22,0);local k=I.r*e;for _,q in {{"olho",z,1},{"iris",z*CF(-s*.3*k,-.1*k,k*.42),.55},{"luzinha",z*CF((-s*.3-.1)*k,.1*k,k*.52),1},{"sobr",z*CF(0,k*1.6,k*.55)*ANG(0,0,-s*.42),1},{"veias",z,1}} do for _,p in objeto(q[1],q[2],k*q[3],{d="#1a0d08",w="#ffffff",r="#ff3b4a"}) do p.Material=Enum.Material.SmoothPlastic end end end
-	for i=0,8 do local p=MOD.uso:FindFirstChild("fio_j"):Clone();p.Size=V(.4,3.3+i*.38,.4);p.CFrame=b*CF(0,1+i*1.05,.6+(i%3)*.5)*ANG(0,0,math.pi/2);p.Color=Color3.fromHex("#7fe9ff");p.Reflectance=.1;p.Parent=MAPA end
-	for i=0,7 do local a=i/8*math.pi*2;local p=bloco("Jato",V(.2,.2,.2),CF(math.sin(a)*9,1.9,math.cos(a)*9)*ANG(0,a+math.pi,0)*ANG(.5,0,0),"#ffffff",nil,function(p) p.Transparency=1;p.CanCollide=false end);local f=Instance.new("ParticleEmitter");f.Texture="rbxasset://textures/particles/sparkles_main.dds";f.Color=ColorSequence.new(Color3.fromHex("#bfefff"));f.Size=NumberSequence.new(.35,.15);f.Lifetime=NumberRange.new(.7,.9);f.Speed=NumberRange.new(13,15);f.Acceleration=V(0,-34,0);f.SpreadAngle=Vector2.new(4,4);f.Rate=26;f.LightEmission=.4;f.Parent=p end
 end
 -- ---------- jogadores
 local J={};local DS,RK;pcall(function() DS=DSS:GetDataStore("ripchess1") end);pcall(function() RK=DSS:GetOrderedDataStore("ripvitorias1") end)
@@ -81,7 +89,7 @@ local function lanca(m,l)
 	local j=m.j;local quem=j.v;m.j=X.joga(j,l);local f=X.fim(m.j);local cena=l.x~="";local p=m[quem];if cena and typeof(p)=="Instance" and J[p] then J[p].s.g+=R.VAL[string.lower(l.x)] or 0;conta(p) end
 	local rc=typeof(p)=="Instance" and J[p] and J[p].s.r or 1;m.n+=1;local n=m.n;local pausa=(cena or f=="mate");m.prazo=pausa and 0 or agora()+R.TEMPO;mostra(m);m.pr={};m.pausa=pausa
 	todos("lance",m.i,{de=l.de,pa=l.pa,x=l.x,pr=l.pr,es=l.es,q=quem,xq=X.xeque(m.j),f=f,rc=rc,n=n})
-	task.spawn(function() if pausa then local t=os.clock();task.wait(.3);while os.clock()-t<(f=="mate" and cena and 34 or 18) and m.n==n do local ok=true;for _,h in humano(m) do if not m.pr[h] then ok=false end end;if ok then break end;task.wait(.1) end else task.wait(.35) end
+	task.spawn(function() if pausa then local t=os.clock();task.wait(.3);while os.clock()-t<(f=="mate" and cena and 60 or 30) and m.n==n do local ok=true;for _,h in humano(m) do if not m.pr[h] then ok=false end end;if ok then break end;task.wait(.1) end else task.wait(.35) end
 		if m.n~=n then return end;m.pausa=false;if f then acaba(m,f=="mate" and quem or nil,f) else vezDe(m) end end)
 end
 function vezDe(m) if m.est~="jogo" then return end;local q=m[m.j.v];m.prazo=agora()+R.TEMPO;mostra(m);local n=m.n
