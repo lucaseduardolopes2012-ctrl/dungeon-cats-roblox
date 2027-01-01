@@ -9,7 +9,7 @@ local function carrega(nome,id)
 	local m;for t=1,6 do local ok,e=pcall(function() m=IS:LoadAsset(id) end);if ok and m then break end;warn("CARGA",nome,t,e);task.wait(t) end
 	local pasta=Instance.new("Folder");pasta.Name=nome;local falta=0
 	if m then local r={};for _,p in m:GetDescendants() do if p:IsA("MeshPart") then for _,n in {p.Name,p.Parent and p.Parent.Name or ""} do local k=limpo(n);if D.mapa[nome][k] and not r[k] then r[k]=p;break end end end end
-		for k,q in D.mapa[nome] do local p=r[k];if p then for _,x in p:GetChildren() do x:Destroy() end;p.Name=k;p.TextureID="";p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Size=V(q.s[1],q.s[2],q.s[3]):Max(V(.02,.02,.02));p.CFrame=CF(q.c[1],q.c[2],q.c[3]);p.Material=Enum.Material.SmoothPlastic;p.Parent=pasta else falta+=1;warn("FALTOU",nome,k) end end;m:Destroy() else falta=-1 end
+		for k,q in D.mapa[nome] do local p=r[k];if p and nome~="mundo" then local ok,n=pcall(function() return game:GetService("AssetService"):CreateMeshPartAsync(Content.fromUri(p.MeshId),{RenderFidelity=Enum.RenderFidelity.Precise,CollisionFidelity=Enum.CollisionFidelity.Box}) end);if ok and n then p=n end end;if p then for _,x in p:GetChildren() do x:Destroy() end;p.Name=k;p.TextureID="";p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Size=V(q.s[1],q.s[2],q.s[3]):Max(V(.02,.02,.02));p.CFrame=CF(q.c[1],q.c[2],q.c[3]);p.Material=Enum.Material.SmoothPlastic;p.Parent=pasta else falta+=1;warn("FALTOU",nome,k) end end;m:Destroy() else falta=-1 end
 	pasta:SetAttribute("falta",falta);pasta.Parent=MOD
 end
 -- ---------- mundo

@@ -43,6 +43,7 @@ local function pseudo(j:Jogo,so:boolean?):{Lance}
 		else for _,d in (k=="b" and DB or k=="r" and DR or DQ) do local a,b=c+d[1],l+d[2];while a>=0 and a<8 and b>=0 and b<8 do local f=b*8+a+1;local q=t[f];if q=="" then if not so then poe(s,f,"","","") end else if dono(q)~=eu then poe(s,f,q,"","") end;break end;a+=d[1];b+=d[2] end end end
 	end;return L
 end
+X.pseudo=pseudo
 local TIRA:{[number]:string}={[1]="Q",[8]="K",[5]="KQ",[57]="q",[64]="k",[61]="kq"}
 function X.aplica(j:Jogo,m:Lance):Jogo
 	local t=table.clone(j.t);local p=t[m.de];t[m.de]="";t[m.pa]=m.pr~="" and (j.v=="w" and string.upper(m.pr) or m.pr) or p
