@@ -93,7 +93,7 @@ function C.novo(W)
 	-- ---------- cena: vitima na origem, quem ataca cai do lado esquerdo dela, camera do lado de quem joga
 	function S.comeca(t1,pal1,t2,pal2,op)
 		op=op or {};RECH=op.recheio or {pal2.j,pal2.j,cor("#ffffff"),pal2.a};local P,B=ator(t1,pal1),ator(t2,pal2);S.P=P;S.B=B;cada[#cada+1]=upCacos;cada[#cada+1]=upFx
-		local M1=cor(({p="#ff4b2e",n="#35e06a",b="#ffb31f",r="#ff7a14",q="#ff3fc4",k="#8a5cff"})[t1]);local M2=claro(M1,.35);local BR=Color3.new(1,1,1);local IP,IB=P.I,B.I;local fb=IB.F.y/K;local hb=IB.h/K;local hp=IP.h/K;local PX=-1.35
+		local M1=cor(({p="#ff4b2e",n="#35e06a",b="#ffb31f",r="#ff7a14",q="#ff3fc4",k="#4f6bff"})[t1]);local M2=claro(M1,.35);local BR=Color3.new(1,1,1);local IP,IB=P.I,B.I;local fb=IB.F.y/K;local hb=IB.h/K;local hp=IP.h/K;local PX=-1.35
 		local de=op.de or V3(-8,0,0);P.p=de;P.ro=op.ro1 or 0;B.ro=op.ro2 or 0;P.olx=.5;B.olx=-.5
 		local function cen(y) return V(0,y or hb*.5,0) end
 		local function qd(az,al,D,f,r,y,x) local l=V(x or 0,y or hb*.5,0);return {p=l+V(math.sin(az)*D,al,math.cos(az)*D),l=l,f=f,r=r or 0} end
