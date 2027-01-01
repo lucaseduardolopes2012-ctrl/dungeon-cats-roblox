@@ -5,12 +5,12 @@
   {
    "mapa": 771,
    "cenas": [
-    "b x p quadros 83 ms/quadro 0.33 pecas 201 erro nil",
-    "r x n quadros 87 ms/quadro 0.30 pecas 203 erro nil",
-    "p x r quadros 76 ms/quadro 0.26 pecas 186 erro nil",
-    "k x q quadros 85 ms/quadro 0.31 pecas 213 erro nil",
-    "n x b quadros 81 ms/quadro 0.27 pecas 203 erro nil",
-    "q x k quadros 134 ms/quadro 0.19 pecas 189 erro nil"
+    "b x p quadros 83 ms/quadro 0.20 pecas 201 erro nil",
+    "r x n quadros 87 ms/quadro 0.18 pecas 203 erro nil",
+    "p x r quadros 76 ms/quadro 0.15 pecas 186 erro nil",
+    "k x q quadros 85 ms/quadro 0.16 pecas 213 erro nil",
+    "n x b quadros 81 ms/quadro 0.16 pecas 203 erro nil",
+    "q x k quadros 134 ms/quadro 0.11 pecas 189 erro nil"
    ],
    "ok": true,
    "cliente": [
@@ -22,16 +22,16 @@
     "camera ok -27.0 14.1 23.2 fov 48",
     "toque ok",
     "seleciona ok",
-    "depois ok minha true jg b cine false ocup true lado w stat ",
-    "cenas 10 ok",
+    "depois ok minha true jg w cine true ocup true lado w stat ",
+    "cenas 9 ok",
     "fim ok",
-    "pedidos 72 ok",
+    "pedidos 68 ok",
     "tela com 313 ok"
    ],
    "nucleo": "ligou",
    "bot": "Bot sentado true y 3.7",
-   "espera": 7,
-   "modelos": "mundo 39 falta 0, magia 14 falta 0, p_r 22 falta 0, p_p 22 falta 0, p_k 22 falta 0, p_n 20 falta 0, y_p 28 falta 0, p_q 25 falta 0, y_b 30 falta 0, p_b 25 falta 0, y_k 30 falta 0, y_n 30 falta 0, uso 27 falta 0, x_b 36 falta 0, x_p 34 falta 0, x_k 34 falta 0, x_r 32 falta 0, y_r 26 falta 0, y_q 33 falta 0, x_n 35 falta 0, x_q 38 falta 0",
+   "espera": 5,
+   "modelos": "mundo 39 falta 0, magia 14 falta 0, p_r 22 falta 0, p_p 22 falta 0, p_n 20 falta 0, p_q 25 falta 0, x_r 32 falta 0, y_n 30 falta 0, p_b 25 falta 0, y_k 30 falta 0, y_p 28 falta 0, y_r 26 falta 0, p_k 22 falta 0, x_p 34 falta 0, x_k 34 falta 0, uso 27 falta 0, y_b 30 falta 0, x_n 35 falta 0, x_q 38 falta 0, x_b 36 falta 0, y_q 33 falta 0",
    "robos": "mesa1 jogo 64 lances, mesa2 jogo 64 lances"
   }
  ],
