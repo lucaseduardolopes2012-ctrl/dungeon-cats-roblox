@@ -2,34 +2,8 @@ chave: 200 ativa
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":8}'
+publicar: 200 b'{"versionNumber":9}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-  ok foto b1 120287436079538 Approved
-foto b1 440 KB
-  ok foto b2 111255849298760 Approved
-foto b2 466 KB
-  ok foto b3 92711697787803 Approved
-foto b3 471 KB
-  ok foto cima 123436521014585 Approved
-foto cima 411 KB
-  ok foto k1 116431315670461 Approved
-foto k1 495 KB
-  ok foto k2 109906228120231 Approved
-foto k2 500 KB
-  ok foto mesa 78593397455108 Approved
-foto mesa 449 KB
-  ok foto n1 94272114406019 Approved
-foto n1 466 KB
-  ok foto p1 79236482057868 Approved
-foto p1 486 KB
-  ok foto praca 75167350852527 Approved
-foto praca 411 KB
-  ok foto q1 88766700333257 Approved
-foto q1 391 KB
-  ok foto q2 75562580667102 Approved
-foto q2 421 KB
-  ok foto r1 82287029245338 Approved
-foto r1 435 KB
 LINK https://www.roblox.com/games/82066037576800
