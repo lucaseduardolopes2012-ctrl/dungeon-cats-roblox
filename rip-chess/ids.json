@@ -19,9 +19,34 @@
   "risco": 111110356081932,
   "sigilo": 109236658915728
  },
+ "loja": {
+  "_icon": "assets/99578871151298",
+  "_previews": [
+   {
+    "altText": "Rip Chess",
+    "asset": "assets/139643549600020"
+   },
+   {
+    "altText": "Rip Chess",
+    "asset": "assets/139906324663746"
+   }
+  ],
+  "capa1.png": {
+   "id": 139643549600020,
+   "sha": "bfd2b14de984e90f"
+  },
+  "capa2.png": {
+   "id": 139906324663746,
+   "sha": "95b21426c879bdc6"
+  },
+  "icone.png": {
+   "id": 99578871151298,
+   "sha": "015f83838a6b9379"
+  }
+ },
  "lugar": 82066037576800,
  "modelos": {
-  "mundo": 94755762729006,
+  "mundo": 96697813305842,
   "p_b": 101290690878521,
   "p_k": 96628305422250,
   "p_n": 129234903073274,
@@ -62,7 +87,7 @@
   "imagens/raio.png": "45dbb7b318870519",
   "imagens/risco.png": "08cd273d0871ec52",
   "imagens/sigilo.png": "48c452d54333414a",
-  "modelos/mundo.glb": "6cc676ca3d304162",
+  "modelos/mundo.glb": "fb013ab254586a47",
   "modelos/p_b.glb": "421e0bae8b4f2125",
   "modelos/p_k.glb": "122c9905fdaffff3",
   "modelos/p_n.glb": "eb88b5346c06a7bf",
