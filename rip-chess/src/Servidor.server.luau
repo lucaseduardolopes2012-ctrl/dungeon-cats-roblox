@@ -53,6 +53,7 @@ local function lista(T,n) local L={};for i=1,n do if T[i] then L[#L+1]=i end end
 local function conta(p) local s=J[p] and J[p].s;if not s then return end;manda(p,"eu",{g=s.g,v=s.v,C=lista(s.C,#R.COR),R=lista(s.R,#R.REC),c=s.c,r=s.r,curta=s.curta,tut=s.tut});local L=p:FindFirstChild("leaderstats");if L then L["Vitórias"].Value=s.v end end
 local function guarda(p) local j=J[p];if not j or not j.ok or not DS then return end;local s=j.s;local c=table.clone(s);c.C=lista(s.C,#R.COR);c.R=lista(s.R,#R.REC);pcall(function() DS:SetAsync("j"..p.UserId,c) end);if RK and s.v>0 then pcall(function() RK:SetAsync(tostring(p.UserId),s.v) end) end end
 -- ---------- mesas
+local function todos(...) aviso:FireAllClients(...);if _G.espia then task.spawn(_G.espia,...) end end
 local M={};for i=1,#R.MESAS do local c=Instance.new("Configuration");c.Name="m"..i;c.Parent=EST;M[i]={i=i,c=c,est="livre",pr={},n=0} end
 local MUDA
 local function nome(q) return q=="bot" and "BOT" or q and q.DisplayName or "" end
@@ -69,7 +70,7 @@ local BOTS={};local function corpo(m,c) if BOTS[m.i] then BOTS[m.i]:Destroy();BO
 	if m.n>n+1 or m[c]~="bot" then b:Destroy();return end;b.Name="Bot";local h=b:FindFirstChildOfClass("Humanoid");h.DisplayName="BOT";h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;local s=PADS[m.i][c];b:PivotTo(s.CFrame*CF(0,2.3,0));b.Parent=MAPA;BOTS[m.i]=b;s:Sit(h);local a=Instance.new("Animation");a.AnimationId="rbxassetid://2506281703";pcall(function() local t=h:FindFirstChildOfClass("Animator") or Instance.new("Animator",h);local k=t:LoadAnimation(a);k.Looped=true;k:Play() end) end
 local acaba,vezDe
 local function cores(m) local function q(x,d) return typeof(x)=="Instance" and J[x] and J[x].s.c or d end;m.cw=q(m.w,1);m.cb=q(m.b,2);if m.w=="bot" then m.cw=m.cb==1 and 2 or 1 elseif m.b=="bot" then m.cb=m.cw==2 and 1 or 2 elseif m.cw==m.cb then m.cb=m.cw==2 and 1 or 2 end end
-local function comeca(m) m.j=X.novo();m.n+=1;m.est="jogo";m.de={};m.pr={};cores(m);m.prazo=agora()+R.TEMPO+3;mostra(m);aviso:FireAllClients("inicio",m.i);local n=m.n;if not BOTS[m.i] then for _,c in {"w","b"} do if m[c]=="bot" then task.spawn(corpo,m,c) end end end;task.delay(1.6,function() if m.n==n then vezDe(m) end end) end
+local function comeca(m) m.j=X.novo();m.n+=1;m.est="jogo";m.de={};m.pr={};cores(m);m.prazo=agora()+R.TEMPO+3;mostra(m);todos("inicio",m.i);local n=m.n;if not BOTS[m.i] then for _,c in {"w","b"} do if m[c]=="bot" then task.spawn(corpo,m,c) end end end;task.delay(1.6,function() if m.n==n then vezDe(m) end end) end
 local function humano(m) local L={};for _,c in {"w","b"} do if typeof(m[c])=="Instance" then L[#L+1]=m[c] end end;return L end
 local function libera(m) corpo(m,nil);m.est="livre";m.j=nil;m.w=nil;m.b=nil;m.nivel=nil;m.prazo=nil;m.n+=1;mostra(m) end
 function acaba(m,venc,motivo) -- venc "w","b" ou nil
@@ -79,7 +80,7 @@ end
 local function lanca(m,l)
 	local j=m.j;local quem=j.v;m.j=X.joga(j,l);local f=X.fim(m.j);local cena=l.x~="";local p=m[quem];if cena and typeof(p)=="Instance" and J[p] then J[p].s.g+=R.VAL[string.lower(l.x)] or 0;conta(p) end
 	local rc=typeof(p)=="Instance" and J[p] and J[p].s.r or 1;m.n+=1;local n=m.n;local pausa=(cena or f=="mate");m.prazo=pausa and 0 or agora()+R.TEMPO;mostra(m);m.pr={};m.pausa=pausa
-	aviso:FireAllClients("lance",m.i,{de=l.de,pa=l.pa,x=l.x,pr=l.pr,es=l.es,q=quem,xq=X.xeque(m.j),f=f,rc=rc,n=n})
+	todos("lance",m.i,{de=l.de,pa=l.pa,x=l.x,pr=l.pr,es=l.es,q=quem,xq=X.xeque(m.j),f=f,rc=rc,n=n})
 	task.spawn(function() if pausa then local t=os.clock();task.wait(.3);while os.clock()-t<(f=="mate" and cena and 34 or 18) and m.n==n do local ok=true;for _,h in humano(m) do if not m.pr[h] then ok=false end end;if ok then break end;task.wait(.1) end else task.wait(.35) end
 		if m.n~=n then return end;m.pausa=false;if f then acaba(m,f=="mate" and quem or nil,f) else vezDe(m) end end)
 end

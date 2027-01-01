@@ -36,6 +36,12 @@ def sobe(nome,arq,tipo,ct,uid):
         if r.get('assetId'):diz('  ok',nome,r['assetId'],(r.get('moderationResult') or {}).get('moderationState',''));return int(r['assetId'])
         diz('  ERRO processar',nome,json.dumps(op)[:400]);time.sleep(5)
 MODS=('Regras','Xadrez','Cine','Vis')
+def cliente_falso(): # o codigo da tela, com um jogador de mentira, so pro teste
+    c=open(R+'src/Jogo.client.luau').read()
+    for a,b in (('local eu=PL.LocalPlayer','local PGF=Instance.new("Folder",RS);local eu={LocaleId="pt-br",UserId=1,WaitForChild=function() return PGF end}'),('local cam=workspace.CurrentCamera','local cam=workspace.CurrentCamera or Instance.new("Camera",workspace);workspace.CurrentCamera=cam'),('local pede=REM:WaitForChild("Pede")','local PEDIDOS={};local pede={FireServer=function(_,...) table.insert(PEDIDOS,{...}) end}'),('aviso.OnClientEvent:Connect(function(k,a,b,c,d)','_G.espia=(function(k,a,b,c,d)'),('RUN:BindToRenderStep("RipCam",Enum.RenderPriority.Camera.Value+1,function(dt)','RUN.Heartbeat:Connect(function(dt)'),('local function entraMesa()','local function entraMesa() if MES[1].est:GetAttribute("est")~="livre" then return MES[1],"w" end')):
+        assert a in c,a
+        c=c.replace(a,b,1)
+    return c.replace('RUN.RenderStepped','RUN.Heartbeat')+'\nreturn {PED=PEDIDOS,gui=gui,loja=function() desenha();abre(pLoj) end,abre=abre,fecha=fecha,pRob=pRob,pSai=pSai,toque=toque,seleciona=seleciona,cena=cena,est=function() return string.format("minha %s jg %s cine %s ocup %s lado %s stat %s",tostring(minha~=nil),jg and jg.v or "-",tostring(cineOn),tostring(ocup),lado,stat.Text) end,novo=function(j) jg=j end,cam=function() return casaCam() end,MES=MES,espia=_G.espia}'
 def monta(ids):
     n=[0]
     def it(cl,props,f=''):n[0]+=1;return '<Item class="%s" referent="R%d"><Properties>%s</Properties>%s</Item>'%(cl,n[0],props,f)
@@ -47,10 +53,10 @@ def monta(ids):
     L=it('Sky',st('Name','Ceu')+bo('CelestialBodiesShown',True)+'<int name="StarCount">3000</int>')+it('Atmosphere',st('Name','Ar')+fl('Density',.24)+fl('Offset',.1)+co('Color','#e9c8ff')+co('Decay','#ff9ec4')+fl('Glare',.25)+fl('Haze',1.1))+it('BloomEffect',st('Name','Brilho')+fl('Intensity',.45)+fl('Size',26)+fl('Threshold',1.15))+it('ColorCorrectionEffect',st('Name','Cor')+fl('Saturation',.18)+fl('Contrast',.08)+fl('Brightness',.02))
     x='<roblox version="4">'+it('Workspace',st('Name','Workspace')+bo('StreamingEnabled',False)+fl('Gravity',196.2)+fl('FallenPartsDestroyHeight',-200))+it('Lighting',st('Name','Lighting')+bo('GlobalShadows',True)+fl('ShadowSoftness',.3)+fl('Brightness',2.6)+fl('ExposureCompensation',.1)+fl('EnvironmentDiffuseScale',.5)+fl('EnvironmentSpecularScale',.4)+fl('GeographicLatitude',28)+st('TimeOfDay','15:30:00')+co('Ambient','#8a8aa8')+co('OutdoorAmbient','#9c9cb8'),L)
     x+=it('Players',st('Name','Players')+bo('CharacterAutoLoads',False)+'<int name="MaxPlayers">8</int>')+it('ReplicatedStorage',st('Name','ReplicatedStorage'),it('ModuleScript',st('Name','Dados')+cod('return [=[%s]=]'%dj))+''.join(it('ModuleScript',st('Name',q)+src(q+'.luau')) for q in MODS))
-    x+=it('ServerScriptService',st('Name','ServerScriptService'),it('ModuleScript',st('Name','Nucleo')+cod(open(R+'src/Servidor.server.luau').read()))+it('Script',st('Name','Servidor')+cod('require(script.Parent:WaitForChild("Nucleo"))')))+it('StarterPlayer',st('Name','StarterPlayer')+bo('EnableMouseLockOption',False),it('StarterPlayerScripts',st('Name','StarterPlayerScripts'),it('LocalScript',st('Name','Jogo')+src('Jogo.client.luau'))))+'</roblox>'
+    x+=it('ServerScriptService',st('Name','ServerScriptService'),it('ModuleScript',st('Name','Nucleo')+cod(open(R+'src/Servidor.server.luau').read()))+it('Script',st('Name','Servidor')+cod('require(script.Parent:WaitForChild("Nucleo"))')))+(it('ServerStorage',st('Name','ServerStorage'),it('ModuleScript',st('Name','TesteCliente')+cod(cliente_falso()))) if os.path.exists(R+'teste_cliente.txt') else '')+it('StarterPlayer',st('Name','StarterPlayer')+bo('EnableMouseLockOption',False),it('StarterPlayerScripts',st('Name','StarterPlayerScripts'),it('LocalScript',st('Name','Jogo')+src('Jogo.client.luau'))))+'</roblox>'
     open(R+'saida/base.rbxlx','w').write(x);return x.encode()
 def teste(ids):
-    u='%s/cloud/v2/universes/%s/places/%s/luau-execution-session-tasks'%(API,ids['universo'],ids['lugar']);s,b=http('POST',u,json.dumps(dict(script=open(R+'testes/no_roblox.luau').read(),timeout='240s')).encode(),{'Content-Type':'application/json'});o=J(b)
+    u='%s/cloud/v2/universes/%s/places/%s/luau-execution-session-tasks'%(API,ids['universo'],ids['lugar']);s,b=http('POST',u,json.dumps(dict(script=open(R+'testes/no_roblox.luau').read(),timeout='290s')).encode(),{'Content-Type':'application/json'});o=J(b)
     if s!=200:diz('  teste nao abriu',s,b[:300]);return
     p=o['path']
     for i in range(90):
