@@ -1,37 +1,53 @@
 chave: 200 ativa 
-  ok mundo 96697813305842 Approved
+  ok mundo 132198409960609 Approved
+  ok p_b 101950946540537 Approved
+  ok p_k 125513740961074 Approved
+  ok p_n 74838757547716 Approved
+  ok p_p 108020691306208 Approved
+  ok p_q 132429692770678 Approved
+  ok p_r 107258972170039 Approved
+  ok uso 109212814249952 Approved
+  ok x_b 107588605405342 Approved
+  ok x_k 99250312754954 Approved
+  ok x_n 105255985671912 Approved
+  ok x_p 78670740759775 Approved
+  ok x_q 82325433836568 Approved
+  ok x_r 81965674870852 Approved
+  ok y_b 72754500033172 Approved
+  ok y_k 122095801161158 Approved
+  ok y_n 114438831987361 Approved
+  ok y_p 88925212618698 Approved
+  ok y_q 89963045467132 Approved
+  ok y_r 136010064938073 Approved
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":3}'
+publicar: 200 b'{"versionNumber":4}'
 teste no Roblox: COMPLETE 
-  ok loja capa1 139643549600020 Reviewing
-  ok loja capa2 139906324663746 Reviewing
-  ok loja icone 99578871151298 Reviewing
-pagina do jogo, icon 200 {"path": "operations/2e256bb8-8166-4527-8f7b-9863fb531b91", "operationId": "2e256bb8-8166-4527-8f7b-9863fb531b91", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "3", "revisionCreateTime": "2027-01-01T21:34:01.004Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to 
-pagina do jogo, previews 200 {"path": "operations/1d35884a-a892-436f-9c91-6f784de46cbb", "operationId": "1d35884a-a892-436f-9c91-6f784de46cbb", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "3", "revisionCreateTime": "2027-01-01T21:34:01.004Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to 
-na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/139643549600020","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
+  ok loja capa1 118295852647160 Reviewing
+pagina do jogo, previews 200 {"path": "operations/22e25157-33c8-41a2-a921-f5dd36934106", "operationId": "22e25157-33c8-41a2-a921-f5dd36934106", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "4", "revisionCreateTime": "2027-01-01T21:43:28.745Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to 
+na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-  ok foto b1 133276373145718 Approved
+  ok foto b1 139023234244440 Approved
 foto b1 93 KB
-  ok foto b2 138899732929345 Approved
+  ok foto b2 78497858717181 Approved
 foto b2 118 KB
-  ok foto cima 84338362802379 Approved
-foto cima 415 KB
-  ok foto k1 130696654874716 Approved
+  ok foto cima 137542305540876 Approved
+foto cima 411 KB
+  ok foto k1 131608772458670 Approved
 foto k1 96 KB
-  ok foto k2 133153274318571 Approved
+  ok foto k2 76090168407619 Approved
 foto k2 100 KB
-  ok foto mesa 109269261289129 Approved
+  ok foto mesa 90973492041292 Approved
 foto mesa 453 KB
-  ok foto n1 100846865721933 Approved
+  ok foto n1 106582300165939 Approved
 foto n1 80 KB
-  ok foto p1 140456787124533 Approved
+  ok foto p1 82037359392876 Approved
 foto p1 92 KB
-  ok foto praca 115098386084174 Approved
-foto praca 415 KB
-  ok foto q1 98596952393735 Approved
-foto q1 97 KB
-  ok foto r1 97639331863264 Approved
+  ok foto praca 138838361767606 Approved
+foto praca 411 KB
+  ok foto q1 128150797786661 Approved
+foto q1 96 KB
+  ok foto r1 113127476703295 Approved
 foto r1 90 KB
 LINK https://www.roblox.com/games/82066037576800
