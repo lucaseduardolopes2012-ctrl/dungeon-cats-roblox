@@ -46,6 +46,7 @@
  },
  "lugar": 82066037576800,
  "modelos": {
+  "magia": 71257087543426,
   "mundo": 132198409960609,
   "p_b": 101950946540537,
   "p_k": 125513740961074,
@@ -87,6 +88,7 @@
   "imagens/raio.png": "45dbb7b318870519",
   "imagens/risco.png": "08cd273d0871ec52",
   "imagens/sigilo.png": "48c452d54333414a",
+  "modelos/magia.glb": "6fe80a77b9f9df9e",
   "modelos/mundo.glb": "5dab96140b02deb5",
   "modelos/p_b.glb": "66e38fb202772b71",
   "modelos/p_k.glb": "2a7085f71761db51",
