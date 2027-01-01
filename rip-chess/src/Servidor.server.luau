@@ -20,8 +20,8 @@ local function luz(p,cor,r,b) local l=Instance.new("PointLight");l.Color=Color3.
 local LAR={a="#ff6d10",b="#d94308",c="#ffe3b8",o="#ffb52e",g="#ffcf3a",j="#7fe9ff"};local AZU={a="#1f6bff",b="#1238c8",c="#dbe7ff",o="#a9c0f5",g="#3fd0ff",j="#ff8fc0"}
 local function piso()
 	local CY=function(p) p.Shape=Enum.PartType.Cylinder end;local de=ANG(0,0,math.pi/2);local MT=Enum.Material
-	bloco("Grama",V(4,460,460),CF(0,-2.3,0)*de,"#7fce52",nil,CY);bloco("Calcada",V(4,168,168),CF(0,-2.2,0)*de,"#6fbf45",nil,CY);bloco("Aro",V(4,128,128),CF(0,-2.14,0)*de,"#e0b988",nil,CY);bloco("Aro",V(4,124,124),CF(0,-2.1,0)*de,"#fbefd9",nil,CY);bloco("Aro",V(4,100,100),CF(0,-2.06,0)*de,"#e0b988",nil,CY)
-	bloco("Rua",V(20,4,80),CF(0,-2.12,100),"#fbefd9")
+	bloco("Grama",V(4,460,460),CF(0,-2.3,0)*de,"#7fce52",nil,CY);bloco("Calcada",V(4,168,168),CF(0,-2.2,0)*de,"#6fbf45",nil,CY);bloco("Aro",V(4,128,128),CF(0,-2.14,0)*de,"#e0b988",nil,CY);bloco("Aro",V(4,124,124),CF(0,-2.1,0)*de,"#f6e6c9",nil,CY);bloco("Aro",V(4,100,100),CF(0,-2.06,0)*de,"#e0b988",nil,CY)
+	bloco("Rua",V(20,4,80),CF(0,-2.12,100),"#f6e6c9")
 	for i=1,40 do local a=i/40*math.pi*2;bloco("Muro",V(14,60,2),CF(math.sin(a)*84,28,math.cos(a)*84)*ANG(0,a,0),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end) end
 	local s=Instance.new("SpawnLocation");s.Size=V(16,1,12);s.CFrame=CF(0,-.5,66);s.Transparency=1;s.Anchored=true;s.CanCollide=true;s.Neutral=true;s.Duration=0;s.Parent=MAPA;for _,x in s:GetChildren() do x:Destroy() end
 	bloco("Palco",V(4.6,29,29),CF(0,0,0)*de,"#ffffff",nil,function(p) CY(p);p.Transparency=1;p.CastShadow=false end);bloco("Degrau",V(2.3,33,33),CF(0,0,0)*de,"#ffffff",nil,function(p) CY(p);p.Transparency=1;p.CastShadow=false end)
@@ -45,10 +45,11 @@ local function enfeita()
 	-- podio dos campeoes, atras do palco
 	local pd=CF(0,0,-44);objeto("podio",pd,1.1,{c="#fff6e6",o="#ffc23e",a="#8a4fd0"},true);local OURO={a="#ffc23e",b="#e09a1a",c="#fff0b8",o="#ffe27a",g="#ff5f7a"};for _,q in {{"k",0,5.3},{"q",-6.2,3.7},{"n",6.2,2.6}} do for _,p in fosco(objeto(q[1].."_m",pd*CF(q[2]*1.1,q[3]*1.1,0),.85,OURO)) do p.Reflectance=.12 end end
 	-- verde: arbustos-peao, arvores, canteiros
-	for i=0,7 do objeto("topia",rot(i+.5,8,20.5),.85,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g=i%2==0 and "#ff5f8f" or "#ffd23a"},true) end;for _,x in {-5.5,5.5} do for z=72,96,12 do objeto("topia",CF(x*1.5,0,z),1.1,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g="#ff5f8f"},true) end end
+	for i=1,6 do objeto("topia",rot(i+.5,8,21.5),.62,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g="#ff5f8f"},true) end;for _,x in {-5.5,5.5} do for z=72,96,12 do objeto("topia",CF(x*1.5,0,z),1.1,{c="#fff6e6",o="#ffc23e",a="#58b83c",b="#8ee05c",g="#ff5f8f"},true) end end
 	for i=0,23 do local a=(i+.5)/24*math.pi*2;local r=70+(i*7)%9;if math.cos(a)>.72 then continue end;objeto("arvore",CF(math.sin(a)*r,-.2,math.cos(a)*r)*ANG(0,i*1.7,0),.85+(i%4)*.16,{a=({"#6ed046","#8ee05c","#ff9ec8","#5fc23c"})[i%4+1],b=({"#4fae30","#63c23e","#f57cb0","#479f2a"})[i%4+1],m="#8a5a34"}) end
 	for i=0,7 do local b=rot(i,8,61,0);if i~=0 then objeto("canteiro",b,1,{c="#fff6e6",a="#6ed046",b="#4fae30",o=i%2==0 and "#ff5f8f" or "#ffd23a",g="#ffffff"},true) end;local c=rot(i+.5,8,60);if i~=0 and i~=7 then objeto("banco",c*ANG(0,math.pi,0),.9,{m="#c98244",d="#3a1c66"},true) end
-		fosco(objeto("poste",rot(i+.25,8,57),1.05,{d="#3a1c66",g="#fff0c0"}));local m=(i+.75)/8*math.pi*2;objeto("bandeira",CF(math.sin(m)*57*.924,13,math.cos(m)*57*.924)*ANG(0,m,0),1,{c="#ffffff",a="#ff7a1f",b="#8a4fd0",o="#ffd23a",g="#4aa8ff"}) end
+		fosco(objeto("poste",rot(i+.25,8,57),1.05,{d="#3a1c66",g="#fff0c0"}));local m=(i+.75)/8*math.pi*2;if math.cos(m)<.9 then objeto("bandeira",CF(math.sin(m)*57*.924,13,math.cos(m)*57*.924)*ANG(0,m,0),1,{c="#ffffff",a="#ff7a1f",b="#8a4fd0",o="#ffd23a",g="#4aa8ff"}) end end
+	for _,p in MAPA:GetDescendants() do if p:IsA("BasePart") and p.Material==Enum.Material.Neon then p.Material=Enum.Material.SmoothPlastic end end
 	local CS={{"#ff8f6b","#c0452f","#fff3e0","#ffd23a"},{"#7cc8ff","#2f6fc0","#ffffff","#ff6b7d"},{"#ffd76b","#d0782c","#fff8e6","#4ab6a0"},{"#b79cff","#6a45c0","#fff3ff","#ffb03a"},{"#8fe0a8","#2f9f65","#ffffff","#ff8f6b"},{"#ffa8c8","#c0457a","#fff6fa","#7cc8ff"}}
 	for i=0,17 do local a=(i+.5)/18*math.pi*2;if math.cos(a)>.94 then continue end;local q=CS[i%6+1];local n=i%3==1 and "casinha" or "predio";fosco(objeto(n,CF(math.sin(a)*100,-.3,math.cos(a)*100)*ANG(0,a+math.pi,0),1.32,{a=q[1],b=q[2],c=q[3],o=q[4],g="#ffe9a8",m="#8a5a34"}),"#bfe6ff") end
 	for i=1,12 do local a=i/12*math.pi*2+i;local r=220+(i*37)%120;for _,p in objeto("nuvem",CF(math.sin(a)*r,90+(i*23)%50,math.cos(a)*r)*ANG(0,a,0),2+(i%3)*.7) do p.Color=Color3.fromHex("#ffffff");p.CastShadow=false end end
