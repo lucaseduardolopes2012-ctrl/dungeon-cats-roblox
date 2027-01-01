@@ -1,0 +1,12 @@
+{
+ "estado": "COMPLETE",
+ "erro": null,
+ "saida": [
+  {
+   "nucleo": "Requested module experienced an error while loading"
+  }
+ ],
+ "log": [
+  "ServerScriptService.Nucleo:110: Expected <eof>, got 'return'"
+ ]
+}

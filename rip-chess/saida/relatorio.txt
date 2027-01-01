@@ -1,0 +1,72 @@
+chave: 200 ativa 
+  ok mundo 94755762729006 Approved
+  ok p_b 101290690878521 Approved
+  ok p_k 96628305422250 Approved
+  ok p_n 129234903073274 Approved
+  ok p_p 75468910720038 Approved
+  ok p_q 138588336007865 Approved
+  ok p_r 86002475008506 Approved
+  ok uso 139347784643247 Approved
+  ok x_b 113570294743374 Approved
+  ok x_k 87410187215924 Approved
+  ok x_n 80420883580269 Approved
+  ok x_p 127181137080066 Approved
+  ok x_q 90575608692923 Approved
+  ok x_r 96070546712970 Approved
+  ok y_b 126679306454131 Approved
+  ok y_k 79737436220861 Approved
+  ok y_n 84654855597015 Approved
+  ok y_p 77490772352462 Approved
+  ok y_q 112079954520999 Approved
+  ok y_r 133194991514587 Approved
+  ok agulha 136882136481957 Approved
+  ok anel 85815349766221 Approved
+  ok brilho 130986963116338 Reviewing
+  ok corte 115990153013517 Approved
+  ok estouro 95566671168358 Approved
+  ok estrela 134313214001512 Approved
+  ok fogo 137555127821292 Approved
+  ok fumaca 126819329697227 Reviewing
+  ok ic_cena 89633937625292 Reviewing
+  ok ic_gente 135617704842113 Reviewing
+  ok ic_loja 110467428134039 Reviewing
+  ok ic_moeda 115329126473723 Reviewing
+  ok ic_robo 133334471269802 Reviewing
+  ok ic_x 99485606090376 Approved
+  ok racha 121924275577783 Reviewing
+  ok raio 131052571222083 Reviewing
+  ok risco 111110356081932 Reviewing
+  ok sigilo 109236658915728 Reviewing
+  ok baque 83662343962483 Reviewing
+  ok canhao 73198857890694 Reviewing
+  ok carga 126333053556075 Reviewing
+  ok clique 121793230570036 Reviewing
+  ok derrota 117613528434818 Reviewing
+  ok estouro 100090645104850 Reviewing
+  ok fio 72138893426055 Reviewing
+  ok gosma 110265859866609 Reviewing
+  ok grito 127110588653755 Reviewing
+  ok hm 109923720541815 Reviewing
+  ok lamina 98208128001818 Reviewing
+  ok moeda 116620207640484 Reviewing
+  ok musica 99026987140055 Reviewing
+  ok passo 111987179832230 Reviewing
+  ok pega 108246584172505 Reviewing
+  ok relincho 100362218098545 Reviewing
+  ok serra 112319429812786 Reviewing
+  ok sino 89071087062849 Reviewing
+  ok susto 120988627418456 Reviewing
+  ok tempo 79809990220670 Reviewing
+  ok tesoura 125426882703898 Reviewing
+  ok vitoria 113726447438018 Reviewing
+  ok vush 119432143372723 Reviewing
+  ok xeque 77899669491676 Reviewing
+jogo novo 10798748994 82066037576800
+nome: 200 Rip Chess
+licenca: 200 
+licenca: 200 
+licenca: 200 
+publicar: 200 b'{"versionNumber":2}'
+teste no Roblox: COMPLETE 
+visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+LINK https://www.roblox.com/games/82066037576800
