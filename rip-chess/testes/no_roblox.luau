@@ -6,7 +6,7 @@ local MOD=RS:WaitForChild("Modelos",10);local c=0;while not MOD:GetAttribute("pr
 -- orientacao: o importador virou alguma coisa?
 local m=N.M[1];m.w="bot";m.b="bot";m.nivel=3;N.comeca(m);local m2=N.M[2];m2.w="bot";m2.b="bot";m2.nivel=1;N.comeca(m2)
 local D=HS:JSONDecode(require(RS.Dados));local Cine=require(RS.Cine);local Vis=require(RS.Vis);local R=require(RS.Regras);local PEC={};for no,mp in D.mapa do for k,q in mp do PEC[k]={no,q} end end
-foto("praca",workspace.Mapa,CFrame.lookAt(Vector3.new(6,13,74),Vector3.new(0,5,0)),62);foto("cima",workspace.Mapa,CFrame.lookAt(Vector3.new(60,70,80),Vector3.new(0,0,0)),55)
+foto("praca",workspace.Mapa,CFrame.lookAt(Vector3.new(3,9,66),Vector3.new(0,5,0)),62);foto("cima",workspace.Mapa,CFrame.lookAt(Vector3.new(60,70,80),Vector3.new(0,0,0)),55)
 local past=Instance.new("Folder");past.Parent=workspace
 local function roda(a,b,T,op) local P2=Instance.new("Folder");P2.Parent=workspace;local cc,ff=CFrame.new(),40;local W={mapa={},info=D.info,origem=Vector3.new(0,900,0),aspecto=1,semente=5,cubos=60};for k,q in PEC do W.mapa[k]=q[2] end
 	function W.peca(n) local q=PEC[n];local g=q and MOD:FindFirstChild(q[1]);local x=g and g:FindFirstChild(n);if not x then return nil end;local p=x:Clone();p.Parent=P2;return p end
@@ -14,6 +14,6 @@ local function roda(a,b,T,op) local P2=Instance.new("Folder");P2.Parent=workspac
 o.cenas={roda("b","p",{[150]="b1",[262]="b2"}),roda("r","n",{[120]="r1"}),roda("p","r",{[130]="p1"}),roda("k","q",{[105]="k1",[150]="k2"}),roda("n","b",{[96]="n1"}),roda("q","k",{[150]="q1"})}
 -- tabuleiro
 local X=require(RS.Xadrez);local P3=Instance.new("Folder");P3.Parent=workspace;local j=X.novo();local mm=R.MESAS[1];local E=R.E;for s=1,64 do local l=j.t[s];if l~="" then local t=string.lower(l);local w=X.dono(l)=="w";local pal=R.paleta(w and 1 or 2);for k,q in PEC do if string.match(k,"^"..t.."_m_%l$") then local x=MOD[q[1]]:FindFirstChild(k);if x then local p=x:Clone();local c=string.sub(k,-1);p.Color=pal[c] or ({d=Color3.fromHex("#241008"),w=Color3.new(1,1,1),m=Color3.fromHex("#5a2a10"),s=Color3.fromHex("#dfe8f2")})[c] or Color3.new(1,1,1);Vis.material(p,c);p.Size=x.Size*E;p.CFrame=CFrame.new(mm.x+(((s-1)%8)*4-14)*E,R.ALT+.02,mm.z+(14-((s-1)//8)*4)*E)*CFrame.Angles(0,w and .25 or -.25,0)*CFrame.new(q[2].c[1]*E,q[2].c[2]*E,q[2].c[3]*E);p.Parent=P3 end end end end end
-for _,p in workspace.Mapa:GetDescendants() do if p:IsA("BasePart") and p.Position.Z<mm.z+9 then p:Clone().Parent=P3 end end;foto("mesa",P3,CFrame.lookAt(Vector3.new(mm.x,7.7,mm.z+7.9),Vector3.new(mm.x,R.ALT-.1,mm.z-.7)),55)
+for _,p in workspace.Mapa:GetDescendants() do if p:IsA("BasePart") and p.Position.Z<mm.z+9 then p:Clone().Parent=P3 end end;foto("mesa",P3,CFrame.lookAt(Vector3.new(mm.x,8.5,mm.z+7.5),Vector3.new(mm.x,R.ALT-.1,mm.z-.7)),58)
 local bt=workspace.Mapa:FindFirstChild("Bot",true);o.bot=bt and string.format("%s sentado %s y %.1f",bt.Name,tostring(bt:FindFirstChildOfClass("Humanoid").Sit),bt.PrimaryPart.Position.Y) or "sem corpo"
 local t=0;while t<70 and (m.est=="jogo" or m2.est=="jogo") do task.wait(2);t+=2 end;o.robos=string.format("mesa1 %s %d lances, mesa2 %s %d lances",m.est,#m.j.h,m2.est,#m2.j.h);o.ok=true;return o

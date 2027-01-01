@@ -26,7 +26,7 @@ function C.novo(W)
 	-- ---------- cores
 	local PAL={};local function cor(h) return Color3.fromHex(h) end
 	local FIXA={d=cor("#241008"),w=cor("#ffffff"),m=cor("#5a2a10"),s=cor("#dfe8f2"),r=cor("#3a0712"),l=cor("#ff6b7d")}
-	local function pinta(p,nome,pal) local k=string.sub(nome,-1);p.Color=pal[k] or FIXA[k] or FIXA.w;W.material(p,k,pal) end
+	local function pinta(p,nome,pal) local k=string.sub(nome,-1);p.Color=pal[k] or FIXA[k] or FIXA.w;W.material(p,(k=="g" and string.sub(nome,1,3)=="lam") and "o" or k,pal) end
 	local LIXO={};local function pega(nome,pal) local p=W.peca(nome);if not p then return nil end;local m=W.mapa[nome];pinta(p,nome,pal);LIXO[#LIXO+1]=p;return {p=p,c=V3(m.c[1],m.c[2],m.c[3]),s=V3(m.s[1],m.s[2],m.s[3]),n=nome} end
 	local function grupo(pre,pal) local L={};for n in W.mapa do if string.sub(n,1,#pre+1)==pre.."_" and #n==#pre+2 then local q=pega(n,pal);if q then L[#L+1]=q end end end;return L end
 	local LONGE=CF(0,-5000,0)
