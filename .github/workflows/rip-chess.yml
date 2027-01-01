@@ -1,0 +1,26 @@
+name: Publicar Rip Chess
+on:
+  push:
+    branches: [rip-chess]
+    paths: ['rip-chess/**','.github/workflows/rip-chess.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: rip-chess
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY1 || secrets.ROBLOX_KEY || secrets.DUNGEON_CATS || secrets.DUNGEONCATS || secrets.DUNGEON_CAT }}
+        run: python3 rip-chess/publica.py
+      - name: Guardar relatorio
+        if: always()
+        run: |
+          git config user.name "rip-chess"; git config user.email "actions@users.noreply.github.com"
+          git add rip-chess/saida; [ -f rip-chess/ids.json ] && git add rip-chess/ids.json
+          git commit -m "relatorio da publicacao" || exit 0
+          git pull --rebase && git push

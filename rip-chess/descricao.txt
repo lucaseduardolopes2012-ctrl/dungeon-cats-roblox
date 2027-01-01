@@ -1,0 +1,8 @@
+Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.
+
+- Play a friend, a stranger or the bot
+- Hold the screen to cut faster
+- Earn coins for every piece you cut
+- Unlock piece colors and what comes out from inside
+
+Xadrez em que as peças são CORTADAS. Jogue com um amigo ou contra o robô.
