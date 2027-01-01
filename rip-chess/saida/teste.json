@@ -5,19 +5,34 @@
   {
    "mapa": 771,
    "cenas": [
-    "b x p quadros 352 ms/quadro 0.30 erro nil",
-    "r x n quadros 272 ms/quadro 0.28 erro nil",
-    "p x r quadros 264 ms/quadro 0.26 erro nil",
-    "k x q quadros 272 ms/quadro 0.32 erro nil",
-    "n x b quadros 235 ms/quadro 0.25 erro nil",
+    "b x p quadros 352 ms/quadro 0.31 erro nil",
+    "r x n quadros 272 ms/quadro 0.27 erro nil",
+    "p x r quadros 264 ms/quadro 0.25 erro nil",
+    "k x q quadros 272 ms/quadro 0.28 erro nil",
+    "n x b quadros 235 ms/quadro 0.26 erro nil",
     "q x k quadros 242 ms/quadro 0.24 erro nil"
    ],
    "robos": "mesa1 jogo 64 lances, mesa2 jogo 65 lances",
    "ok": true,
+   "cliente": [
+    "loja ok",
+    "fecha ok",
+    "robo ok",
+    "moedas ok",
+    "estado ok minha true jg b cine false ocup true lado w stat Sua vez! Toca numa peça sua",
+    "camera ok -27.0 10.9 23.3 fov 62",
+    "toque ok",
+    "seleciona ok",
+    "depois ok minha true jg b cine true ocup true lado w stat ",
+    "cenas 4 ok",
+    "fim ok",
+    "pedidos 49 ok",
+    "tela com 315 ok"
+   ],
    "nucleo": "ligou",
    "bot": "Bot sentado true y 3.7",
-   "modelos": "x_r 32 falta 0, mundo 39 falta 0, y_b 30 falta 0, x_p 34 falta 0, p_r 22 falta 0, y_p 28 falta 0, p_n 20 falta 0, x_b 36 falta 0, uso 27 falta 0, p_k 22 falta 0, x_k 34 falta 0, p_p 22 falta 0, p_b 25 falta 0, y_q 33 falta 0, x_n 35 falta 0, x_q 38 falta 0, y_k 30 falta 0, y_n 30 falta 0, y_r 26 falta 0, p_q 25 falta 0",
-   "espera": 1
+   "espera": 1,
+   "modelos": "p_q 25 falta 0, p_n 20 falta 0, y_p 28 falta 0, p_k 22 falta 0, y_r 26 falta 0, x_q 38 falta 0, x_r 32 falta 0, x_k 34 falta 0, uso 27 falta 0, x_p 34 falta 0, y_b 30 falta 0, mundo 39 falta 0, p_p 22 falta 0, y_k 30 falta 0, x_b 36 falta 0, p_r 22 falta 0, y_n 30 falta 0, p_b 25 falta 0, x_n 35 falta 0, y_q 33 falta 0"
   }
  ],
  "log": []
