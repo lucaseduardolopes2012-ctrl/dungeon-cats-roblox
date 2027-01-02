@@ -2,7 +2,7 @@
 # Rip Chess: roda no GitHub. Sobe o que mudou, monta o jogo, publica (privado) e testa no servidor do Roblox.
 # A chave vem do segredo do repositório e nunca é impressa. Este robô só mexe neste jogo, nunca no Meowgeon.
 import os,sys,json,hashlib,time,urllib.request,urllib.error,uuid,html
-R=os.path.dirname(os.path.abspath(__file__))+'/';K=os.environ.get('ROBLOX_KEY','').strip();SECO='--seco' in sys.argv;API='https://apis.roblox.com';os.makedirs(R+'saida',exist_ok=True);REL=[];NOME='Rip Chess'
+R=os.path.dirname(os.path.abspath(__file__))+'/';K=os.environ.get('ROBLOX_KEY','').strip();SECO='--seco' in sys.argv;API='https://apis.roblox.com';os.makedirs(R+'saida',exist_ok=True);REL=[];NOME='Chess But It Hurts';TITULO='[🦈 SHARK] '+NOME
 def diz(*a):s=' '.join(str(x) for x in a);s=s.replace(K,'***') if K else s;print(s,flush=True);REL.append(s)
 def http(m,u,dados=None,cab=None,chave=True,t=180,vezes=5):
     for i in range(vezes):
@@ -101,21 +101,21 @@ def produtos(ids): # o que se compra com Robux. cria uma vez, depois so atualiza
     P=ids.setdefault('produtos',{});u='%s/developer-products/v2/universes/%s/developer-products'%(API,ids['universo']);bons=0
     def form(q,foto):
         lim=uuid.uuid4().hex;c=b''
-        for a,v in (('name',q['n']),('description','Rip Chess: '+q['n']),('isForSale','true'),('price',str(q['p']))):c+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(lim,a,v)).encode()
+        for a,v in (('name',q['n']),('description',NOME+': '+q['n']),('isForSale','true'),('price',str(q['p']))):c+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(lim,a,v)).encode()
         if foto and q.get('img'):c+=('--%s\r\nContent-Disposition: form-data; name="imageFile"; filename="%s.png"\r\nContent-Type: image/png\r\n\r\n'%(lim,q['img'])).encode()+open(R+'imagens/'+q['img']+'.png','rb').read()+b'\r\n'
         return c+('--%s--\r\n'%lim).encode(),{'Content-Type':'multipart/form-data; boundary='+lim}
     for q in json.load(open(R+'produtos.json')):
         t=P.get(q['k'])
-        if t and t['p']==q['p'] and t['n']==q['n']:bons+=1;continue
+        if t and t['p']==q['p'] and t['n']==q['n'] and t.get('m')==NOME:bons+=1;continue
         c,h=form(q,not t);s,b=http('PATCH' if t else 'POST',u+('/%s'%t['id'] if t else ''),c,h);o=J(b);i=t['id'] if t else o.get('productId') or o.get('id')
-        if s in (200,201,204) and i:P[q['k']]=dict(id=int(i),p=q['p'],n=q['n']);grava(ids);bons+=1
+        if s in (200,201,204) and i:P[q['k']]=dict(id=int(i),p=q['p'],n=q['n'],m=NOME);grava(ids);bons+=1
         else:
             diz('  produto',q['k'],s,b[:300])
             if s in (401,403):break
         time.sleep(.3)
     s,b=http('GET',u+'/creator?pageSize=50');diz('produtos em Robux:',bons,'| no Roblox:',s,b[:600])
 def abre(ids): # abre ao publico, so quando existe o arquivo abrir.txt (ok do dono do jogo). Quem decide se pode e o Roblox.
-    s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('visibilidade agora:',J(b).get('visibility'),'idade:',J(b).get('ageRating'))
+    s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('nome no Roblox:',J(b).get('displayName'));diz('visibilidade agora:',J(b).get('visibility'),'idade:',J(b).get('ageRating'))
     if not os.path.exists(R+'abrir.txt') or J(b).get('visibility')=='PUBLIC':return
     s,b=http('POST','%s/legacy-develop/v1/universes/%s/activate'%(API,ids['universo']),b'',{'Content-Type':'application/json'},vezes=2);diz('abrir ao publico:',s,b[:500])
     s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('visibilidade depois:',J(b).get('visibility'))
@@ -146,9 +146,9 @@ def main():
     try:gato=json.load(open(R+'../ids.json'))
     except Exception:gato={}
     if str(ids['universo']) in ('10795268996','10797297876','10797359992',str(gato.get('universo'))) or str(ids['lugar']) in ('100604764349692','136507339412156','105464613238433',str(gato.get('lugar'))):diz('PAREI: este seria outro jogo');return 1 # nunca escreve no Meowgeon
-    if ids.get('nome')!=NOME:
-        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName=NOME,description=open(R+'descricao.txt').read().strip(),serverSize=8)).encode(),{'Content-Type':'application/json'});diz('nome:',s,b[:200] if s!=200 else NOME)
-        if s==200:ids['nome']=NOME;grava(ids)
+    if ids.get('nome')!=TITULO or ids.get('desc')!=sha(R+'descricao.txt'):
+        s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName=TITULO,description=open(R+'descricao.txt').read().strip(),serverSize=8)).encode(),{'Content-Type':'application/json'});diz('nome:',s,b[:300] if s!=200 else TITULO)
+        if s==200:ids['nome']=TITULO;ids['desc']=sha(R+'descricao.txt');grava(ids)
     try:produtos(ids)
     except Exception as e:diz('produtos falhou',repr(e)[:300])
     if ids['sons'] or ids['imagens']:
