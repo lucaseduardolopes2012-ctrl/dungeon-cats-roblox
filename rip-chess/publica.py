@@ -116,7 +116,12 @@ def produtos(ids): # o que se compra com Robux. cria uma vez, depois so atualiza
     s,b=http('GET',u+'/creator?pageSize=50');diz('produtos em Robux:',bons,'| no Roblox:',s,b[:600])
 def abre(ids): # abre ao publico, so quando existe o arquivo abrir.txt (ok do dono do jogo). Quem decide se pode e o Roblox.
     s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('nome no Roblox:',J(b).get('displayName'));diz('visibilidade agora:',J(b).get('visibility'),'idade:',J(b).get('ageRating'))
-    if not os.path.exists(R+'abrir.txt') or J(b).get('visibility')=='PUBLIC':return
+    vis=J(b).get('visibility')
+    if not os.path.exists(R+'abrir.txt') or vis=='PUBLIC':return
+    s,b=http('POST',API+'/experience-guidelines-api/experience-guidelines/get-age-recommendation',json.dumps(dict(universeId=str(ids['universo']))).encode(),{'Content-Type':'application/json'},chave=False,vezes=2);diz('questionario:',s,b[:1500])
+    d=(J(b).get('ageRecommendationDetails') or {});us=[str(q.get('name')) for q in d.get('descriptorUsages') or [] if q.get('contains')];nota=((d.get('summary') or {}).get('ageRecommendation') or {});diz('declarado:',us,'nota:',nota.get('displayName'),nota.get('contentMaturity'))
+    s,b=http('GET','%s/legacy-develop/v1/universes/%s/activation-eligibility'%(API,ids['universo']),vezes=2);diz('pode abrir?',s,b[:600])
+    if not any('blood' in q.lower() or 'violence' in q.lower() for q in us):diz('NAO ABRI: o questionario nao mostra sangue nem violencia declarados');return
     s,b=http('POST','%s/legacy-develop/v1/universes/%s/activate'%(API,ids['universo']),b'',{'Content-Type':'application/json'},vezes=2);diz('abrir ao publico:',s,b[:500])
     s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('visibilidade depois:',J(b).get('visibility'))
 def main():
