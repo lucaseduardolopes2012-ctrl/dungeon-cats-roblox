@@ -1,7 +1,7 @@
 --!nonstrict
 -- efeitos, sons e materiais. serve ao diretor das cenas
 local V={};local V3,CF=Vector3.new,CFrame.new;local DEB=game:GetService("Debris")
-function V.material(p,k,rec) if k=="fx" then p.Material=Enum.Material.Neon;p.CastShadow=false;p.Reflectance=0 elseif k=="o" then p.Reflectance=.16;p.Material=Enum.Material.SmoothPlastic elseif k=="s" then p.Reflectance=.28 elseif k=="g" then p.Material=Enum.Material.Neon;p.Color=p.Color:Lerp(Color3.new(),.18) elseif k=="j" then p.Material=rec=="Neon" and Enum.Material.Neon or Enum.Material.SmoothPlastic;p.Reflectance=rec=="Neon" and 0 or .03 elseif k=="m" then p.Material=Enum.Material.Wood elseif k=="a" or k=="b" then p.Reflectance=.03 end end
+function V.material(p,k,rec) p.Reflectance=0;if k=="fx" then p.Material=Enum.Material.Neon;p.CastShadow=false elseif k=="j" and rec=="Neon" then p.Material=Enum.Material.Neon elseif k=="m" then p.Material=Enum.Material.Wood else p.Material=Enum.Material.SmoothPlastic end end
 local NS,NK=NumberSequence.new,NumberSequenceKeypoint.new
 function V.novo(ids,pasta)
 	local E={};local img=function(n) return ids.imagens[n] and "rbxassetid://"..ids.imagens[n] or "" end
