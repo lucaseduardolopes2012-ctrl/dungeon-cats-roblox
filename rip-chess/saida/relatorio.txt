@@ -1,10 +1,8 @@
 chave: 200 ativa 
-  ok ic_amigos 115935691971868 Reviewing
-  ok ic_presente 131077440840017 Reviewing
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":24}'
+publicar: 200 b'{"versionNumber":25}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
