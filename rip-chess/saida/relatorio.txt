@@ -1,11 +1,14 @@
 pode: asset, asset-permissions, asset.audio, developer-product, universe, universe-places, universe.access-restriction, universe.audience-restriction, universe.commerce-product, universe.content-maturity, universe.content-quality, universe.fee-deposit, universe.fiat-paid-access, universe.following, universe.place, universe.place.luau-execution-session, universe.preset-chat, universe.publish-eligibility, universe.shop
 chave: 200 ativa 
+  ok leve 78328403767762 Approved
+  ok mundo 72861847124350 Approved
+  ok praca 98467482523167 Approved
 produtos em Robux: 24 | no Roblox: 200 b'{"developerProducts":[{"productId":3759036068,"name":"Galaxy Filling","description":"Rip Chess: Galaxy Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation":{"defaultPriceInRobux":119,"enabledFeatures":[]},"isImmutable":false,"createdTimestamp":"2027-01-02T16:33:33.238Z","updatedTimestamp":"2027-01-02T16:33:33.286Z","isManagedPricingEnabled":false},{"productId":3759036061,"name":"Jelly Filling","description":"Rip Chess: Jelly Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation":{"defaultPriceIn'
 licenca: 200 
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":38}'
+publicar: 200 b'{"versionNumber":39}'
 teste no Roblox: COMPLETE 
   analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
