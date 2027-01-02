@@ -29,6 +29,7 @@ end
 piso()
 local PADS={};for i,m in R.MESAS do PADS[i]={};bloco("Mesa",V(11.2,R.ALT,11.2),CF(m.x,R.ALT/2-.1,m.z),"#ffffff",nil,function(p) p.Transparency=1;p.CastShadow=false end)
 	for _,c in {"w","b"} do local s=c=="w" and 1 or -1;local b=Instance.new("Seat");b.Name="Assento";b.Size=V(2.6,.3,2.4);b.CFrame=CF(m.x,2.02,m.z+s*R.CAD)*ANG(0,c=="w" and 0 or math.pi,0);b.Transparency=1;b.Anchored=true;b.CanTouch=false;b.Parent=MAPA;local pr=Instance.new("ProximityPrompt");pr.ActionText="Jogar / Play";pr.ObjectText=c=="w" and "Brancas / White" or "Pretas / Black";pr.HoldDuration=0;pr.MaxActivationDistance=7;pr.RequiresLineOfSight=false;pr.Parent=b;PADS[i][c]=b end end
+local PODIO={}
 local function enfeita()
 	local E=R.E;for i,m in R.MESAS do objeto("mesap",CF(m.x,R.ALT-3,m.z),1,{c="#efe3cf",b="#8a4fd0"});for c=0,7 do for l=0,7 do bloco("Casa",V(4*E,.12,4*E),CF(m.x+(c*4-14)*E,R.ALT-.06+.02,m.z+(14-l*4)*E),(c+l)%2==0 and "#8a5a34" or "#fbeccb",Enum.Material.SmoothPlastic) end end
 		for s=-1,1,2 do objeto("cadeira",CF(m.x,0,m.z+s*R.CAD)*ANG(0,s==1 and math.pi or 0,0),1,{m="#a8622c"}) end end
@@ -43,7 +44,7 @@ local function enfeita()
 	-- barracas: loja e robos, com atendente, na frente de quem nasce
 	for _,q in {{-1,"q",{a="#f0488f",b="#8a2c6c",c=CR,o="#f0488f",g="#ffd23a"},"Loja"},{1,"r",{a="#3a90e8",b="#234a9a",c=CR,o="#3a90e8",g="#ffd23a"},"Robos"}} do local b=CF(R.LOJA.x*q[1],0,R.LOJA.z)*ANG(0,-q[1]*R.LOJA.a,0);fosco(objeto("tenda",b,.85,q[3],true));fosco(objeto(q[2].."_m",b*CF(0,.6,-.5),.8,q[1]<0 and LAR or AZU));bloco(q[4],V(2,2,2),b*CF(0,3.5,4.4),"#ffffff",nil,function(p) p.Transparency=1;p.CanCollide=false;p.CastShadow=false end) end
 	-- podio dos campeoes, atras do palco
-	local pd=CF(0,0,-41);objeto("podio",pd,1,{c=CR,o=OU,a="#6f35c0"},true);local OURO={a="#f7b52e",b="#d98f16",c="#ffe9a8",o="#ffd860",g="#ff4f6b"};for _,q in {{"k",0,5.3},{"q",-6.2,3.7},{"n",6.2,2.6}} do for _,p in fosco(objeto(q[1].."_m",pd*CF(q[2],q[3],0),.8,OURO)) do end end
+	local pd=CF(0,0,-41);objeto("podio",pd,1,{c=CR,o=OU,a="#6f35c0"},true);local OURO={a="#f7b52e",b="#d98f16",c="#ffe9a8",o="#ffd860",g="#ff4f6b"};for i,q in {{"k",0,5.3},{"q",-6.2,3.7},{"n",6.2,2.6}} do PODIO[i]={cf=pd*CF(q[2],q[3],0)*ANG(0,math.pi,0),pecas=fosco(objeto(q[1].."_m",pd*CF(q[2],q[3],0),.8,OURO))} end
 	-- verde
 	for _,x in {-8,8} do for z=44,54,10 do objeto("topia",CF(x,0,z),.95,{c=CR,o=OU,a="#469e2e",b="#6fc945",g="#ff5f8f"},true) end end
 	for i=0,19 do local a=(i+.5)/20*math.pi*2;local r=50+(i*7)%6;if math.cos(a)>.72 then continue end;objeto("arvore",CF(math.sin(a)*r,-.2,math.cos(a)*r)*ANG(0,i*1.7,0),.72+(i%4)*.13,{a=({"#55b534","#74cc48","#f585b4","#4aa82e"})[i%4+1],b=({"#3b8f22","#4da82c","#dc5f96","#35821d"})[i%4+1],m="#7a4a2a"}) end
@@ -54,6 +55,18 @@ local function enfeita()
 	for i=0,13 do local a=(i+.5)/14*math.pi*2;if math.cos(a)>.94 then continue end;local q=CS[i%6+1];local n=i%3==1 and "casinha" or "predio";fosco(objeto(n,CF(math.sin(a)*76,-.3,math.cos(a)*76)*ANG(0,a+math.pi,0),1.25,{a=q[1],b=q[2],c=q[3],o=q[4],g="#ffe9a8",m="#7a4a2a"}),"#a8d8f5") end
 	for i=1,12 do local a=i/12*math.pi*2+i;local r=220+(i*37)%120;for _,p in objeto("nuvem",CF(math.sin(a)*r,90+(i*23)%50,math.cos(a)*r)*ANG(0,a,0),2+(i%3)*.7) do p.Color=Color3.fromHex("#ffffff");p.CastShadow=false end end
 end
+-- ---------- podio com a skin dos tres primeiros. vaga vazia fica com a peca dourada
+local MEDALHA={"#ffc02e","#cfd6e6","#e08a4a"};local DANCA={"507771019","507770239","507770453"}
+local function podio(T) for i=1,3 do local v=PODIO[i];if not v then return end;local q=T[i];local id=q and q.id
+	if v.id~=id then v.id=id;if v.m then v.m:Destroy();v.m=nil end;v.t=nil;for _,p in v.pecas do p.Parent=MAPA end
+		if id then local ok,m=pcall(function() return PL:CreateHumanoidModelFromDescription(PL:GetHumanoidDescriptionFromUserId(id),Enum.HumanoidRigType.R15) end)
+			if ok and m and v.id==id then local h=m:FindFirstChildOfClass("Humanoid");m.Name="Top"..i;h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;h.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff;for _,x in m:GetDescendants() do if x:IsA("BasePart") then x.CanCollide=false;x.CanQuery=false;x.CanTouch=false elseif x:IsA("LuaSourceContainer") then x:Destroy() end end
+				m:ScaleTo(1.25);m.PrimaryPart.Anchored=true;local _,z=m:GetBoundingBox();local pe=h.HipHeight+m.PrimaryPart.Size.Y/2;m.PrimaryPart.CFrame=v.cf*CF(0,pe+.18,0);m.Parent=MAPA;for _,p in v.pecas do p.Parent=nil end;v.m=m
+				pcall(function() local a=Instance.new("Animation");a.AnimationId="rbxassetid://"..DANCA[i];local k=(h:FindFirstChildOfClass("Animator") or Instance.new("Animator",h)):LoadAnimation(a);k.Looped=true;k.Priority=Enum.AnimationPriority.Action;k:Play() end)
+				local b=Instance.new("BillboardGui");b.Size=UDim2.new(8,0,2.6,0);b.StudsOffsetWorldSpace=V(0,z.Y/2+1.7,0);b.LightInfluence=0;b.MaxDistance=130;b.Adornee=m.PrimaryPart;v.t={};local F="rbxasset://fonts/families/Montserrat.json"
+				for k,c in {{0,.56,MEDALHA[i],Font.new(F,Enum.FontWeight.Heavy,Enum.FontStyle.Italic)},{.58,.38,"#ffffff",Font.new(F,Enum.FontWeight.Bold)}} do local t=Instance.new("TextLabel");t.BackgroundTransparency=1;t.Position=UDim2.fromScale(0,c[1]);t.Size=UDim2.fromScale(1,c[2]);t.TextScaled=true;t.TextColor3=Color3.fromHex(c[3]);t.FontFace=c[4];local u=Instance.new("UIStroke");u.Color=Color3.fromHex("#15111a");u.Thickness=3;u.Parent=t;t.Parent=b;v.t[k]=t end;b.Parent=m
+			else warn("PODIO",id,m);v.id=nil end end end
+	if v.t and q then v.t[1].Text=i.."º "..q.nome;v.t[2].Text=q.v..(q.v==1 and " vitória" or " vitórias") end end end
 -- ---------- jogadores
 local J={};local DS,RK;pcall(function() DS=DSS:GetDataStore("ripchess1") end);pcall(function() RK=DSS:GetOrderedDataStore("ripvitorias1") end)
 local agora=function() return workspace:GetServerTimeNow() end
@@ -68,7 +81,7 @@ local M={};for i=1,#R.MESAS do local c=Instance.new("Configuration");c.Name="m".
 local MUDA
 local function nome(q) return q=="bot" and "BOT" or q and q.DisplayName or "" end
 local function mostra(m) local c=m.c;c:SetAttribute("est",m.est);c:SetAttribute("w",nome(m.w));c:SetAttribute("b",nome(m.b));c:SetAttribute("wi",typeof(m.w)=="Instance" and m.w.UserId or 0);c:SetAttribute("bi",typeof(m.b)=="Instance" and m.b.UserId or 0);c:SetAttribute("cw",m.cw or 1);c:SetAttribute("cb",m.cb or 2);c:SetAttribute("t",m.j and table.concat(m.j.t,",") or "");c:SetAttribute("vez",m.j and m.j.v or "w");c:SetAttribute("prazo",m.prazo or 0);c:SetAttribute("nivel",m.nivel or 0);c:SetAttribute("aula",m.aula and (m.j and #m.j.h+1 or 1) or 0);if MUDA then MUDA(m) end end
-local avisos
+local avisos;local ranking
 local function outro(c) return c=="w" and "b" or "w" end
 local function dele(p) local j=J[p];if j and j.mesa then return M[j.mesa],j.cor end end
 local function solta(p) local j=J[p];if not j then return end;j.mesa=nil;j.cor=nil;local c=p.Character;local h=c and c:FindFirstChildOfClass("Humanoid");if h then h.JumpHeight=7.2;h.JumpPower=50;h.Sit=false;h:ChangeState(Enum.HumanoidStateType.Jumping) end end
@@ -85,7 +98,7 @@ local function humano(m) local L={};for _,c in {"w","b"} do if typeof(m[c])=="In
 local function libera(m) corpo(m,nil);m.est="livre";m.j=nil;m.w=nil;m.b=nil;m.nivel=nil;m.aula=nil;m.prazo=nil;m.n+=1;mostra(m) end
 function acaba(m,venc,motivo) -- venc "w","b" ou nil
 	if m.est~="jogo" then return end;m.est="fim";m.n+=1;m.de={};m.prazo=nil;mostra(m)
-	for _,c in {"w","b"} do local p=m[c];if typeof(p)=="Instance" and J[p] then local s=J[p].s;local g=0;if m.aula then g=venc==c and not s.tut and R.PREMIO or 0;s.tut=true;s.g+=g;manda(p,"fim",m.i,venc==c and "ganhou" or "perdeu",venc==c and "aula" or motivo,g);conta(p);continue end;s.n+=1;local cont=m.j and m.j.lances or 99;if venc==c then s.v+=1;g=m[outro(c)]=="bot" and R.GANHA[m.nivel or 1] or (#(m.j and m.j.h or {})>=6 and R.GANHA.pvp or 20) elseif not venc then g=R.EMPATE end;s.g+=g;s.sq=venc==c and s.sq+1 or 0;missao(p,"j");if venc==c then missao(p,"v") end;manda(p,"fim",m.i,venc==c and "ganhou" or venc and "perdeu" or "empate",motivo,g);conta(p) end end
+	for _,c in {"w","b"} do local p=m[c];if typeof(p)=="Instance" and J[p] then local s=J[p].s;local g=0;if m.aula then g=venc==c and not s.tut and R.PREMIO or 0;s.tut=true;s.g+=g;manda(p,"fim",m.i,venc==c and "ganhou" or "perdeu",venc==c and "aula" or motivo,g);conta(p);continue end;s.n+=1;local cont=m.j and m.j.lances or 99;if venc==c then s.v+=1;g=m[outro(c)]=="bot" and R.GANHA[m.nivel or 1] or (#(m.j and m.j.h or {})>=6 and R.GANHA.pvp or 20) elseif not venc then g=R.EMPATE end;s.g+=g;s.sq=venc==c and s.sq+1 or 0;missao(p,"j");if venc==c then missao(p,"v");task.spawn(function() guarda(p);task.wait(3);ranking() end) end;manda(p,"fim",m.i,venc==c and "ganhou" or venc and "perdeu" or "empate",motivo,g);conta(p) end end
 end
 local function lanca(m,l)
 	local j=m.j;local quem=j.v;m.j=X.joga(j,l);local f=X.fim(m.j);local cena=l.x~="";local p=m[quem];if cena and typeof(p)=="Instance" and J[p] then J[p].s.g+=R.VAL[string.lower(l.x)] or 0;if not m.aula then missao(p,"c") end;conta(p) end
@@ -124,7 +137,8 @@ end
 PL.PlayerAdded:Connect(entra);for _,p in PL:GetPlayers() do task.spawn(entra,p) end
 PL.PlayerRemoving:Connect(function(p) levanta(p);guarda(p);J[p]=nil;freio[p]=nil end);game:BindToClose(function() for _,p in PL:GetPlayers() do task.spawn(guarda,p) end;task.wait(2) end)
 task.spawn(function() while true do task.wait(90);for p in J do guarda(p);task.wait(.5) end end end)
-task.spawn(function() while true do if RK then local ok,pg=pcall(function() return RK:GetSortedAsync(false,8) end);if ok then local L={};for _,q in pg:GetCurrentPage() do local a,n=pcall(function() return PL:GetNameFromUserIdAsync(tonumber(q.key)) end);L[#L+1]=(a and n or "?")..":"..q.value end;EST:SetAttribute("topo",table.concat(L,";")) end end;task.wait(120) end end)
+local lendo=false;function ranking() if not RK or lendo then return end;lendo=true;local ok,pg=pcall(function() return RK:GetSortedAsync(false,8) end);if ok then local L,T={},{};for _,q in pg:GetCurrentPage() do local id=tonumber(q.key);local a,n=pcall(function() return PL:GetNameFromUserIdAsync(id) end);n=a and n or "?";L[#L+1]=n..":"..q.value;if #T<3 then T[#T+1]={id=id,nome=n,v=q.value} end end;EST:SetAttribute("topo",table.concat(L,";"));if MOD:GetAttribute("pronto") then podio(T) end end;lendo=false end
+task.spawn(function() while not MOD:GetAttribute("pronto") do task.wait(.5) end;while true do ranking();task.wait(60) end end)
 for _,m in M do mostra(m) end
 task.spawn(function() local n,t=0,0;for k in D.mapa do t+=1;task.spawn(function() local ok,e=pcall(carrega,k,D.ids.modelos[k]);if not ok then warn("CARGA",k,e) end;n+=1 end) end;while n<t do task.wait(.1) end;local ok,e=pcall(enfeita);if not ok then warn("ENFEITE",e) end;MOD:SetAttribute("pronto",true) end)
-return {M=M,PEDE=PEDE,J=J,comeca=comeca,lanca=lanca,acaba=acaba}
+return {podio=podio,M=M,PEDE=PEDE,J=J,comeca=comeca,lanca=lanca,acaba=acaba}
