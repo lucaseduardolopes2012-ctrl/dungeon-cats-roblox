@@ -5,7 +5,7 @@ licenca: 200
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":34}'
+publicar: 200 b'{"versionNumber":35}'
 teste no Roblox: COMPLETE 
   analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
