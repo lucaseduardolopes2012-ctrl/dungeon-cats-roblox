@@ -2,34 +2,36 @@ chave: 200 ativa
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":15}'
+publicar: 200 b'{"versionNumber":16}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
-  ok foto b1 117022831963591 Approved
-foto b1 608 KB
-  ok foto b2 113112532902116 Approved
-foto b2 632 KB
-  ok foto b3 98182600840185 Approved
-foto b3 690 KB
-  ok foto cima 129863570058789 Approved
+  ok foto b1 111322851374968 Approved
+foto b1 607 KB
+  ok foto b2 87590871023572 Approved
+foto b2 641 KB
+  ok foto b3 140272134641490 Approved
+foto b3 687 KB
+  ok foto cima 83962468735817 Approved
 foto cima 650 KB
-  ok foto k1 70943413444426 Approved
-foto k1 660 KB
-  ok foto lado 96868388899336 Approved
+  ok foto k1 81498555075050 Approved
+foto k1 654 KB
+  ok foto lado 136191271755922 Approved
 foto lado 650 KB
-  ok foto loja 95156356993111 Approved
+  ok foto loja 82166327894214 Approved
 foto loja 650 KB
-  ok foto mesa 85758500682065 Approved
+  ok foto mesa 99687946131807 Approved
 foto mesa 610 KB
-  ok foto n1 117836547625217 Approved
-foto n1 654 KB
-  ok foto p1 87432531535742 Approved
-foto p1 637 KB
-  ok foto praca 71647548632904 Approved
+  ok foto n1 108636729725008 Approved
+foto n1 656 KB
+  ok foto p1 96385664493841 Approved
+foto p1 610 KB
+  ok foto p2 138504077323425 Approved
+foto p2 631 KB
+  ok foto praca 83297189594682 Approved
 foto praca 650 KB
-  ok foto q1 132629815014257 Approved
-foto q1 559 KB
-  ok foto r1 132992686842199 Approved
-foto r1 576 KB
+  ok foto q1 135364549486742 Approved
+foto q1 557 KB
+  ok foto r1 75368659876912 Approved
+foto r1 575 KB
 LINK https://www.roblox.com/games/82066037576800
