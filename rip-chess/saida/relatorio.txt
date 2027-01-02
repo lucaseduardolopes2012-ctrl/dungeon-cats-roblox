@@ -1,8 +1,11 @@
+pode: asset, asset-permissions, asset.audio, universe, universe-places, universe.access-restriction, universe.audience-restriction, universe.commerce-product, universe.content-maturity, universe.content-quality, universe.fee-deposit, universe.fiat-paid-access, universe.following, universe.place, universe.place.luau-execution-session, universe.preset-chat, universe.publish-eligibility, universe.shop
 chave: 200 ativa 
+  produto a2 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
+produtos em Robux: 0 | no Roblox: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":28}'
+publicar: 200 b'{"versionNumber":29}'
 teste no Roblox: COMPLETE 
   analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
