@@ -73,7 +73,7 @@ local agora=function() return workspace:GetServerTimeNow() end
 local function manda(p,...) if typeof(p)=="Instance" and p.Parent then aviso:FireClient(p,...) end end
 local function lista(T,n) local L={};for i=1,n do if T[i] then L[#L+1]=i end end;return L end
 local function conta(p) local s=J[p] and J[p].s;if not s then return end;manda(p,"eu",{g=s.g,v=s.v,C=lista(s.C,#R.COR),R=lista(s.R,#R.REC),A=lista(s.A,#R.ATQ),c=s.c,r=s.r,a=s.a,curta=s.curta,tut=s.tut,mi=s.mi,sq=s.sq,pn=s.pd.n,pego=s.pd.d==R.dia()});p:SetAttribute("sq",s.sq);local L=p:FindFirstChild("leaderstats");if L then L["Vitórias"].Value=s.v end end
-local function guarda(p) local j=J[p];if not j or not j.ok or not DS then return end;local s=j.s;local c=table.clone(s);c.C=lista(s.C,#R.COR);c.R=lista(s.R,#R.REC);c.A=lista(s.A,#R.ATQ);pcall(function() DS:SetAsync("j"..p.UserId,c) end);if RK and s.v>0 then pcall(function() RK:SetAsync(tostring(p.UserId),s.v) end) end end
+local function guarda(p) local j=J[p];if not j or not j.ok or not DS then return false end;local s=j.s;local c=table.clone(s);c.C=lista(s.C,#R.COR);c.R=lista(s.R,#R.REC);c.A=lista(s.A,#R.ATQ);local foi=pcall(function() DS:SetAsync("j"..p.UserId,c) end);if RK and s.v>0 then pcall(function() RK:SetAsync(tostring(p.UserId),s.v) end) end;return foi end
 local function missao(p,k,n) local s=J[p] and J[p].s;if not s then return end;local d=R.dia();if s.mi.d~=d then s.mi={d=d,c=0,j=0,v=0,ok={}} end;if not k then return end;s.mi[k]+=n or 1;for i,q in R.MISSOES do if q.k==k and s.mi[k]>=q.n and not table.find(s.mi.ok,i) then table.insert(s.mi.ok,i);s.g+=q.g;manda(p,"missao",i) end end end
 -- ---------- mesas
 local function todos(...) aviso:FireAllClients(...);if _G.espia then task.spawn(_G.espia,...) end end
@@ -124,6 +124,17 @@ function PEDE.sai(p) levanta(p) end
 function PEDE.pronto(p,n) local m=dele(p);if m and m.n==n then m.pr[p]=true end end
 function PEDE.denovo(p) local m,c=dele(p);if not m or m.est~="fim" then return end;local o=m[outro(c)];if o=="bot" then if m.aula then m.aula=nil;m.nivel=1 end;comeca(m) elseif o then m.de[p]=true;if m.de[o] then m.w,m.b=m.b,m.w;for _,q in {"w","b"} do J[m[q]].cor=q;prende(m[q],m.i,q) end;comeca(m) else manda(o,"revanche") end end end
 function PEDE.compra(p,t,i) local s=J[p] and J[p].s;if not s or type(i)~="number" then return end;local T,O,k;if t=="c" then T,O,k=R.COR,s.C,"c" elseif t=="r" then T,O,k=R.REC,s.R,"r" elseif t=="a" then T,O,k=R.ATQ,s.A,"a" else return end;local q=T[i];if not q then return end;if not O[i] then if s.g<q.p then manda(p,"pobre");return end;s.g-=q.p;O[i]=true;manda(p,"comprou",t,i) end;s[k]=i;conta(p) end
+-- compras com Robux. so confirma pro Roblox depois que o item esta salvo; recibo repetido nao entrega duas vezes
+local MP=game:GetService("MarketplaceService");local PROD=D.prod or {};local DEQ={};for k,q in PROD do DEQ[q.id]=k end
+local function prateleira(s,t) if t=="c" then return R.COR,s.C,"c" elseif t=="r" then return R.REC,s.R,"r" elseif t=="a" then return R.ATQ,s.A,"a" end end
+local function faltaG(s) local n=0;for i=2,#R.ATQ do if not s.A[i] then n+=1 end end;return n end
+local function jaTem(s,k) if k=="tudo" then return faltaG(s)==0 end;local T,O=prateleira(s,string.sub(k,1,1));return T~=nil and O[tonumber(string.sub(k,2))]==true end
+local function entrega(s,k) if k=="tudo" then if faltaG(s)==0 then s.g+=8000 end;for i=2,#R.ATQ do s.A[i]=true end;return true end;local i=tonumber(string.sub(k,2));if string.sub(k,1,1)=="m" then local q=R.PAC[i];if not q then return false end;s.g+=q.g;return true end
+	local T,O,c=prateleira(s,string.sub(k,1,1));if not T or not T[i] then return false end;if O[i] then s.g+=T[i].p else O[i]=true;s[c]=i end;return true end
+local function recibo(r) local NAO,SIM=Enum.ProductPurchaseDecision.NotProcessedYet,Enum.ProductPurchaseDecision.PurchaseGranted;local p=PL:GetPlayerByUserId(r.PlayerId);local k=DEQ[r.ProductId];if not p or not k then return NAO end;local t=0;while p.Parent and not J[p] and t<20 do task.wait(.5);t+=.5 end;local j=J[p];if not j or not j.ok or not DS then return NAO end
+	local s=j.s;if type(s.rec)~="table" then s.rec={} end;local id=tostring(r.PurchaseId);if not table.find(s.rec,id) then if not entrega(s,k) then return NAO end;table.insert(s.rec,id);while #s.rec>60 do table.remove(s.rec,1) end;manda(p,"comprou","robux",k);conta(p) end;return guarda(p) and SIM or NAO end
+MP.ProcessReceipt=recibo
+function PEDE.robux(p,k) local s=J[p] and J[p].s;if not s or type(k)~="string" or not PROD[k] then return end;if jaTem(s,k) then conta(p);return end;local ok,e=pcall(function() MP:PromptProductPurchase(p,PROD[k].id) end);if not ok then warn("ROBUX",e) end end
 function PEDE.cfg(p,v) local s=J[p] and J[p].s;if s then s.curta=v==true;conta(p) end end
 function PEDE.diario(p) local s=J[p] and J[p].s;if not s or s.pd.d==R.dia() then return end;local n=s.pd.n%#R.DIARIO+1;s.pd={d=R.dia(),n=n};s.g+=R.DIARIO[n];manda(p,"diario",n,R.DIARIO[n]);conta(p) end
 -- amigos: desafiar quem esta na praca e avisar quando um amigo chega
@@ -138,7 +149,7 @@ local freio={};pede.OnServerEvent:Connect(function(p,k,...) local f=freio[p] or 
 for i,T in PADS do for c,p in T do p.ProximityPrompt.Triggered:Connect(function(q) senta(q,i,c) end) end end
 task.spawn(function() while true do task.wait(1);for _,m in M do if m.est=="jogo" and not m.pausa and m.prazo and m.prazo>0 and agora()>m.prazo+1 and m[m.j.v]~="bot" then acaba(m,outro(m.j.v),"tempo") end end end end)
 local function entra(p)
-	local s=R.novo();local ok=not DS;if DS then for _=1,3 do local a,d=pcall(function() return DS:GetAsync("j"..p.UserId) end);if a then ok=true;if type(d)=="table" then for k in {g=1,v=1,n=1,c=1,r=1,a=1,curta=1,tut=1,sq=1,mi=1,pd=1} do if d[k]~=nil then s[k]=d[k] end end;for _,i in d.C or {} do s.C[i]=true end;for _,i in d.R or {} do s.R[i]=true end;for _,i in d.A or {} do s.A[i]=true end;if not R.ATQ[s.a] then s.a=1 end end;break end;task.wait(1) end end
+	local s=R.novo();local ok=not DS;if DS then for _=1,3 do local a,d=pcall(function() return DS:GetAsync("j"..p.UserId) end);if a then ok=true;if type(d)=="table" then for k in {g=1,v=1,n=1,c=1,r=1,a=1,curta=1,tut=1,sq=1,mi=1,pd=1,rec=1} do if d[k]~=nil then s[k]=d[k] end end;for _,i in d.C or {} do s.C[i]=true end;for _,i in d.R or {} do s.R[i]=true end;for _,i in d.A or {} do s.A[i]=true end;if not R.ATQ[s.a] then s.a=1 end end;break end;task.wait(1) end end
 	if not p.Parent then return end;local L=Instance.new("Folder");L.Name="leaderstats";local v=Instance.new("IntValue");v.Name="Vitórias";v.Value=s.v;v.Parent=L;L.Parent=p;if type(s.mi)~="table" or type(s.mi.ok)~="table" then s.mi={d=0,c=0,j=0,v=0,ok={}} end;if type(s.pd)~="table" or type(s.pd.d)~="number" or type(s.pd.n)~="number" then s.pd={d=0,n=0} end;local lp;pcall(function() lp=p:GetJoinData().LaunchData end);J[p]={s=s,ok=ok,conv=tonumber(string.match(tostring(lp or ""),"^a(%d+)$"))};missao(p);conta(p)
 	p.CharacterAdded:Connect(function() local m,c=dele(p);if m then task.wait(.6);prende(p,m.i,c) end end);
 end
@@ -149,4 +160,4 @@ local lendo=false;function ranking() if not RK or lendo then return end;lendo=tr
 task.spawn(function() while not MOD:GetAttribute("pronto") do task.wait(.5) end;while true do ranking();task.wait(60) end end)
 for _,m in M do mostra(m) end
 task.spawn(function() local n,t=0,0;for k in D.mapa do t+=1;task.spawn(function() local ok,e=pcall(carrega,k,D.ids.modelos[k]);if not ok then warn("CARGA",k,e) end;n+=1 end) end;while n<t do task.wait(.1) end;local ok,e=pcall(enfeita);if not ok then warn("ENFEITE",e) end;MOD:SetAttribute("pronto",true) end)
-return {podio=podio,M=M,PEDE=PEDE,J=J,comeca=comeca,lanca=lanca,acaba=acaba}
+return {entrega=entrega,jaTem=jaTem,recibo=recibo,prod=PROD,podio=podio,M=M,PEDE=PEDE,J=J,comeca=comeca,lanca=lanca,acaba=acaba}

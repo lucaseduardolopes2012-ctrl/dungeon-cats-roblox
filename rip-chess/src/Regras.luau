@@ -35,6 +35,8 @@ R.ATQ={
  {k="tubarao",n={"Tubarão","Shark Attack"},p=2400,ic="golpe_tubarao"},
  {k="buraco",n={"Buraco Negro","Black Hole"},p=3800,ic="golpe_buraco"},
 }
+-- pacotes de moedas, so por Robux. b = quanto vem a mais por Robux, comparado com o primeiro
+R.PAC={{k="m1",g=500,ic="ic_moedas1"},{k="m2",g=1300,ic="ic_moedas2",b=28},{k="m3",g=3000,ic="ic_moedas3",b=47},{k="m4",g=8000,ic="ic_moedas4",b=74}}
 function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#ee0420");return o end
 function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},A={[1]=true},c=1,r=1,a=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}}} end
 R.ESPERA=7 -- segundos esperando gente antes de entrar um robo
