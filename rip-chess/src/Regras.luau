@@ -26,11 +26,13 @@ R.REC={
  {n={"Galáxia","Galaxy"},p=2200,c={"#5a2bff","#ff4ad8","#2bd4ff","#ffffff"},m="Neon"},
 }
 function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#ee0420");return o end
-function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false,sq=0,mi={d=0,c=0,j=0,v=0,ok={}}} end
+function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}}} end
 R.ESPERA=7 -- segundos esperando gente antes de entrar um robo
 R.LOJA={x=20.5,z=27,a=2.45}
 -- missoes do dia: corta pecas, joga, ganha
 R.MISSOES={{k="c",n=5,g=60,t={"Corte 5 peças","Cut 5 pieces"}},{k="j",n=3,g=80,t={"Jogue 3 partidas","Play 3 matches"}},{k="v",n=1,g=100,t={"Ganhe 1 partida","Win 1 match"}}}
+-- premio de entrar no dia. faltar um dia nao zera: continua de onde parou
+R.DIARIO={40,60,80,100,130,160,300}
 function R.dia() return (os.time()-10800)//86400 end
 -- aula: cavalo corta a rainha, peao preto anda, torre da mate no fundo. casas: a1=1, h8=64
 R.AULA={{22,37},{50,42},{1,57}};R.PREMIO=100
