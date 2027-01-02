@@ -10,7 +10,7 @@ local TC=game:GetService("ServerStorage"):FindFirstChild("TesteCliente");if TC t
 local m=N.M[1];m.w="bot";m.b="bot";m.nivel=3;N.comeca(m);local m2=N.M[2];m2.w="bot";m2.b="bot";m2.nivel=1;N.comeca(m2)
 local D=HS:JSONDecode(require(RS.Dados));local Cine=require(RS.Cine);local Vis=require(RS.Vis);local R=require(RS.Regras);local PEC={};for no,mp in D.mapa do for k,q in mp do PEC[k]={no,q} end end
 foto("praca",workspace,CFrame.lookAt(Vector3.new(0,9.5,34),Vector3.new(0,6,0)),70);foto("cima",workspace,CFrame.lookAt(Vector3.new(50,52,62),Vector3.new(0,0,-2)),58);foto("volta",workspace,CFrame.lookAt(Vector3.new(0,9,8),Vector3.new(0,6,40)),75);foto("lado",workspace,CFrame.lookAt(Vector3.new(4,9,20),Vector3.new(-34,6,-14)),70)
-local LT=game:GetService("Lighting");o.luz=tostring(LT.Technology).." "..tostring(LT.Brightness).." "..LT.TimeOfDay.." "..tostring(LT.Ambient).." filhos "..#LT:GetChildren();pcall(function() o.luz=o.luz.." estilo "..tostring((LT::any).LightingStyle) end)
+local LT=game:GetService("Lighting");o.luz=LT.TimeOfDay.." "..tostring(LT.Ambient).." filhos "..#LT:GetChildren();for _,k in {"Technology","LightingStyle","PrioritizeLightingQuality","Brightness","ExposureCompensation"} do local a,v=pcall(function() return (LT::any)[k] end);o.luz=o.luz.." | "..k.." "..(a and tostring(v) or "?") end
 do local a=N.M[3];a.w="bot";a.b="bot";a.aula=true;a.nivel=1;N.comeca(a);local t=os.clock();while a.est=="jogo" and os.clock()-t<30 do task.wait(.3) end;o.aula=a.est.." "..#a.j.h.." lances "..string.format("%.0fs",os.clock()-t);a.aula=nil end
 local past=Instance.new("Folder");past.Parent=workspace
 -- tabuleiro
