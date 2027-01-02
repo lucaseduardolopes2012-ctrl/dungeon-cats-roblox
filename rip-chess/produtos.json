@@ -1,0 +1,146 @@
+[
+{
+"k": "a2",
+"n": "Chainsaw",
+"p": 39,
+"img": "golpe_motosserra"
+},
+{
+"k": "a3",
+"n": "Giant Hands",
+"p": 69,
+"img": "golpe_maos"
+},
+{
+"k": "a4",
+"n": "Sky Laser",
+"p": 99,
+"img": "golpe_laser"
+},
+{
+"k": "a5",
+"n": "Knife Tornado",
+"p": 149,
+"img": "golpe_facas"
+},
+{
+"k": "a6",
+"n": "Shark Attack",
+"p": 199,
+"img": "golpe_tubarao"
+},
+{
+"k": "a7",
+"n": "Black Hole",
+"p": 299,
+"img": "golpe_buraco"
+},
+{
+"k": "tudo",
+"n": "All 6 Attacks",
+"p": 499,
+"img": "golpe_tubarao"
+},
+{
+"k": "m1",
+"n": "500 Coins",
+"p": 49,
+"img": "ic_moeda"
+},
+{
+"k": "m2",
+"n": "1,300 Coins",
+"p": 99,
+"img": "ic_moeda"
+},
+{
+"k": "m3",
+"n": "3,000 Coins",
+"p": 199,
+"img": "ic_moeda"
+},
+{
+"k": "m4",
+"n": "8,000 Coins",
+"p": 449,
+"img": "ic_moeda"
+},
+{
+"k": "c3",
+"n": "Grape Pieces",
+"p": 25,
+"img": ""
+},
+{
+"k": "c4",
+"n": "Lime Pieces",
+"p": 25,
+"img": ""
+},
+{
+"k": "c5",
+"n": "Bubblegum Pieces",
+"p": 39,
+"img": ""
+},
+{
+"k": "c6",
+"n": "Ice Pieces",
+"p": 59,
+"img": ""
+},
+{
+"k": "c7",
+"n": "Shadow Pieces",
+"p": 89,
+"img": ""
+},
+{
+"k": "c8",
+"n": "Gold Pieces",
+"p": 149,
+"img": ""
+},
+{
+"k": "r2",
+"n": "Strawberry Filling",
+"p": 19,
+"img": ""
+},
+{
+"k": "r3",
+"n": "Slime Filling",
+"p": 29,
+"img": ""
+},
+{
+"k": "r4",
+"n": "Chocolate Filling",
+"p": 39,
+"img": ""
+},
+{
+"k": "r5",
+"n": "Rainbow Filling",
+"p": 59,
+"img": ""
+},
+{
+"k": "r6",
+"n": "Lava Filling",
+"p": 79,
+"img": ""
+},
+{
+"k": "r7",
+"n": "Jelly Filling",
+"p": 19,
+"img": ""
+},
+{
+"k": "r8",
+"n": "Galaxy Filling",
+"p": 119,
+"img": ""
+}
+]

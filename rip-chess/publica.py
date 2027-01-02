@@ -49,7 +49,7 @@ def monta(ids):
     def co(k,h):r=[int(h[i:i+2],16)/255 for i in (1,3,5)];return '<Color3 name="%s"><R>%f</R><G>%f</G><B>%f</B></Color3>'%(k,*r)
     cod=lambda s:'<ProtectedString name="Source"><![CDATA[%s]]></ProtectedString>'%s.replace(']]>',']] >');src=lambda f:cod(open(R+'src/'+f).read())
     mapa={f[:-5]:{k:dict(c=q['c'],s=q['s']) for k,q in json.load(open(R+'modelos/'+f))['partes'].items()} for f in sorted(os.listdir(R+'modelos')) if f.endswith('.json')}
-    dj=json.dumps(dict(info=json.load(open(R+'pecas.json')),mapa=mapa,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()})),separators=(',',':'));assert ']=]' not in dj
+    dj=json.dumps(dict(info=json.load(open(R+'pecas.json')),mapa=mapa,ids=dict(modelos=ids['modelos'],imagens={k:str(v) for k,v in ids['imagens'].items()},sons={k:str(v) for k,v in ids['sons'].items()}),prod={k:dict(id=v['id'],p=v['p']) for k,v in ids.get('produtos',{}).items()}),separators=(',',':'));assert ']=]' not in dj
     L=it('Sky',st('Name','Ceu')+bo('CelestialBodiesShown',True)+'<int name="StarCount">3000</int>')
     x='<roblox version="4">'+it('Workspace',st('Name','Workspace')+bo('StreamingEnabled',False)+fl('Gravity',196.2)+fl('FallenPartsDestroyHeight',-200))+it('Lighting',st('Name','Lighting')+bo('GlobalShadows',True)+fl('ShadowSoftness',.22)+tk('Technology',3)+fl('Brightness',2.1)+fl('ExposureCompensation',0)+fl('EnvironmentDiffuseScale',.85)+fl('EnvironmentSpecularScale',0)+fl('GeographicLatitude',24)+st('TimeOfDay','14:50:00')+co('ColorShift_Top','#2e2210')+co('Ambient','#565c74')+co('OutdoorAmbient','#7f87a4'),L)
     x+=it('Players',st('Name','Players')+bo('CharacterAutoLoads',True)+fl('RespawnTime',3)+'<int name="MaxPlayers">8</int>')+it('ReplicatedStorage',st('Name','ReplicatedStorage'),it('ModuleScript',st('Name','Dados')+cod('return [=[%s]=]'%dj))+''.join(it('ModuleScript',st('Name',q)+src(q+'.luau')) for q in MODS))
@@ -96,6 +96,24 @@ def loja(ids,uid): # capas (na ordem) e icone da pagina do jogo
             time.sleep(20)
         diz('pagina do jogo,',masc,s,json.dumps(op)[:500])
     s,b=http('GET',u+'?readMask=previews,icon');diz('na pagina agora:',s,b[:900])
+def produtos(ids): # o que se compra com Robux. cria uma vez, depois so atualiza nome e preco
+    if not os.path.exists(R+'produtos.json'):return
+    P=ids.setdefault('produtos',{});u='%s/developer-products/v2/universes/%s/developer-products'%(API,ids['universo']);bons=0
+    def form(q,foto):
+        lim=uuid.uuid4().hex;c=b''
+        for a,v in (('name',q['n']),('description','Rip Chess: '+q['n']),('isForSale','true'),('price',str(q['p']))):c+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(lim,a,v)).encode()
+        if foto and q.get('img'):c+=('--%s\r\nContent-Disposition: form-data; name="imageFile"; filename="%s.png"\r\nContent-Type: image/png\r\n\r\n'%(lim,q['img'])).encode()+open(R+'imagens/'+q['img']+'.png','rb').read()+b'\r\n'
+        return c+('--%s--\r\n'%lim).encode(),{'Content-Type':'multipart/form-data; boundary='+lim}
+    for q in json.load(open(R+'produtos.json')):
+        t=P.get(q['k'])
+        if t and t['p']==q['p'] and t['n']==q['n']:bons+=1;continue
+        c,h=form(q,not t);s,b=http('PATCH' if t else 'POST',u+('/%s'%t['id'] if t else ''),c,h);o=J(b);i=t['id'] if t else o.get('productId') or o.get('id')
+        if s in (200,201,204) and i:P[q['k']]=dict(id=int(i),p=q['p'],n=q['n']);grava(ids);bons+=1
+        else:
+            diz('  produto',q['k'],s,b[:300])
+            if s in (401,403):break
+        time.sleep(.3)
+    s,b=http('GET',u+'/creator?pageSize=50');diz('produtos em Robux:',bons,'| no Roblox:',s,b[:600])
 def abre(ids): # abre ao publico, so quando existe o arquivo abrir.txt (ok do dono do jogo). Quem decide se pode e o Roblox.
     s,b=http('GET','%s/cloud/v2/universes/%s'%(API,ids['universo']));diz('visibilidade agora:',J(b).get('visibility'),'idade:',J(b).get('ageRating'))
     if not os.path.exists(R+'abrir.txt') or J(b).get('visibility')=='PUBLIC':return
@@ -108,7 +126,7 @@ def main():
     for n in [n for n in ids['modelos'] if not os.path.exists(R+'modelos/'+n+'.glb')]:ids['modelos'].pop(n);ids['sha'].pop('modelos/'+n+'.glb',None)
     if SECO:ids['modelos']={f[:-5]:1 for f in os.listdir(R+'modelos') if f.endswith('.json')};print(len(monta(ids)),'bytes');return 0
     if not K:diz('FALTA A CHAVE no segredo ROBLOX_KEY');return 1
-    s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '')
+    s,b=http('POST',API+'/api-keys/v1/introspect',json.dumps(dict(apiKey=K)).encode(),{'Content-Type':'application/json'},chave=False);k=J(b);uid=k.get('authorizedUserId');diz('pode:',', '.join(sorted({str(x.get('name')) for x in k.get('scopes') or []})));diz('chave:',s,'ativa' if k.get('enabled') else k.get('enabled'),'vencida' if k.get('expired') else '')
     if not uid:diz('A chave nao foi aceita');return 1
     falta=0
     for pasta,tipo,cts in (('modelos','Model',{'.glb':'model/gltf-binary'}),('imagens','Image',{'.png':'image/png'}),('sons','Audio',{'.ogg':'audio/ogg'})):
@@ -131,6 +149,8 @@ def main():
     if ids.get('nome')!=NOME:
         s,b=http('PATCH','%s/cloud/v2/universes/%s/places/%s?updateMask=displayName,description,serverSize'%(API,ids['universo'],ids['lugar']),json.dumps(dict(displayName=NOME,description=open(R+'descricao.txt').read().strip(),serverSize=8)).encode(),{'Content-Type':'application/json'});diz('nome:',s,b[:200] if s!=200 else NOME)
         if s==200:ids['nome']=NOME;grava(ids)
+    try:produtos(ids)
+    except Exception as e:diz('produtos falhou',repr(e)[:300])
     if ids['sons'] or ids['imagens']:
         L=sorted(list(ids['sons'].values())+list(ids['imagens'].values()))
         for q in range(0,len(L),20):s,b=http('PATCH',API+'/asset-permissions-api/v1/assets/permissions',json.dumps(dict(subjectType='Universe',subjectId=str(ids['universo']),action='Use',requests=[dict(assetId=i) for i in L[q:q+20]])).encode(),{'Content-Type':'application/json-patch+json'});diz('licenca:',s,'' if s==200 else b[:200])
