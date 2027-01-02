@@ -4,12 +4,11 @@ licenca: 200
 licenca: 200 
 publicar: 200 b'{"versionNumber":28}'
 teste no Roblox: COMPLETE 
-  analise capa3.png 135038484858769 200 {"moderationState": "Reviewing"} Active
+  analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
   analise capa4.png 129386896415162 200 {"moderationState": "Approved"} Active
   analise capa5.png 118014695833225 200 {"moderationState": "Approved"} Active
   analise icone.png 78958158821704 200 {"moderationState": "Approved"} Active
-pagina do jogo, previews 200 {"path": "operations/2fe8d692-7bf9-48d8-acda-a7587e671585", "operationId": "2fe8d692-7bf9-48d8-acda-a7587e671585", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
 na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/135038484858769","altText":"Rip Chess"},{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/129386896415162","altText":"Rip Chess"},{"asset":"assets/118014695833225","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 LINK https://www.roblox.com/games/82066037576800
