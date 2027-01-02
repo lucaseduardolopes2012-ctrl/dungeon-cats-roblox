@@ -424,7 +424,7 @@ local function podio(T) for i=1,3 do local v=PODIO[i];if not v then return end;l
 				pcall(function() local a=Instance.new("Animation");a.AnimationId="rbxassetid://"..DANCA[i];local k=(h:FindFirstChildOfClass("Animator") or Instance.new("Animator",h)):LoadAnimation(a);k.Looped=true;k.Priority=Enum.AnimationPriority.Action;k:Play() end)
 				local b=Instance.new("BillboardGui");b.Size=UDim2.new(6.4,0,2.3,0);b.StudsOffsetWorldSpace=V(0,z.Y/2+1.4,0);b.LightInfluence=0;b.MaxDistance=130;b.Adornee=m.PrimaryPart;v.t={};local F="rbxasset://fonts/families/Montserrat.json"
 				for k,c in {{0,.56,MEDALHA[i],Font.new(F,Enum.FontWeight.Heavy,Enum.FontStyle.Italic)},{.58,.38,"#ffffff",Font.new(F,Enum.FontWeight.Bold)}} do local t=Instance.new("TextLabel");t.BackgroundTransparency=1;t.Position=UDim2.fromScale(0,c[1]);t.Size=UDim2.fromScale(1,c[2]);t.TextScaled=true;t.TextColor3=Color3.fromHex(c[3]);t.FontFace=c[4];local u=Instance.new("UIStroke");u.Color=Color3.fromHex("#15111a");u.Thickness=3;u.Parent=t;t.Parent=b;v.t[k]=t end;b.Parent=m
-			else warn("PODIO",id,m);v.id=nil end end end
+			else if ok and m then m:Destroy() else warn("PODIO",id,m) end;if v.id==id then v.id=nil end end end end
 	if v.t and q then v.t[1].Text=i.."º "..q.nome;v.t[2].Text=q.v..(q.v==1 and " vitória" or " vitórias") end end end
 -- ---------- jogadores
 local J={};local DS,RK;pcall(function() DS=DSS:GetDataStore("ripchess1") end);pcall(function() RK=DSS:GetOrderedDataStore("ripvitorias1") end)
