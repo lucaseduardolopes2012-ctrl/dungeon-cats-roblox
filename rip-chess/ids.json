@@ -1,4 +1,5 @@
 {
+ "desc": "df29f971b330e8c7",
  "imagens": {
   "agulha": 136882136481957,
   "anel": 85815349766221,
@@ -42,19 +43,19 @@
   "_icon": "assets/78958158821704",
   "_previews": [
    {
-    "altText": "Rip Chess",
+    "altText": "Chess But It Hurts",
     "asset": "assets/135038484858769"
    },
    {
-    "altText": "Rip Chess",
+    "altText": "Chess But It Hurts",
     "asset": "assets/91676470445242"
    },
    {
-    "altText": "Rip Chess",
+    "altText": "Chess But It Hurts",
     "asset": "assets/129386896415162"
    },
    {
-    "altText": "Rip Chess",
+    "altText": "Chess But It Hurts",
     "asset": "assets/118014695833225"
    }
   ],
@@ -106,125 +107,149 @@
   "y_q": 89963045467132,
   "y_r": 136010064938073
  },
- "nome": "Rip Chess",
+ "nome": "[\ud83e\udd88 SHARK] Chess But It Hurts",
  "produtos": {
   "a2": {
    "id": 3759035719,
+   "m": "Chess But It Hurts",
    "n": "Chainsaw",
    "p": 39
   },
   "a3": {
    "id": 3759035741,
+   "m": "Chess But It Hurts",
    "n": "Giant Hands",
    "p": 69
   },
   "a4": {
    "id": 3759035766,
+   "m": "Chess But It Hurts",
    "n": "Sky Laser",
    "p": 99
   },
   "a5": {
    "id": 3759035790,
+   "m": "Chess But It Hurts",
    "n": "Knife Tornado",
    "p": 149
   },
   "a6": {
    "id": 3759035822,
+   "m": "Chess But It Hurts",
    "n": "Shark Attack",
    "p": 199
   },
   "a7": {
    "id": 3759035856,
+   "m": "Chess But It Hurts",
    "n": "Black Hole",
    "p": 299
   },
   "c3": {
    "id": 3759035986,
+   "m": "Chess But It Hurts",
    "n": "Grape Pieces",
    "p": 25
   },
   "c4": {
    "id": 3759035987,
+   "m": "Chess But It Hurts",
    "n": "Lime Pieces",
    "p": 25
   },
   "c5": {
    "id": 3759035992,
+   "m": "Chess But It Hurts",
    "n": "Bubblegum Pieces",
    "p": 39
   },
   "c6": {
    "id": 3759035998,
+   "m": "Chess But It Hurts",
    "n": "Ice Pieces",
    "p": 59
   },
   "c7": {
    "id": 3759036006,
+   "m": "Chess But It Hurts",
    "n": "Shadow Pieces",
    "p": 89
   },
   "c8": {
    "id": 3759036010,
+   "m": "Chess But It Hurts",
    "n": "Gold Pieces",
    "p": 149
   },
   "m1": {
    "id": 3759035901,
+   "m": "Chess But It Hurts",
    "n": "500 Coins",
    "p": 49
   },
   "m2": {
    "id": 3759035925,
+   "m": "Chess But It Hurts",
    "n": "1,300 Coins",
    "p": 99
   },
   "m3": {
    "id": 3759035954,
+   "m": "Chess But It Hurts",
    "n": "3,000 Coins",
    "p": 199
   },
   "m4": {
    "id": 3759035980,
+   "m": "Chess But It Hurts",
    "n": "8,000 Coins",
    "p": 449
   },
   "r2": {
    "id": 3759036015,
+   "m": "Chess But It Hurts",
    "n": "Strawberry Filling",
    "p": 19
   },
   "r3": {
    "id": 3759036022,
+   "m": "Chess But It Hurts",
    "n": "Slime Filling",
    "p": 29
   },
   "r4": {
    "id": 3759036030,
+   "m": "Chess But It Hurts",
    "n": "Chocolate Filling",
    "p": 39
   },
   "r5": {
    "id": 3759036042,
+   "m": "Chess But It Hurts",
    "n": "Rainbow Filling",
    "p": 59
   },
   "r6": {
    "id": 3759036049,
+   "m": "Chess But It Hurts",
    "n": "Lava Filling",
    "p": 79
   },
   "r7": {
    "id": 3759036061,
+   "m": "Chess But It Hurts",
    "n": "Jelly Filling",
    "p": 19
   },
   "r8": {
    "id": 3759036068,
+   "m": "Chess But It Hurts",
    "n": "Galaxy Filling",
    "p": 119
   },
   "tudo": {
    "id": 3759035877,
+   "m": "Chess But It Hurts",
    "n": "All 6 Attacks",
    "p": 499
   }

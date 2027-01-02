@@ -1,17 +1,20 @@
 pode: asset, asset-permissions, asset.audio, developer-product, universe, universe-places, universe.access-restriction, universe.audience-restriction, universe.commerce-product, universe.content-maturity, universe.content-quality, universe.fee-deposit, universe.fiat-paid-access, universe.following, universe.place, universe.place.luau-execution-session, universe.preset-chat, universe.publish-eligibility, universe.shop
 chave: 200 ativa 
-produtos em Robux: 24 | no Roblox: 200 b'{"developerProducts":[{"productId":3759036068,"name":"Galaxy Filling","description":"Rip Chess: Galaxy Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation":{"defaultPriceInRobux":119,"enabledFeatures":[]},"isImmutable":false,"createdTimestamp":"2027-01-02T16:33:33.238Z","updatedTimestamp":"2027-01-02T16:33:33.286Z","isManagedPricingEnabled":false},{"productId":3759036061,"name":"Jelly Filling","description":"Rip Chess: Jelly Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation":{"defaultPriceIn'
+nome: 200 [🦈 SHARK] Chess But It Hurts
+produtos em Robux: 24 | no Roblox: 200 b'{"developerProducts":[{"productId":3759036068,"name":"Galaxy Filling","description":"Chess But It Hurts: Galaxy Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation":{"defaultPriceInRobux":119,"enabledFeatures":[]},"isImmutable":false,"createdTimestamp":"2027-01-02T16:33:33.238Z","updatedTimestamp":"2027-01-02T18:19:35.278Z","isManagedPricingEnabled":false},{"productId":3759036061,"name":"Jelly Filling","description":"Chess But It Hurts: Jelly Filling","iconImageAssetId":88963008124478,"universeId":10798748994,"isForSale":true,"priceInformation'
 licenca: 200 
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":40}'
+publicar: 200 b'{"versionNumber":41}'
 teste no Roblox: COMPLETE 
   analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
   analise capa4.png 129386896415162 200 {"moderationState": "Approved"} Active
   analise capa5.png 118014695833225 200 {"moderationState": "Approved"} Active
   analise icone.png 78958158821704 200 {"moderationState": "Approved"} Active
-na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/135038484858769","altText":"Rip Chess"},{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/129386896415162","altText":"Rip Chess"},{"asset":"assets/118014695833225","altText":"Rip Chess"}]}'
+pagina do jogo, previews 200 {"path": "operations/4524b04a-4ccb-44d6-8101-424ed97adcde", "operationId": "4524b04a-4ccb-44d6-8101-424ed97adcde", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "41", "revisionCreateTime": "2027-01-02T18:19:38.532Z", "assetId": "82066037576800", "displayName": "[\ud83e\udd88 SHARK] Chess But It Hurts", "description": "\u265f\ufe0f Chess But It Hurts: real chess, but every captured piece gets RIPPED in half! Play friends, strangers or bots.\n\n\ud83e\ude9a 6 crazy atta
+na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/135038484858769","altText":"Chess But It Hurts"},{"asset":"assets/91676470445242","altText":"Chess But It Hurts"},{"asset":"assets/129386896415162","altText":"Chess But It Hurts"},{"asset":"assets/118014695833225","altText":"Chess But It Hurts"}]}'
+nome no Roblox: [🦈 SHARK] Chess But It Hurts
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 LINK https://www.roblox.com/games/82066037576800
