@@ -1,9 +1,62 @@
 chave: 200 ativa 
+  ok golpes 130430636041456 Approved
+  ok golpe_buraco 119052305780385 Reviewing
+  ok golpe_facas 88614632571959 Reviewing
+  ok golpe_laser 110234356043156 Reviewing
+  ok golpe_maos 138339375402701 Reviewing
+  ok golpe_motosserra 129647635291969 Reviewing
+  ok golpe_tubarao 137888302161855 Reviewing
+  ERRO subir agua 429 b'{\n  "code": "RESOURCE_EXHAUSTED",\n  "message": "User does not have available quota for Audio asset upload. The limit of 100 has been reached. Please try again at 2027-01-25 21:02:13Z."\n}'
+  ERRO subir palma 429 b'{\n  "code": "RESOURCE_EXHAUSTED",\n  "message": "User does not have available quota for Audio asset upload. The limit of 100 has been reached. Please try again at 2027-01-25 21:02:13Z."\n}'
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":25}'
+publicar: 200 b'{"versionNumber":26}'
 teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+  ok foto b1 105146537803431 Approved
+foto b1 645 KB
+  ok foto b2 117345848941129 Approved
+foto b2 678 KB
+  ok foto b3 110911860606171 Approved
+foto b3 724 KB
+  ok foto cima 91564339497883 Approved
+foto cima 871 KB
+  ok foto g1 95157901241873 Approved
+foto g1 650 KB
+  ok foto g2 85540184745668 Approved
+foto g2 625 KB
+  ok foto g3 127293642495852 Approved
+foto g3 672 KB
+  ok foto g4 99374620032912 Approved
+foto g4 675 KB
+  ok foto g5 85290952383686 Approved
+foto g5 651 KB
+  ok foto g6 93395114405999 Approved
+foto g6 702 KB
+  ok foto k1 134749860463197 Approved
+foto k1 691 KB
+  ok foto lado 96560043086514 Approved
+foto lado 871 KB
+  ok foto mesa 110511888866940 Approved
+foto mesa 647 KB
+  ok foto n1 105123411751392 Approved
+foto n1 694 KB
+  ok foto p1 111598587728781 Approved
+foto p1 648 KB
+  ok foto p2 88292016267312 Approved
+foto p2 668 KB
+  ok foto palco 100775391387863 Approved
+foto palco 821 KB
+  ok foto podio 83025693186825 Approved
+foto podio 871 KB
+  ok foto praca 79017748239437 Approved
+foto praca 870 KB
+  ok foto q1 121458111661742 Approved
+foto q1 594 KB
+  ok foto r1 82892397801185 Approved
+foto r1 613 KB
+  ok foto volta 72566750308511 Approved
+foto volta 870 KB
 LINK https://www.roblox.com/games/82066037576800
