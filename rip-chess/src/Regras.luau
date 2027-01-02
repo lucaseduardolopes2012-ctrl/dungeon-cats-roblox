@@ -1,6 +1,6 @@
 local R={}
 R.E=.28;R.ALT=3 -- escala do tabuleiro e altura do tampo
-R.MESAS={{x=-27,z=14},{x=27,z=14},{x=-27,z=-20},{x=27,z=-20},{x=-20,z=44},{x=20,z=44}};R.CAD=7.1;R.TEMPO=75
+R.MESAS={{x=-20,z=9},{x=20,z=9},{x=-20,z=-10},{x=20,z=-10},{x=-8,z=-27},{x=8,z=-27}};R.CAD=7.1;R.TEMPO=75
 R.VAL={p=5,n=12,b=12,r=20,q=40,k=0};R.GANHA={[1]=40,[2]=90,[3]=180,pvp=200};R.EMPATE=25
 R.NIVEL={{"Fácil","Easy"},{"Médio","Medium"},{"Difícil","Hard"}}
 -- a corpo, b base, c detalhe, o enfeite, g pedra
@@ -26,5 +26,13 @@ R.REC={
  {n={"Galáxia","Galaxy"},p=2200,c={"#5a2bff","#ff4ad8","#2bd4ff","#ffffff"},m="Neon"},
 }
 function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#ee0420");return o end
-function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false} end
+function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false,sq=0,mi={d=0,c=0,j=0,v=0,ok={}}} end
+R.ESPERA=7 -- segundos esperando gente antes de entrar um robo
+R.LOJA={x=20.5,z=27,a=2.45}
+-- missoes do dia: corta pecas, joga, ganha
+R.MISSOES={{k="c",n=5,g=60,t={"Corte 5 peças","Cut 5 pieces"}},{k="j",n=3,g=80,t={"Jogue 3 partidas","Play 3 matches"}},{k="v",n=1,g=100,t={"Ganhe 1 partida","Win 1 match"}}}
+function R.dia() return (os.time()-10800)//86400 end
+-- aula: cavalo corta a rainha, peao preto anda, torre da mate no fundo. casas: a1=1, h8=64
+R.AULA={{22,37},{50,42},{1,57}};R.PREMIO=100
+function R.aula() local t=table.create(64,"");for s,l in {[1]="R",[7]="K",[22]="N",[14]="P",[15]="P",[16]="P",[63]="k",[54]="p",[55]="p",[56]="p",[50]="p",[37]="q"} do t[s]=l end;return {t=t,v="w",r="",e=0,m=0,h={}} end
 return R
