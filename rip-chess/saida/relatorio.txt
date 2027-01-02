@@ -4,8 +4,9 @@ licenca: 200
 licenca: 200 
 publicar: 200 b'{"versionNumber":28}'
 teste no Roblox: COMPLETE 
-  ok loja capa3 135038484858769 Reviewing
-pagina do jogo, previews 200 {"path": "operations/382e8c0a-8718-4784-9264-fbae34462d3d", "operationId": "382e8c0a-8718-4784-9264-fbae34462d3d", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
-na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/135038484858769","altText":"Rip Chess"}]}'
+  ok loja capa4 129386896415162 Reviewing
+  ok loja capa5 118014695833225 Reviewing
+pagina do jogo, previews 200 {"path": "operations/b4e0bfa1-1c3b-499f-8f97-32d30e4cd017", "operationId": "b4e0bfa1-1c3b-499f-8f97-32d30e4cd017", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
+na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/135038484858769","altText":"Rip Chess"},{"asset":"assets/129386896415162","altText":"Rip Chess"},{"asset":"assets/118014695833225","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 LINK https://www.roblox.com/games/82066037576800

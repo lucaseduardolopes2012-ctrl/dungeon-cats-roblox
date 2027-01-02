@@ -41,6 +41,14 @@
    {
     "altText": "Rip Chess",
     "asset": "assets/135038484858769"
+   },
+   {
+    "altText": "Rip Chess",
+    "asset": "assets/129386896415162"
+   },
+   {
+    "altText": "Rip Chess",
+    "asset": "assets/118014695833225"
    }
   ],
   "capa1.png": {
@@ -50,6 +58,14 @@
   "capa3.png": {
    "id": 135038484858769,
    "sha": "1242282f38598c08"
+  },
+  "capa4.png": {
+   "id": 129386896415162,
+   "sha": "6df3484528d3fc2c"
+  },
+  "capa5.png": {
+   "id": 118014695833225,
+   "sha": "c1311cba4a53e296"
   },
   "icone.png": {
    "id": 78958158821704,
