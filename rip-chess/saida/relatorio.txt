@@ -14,4 +14,48 @@ teste no Roblox: COMPLETE
   analise icone.png 78958158821704 200 {"moderationState": "Approved"} Active
 na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/135038484858769","altText":"Rip Chess"},{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/129386896415162","altText":"Rip Chess"},{"asset":"assets/118014695833225","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+  ok foto b1 81674536254502 Approved
+foto b1 645 KB
+  ok foto b2 78004789736050 Approved
+foto b2 678 KB
+  ok foto b3 101143553818993 Approved
+foto b3 724 KB
+  ok foto cima 134186695870013 Approved
+foto cima 571 KB
+  ok foto g1 104557778077580 Approved
+foto g1 650 KB
+  ok foto g2 83262571808576 Approved
+foto g2 625 KB
+  ok foto g3 117598031722144 Approved
+foto g3 672 KB
+  ok foto g4 82306458274356 Approved
+foto g4 675 KB
+  ok foto g5 86310881112152 Approved
+foto g5 645 KB
+  ok foto g6 113017595462488 Approved
+foto g6 702 KB
+  ok foto k1 109916770846930 Approved
+foto k1 691 KB
+  ok foto lado 76233423849212 Approved
+foto lado 571 KB
+  ok foto mesa 128448091208882 Approved
+foto mesa 647 KB
+  ok foto n1 119737875953256 Approved
+foto n1 694 KB
+  ok foto p1 109705393259689 Approved
+foto p1 648 KB
+  ok foto p2 139225759477455 Approved
+foto p2 668 KB
+  ok foto palco 109382227880347 Approved
+foto palco 785 KB
+  ok foto podio 75657922938951 Approved
+foto podio 571 KB
+  ok foto praca 71725578434878 Approved
+foto praca 571 KB
+  ok foto q1 92376090687880 Approved
+foto q1 594 KB
+  ok foto r1 76038605070286 Approved
+foto r1 613 KB
+  ok foto volta 76190636620263 Approved
+foto volta 571 KB
 LINK https://www.roblox.com/games/82066037576800
