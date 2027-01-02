@@ -4,10 +4,8 @@ licenca: 200
 licenca: 200 
 publicar: 200 b'{"versionNumber":28}'
 teste no Roblox: COMPLETE 
-  ok loja capa1 91676470445242 Reviewing
-  ok loja icone 78958158821704 Reviewing
-pagina do jogo, icon 200 {"path": "operations/374ee365-9ee7-4fc2-8b4a-bad11f1a8f8d", "operationId": "374ee365-9ee7-4fc2-8b4a-bad11f1a8f8d", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
-pagina do jogo, previews 200 {"path": "operations/0378924a-c085-47a5-a2ff-2a6d5409852f", "operationId": "0378924a-c085-47a5-a2ff-2a6d5409852f", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
-na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/91676470445242","altText":"Rip Chess"}]}'
+  ok loja capa3 135038484858769 Reviewing
+pagina do jogo, previews 200 {"path": "operations/382e8c0a-8718-4784-9264-fbae34462d3d", "operationId": "382e8c0a-8718-4784-9264-fbae34462d3d", "done": true, "response": {"path": "assets/82066037576800", "revisionId": "28", "revisionCreateTime": "2027-01-02T02:26:03.235Z", "assetId": "82066037576800", "displayName": "Rip Chess", "description": "Chess where the pieces get CUT. Capture a piece and watch it happen: six different cutting scenes, one for each piece.\n\n- Play a friend, a stranger or the bot\n- Hold the screen to
+na pagina agora: 200 b'{"icon":"assets/78958158821704","previews":[{"asset":"assets/91676470445242","altText":"Rip Chess"},{"asset":"assets/135038484858769","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
 LINK https://www.roblox.com/games/82066037576800

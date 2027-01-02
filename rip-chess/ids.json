@@ -37,11 +37,19 @@
    {
     "altText": "Rip Chess",
     "asset": "assets/91676470445242"
+   },
+   {
+    "altText": "Rip Chess",
+    "asset": "assets/135038484858769"
    }
   ],
   "capa1.png": {
    "id": 91676470445242,
    "sha": "c930a309fea036ff"
+  },
+  "capa3.png": {
+   "id": 135038484858769,
+   "sha": "1242282f38598c08"
   },
   "icone.png": {
    "id": 78958158821704,

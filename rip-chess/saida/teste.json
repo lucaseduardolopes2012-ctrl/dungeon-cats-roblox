@@ -4,31 +4,31 @@
  "saida": [
   {
    "cenas": [
-    "b x p quadros 205 ms/quadro 0.31 pecas 374 erro nil",
-    "r x n quadros 215 ms/quadro 0.34 pecas 347 erro nil",
-    "p x r quadros 180 ms/quadro 0.27 pecas 358 erro nil",
-    "k x q quadros 212 ms/quadro 0.29 pecas 359 erro nil",
-    "n x b quadros 262 ms/quadro 0.30 pecas 387 erro nil",
-    "q x k quadros 232 ms/quadro 0.32 pecas 348 erro nil",
-    "b x r quadros 245 ms/quadro 0.33 pecas 393 erro nil",
-    "p x k quadros 270 ms/quadro 0.26 pecas 362 erro nil",
-    "n x q quadros 236 ms/quadro 0.31 pecas 363 erro nil",
-    "r x b quadros 213 ms/quadro 0.35 pecas 388 erro nil",
-    "q x r quadros 302 ms/quadro 0.26 pecas 400 erro nil",
-    "p x q quadros 259 ms/quadro 0.27 pecas 352 erro nil"
+    "b x p quadros 205 ms/quadro 0.33 pecas 374 erro nil",
+    "r x n quadros 215 ms/quadro 0.29 pecas 347 erro nil",
+    "p x r quadros 180 ms/quadro 0.24 pecas 358 erro nil",
+    "k x q quadros 212 ms/quadro 0.25 pecas 359 erro nil",
+    "n x b quadros 262 ms/quadro 0.25 pecas 387 erro nil",
+    "q x k quadros 232 ms/quadro 0.28 pecas 348 erro nil",
+    "b x r quadros 245 ms/quadro 0.27 pecas 393 erro nil",
+    "p x k quadros 270 ms/quadro 0.23 pecas 362 erro nil",
+    "n x q quadros 236 ms/quadro 0.27 pecas 363 erro nil",
+    "r x b quadros 213 ms/quadro 0.34 pecas 388 erro nil",
+    "q x r quadros 302 ms/quadro 0.23 pecas 400 erro nil",
+    "p x q quadros 259 ms/quadro 0.26 pecas 352 erro nil"
    ],
    "podio": "Top1 y10.3 partes23 / peca / peca",
    "nucleo": "ligou",
    "mapa": 980,
    "aula": "fim 3 lances 4s",
-   "modelos": "mundo 39 falta 0, praca 31 falta 0, magia 14 falta 0, p_r 22 falta 0, p_p 22 falta 0, x_r 32 falta 0, p_q 25 falta 0, p_k 22 falta 0, y_r 26 falta 0, p_n 20 falta 0, y_p 28 falta 0, x_k 34 falta 0, y_n 30 falta 0, uso 27 falta 0, p_b 25 falta 0, y_q 33 falta 0, y_b 30 falta 0, y_k 30 falta 0, x_q 38 falta 0, x_p 34 falta 0, x_b 36 falta 0, x_n 35 falta 0, golpes 49 falta 0",
+   "modelos": "mundo 39 falta 0, praca 31 falta 0, magia 14 falta 0, p_n 20 falta 0, p_p 22 falta 0, p_r 22 falta 0, p_k 22 falta 0, x_r 32 falta 0, y_r 26 falta 0, p_q 25 falta 0, y_p 28 falta 0, y_b 30 falta 0, y_n 30 falta 0, uso 27 falta 0, x_p 34 falta 0, y_k 30 falta 0, p_b 25 falta 0, x_b 36 falta 0, x_k 34 falta 0, x_n 35 falta 0, y_q 33 falta 0, x_q 38 falta 0, golpes 49 falta 0",
    "luz": "14:50:00 0.337255, 0.360784, 0.454902 filhos 1 | Technology ? | LightingStyle Enum.LightingStyle.Soft | PrioritizeLightingQuality true | Brightness 2.0999999046325684 | ExposureCompensation 0",
    "topo": "?:6",
    "ok": true,
-   "robos": "mesa1 jogo 74 lances, mesa2 jogo 75 lances",
+   "robos": "mesa1 jogo 74 lances, mesa2 jogo 74 lances",
    "bot": "Bot sentado true y 3.7",
    "amigos": "diario 40 n1 | volta n1 | sem convite nil | mesa 1 1 jogo | saiu espera | fim livre | na mesa dele 2w jogo | compra g100 usa2 | livre livre",
-   "espera": 13
+   "espera": 9
   }
  ],
  "log": []
