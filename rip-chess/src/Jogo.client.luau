@@ -102,9 +102,9 @@ local GOLPE={p={"Faca na Cara","Face Carver"},n={"Casco Esmagador","Hoof Crusher
 -- ---------- pecas do tabuleiro
 local function q3(t) return V3(t[1],t[2],t[3]) end;local PECA={};for no,mp in D.mapa do for k,q in mp do PECA[k]={de=no,c=q3(q.c),s=q3(q.s)} end end
 local function molde(k) local q=PECA[k];local g=q and MOD:FindFirstChild(q.de);return g and g:FindFirstChild(k) end
-local MALHA={};for k in PECA do local t=string.match(k,"^(%l)_m_%l$");if t then MALHA[t]=MALHA[t] or {};table.insert(MALHA[t],k) end end
+local MALHA={};for k in PECA do local t=string.match(k,"^(%l)_l_%l$");if t then MALHA[t]=MALHA[t] or {};table.insert(MALHA[t],k) end end
 local PAL={};for i in R.COR do PAL[i]=R.paleta(i) end;local FIXA={d=hx"#241008",w=hx"#ffffff",m=hx"#5a2a10",s=hx"#dfe8f2",r=hx"#3a0712",l=hx"#ff6b7d"}
-local function monta(t,pal,pai) local L={};for _,k in MALHA[t] do local m=molde(k);if m then local p=m:Clone();local c=string.sub(k,-1);p.Color=pal[c] or FIXA[c] or FIXA.w;Vis.material(p,c);p.Parent=pai;L[#L+1]={p=p,c=PECA[k].c,s=PECA[k].s} end end;return L end
+local function monta(t,pal,pai) local L={};for _,k in MALHA[t] do local m=molde(k);if m then local p=m:Clone();local c=string.sub(k,-1);p.Color=pal[c] or FIXA[c] or FIXA.w;Vis.material(p,c);if c~="a" and c~="b" then p.CastShadow=false end;p.Parent=pai;L[#L+1]={p=p,c=PECA[k].c,s=PECA[k].s} end end;return L end
 local MES={};for i,m in R.MESAS do MES[i]={i=i,o=V3(m.x,R.ALT,m.z),P={},past=N("Folder",{Name="Mesa"..i},PAST),est=EST:WaitForChild("m"..i)} end
 local ES=R.E
 local function casa(m,s) return m.o+V3((((s-1)%8)*4-14)*ES,.02,(14-((s-1)//8)*4)*ES) end
@@ -195,7 +195,7 @@ local fila={};for i=1,#MES do fila[i]={} end;local function poe(i,f) local q=fil
 local function entraMesa() for i,m in MES do for _,c in {"w","b"} do if m.est:GetAttribute(c=="w" and "wi" or "bi")==eu.UserId then return m,c end end end end
 local function meuCorpo() local c=eu.Character;if not c then return end;for _,x in c:GetDescendants() do if x:IsA('BasePart') or x:IsA('Decal') then x.LocalTransparencyModifier=minha and 1 or 0 end end;local h=c:FindFirstChildOfClass('Humanoid');if h then h:SetStateEnabled(Enum.HumanoidStateType.Jumping,minha==nil) end end
 task.spawn(function() local ant=false;while true do task.wait(.5);if minha or ant then meuCorpo();ant=minha~=nil end end end)
-local function confere() if cineOn then return end;local m,c=entraMesa();if m~=minha or (m and c~=lado) then minha=m;lado=c or "w";sel=nil;LAN={};ult=nil;camK=0;ocup=false;limpaM();if m then poe(m.i,function() refaz(m) end) else soltaCam();fecha();task.delay(.9,function() if _G.ripDia then _G.ripDia() end end) end end;menu.Visible=minha==nil;miss.Visible=minha==nil;bolso.Visible=minha==nil;jogo.Visible=minha~=nil;atualiza() end
+local function confere() if cineOn then return end;local m,c=entraMesa();if m~=minha or (m and c~=lado) then minha=m;lado=c or "w";sel=nil;LAN={};ult=nil;camK=0;ocup=false;limpaM();if m then poe(m.i,function() refaz(m) end) else soltaCam();fecha();task.delay(.9,function() if _G.ripDia then _G.ripDia() end end) end end;for _,q in MES do q.past.Parent=(minha==nil or q==minha) and PAST or nil end;menu.Visible=minha==nil;miss.Visible=minha==nil;bolso.Visible=minha==nil;jogo.Visible=minha~=nil;atualiza() end
 for i,m in MES do m.est.AttributeChanged:Connect(function(k) if k=="wi" or k=="bi" or k=="est" then task.defer(confere) end;if k=="est" and m.est:GetAttribute("est")=="livre" then poe(i,function() refaz(m) end) end end) end
 local function som_fim(r) som(r=="ganhou" and "vitoria" or "derrota",.8) end
 aviso.OnClientEvent:Connect(function(k,a,b,c,d)
