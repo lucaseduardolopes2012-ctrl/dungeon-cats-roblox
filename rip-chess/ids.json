@@ -32,28 +32,20 @@
   "sigilo": 109236658915728
  },
  "loja": {
-  "_icon": "assets/99578871151298",
+  "_icon": "assets/78958158821704",
   "_previews": [
    {
     "altText": "Rip Chess",
-    "asset": "assets/118295852647160"
-   },
-   {
-    "altText": "Rip Chess",
-    "asset": "assets/139906324663746"
+    "asset": "assets/91676470445242"
    }
   ],
   "capa1.png": {
-   "id": 118295852647160,
-   "sha": "11d66c9e70270c4b"
-  },
-  "capa2.png": {
-   "id": 139906324663746,
-   "sha": "95b21426c879bdc6"
+   "id": 91676470445242,
+   "sha": "c930a309fea036ff"
   },
   "icone.png": {
-   "id": 99578871151298,
-   "sha": "015f83838a6b9379"
+   "id": 78958158821704,
+   "sha": "351d904dd76adb1c"
   }
  },
  "lugar": 82066037576800,
