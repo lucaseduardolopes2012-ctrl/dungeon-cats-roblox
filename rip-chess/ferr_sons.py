@@ -39,6 +39,12 @@ x=np.sin(var(120,30,1,.4))*env(1,.001,4)*1.6+fil(ru(1),900)*env(1,.001,8)*1.8+fi
 salva('passo',np.sin(var(260,90,.1))*env(.1,.001,30)+fil(ru(.1),1500)*env(.1,.001,60)*.6);salva('tempo',sala(som(som(sino(311,1.2)*.5,np.sin(var(900,80,.9))*env(.9,.01,3),0),fil(ru(.9),200,900)*env(.9,.02,4)*.6,0),.9,.4))
 salva('moeda',som(sino(1568,.5),sino(2093,.6),.07));salva('clique',np.sin(var(700,420,.06))*env(.06,.001,45));salva('pega',np.sin(var(420,780,.09))*env(.09,.002,25));salva('xeque',som(sino(466,.9),sino(440,1),.14))
 ac=lambda L,d:sum(sino(f,d) for f in L);salva('vitoria',sala(som(som(som(ac((523,),.5),ac((659,),.5),.12),ac((784,),.5),.24),ac((1047,1319,1568),1.6),.38),.7,.3));salva('derrota',sala(som(som(ac((392,),.6),ac((349,),.6),.22),ac((262,311),1.5),.46),.7,.3))
+# golpes especiais
+b=fil(ru(.5),500,3800)*env(.5,.001,26)*2+np.sin(var(210,70,.5,.5))*env(.5,.001,12)*1.3;salva('palma',sala(np.tanh(b*1.6),.8,.3))
+x=fil(ru(1.1),250,2600)*env(1.1,.03,4.2)*1.3+np.sin(var(150,50,1.1,.5))*env(1.1,.002,9)
+for i in range(30):
+    a=rg.uniform(.05,.85);q=rg.uniform(.03,.08);b=np.sin(var(rg.uniform(400,900),rg.uniform(900,2200),q))*np.sin(np.pi*t_(q)/q)*rg.uniform(.1,.4);n=int(a*SR);x[n:n+len(b)]+=b
+salva('agua',sala(np.tanh(x*1.3),.7,.25))
 # musica: batida pesada com sino, 16 compassos em 120, emenda no laco
 bt=60/124;C=4*bt;N=int(SR*C*16);m=np.zeros(N+SR*3)
 def poe(x,t,v=1):n=int(t*SR);m[n:n+len(x)]+=x[:len(m)-n]*v

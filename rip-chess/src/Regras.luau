@@ -25,8 +25,18 @@ R.REC={
  {n={"Gelatina","Jelly"},p=150,c={"#7fe9ff","#c8f7ff","#39c6ff"}},
  {n={"Galáxia","Galaxy"},p=2200,c={"#5a2bff","#ff4ad8","#2bd4ff","#ffffff"},m="Neon"},
 }
+-- golpes: animacao especial que qualquer peca sua usa pra matar. so muda o visual
+R.ATQ={
+ {k="",n={"Da peça","Classic"},p=0,ic="ic_cena"},
+ {k="motosserra",n={"Motosserra","Chainsaw"},p=400,ic="golpe_motosserra"},
+ {k="maos",n={"Mãos de Gigante","Giant Hands"},p=700,ic="golpe_maos"},
+ {k="laser",n={"Laser do Céu","Sky Laser"},p=1100,ic="golpe_laser"},
+ {k="facas",n={"Tornado de Facas","Knife Tornado"},p=1600,ic="golpe_facas"},
+ {k="tubarao",n={"Tubarão","Shark Attack"},p=2400,ic="golpe_tubarao"},
+ {k="buraco",n={"Buraco Negro","Black Hole"},p=3800,ic="golpe_buraco"},
+}
 function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#ee0420");return o end
-function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},c=1,r=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}}} end
+function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},A={[1]=true},c=1,r=1,a=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}}} end
 R.ESPERA=7 -- segundos esperando gente antes de entrar um robo
 R.LOJA={x=20.5,z=27,a=2.45}
 -- missoes do dia: corta pecas, joga, ganha

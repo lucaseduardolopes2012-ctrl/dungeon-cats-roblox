@@ -72,8 +72,8 @@ local J={};local DS,RK;pcall(function() DS=DSS:GetDataStore("ripchess1") end);pc
 local agora=function() return workspace:GetServerTimeNow() end
 local function manda(p,...) if typeof(p)=="Instance" and p.Parent then aviso:FireClient(p,...) end end
 local function lista(T,n) local L={};for i=1,n do if T[i] then L[#L+1]=i end end;return L end
-local function conta(p) local s=J[p] and J[p].s;if not s then return end;manda(p,"eu",{g=s.g,v=s.v,C=lista(s.C,#R.COR),R=lista(s.R,#R.REC),c=s.c,r=s.r,curta=s.curta,tut=s.tut,mi=s.mi,sq=s.sq,pn=s.pd.n,pego=s.pd.d==R.dia()});p:SetAttribute("sq",s.sq);local L=p:FindFirstChild("leaderstats");if L then L["Vitórias"].Value=s.v end end
-local function guarda(p) local j=J[p];if not j or not j.ok or not DS then return end;local s=j.s;local c=table.clone(s);c.C=lista(s.C,#R.COR);c.R=lista(s.R,#R.REC);pcall(function() DS:SetAsync("j"..p.UserId,c) end);if RK and s.v>0 then pcall(function() RK:SetAsync(tostring(p.UserId),s.v) end) end end
+local function conta(p) local s=J[p] and J[p].s;if not s then return end;manda(p,"eu",{g=s.g,v=s.v,C=lista(s.C,#R.COR),R=lista(s.R,#R.REC),A=lista(s.A,#R.ATQ),c=s.c,r=s.r,a=s.a,curta=s.curta,tut=s.tut,mi=s.mi,sq=s.sq,pn=s.pd.n,pego=s.pd.d==R.dia()});p:SetAttribute("sq",s.sq);local L=p:FindFirstChild("leaderstats");if L then L["Vitórias"].Value=s.v end end
+local function guarda(p) local j=J[p];if not j or not j.ok or not DS then return end;local s=j.s;local c=table.clone(s);c.C=lista(s.C,#R.COR);c.R=lista(s.R,#R.REC);c.A=lista(s.A,#R.ATQ);pcall(function() DS:SetAsync("j"..p.UserId,c) end);if RK and s.v>0 then pcall(function() RK:SetAsync(tostring(p.UserId),s.v) end) end end
 local function missao(p,k,n) local s=J[p] and J[p].s;if not s then return end;local d=R.dia();if s.mi.d~=d then s.mi={d=d,c=0,j=0,v=0,ok={}} end;if not k then return end;s.mi[k]+=n or 1;for i,q in R.MISSOES do if q.k==k and s.mi[k]>=q.n and not table.find(s.mi.ok,i) then table.insert(s.mi.ok,i);s.g+=q.g;manda(p,"missao",i) end end end
 -- ---------- mesas
 local function todos(...) aviso:FireAllClients(...);if _G.espia then task.spawn(_G.espia,...) end end
@@ -102,8 +102,8 @@ function acaba(m,venc,motivo) -- venc "w","b" ou nil
 end
 local function lanca(m,l)
 	local j=m.j;local quem=j.v;m.j=X.joga(j,l);local f=X.fim(m.j);local cena=l.x~="";local p=m[quem];if cena and typeof(p)=="Instance" and J[p] then J[p].s.g+=R.VAL[string.lower(l.x)] or 0;if not m.aula then missao(p,"c") end;conta(p) end
-	local rc=typeof(p)=="Instance" and J[p] and J[p].s.r or 1;m.n+=1;local n=m.n;local pausa=(cena or f=="mate");m.prazo=(pausa or m.aula) and 0 or agora()+R.TEMPO;mostra(m);m.pr={};m.pausa=pausa
-	todos("lance",m.i,{de=l.de,pa=l.pa,x=l.x,pr=l.pr,es=l.es,q=quem,xq=X.xeque(m.j),f=f,rc=rc,n=n})
+	local rc=typeof(p)=="Instance" and J[p] and J[p].s.r or 1;local gp=(cena or f=="mate") and not m.aula and (typeof(p)=="Instance" and J[p] and R.ATQ[J[p].s.a].k or p=="bot" and math.random()<(m.nivel==1 and .25 or .45) and R.ATQ[math.random(2,#R.ATQ)].k) or nil;if gp=="" then gp=nil end;m.n+=1;local n=m.n;local pausa=(cena or f=="mate");m.prazo=(pausa or m.aula) and 0 or agora()+R.TEMPO;mostra(m);m.pr={};m.pausa=pausa
+	todos("lance",m.i,{de=l.de,pa=l.pa,x=l.x,pr=l.pr,es=l.es,q=quem,xq=X.xeque(m.j),f=f,rc=rc,n=n,gp=gp})
 	task.spawn(function() if pausa then local t=os.clock();task.wait(.3);while os.clock()-t<(f=="mate" and cena and 60 or 30) and m.n==n do local ok=true;for _,h in humano(m) do if not m.pr[h] then ok=false end end;if ok then break end;task.wait(.1) end else task.wait(.35) end
 		if m.n~=n then return end;m.pausa=false;if f then acaba(m,f=="mate" and quem or nil,f) else vezDe(m) end end)
 end
@@ -123,7 +123,7 @@ function PEDE.joga(p,de,pa) local m,c=dele(p);if not m or m.est~="jogo" or m.pau
 function PEDE.sai(p) levanta(p) end
 function PEDE.pronto(p,n) local m=dele(p);if m and m.n==n then m.pr[p]=true end end
 function PEDE.denovo(p) local m,c=dele(p);if not m or m.est~="fim" then return end;local o=m[outro(c)];if o=="bot" then if m.aula then m.aula=nil;m.nivel=1 end;comeca(m) elseif o then m.de[p]=true;if m.de[o] then m.w,m.b=m.b,m.w;for _,q in {"w","b"} do J[m[q]].cor=q;prende(m[q],m.i,q) end;comeca(m) else manda(o,"revanche") end end end
-function PEDE.compra(p,t,i) local s=J[p] and J[p].s;if not s or type(i)~="number" then return end;local T,O,k;if t=="c" then T,O,k=R.COR,s.C,"c" elseif t=="r" then T,O,k=R.REC,s.R,"r" else return end;local q=T[i];if not q then return end;if not O[i] then if s.g<q.p then manda(p,"pobre");return end;s.g-=q.p;O[i]=true;manda(p,"comprou",t,i) end;s[k]=i;conta(p) end
+function PEDE.compra(p,t,i) local s=J[p] and J[p].s;if not s or type(i)~="number" then return end;local T,O,k;if t=="c" then T,O,k=R.COR,s.C,"c" elseif t=="r" then T,O,k=R.REC,s.R,"r" elseif t=="a" then T,O,k=R.ATQ,s.A,"a" else return end;local q=T[i];if not q then return end;if not O[i] then if s.g<q.p then manda(p,"pobre");return end;s.g-=q.p;O[i]=true;manda(p,"comprou",t,i) end;s[k]=i;conta(p) end
 function PEDE.cfg(p,v) local s=J[p] and J[p].s;if s then s.curta=v==true;conta(p) end end
 function PEDE.diario(p) local s=J[p] and J[p].s;if not s or s.pd.d==R.dia() then return end;local n=s.pd.n%#R.DIARIO+1;s.pd={d=R.dia(),n=n};s.g+=R.DIARIO[n];manda(p,"diario",n,R.DIARIO[n]);conta(p) end
 -- amigos: desafiar quem esta na praca e avisar quando um amigo chega
@@ -138,7 +138,7 @@ local freio={};pede.OnServerEvent:Connect(function(p,k,...) local f=freio[p] or 
 for i,T in PADS do for c,p in T do p.ProximityPrompt.Triggered:Connect(function(q) senta(q,i,c) end) end end
 task.spawn(function() while true do task.wait(1);for _,m in M do if m.est=="jogo" and not m.pausa and m.prazo and m.prazo>0 and agora()>m.prazo+1 and m[m.j.v]~="bot" then acaba(m,outro(m.j.v),"tempo") end end end end)
 local function entra(p)
-	local s=R.novo();local ok=not DS;if DS then for _=1,3 do local a,d=pcall(function() return DS:GetAsync("j"..p.UserId) end);if a then ok=true;if type(d)=="table" then for k in {g=1,v=1,n=1,c=1,r=1,curta=1,tut=1,sq=1,mi=1,pd=1} do if d[k]~=nil then s[k]=d[k] end end;for _,i in d.C or {} do s.C[i]=true end;for _,i in d.R or {} do s.R[i]=true end end;break end;task.wait(1) end end
+	local s=R.novo();local ok=not DS;if DS then for _=1,3 do local a,d=pcall(function() return DS:GetAsync("j"..p.UserId) end);if a then ok=true;if type(d)=="table" then for k in {g=1,v=1,n=1,c=1,r=1,a=1,curta=1,tut=1,sq=1,mi=1,pd=1} do if d[k]~=nil then s[k]=d[k] end end;for _,i in d.C or {} do s.C[i]=true end;for _,i in d.R or {} do s.R[i]=true end;for _,i in d.A or {} do s.A[i]=true end;if not R.ATQ[s.a] then s.a=1 end end;break end;task.wait(1) end end
 	if not p.Parent then return end;local L=Instance.new("Folder");L.Name="leaderstats";local v=Instance.new("IntValue");v.Name="Vitórias";v.Value=s.v;v.Parent=L;L.Parent=p;if type(s.mi)~="table" or type(s.mi.ok)~="table" then s.mi={d=0,c=0,j=0,v=0,ok={}} end;if type(s.pd)~="table" or type(s.pd.d)~="number" or type(s.pd.n)~="number" then s.pd={d=0,n=0} end;local lp;pcall(function() lp=p:GetJoinData().LaunchData end);J[p]={s=s,ok=ok,conv=tonumber(string.match(tostring(lp or ""),"^a(%d+)$"))};missao(p);conta(p)
 	p.CharacterAdded:Connect(function() local m,c=dele(p);if m then task.wait(.6);prende(p,m.i,c) end end);
 end
