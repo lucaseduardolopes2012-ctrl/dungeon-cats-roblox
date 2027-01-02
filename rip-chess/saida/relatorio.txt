@@ -1,9 +1,45 @@
 chave: 200 ativa 
+  ok ic_cena 101994087939500 Reviewing
+  ok ic_lista 90583935024962 Reviewing
+  ok ic_livro 105097016423506 Reviewing
+  ok ic_loja 100756204937141 Reviewing
+  ok ic_moeda 78044131734747 Reviewing
+  ok ic_robo 115436164433197 Reviewing
+  ok ic_sair 109838755528631 Reviewing
+  ok ic_trofeu 101477788834063 Reviewing
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":17}'
-teste no Roblox: FAILED {"code": "SCRIPT_ERROR", "message": "The current thread cannot read 'Technology' (lacking capability RobloxScript)"}
+publicar: 200 b'{"versionNumber":18}'
+teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+  ok foto b1 106939171785983 Approved
+foto b1 641 KB
+  ok foto b2 99888285653898 Approved
+foto b2 674 KB
+  ok foto b3 113519607761206 Approved
+foto b3 720 KB
+  ok foto cima 82028340350429 Approved
+foto cima 567 KB
+  ok foto k1 134100694930943 Approved
+foto k1 687 KB
+  ok foto lado 108633728366175 Approved
+foto lado 567 KB
+  ok foto mesa 102784674001093 Approved
+foto mesa 644 KB
+  ok foto n1 94446899074019 Approved
+foto n1 690 KB
+  ok foto p1 99833176925059 Approved
+foto p1 644 KB
+  ok foto p2 86092944848080 Approved
+foto p2 664 KB
+  ok foto praca 114678102905527 Approved
+foto praca 567 KB
+  ok foto q1 123825547674208 Approved
+foto q1 591 KB
+  ok foto r1 95118970429740 Approved
+foto r1 609 KB
+  ok foto volta 90211775320701 Approved
+foto volta 567 KB
 LINK https://www.roblox.com/games/82066037576800
