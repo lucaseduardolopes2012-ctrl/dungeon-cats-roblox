@@ -3,7 +3,37 @@ licenca: 200
 licenca: 200 
 licenca: 200 
 publicar: 200 b'{"versionNumber":17}'
-teste no Roblox: FAILED {"code": "SCRIPT_ERROR", "message": "The current thread cannot read 'Technology' (lacking capability RobloxScript)"}
+teste no Roblox: COMPLETE 
 na pagina agora: 200 b'{"icon":"assets/99578871151298","previews":[{"asset":"assets/118295852647160","altText":"Rip Chess"},{"asset":"assets/139906324663746","altText":"Rip Chess"}]}'
 visibilidade agora: PRIVATE idade: AGE_RATING_13_PLUS
+  ok foto b1 71669108818334 Approved
+foto b1 642 KB
+  ok foto b2 97509988205235 Approved
+foto b2 675 KB
+  ok foto b3 76585854138359 Approved
+foto b3 721 KB
+  ok foto cima 90339808607268 Approved
+foto cima 813 KB
+  ok foto k1 137454630394034 Approved
+foto k1 688 KB
+  ok foto lado 133867038485902 Approved
+foto lado 813 KB
+  ok foto mesa 80981770884952 Approved
+foto mesa 644 KB
+  ok foto n1 85704614497877 Approved
+foto n1 691 KB
+  ok foto p1 83203862851728 Approved
+foto p1 645 KB
+  ok foto p2 116427052517678 Approved
+foto p2 665 KB
+  ok foto palco 139397320976388 Approved
+foto palco 713 KB
+  ok foto praca 127486025944317 Approved
+foto praca 813 KB
+  ok foto q1 91531943561106 Approved
+foto q1 591 KB
+  ok foto r1 97177788303557 Approved
+foto r1 609 KB
+  ok foto volta 126062088270982 Approved
+foto volta 813 KB
 LINK https://www.roblox.com/games/82066037576800
