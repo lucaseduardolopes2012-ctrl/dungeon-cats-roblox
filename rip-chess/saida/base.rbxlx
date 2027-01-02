@@ -596,7 +596,7 @@ local PAST=Instance.new("Folder");PAST.Name="Local";PAST.Parent=workspace;local 
 local gui=Instance.new("ScreenGui");gui.Name="Rip";gui.ResetOnSpawn=false;gui.IgnoreGuiInset=true;gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling;gui.Parent=eu:WaitForChild("PlayerGui")
 -- estilo: tinta escura, texto branco, vermelho de destaque, verde so pra jogar
 local FAM="rbxasset://fonts/families/Montserrat.json";local FT=Font.new(FAM,Enum.FontWeight.Heavy,Enum.FontStyle.Italic);local FO=Font.new(FAM,Enum.FontWeight.Bold);local FM=Font.new(FAM,Enum.FontWeight.SemiBold)
-local BRANCO=Color3.new(1,1,1);local ROXO,ROXO2,CINZA=hx"#15111a",hx"#262030",hx"#b9b1c6";local VERM,VERDE,LAR,AZ,UVA=hx"#ee1c38",hx"#2fbf4a",hx"#ffc02e",hx"#2f86ea",hx"#7446e0"
+local BRANCO=Color3.new(1,1,1);local ROXO=hx"#15111a";local VERM,VERDE,LAR,AZ,UVA=hx"#ee1c38",hx"#2fbf4a",hx"#ffc02e",hx"#2f86ea",hx"#7446e0"
 local function N(c,t,pai) local o=Instance.new(c);if o:IsA("GuiObject") then o.BorderSizePixel=0 end;for k,v in t do if k~="f" then o[k]=v end end;for _,f in t.f or {} do f.Parent=o end;if pai then o.Parent=pai end;return o end
 local function canto(r) return N("UICorner",{CornerRadius=UDim.new(0,r)}) end;local function borda(c,g,t) return N("UIStroke",{Color=c,Thickness=g,Transparency=t or 0,ApplyStrokeMode=Enum.ApplyStrokeMode.Border}) end
 local U2,UO,US=UDim2.new,UDim2.fromOffset,UDim2.fromScale;local ESQ,DIR=Enum.TextXAlignment.Left,Enum.TextXAlignment.Right
@@ -792,19 +792,20 @@ _G.espia=(function(k,a,b,c,d)
 bJog.Activated:Connect(function() pede:FireServer("rapido") end);bRob.Activated:Connect(function() abre(pRob) end);bEsp.Activated:Connect(function() abre(pRob) end);bCena.Activated:Connect(function() pede:FireServer("cfg",not eus.curta) end)
 bSai.Activated:Connect(function() if minha and minha.est:GetAttribute("est")=="jogo" then abre(pSai) else pede:FireServer("sai") end end);fDe.Activated:Connect(function() pede:FireServer("denovo");if minha and (minha.est:GetAttribute("nivel") or 0)==0 then fDe.C.T.Text=tx("Esperando o rival...","Waiting for rival...") end end);fSa.Activated:Connect(function() fecha();pede:FireServer("sai") end)
 -- ---------- loja: cada aba com a sua cor, cartao colorido, botao verde = Robux, botao dourado = moedas
-local RBX=utf8.char(0xE002);local PRO=D.prod or {};local PRE={};for k,q in PRO do PRE[k]=q.p end
-local pLoj=painel(900,584,tx("LOJA","SHOP"),"ic_loja");bx(pLoj);pLoj.Titulo.TextSize=46;local ABA={{"a",tx("Golpes","Attacks"),hx"#ff3b52","golpe_motosserra"},{"c",tx("Peças","Pieces"),hx"#2f8dff","ic_pecas"},{"r",tx("Recheio","Filling"),hx"#ff4fb0","ic_recheio"},{"m",tx("Moedas","Coins"),hx"#ff9d12","ic_moedas3"}}
+local pLoj,rol,desenha,vai
+local function montaLoja() local RBX=utf8.char(0xE002);local PRO=D.prod or {};local PRE={};for k,q in PRO do PRE[k]=q.p end
+pLoj=painel(900,584,tx("LOJA","SHOP"),"ic_loja");bx(pLoj);pLoj.Titulo.TextSize=46;local ABA={{"a",tx("Golpes","Attacks"),hx"#ff3b52","golpe_motosserra"},{"c",tx("Peças","Pieces"),hx"#2f8dff","ic_pecas"},{"r",tx("Recheio","Filling"),hx"#ff4fb0","ic_recheio"},{"m",tx("Moedas","Coins"),hx"#ff9d12","ic_moedas3"}}
 local FUN={c={3,1,8,2,5,6,4,7},r={3,5,2,8,7,3,1,4}};local aba="a";local abas={}
 local cof=N("TextButton",{BackgroundColor3=hx"#2a1466",Text="",AutoButtonColor=false,Size=UO(210,50),AnchorPoint=Vector2.new(1,0),Position=U2(1,-88,0,15),ZIndex=24,f={canto(25)}},pLoj);icone("ic_moeda",58,{Position=UO(-8,-4),ZIndex=25},cof);local cofT=texto("0",25,BRANCO,{Size=U2(1,-108,1,0),Position=UO(52,0),ZIndex=25},cof)
 local mais=N("Frame",{BackgroundColor3=hx"#22c93f",Size=UO(42,42),AnchorPoint=Vector2.new(1,.5),Position=U2(1,-4,.5,0),ZIndex=25,f={canto(21)}},cof);texto("+",32,BRANCO,{Size=U2(1,0,1,-3),ZIndex=26},mais)
-local rol=N("ScrollingFrame",{BackgroundTransparency=1,Position=UO(18,156),Size=U2(1,-26,1,-170),CanvasSize=UO(0,0),ScrollBarThickness=8,ScrollBarImageColor3=BRANCO,ScrollingDirection=Enum.ScrollingDirection.Y,ZIndex=22},pLoj)
+rol=N("ScrollingFrame",{BackgroundTransparency=1,Position=UO(18,156),Size=U2(1,-26,1,-170),CanvasSize=UO(0,0),ScrollBarThickness=8,ScrollBarImageColor3=BRANCO,ScrollingDirection=Enum.ScrollingDirection.Y,ZIndex=22},pLoj)
 -- botao de preco: corpo claro em cima, base escura embaixo, afunda no toque
 local function preco(pai,t,cor,x,y,w,h,ic,f) local b=N("TextButton",{BackgroundColor3=cor:Lerp(Color3.new(),.42),Text="",AutoButtonColor=false,Position=UO(x,y),Size=UO(w,h),ZIndex=27,f={canto(13)}},pai);local c=N("Frame",{BackgroundColor3=cor,Size=U2(1,0,1,-5),ZIndex=28,f={canto(13),N("UIGradient",{Rotation=90,Color=ColorSequence.new(BRANCO,hx"#cfcfcf")})}},b)
 	if ic then local g=N("Frame",{BackgroundTransparency=1,AnchorPoint=Vector2.new(.5,.5),Position=US(.5,.5),Size=UO(0,h),AutomaticSize=Enum.AutomaticSize.X,ZIndex=29,f={N("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder})}},c);icone(ic,h-12,{LayoutOrder=1,ZIndex=29},g);tinta(texto(t,21,BRANCO,{LayoutOrder=2,AutomaticSize=Enum.AutomaticSize.X,Size=UO(0,h),ZIndex=29},g),2,cor:Lerp(Color3.new(),.6)) else tinta(texto(t,h>44 and 25 or 20,BRANCO,{Size=US(1,1),ZIndex=29},c),2,cor:Lerp(Color3.new(),.6)) end
 	aperta(b,c,4);b.Activated:Connect(f);return b end
 local VERD=hx"#25cf45";local function rob(k) return RBX.." "..tostring(PRE[k]) end;local function pedeR(k) return function() pede:FireServer("robux",k) end end
 local function cartao_(x,y,w,h,cor,on) local b=N("Frame",{BackgroundColor3=BRANCO,Position=UO(x,y),Size=UO(w,h),ZIndex=23,ClipsDescendants=true,f={canto(20),DEG(cor:Lerp(BRANCO,.22),cor:Lerp(Color3.new(),.28)),borda(on and hx"#ffe14a" or BRANCO,on and 5 or 3)}},rol);return b end
-local function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end;cofT.Text=tostring(eus.g or 0);local PW=math.clamp(math.floor(LOG.X)-40,640,1040);pLoj.Size=UO(PW,584);local W=PW-44
+function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end;cofT.Text=tostring(eus.g or 0);local PW=math.clamp(math.floor(LOG.X)-40,640,1040);pLoj.Size=UO(PW,584);local W=PW-44
 	for _,q in ABA do local b=abas[q[1]];local on=q[1]==aba;b.BackgroundColor3=on and q[3] or q[3]:Lerp(hx"#1b1030",.5);b.UIStroke.Transparency=on and 0 or .75;b.T.TextColor3=on and BRANCO or hx"#e4dcf5";b.T.TextSize=PW<760 and 17 or 22 end
 	local y0=5;local cols=math.max(3,math.floor((W+14)/224));local cw=math.floor((W-4-(cols-1)*14)/cols);local ch=282
 	if aba=="m" then cols=W>800 and 4 or 2;cw=math.floor((W-4-(cols-1)*14)/cols);ch=cols==4 and 380 or 300;local tem=false
@@ -827,11 +828,13 @@ local function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") t
 		elseif PRE[k] then preco(b,rob(k),VERD,12,ch-106,cw-24,50,nil,pedeR(k));preco(b,tostring(q.p),hx"#ffab12",12,ch-52,cw-24,42,"ic_moeda",usar)
 		else preco(b,tostring(q.p),VERD,12,ch-68,cw-24,54,"ic_moeda",usar) end end
 	rol.CanvasSize=UO(0,y0+math.ceil(#T/cols)*(ch+14)) end
-local function vai(k) som("clique",.5);aba=k;rol.CanvasPosition=Vector2.new(0,0);desenha() end
+function vai(k) som("clique",.5);aba=k;rol.CanvasPosition=Vector2.new(0,0);desenha() end
 for i,q in ABA do local b=N("TextButton",{BackgroundColor3=q[3],Text="",AutoButtonColor=false,Size=U2(.25,-16,0,60),Position=U2((i-1)*.25,i==1 and 18 or 18-(i-1)*3,0,84),ZIndex=23,f={canto(18),borda(BRANCO,4)}},pLoj);abas[q[1]]=b;icone(q[4],58,{Position=U2(0,4,.5,-29),ZIndex=24},b);tinta(texto(q[2],22,BRANCO,{Name="T",Size=U2(1,-66,1,0),Position=UO(62,0),TextXAlignment=ESQ,ZIndex=25},b),2);b.Activated:Connect(function() vai(q[1]) end) end
 cof.Activated:Connect(function() vai("m") end)
 -- preco certo de cada pais, direto do Roblox
 task.spawn(function() local MP=game:GetService("MarketplaceService");for k,q in PRO do local ok,f=pcall(function() return MP:GetProductInfoAsync(q.id,Enum.InfoType.Product) end);if ok and f and f.PriceInRobux then PRE[k]=f.PriceInRobux end;task.wait(.1) end;if _G.ripLoja then _G.ripLoja() end end)
+end
+montaLoja()
 -- ver o golpe antes de comprar: roda de verdade em cima do palco da praca
 _G.ripVer=function(k) if minha or cineOn or not pronto_ then return end;fecha();local T_={"p","n","b","r","q","k"};local a=T_[math.random(6)];local b=T_[math.random(6)];local m={P={}};local c2=eus.c==2 and 1 or 2;task.spawn(function() local ok,e=pcall(cena,m,{pos=V3(-8*ES,1.76,0),cor="w",t=a,L={}},{pos=V3(0,1.76,0),cor="b",t=b,L={}},eus.c,c2,{rc=eus.r,gp=k,demo=true});if not ok then warn("DEMO",e);cineOn=false;HUD.Visible=true;soltaCam() end;task.wait(.1);if not minha then desenha();abre(pLoj) end end) end
 bolso.Activated:Connect(function() vai("m");abre(pLoj) end);_G.ripLoja=function() if pLoj.Visible then desenha() end end;bLoj.Activated:Connect(function() desenha();abre(pLoj) end);veu.Activated:Connect(function() if aberto~=pFim then fecha() end end)
@@ -843,6 +846,7 @@ bAmi.Activated:Connect(function() listaAmi();abre(pAmi) end);chaN.Activated:Conn
 bCon.Activated:Connect(function() local SO=game:GetService("SocialService");local ok,r=pcall(function() return SO:CanSendGameInviteAsync(eu) end);if not (ok and r) then diz(tx("O convite não está liberado na sua conta","Invites are not available on your account"),3);return end
 	pcall(function() local o=Instance.new("ExperienceInviteOptions");o.LaunchData="a"..eu.UserId;o.PromptMessage=tx("Chama um amigo pra cortar umas peças","Invite a friend to rip some pieces");SO:PromptGameInvite(eu,o) end) end)
 -- ---------- letreiros do mundo
+local function montaPraca()
 local function placa(pos,s,f) local p=N("Part",{Size=V3(s.X,s.Y,.4),CFrame=pos,Anchored=true,CanCollide=false,CanQuery=false,Color=hx"#4326b8",Material=Enum.Material.SmoothPlastic},PAST);local g=N("SurfaceGui",{Face=Enum.NormalId.Front,SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud,PixelsPerStud=30,LightInfluence=0},p);f(g);return p end
 local OURO_=hx"#f2ae2c"
 local function telao(pos,w,h,tit,cor) local P={};placa(CFrame.lookAt(pos,V3(0,7,23)),Vector2.new(w,h),function(g) N("Frame",{BackgroundColor3=cor,Size=US(1,.19)},g);tinta(texto(tit,70,OUR,{FontFace=FT,Size=US(.94,.15),Position=US(.03,.02),TextScaled=true}),4).Parent=g;for i=1,6 do local l=texto("",40,i==1 and OUR or Color3.new(1,1,1),{Size=US(.92,.115),Position=US(.04,.21+(i-1)*.128),TextScaled=true,TextXAlignment=Enum.TextXAlignment.Left});l.Parent=g;P[i]=l end end);for _,x in {-w/2-.3,w/2+.3} do local c=CFrame.lookAt(pos,V3(0,7,23))*CF(x,0,.1);N("Part",{Size=V3(.7,pos.Y+h/2+.6,.7),CFrame=CF(c.X,(pos.Y+h/2+.6)/2,c.Z),Color=OURO_,Material=Enum.Material.SmoothPlastic,Anchored=true},PAST) end;return P end
@@ -855,8 +859,9 @@ local function barraca(n,sg,nome_,ac,cor,f) task.spawn(function() local p=worksp
 	local q=N("ProximityPrompt",{ActionText=ac,ObjectText=nome_,HoldDuration=0,MaxActivationDistance=12,RequiresLineOfSight=false},p);q.Triggered:Connect(function() if not minha then f() end end) end) end
 barraca("Loja",-1,tx("Loja","Shop"),tx("Abrir","Open"),hx"#d42c7c",function() desenha();abre(pLoj) end);barraca("Robos",1,tx("Robôs","Bots"),tx("Jogar","Play"),hx"#2f6fc0",function() abre(pRob) end)
 local function topo() local t=EST:GetAttribute("topo") or "";local L={};if t~="" then for i,q in string.split(t,";") do local a=string.split(q,":");L[#L+1]=i..". "..a[1].."   "..(a[2] or "") end end;enche(TOPO,L,tx("Ninguém ainda","Nobody yet")) end;topo();EST:GetAttributeChangedSignal("topo"):Connect(topo)
+end;montaPraca()
 -- ---------- liga
-local car=N("Frame",{BackgroundColor3=ROXO,Size=US(1,1),ZIndex=50},RAIZ);texto("RIP CHESS",84,BRANCO,{FontFace=FT,Size=US(1,.2),Position=US(0,.36),ZIndex=51}).Parent=car;local cT=texto(tx("Afiando as lâminas...","Sharpening the blades..."),30,Color3.new(1,1,1),{Size=US(1,.1),Position=US(0,.54),ZIndex=51});cT.Parent=car
+local car=N("Frame",{BackgroundColor3=BRANCO,Size=US(1,1),ZIndex=50,ClipsDescendants=true,f={DEG(hx"#4a5cff",hx"#8b2ff0")}},RAIZ);raios(car,1700,0,.86,50);car.ImageLabel.Position=US(.5,.5);tinta(texto("RIP CHESS",84,OUR,{FontFace=FT,Size=US(1,.2),Position=US(0,.36),ZIndex=51}),6).Parent=car;local cT=texto(tx("Afiando as lâminas...","Sharpening the blades..."),30,Color3.new(1,1,1),{Size=US(1,.1),Position=US(0,.54),ZIndex=51});cT.Parent=car
 local t0=os.clock();while not MOD:GetAttribute("pronto") and os.clock()-t0<60 do task.wait(.2) end;task.wait(.3);for i,m in MES do pcall(refaz,m) end;confere();TS:Create(car,TweenInfo.new(.4),{BackgroundTransparency=1}):Play();for _,x in car:GetChildren() do x:Destroy() end;task.delay(.5,function() car:Destroy() end);pede:FireServer("oi")
 local mu=Ef.sons.musica;if mu then mu.Looped=true;mu.Volume=.16;mu:Play() end
 task.spawn(estoca)
@@ -880,7 +885,7 @@ local PAST=Instance.new("Folder");PAST.Name="Local";PAST.Parent=workspace;local 
 local gui=Instance.new("ScreenGui");gui.Name="Rip";gui.ResetOnSpawn=false;gui.IgnoreGuiInset=true;gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling;gui.Parent=eu:WaitForChild("PlayerGui")
 -- estilo: tinta escura, texto branco, vermelho de destaque, verde so pra jogar
 local FAM="rbxasset://fonts/families/Montserrat.json";local FT=Font.new(FAM,Enum.FontWeight.Heavy,Enum.FontStyle.Italic);local FO=Font.new(FAM,Enum.FontWeight.Bold);local FM=Font.new(FAM,Enum.FontWeight.SemiBold)
-local BRANCO=Color3.new(1,1,1);local ROXO,ROXO2,CINZA=hx"#15111a",hx"#262030",hx"#b9b1c6";local VERM,VERDE,LAR,AZ,UVA=hx"#ee1c38",hx"#2fbf4a",hx"#ffc02e",hx"#2f86ea",hx"#7446e0"
+local BRANCO=Color3.new(1,1,1);local ROXO=hx"#15111a";local VERM,VERDE,LAR,AZ,UVA=hx"#ee1c38",hx"#2fbf4a",hx"#ffc02e",hx"#2f86ea",hx"#7446e0"
 local function N(c,t,pai) local o=Instance.new(c);if o:IsA("GuiObject") then o.BorderSizePixel=0 end;for k,v in t do if k~="f" then o[k]=v end end;for _,f in t.f or {} do f.Parent=o end;if pai then o.Parent=pai end;return o end
 local function canto(r) return N("UICorner",{CornerRadius=UDim.new(0,r)}) end;local function borda(c,g,t) return N("UIStroke",{Color=c,Thickness=g,Transparency=t or 0,ApplyStrokeMode=Enum.ApplyStrokeMode.Border}) end
 local U2,UO,US=UDim2.new,UDim2.fromOffset,UDim2.fromScale;local ESQ,DIR=Enum.TextXAlignment.Left,Enum.TextXAlignment.Right
@@ -1076,19 +1081,20 @@ aviso.OnClientEvent:Connect(function(k,a,b,c,d)
 bJog.Activated:Connect(function() pede:FireServer("rapido") end);bRob.Activated:Connect(function() abre(pRob) end);bEsp.Activated:Connect(function() abre(pRob) end);bCena.Activated:Connect(function() pede:FireServer("cfg",not eus.curta) end)
 bSai.Activated:Connect(function() if minha and minha.est:GetAttribute("est")=="jogo" then abre(pSai) else pede:FireServer("sai") end end);fDe.Activated:Connect(function() pede:FireServer("denovo");if minha and (minha.est:GetAttribute("nivel") or 0)==0 then fDe.C.T.Text=tx("Esperando o rival...","Waiting for rival...") end end);fSa.Activated:Connect(function() fecha();pede:FireServer("sai") end)
 -- ---------- loja: cada aba com a sua cor, cartao colorido, botao verde = Robux, botao dourado = moedas
-local RBX=utf8.char(0xE002);local PRO=D.prod or {};local PRE={};for k,q in PRO do PRE[k]=q.p end
-local pLoj=painel(900,584,tx("LOJA","SHOP"),"ic_loja");bx(pLoj);pLoj.Titulo.TextSize=46;local ABA={{"a",tx("Golpes","Attacks"),hx"#ff3b52","golpe_motosserra"},{"c",tx("Peças","Pieces"),hx"#2f8dff","ic_pecas"},{"r",tx("Recheio","Filling"),hx"#ff4fb0","ic_recheio"},{"m",tx("Moedas","Coins"),hx"#ff9d12","ic_moedas3"}}
+local pLoj,rol,desenha,vai
+local function montaLoja() local RBX=utf8.char(0xE002);local PRO=D.prod or {};local PRE={};for k,q in PRO do PRE[k]=q.p end
+pLoj=painel(900,584,tx("LOJA","SHOP"),"ic_loja");bx(pLoj);pLoj.Titulo.TextSize=46;local ABA={{"a",tx("Golpes","Attacks"),hx"#ff3b52","golpe_motosserra"},{"c",tx("Peças","Pieces"),hx"#2f8dff","ic_pecas"},{"r",tx("Recheio","Filling"),hx"#ff4fb0","ic_recheio"},{"m",tx("Moedas","Coins"),hx"#ff9d12","ic_moedas3"}}
 local FUN={c={3,1,8,2,5,6,4,7},r={3,5,2,8,7,3,1,4}};local aba="a";local abas={}
 local cof=N("TextButton",{BackgroundColor3=hx"#2a1466",Text="",AutoButtonColor=false,Size=UO(210,50),AnchorPoint=Vector2.new(1,0),Position=U2(1,-88,0,15),ZIndex=24,f={canto(25)}},pLoj);icone("ic_moeda",58,{Position=UO(-8,-4),ZIndex=25},cof);local cofT=texto("0",25,BRANCO,{Size=U2(1,-108,1,0),Position=UO(52,0),ZIndex=25},cof)
 local mais=N("Frame",{BackgroundColor3=hx"#22c93f",Size=UO(42,42),AnchorPoint=Vector2.new(1,.5),Position=U2(1,-4,.5,0),ZIndex=25,f={canto(21)}},cof);texto("+",32,BRANCO,{Size=U2(1,0,1,-3),ZIndex=26},mais)
-local rol=N("ScrollingFrame",{BackgroundTransparency=1,Position=UO(18,156),Size=U2(1,-26,1,-170),CanvasSize=UO(0,0),ScrollBarThickness=8,ScrollBarImageColor3=BRANCO,ScrollingDirection=Enum.ScrollingDirection.Y,ZIndex=22},pLoj)
+rol=N("ScrollingFrame",{BackgroundTransparency=1,Position=UO(18,156),Size=U2(1,-26,1,-170),CanvasSize=UO(0,0),ScrollBarThickness=8,ScrollBarImageColor3=BRANCO,ScrollingDirection=Enum.ScrollingDirection.Y,ZIndex=22},pLoj)
 -- botao de preco: corpo claro em cima, base escura embaixo, afunda no toque
 local function preco(pai,t,cor,x,y,w,h,ic,f) local b=N("TextButton",{BackgroundColor3=cor:Lerp(Color3.new(),.42),Text="",AutoButtonColor=false,Position=UO(x,y),Size=UO(w,h),ZIndex=27,f={canto(13)}},pai);local c=N("Frame",{BackgroundColor3=cor,Size=U2(1,0,1,-5),ZIndex=28,f={canto(13),N("UIGradient",{Rotation=90,Color=ColorSequence.new(BRANCO,hx"#cfcfcf")})}},b)
 	if ic then local g=N("Frame",{BackgroundTransparency=1,AnchorPoint=Vector2.new(.5,.5),Position=US(.5,.5),Size=UO(0,h),AutomaticSize=Enum.AutomaticSize.X,ZIndex=29,f={N("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder})}},c);icone(ic,h-12,{LayoutOrder=1,ZIndex=29},g);tinta(texto(t,21,BRANCO,{LayoutOrder=2,AutomaticSize=Enum.AutomaticSize.X,Size=UO(0,h),ZIndex=29},g),2,cor:Lerp(Color3.new(),.6)) else tinta(texto(t,h>44 and 25 or 20,BRANCO,{Size=US(1,1),ZIndex=29},c),2,cor:Lerp(Color3.new(),.6)) end
 	aperta(b,c,4);b.Activated:Connect(f);return b end
 local VERD=hx"#25cf45";local function rob(k) return RBX.." "..tostring(PRE[k]) end;local function pedeR(k) return function() pede:FireServer("robux",k) end end
 local function cartao_(x,y,w,h,cor,on) local b=N("Frame",{BackgroundColor3=BRANCO,Position=UO(x,y),Size=UO(w,h),ZIndex=23,ClipsDescendants=true,f={canto(20),DEG(cor:Lerp(BRANCO,.22),cor:Lerp(Color3.new(),.28)),borda(on and hx"#ffe14a" or BRANCO,on and 5 or 3)}},rol);return b end
-local function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end;cofT.Text=tostring(eus.g or 0);local PW=math.clamp(math.floor(LOG.X)-40,640,1040);pLoj.Size=UO(PW,584);local W=PW-44
+function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end;cofT.Text=tostring(eus.g or 0);local PW=math.clamp(math.floor(LOG.X)-40,640,1040);pLoj.Size=UO(PW,584);local W=PW-44
 	for _,q in ABA do local b=abas[q[1]];local on=q[1]==aba;b.BackgroundColor3=on and q[3] or q[3]:Lerp(hx"#1b1030",.5);b.UIStroke.Transparency=on and 0 or .75;b.T.TextColor3=on and BRANCO or hx"#e4dcf5";b.T.TextSize=PW<760 and 17 or 22 end
 	local y0=5;local cols=math.max(3,math.floor((W+14)/224));local cw=math.floor((W-4-(cols-1)*14)/cols);local ch=282
 	if aba=="m" then cols=W>800 and 4 or 2;cw=math.floor((W-4-(cols-1)*14)/cols);ch=cols==4 and 380 or 300;local tem=false
@@ -1111,11 +1117,13 @@ local function desenha() for _,x in rol:GetChildren() do if x:IsA("GuiObject") t
 		elseif PRE[k] then preco(b,rob(k),VERD,12,ch-106,cw-24,50,nil,pedeR(k));preco(b,tostring(q.p),hx"#ffab12",12,ch-52,cw-24,42,"ic_moeda",usar)
 		else preco(b,tostring(q.p),VERD,12,ch-68,cw-24,54,"ic_moeda",usar) end end
 	rol.CanvasSize=UO(0,y0+math.ceil(#T/cols)*(ch+14)) end
-local function vai(k) som("clique",.5);aba=k;rol.CanvasPosition=Vector2.new(0,0);desenha() end
+function vai(k) som("clique",.5);aba=k;rol.CanvasPosition=Vector2.new(0,0);desenha() end
 for i,q in ABA do local b=N("TextButton",{BackgroundColor3=q[3],Text="",AutoButtonColor=false,Size=U2(.25,-16,0,60),Position=U2((i-1)*.25,i==1 and 18 or 18-(i-1)*3,0,84),ZIndex=23,f={canto(18),borda(BRANCO,4)}},pLoj);abas[q[1]]=b;icone(q[4],58,{Position=U2(0,4,.5,-29),ZIndex=24},b);tinta(texto(q[2],22,BRANCO,{Name="T",Size=U2(1,-66,1,0),Position=UO(62,0),TextXAlignment=ESQ,ZIndex=25},b),2);b.Activated:Connect(function() vai(q[1]) end) end
 cof.Activated:Connect(function() vai("m") end)
 -- preco certo de cada pais, direto do Roblox
 task.spawn(function() local MP=game:GetService("MarketplaceService");for k,q in PRO do local ok,f=pcall(function() return MP:GetProductInfoAsync(q.id,Enum.InfoType.Product) end);if ok and f and f.PriceInRobux then PRE[k]=f.PriceInRobux end;task.wait(.1) end;if _G.ripLoja then _G.ripLoja() end end)
+end
+montaLoja()
 -- ver o golpe antes de comprar: roda de verdade em cima do palco da praca
 _G.ripVer=function(k) if minha or cineOn or not pronto_ then return end;fecha();local T_={"p","n","b","r","q","k"};local a=T_[math.random(6)];local b=T_[math.random(6)];local m={P={}};local c2=eus.c==2 and 1 or 2;task.spawn(function() local ok,e=pcall(cena,m,{pos=V3(-8*ES,1.76,0),cor="w",t=a,L={}},{pos=V3(0,1.76,0),cor="b",t=b,L={}},eus.c,c2,{rc=eus.r,gp=k,demo=true});if not ok then warn("DEMO",e);cineOn=false;HUD.Visible=true;soltaCam() end;task.wait(.1);if not minha then desenha();abre(pLoj) end end) end
 bolso.Activated:Connect(function() vai("m");abre(pLoj) end);_G.ripLoja=function() if pLoj.Visible then desenha() end end;bLoj.Activated:Connect(function() desenha();abre(pLoj) end);veu.Activated:Connect(function() if aberto~=pFim then fecha() end end)
@@ -1127,6 +1135,7 @@ bAmi.Activated:Connect(function() listaAmi();abre(pAmi) end);chaN.Activated:Conn
 bCon.Activated:Connect(function() local SO=game:GetService("SocialService");local ok,r=pcall(function() return SO:CanSendGameInviteAsync(eu) end);if not (ok and r) then diz(tx("O convite não está liberado na sua conta","Invites are not available on your account"),3);return end
 	pcall(function() local o=Instance.new("ExperienceInviteOptions");o.LaunchData="a"..eu.UserId;o.PromptMessage=tx("Chama um amigo pra cortar umas peças","Invite a friend to rip some pieces");SO:PromptGameInvite(eu,o) end) end)
 -- ---------- letreiros do mundo
+local function montaPraca()
 local function placa(pos,s,f) local p=N("Part",{Size=V3(s.X,s.Y,.4),CFrame=pos,Anchored=true,CanCollide=false,CanQuery=false,Color=hx"#4326b8",Material=Enum.Material.SmoothPlastic},PAST);local g=N("SurfaceGui",{Face=Enum.NormalId.Front,SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud,PixelsPerStud=30,LightInfluence=0},p);f(g);return p end
 local OURO_=hx"#f2ae2c"
 local function telao(pos,w,h,tit,cor) local P={};placa(CFrame.lookAt(pos,V3(0,7,23)),Vector2.new(w,h),function(g) N("Frame",{BackgroundColor3=cor,Size=US(1,.19)},g);tinta(texto(tit,70,OUR,{FontFace=FT,Size=US(.94,.15),Position=US(.03,.02),TextScaled=true}),4).Parent=g;for i=1,6 do local l=texto("",40,i==1 and OUR or Color3.new(1,1,1),{Size=US(.92,.115),Position=US(.04,.21+(i-1)*.128),TextScaled=true,TextXAlignment=Enum.TextXAlignment.Left});l.Parent=g;P[i]=l end end);for _,x in {-w/2-.3,w/2+.3} do local c=CFrame.lookAt(pos,V3(0,7,23))*CF(x,0,.1);N("Part",{Size=V3(.7,pos.Y+h/2+.6,.7),CFrame=CF(c.X,(pos.Y+h/2+.6)/2,c.Z),Color=OURO_,Material=Enum.Material.SmoothPlastic,Anchored=true},PAST) end;return P end
@@ -1139,8 +1148,9 @@ local function barraca(n,sg,nome_,ac,cor,f) task.spawn(function() local p=worksp
 	local q=N("ProximityPrompt",{ActionText=ac,ObjectText=nome_,HoldDuration=0,MaxActivationDistance=12,RequiresLineOfSight=false},p);q.Triggered:Connect(function() if not minha then f() end end) end) end
 barraca("Loja",-1,tx("Loja","Shop"),tx("Abrir","Open"),hx"#d42c7c",function() desenha();abre(pLoj) end);barraca("Robos",1,tx("Robôs","Bots"),tx("Jogar","Play"),hx"#2f6fc0",function() abre(pRob) end)
 local function topo() local t=EST:GetAttribute("topo") or "";local L={};if t~="" then for i,q in string.split(t,";") do local a=string.split(q,":");L[#L+1]=i..". "..a[1].."   "..(a[2] or "") end end;enche(TOPO,L,tx("Ninguém ainda","Nobody yet")) end;topo();EST:GetAttributeChangedSignal("topo"):Connect(topo)
+end;montaPraca()
 -- ---------- liga
-local car=N("Frame",{BackgroundColor3=ROXO,Size=US(1,1),ZIndex=50},RAIZ);texto("RIP CHESS",84,BRANCO,{FontFace=FT,Size=US(1,.2),Position=US(0,.36),ZIndex=51}).Parent=car;local cT=texto(tx("Afiando as lâminas...","Sharpening the blades..."),30,Color3.new(1,1,1),{Size=US(1,.1),Position=US(0,.54),ZIndex=51});cT.Parent=car
+local car=N("Frame",{BackgroundColor3=BRANCO,Size=US(1,1),ZIndex=50,ClipsDescendants=true,f={DEG(hx"#4a5cff",hx"#8b2ff0")}},RAIZ);raios(car,1700,0,.86,50);car.ImageLabel.Position=US(.5,.5);tinta(texto("RIP CHESS",84,OUR,{FontFace=FT,Size=US(1,.2),Position=US(0,.36),ZIndex=51}),6).Parent=car;local cT=texto(tx("Afiando as lâminas...","Sharpening the blades..."),30,Color3.new(1,1,1),{Size=US(1,.1),Position=US(0,.54),ZIndex=51});cT.Parent=car
 local t0=os.clock();while not MOD:GetAttribute("pronto") and os.clock()-t0<60 do task.wait(.2) end;task.wait(.3);for i,m in MES do pcall(refaz,m) end;confere();TS:Create(car,TweenInfo.new(.4),{BackgroundTransparency=1}):Play();for _,x in car:GetChildren() do x:Destroy() end;task.delay(.5,function() car:Destroy() end);pede:FireServer("oi")
 local mu=Ef.sons.musica;if mu then mu.Looped=true;mu.Volume=.16;mu:Play() end
 task.spawn(estoca)
