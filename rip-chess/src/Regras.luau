@@ -38,14 +38,25 @@ R.ATQ={
 -- pacotes de moedas, so por Robux. b = quanto vem a mais por Robux, comparado com o primeiro
 R.PAC={{k="m1",g=500,ic="ic_moedas1"},{k="m2",g=1300,ic="ic_moedas2",b=28},{k="m3",g=3000,ic="ic_moedas3",b=47},{k="m4",g=8000,ic="ic_moedas4",b=74}}
 function R.paleta(i) local q=R.COR[i] or R.COR[1];local o={};for _,k in {"a","b","c","o","g"} do o[k]=Color3.fromHex(q[k]) end;o.j=Color3.fromHex("#ee0420");return o end
-function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},A={[1]=true},c=1,r=1,a=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}}} end
+function R.novo() return {g=0,v=0,n=0,C={[1]=true,[2]=true},R={[1]=true},A={[1]=true},c=1,r=1,a=1,curta=false,tut=false,sq=0,pd={d=0,n=0},mi={d=0,c=0,j=0,v=0,ok={}},xp=0,tp={d=0,n=0,t=0}} end
 R.ESPERA=7 -- segundos esperando gente antes de entrar um robo
 R.LOJA={x=20.5,z=27,a=2.45}
+-- liga: sobe so jogando, nunca desce. x = pontos, g = premio ao subir
+R.LIGA={{n={"Peão","Pawn"},x=0,g=0,c="#9fb0d8"},{n={"Cavalo","Knight"},x=150,g=100,c="#25cf45"},{n={"Bispo","Bishop"},x=500,g=200,c="#18aef5"},{n={"Torre","Rook"},x=1200,g=350,c="#9b4dff"},{n={"Dama","Queen"},x=3000,g=600,c="#ff4fb0"},{n={"Rei","King"},x=7000,g=1000,c="#ffb41e"},{n={"Lenda","Legend"},x=15000,g=2000,c="#ff3b52"}}
+function R.liga(x) local i=1;for k,q in R.LIGA do if x>=q.x then i=k end end;return i end
+-- presente por tempo no dia: minutos e moedas
+R.TEMPOS={{m=3,g=30},{m=8,g=60},{m=15,g=100},{m=25,g=150}}
+-- cortes em jogadas seguidas
+R.COMBO={[2]={"CORTE DUPLO!","DOUBLE RIP!"},[3]={"CORTE TRIPLO!","TRIPLE RIP!"},[4]={"MASSACRE!","RAMPAGE!"},[5]={"IMPARÁVEL!","UNSTOPPABLE!"}}
 -- missoes do dia: corta pecas, joga, ganha
 R.MISSOES={{k="c",n=5,g=60,t={"Corte 5 peças","Cut 5 pieces"}},{k="j",n=3,g=80,t={"Jogue 3 partidas","Play 3 matches"}},{k="v",n=1,g=100,t={"Ganhe 1 partida","Win 1 match"}}}
 -- premio de entrar no dia. faltar um dia nao zera: continua de onde parou
 R.DIARIO={40,60,80,100,130,160,300}
 function R.dia() return (os.time()-10800)//86400 end
+-- todo dia um golpe fica liberado de graca pra todo mundo experimentar
+function R.gratis() return 2+R.dia()%(#R.ATQ-1) end
+function R.pode(s,i) return s.A[i]==true or i==R.gratis() end
+R.AULAGOLPE={"motosserra",nil,"maos"}
 -- aula: cavalo corta a rainha, peao preto anda, torre da mate no fundo. casas: a1=1, h8=64
 R.AULA={{22,37},{50,42},{1,57}};R.PREMIO=100
 function R.aula() local t=table.create(64,"");for s,l in {[1]="R",[7]="K",[22]="N",[14]="P",[15]="P",[16]="P",[63]="k",[54]="p",[55]="p",[56]="p",[50]="p",[37]="q"} do t[s]=l end;return {t=t,v="w",r="",e=0,m=0,h={}} end
