@@ -1,11 +1,19 @@
 pode: asset, asset-permissions, asset.audio, universe, universe-places, universe.access-restriction, universe.audience-restriction, universe.commerce-product, universe.content-maturity, universe.content-quality, universe.fee-deposit, universe.fiat-paid-access, universe.following, universe.place, universe.place.luau-execution-session, universe.preset-chat, universe.publish-eligibility, universe.shop
 chave: 200 ativa 
+  ok ic_moedas1 125133407595097 Reviewing
+  ok ic_moedas2 132010380445558 Reviewing
+  ok ic_moedas3 134550231993041 Reviewing
+  ok ic_moedas4 99597274151196 Reviewing
+  ok ic_pecas 82290592851069 Reviewing
+  ok ic_recheio 98324355842261 Reviewing
+  ok raios 71235342626389 Reviewing
   produto a2 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
 produtos em Robux: 0 | no Roblox: 403 b'{"errors":[{"code":0,"message":"Scope not authorized."}]}\n'
 licenca: 200 
 licenca: 200 
 licenca: 200 
-publicar: 200 b'{"versionNumber":29}'
+licenca: 200 
+publicar: 200 b'{"versionNumber":30}'
 teste no Roblox: COMPLETE 
   analise capa3.png 135038484858769 200 {"moderationState": "Approved"} Active
   analise capa1.png 91676470445242 200 {"moderationState": "Approved"} Active
