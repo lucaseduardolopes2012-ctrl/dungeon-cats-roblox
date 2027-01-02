@@ -80,6 +80,10 @@ def loja(ids,uid): # capas (na ordem) e icone da pagina do jogo
         if i:L[f]=dict(sha=h,id=i);grava(ids)
     for f in [k for k in L if k not in fs and k[0]!='_']:L.pop(f)
     cap=[f for f in fs if f.startswith('capa') and f in L]
+    if os.path.exists(R+'loja/ordem.txt'):
+        o=open(R+'loja/ordem.txt').read().split();cap.sort(key=lambda f:o.index(f) if f in o else 99)
+    for f in cap+['icone.png']:
+        if f in L:_s,b=http('GET','%s/assets/v1/assets/%d'%(API,L[f]['id']));diz('  analise',f,L[f]['id'],_s,json.dumps(J(b).get('moderationResult')),J(b).get('state'))
     for masc,q in (('icon','assets/%d'%L['icone.png']['id'] if 'icone.png' in L else None),('previews',[dict(asset='assets/%d'%L[f]['id'],altText=NOME) for f in cap])):
         if not q or L.get('_'+masc)==q:continue
         lim=uuid.uuid4().hex;c=('--%s\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n%s\r\n--%s--\r\n'%(lim,json.dumps({'assetId':str(ids['lugar']),masc:q}),lim)).encode();op={}
